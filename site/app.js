@@ -598,6 +598,23 @@ function buildChordInspectorHTML(sn, ch) {
       </div>
     </div>
 
+    ${(() => {
+      const ad = (MONET_DATA.agent_dispatch_summary || {})[ch.choice_id];
+      if (!ad) return '';
+      const actRows = ad.actor_actions.map((a) =>
+        `<div class="cast-row"><div class="cast-row-head"><span>ActorSpeechAction → ${escapeHtml(a.actor_id)} [${escapeHtml(a.output_channel)}]</span><span class="ts-code">${escapeHtml(a.disposition_stance)} · ≤${a.max_chars}字${a.has_truth_payload ? ' · 受限真值载荷' : ''}</span></div></div>`
+      ).join('');
+      return `
+        <div class="track-section">
+          <div class="ts-head"><span>7. 派发给 Mogents 的解耦代理动作 (AgentProtocol v1)</span><span class="ts-code">${ad.actor_actions.length} 发言任务</span></div>
+          <div class="ts-body" style="display:flex;flex-direction:column;gap:5px">
+            ${actRows || '<span style="color:var(--ink-secondary)">纯确定性具身/状态节点（零 LLM 台词调用）</span>'}
+            <div style="font-size:12px;color:var(--ink-secondary)">EmbodiedActionSpec → ${escapeHtml(ad.embodied.motion_code)} (${escapeHtml(ad.embodied.motion_plan_id)}) + ${escapeHtml(ad.embodied.visage_id)} (sfx:${escapeHtml(ad.embodied.same_frame_sfx_id)})</div>
+          </div>
+        </div>
+      `;
+    })()}
+
     ${ch.omega_slice ? `
       <div class="track-section" style="border-color:var(--accent)">
         <div class="ts-head"><span>Ω 明亮空间诚实运行档案切片</span><span class="ts-code">Honest Audit</span></div>

@@ -1,10 +1,11 @@
 """Multi-target exporters compiling a verified `MonetRegistry` for downstream engines & visualizers.
 
 Targets:
-1. `export_mogents_contracts`: Node-scoped SemanticJudge schemas, persona prompts, Linter rules, & routing tables.
-2. `export_motions_manifest`: All registered 3D motion clips, horror visages, & 18 room/UI effectors with paired SFX.
-3. `export_visualizer_payload`: Complete dual-mode human-readable authoring & constellation graph JSON.
-4. `project_omega_bright_space` & `render_omega_bright_space_html`: Server-only dynamic projection and self-contained
+1. `export_agent_executor_bundle`: Decoupled `monet.agent_protocol.v1` bundle for `Mogents` (`MonetAgentExecutor`).
+2. `export_mogents_contracts`: Node-scoped schemas, persona specs, Linter rules, & routing tables.
+3. `export_motions_manifest`: All registered 3D motion clips, horror visages, & 18 room/UI effectors with paired SFX.
+4. `export_visualizer_payload`: Complete dual-mode human-readable authoring & constellation graph JSON.
+5. `project_omega_bright_space` & `render_omega_bright_space_html`: Server-only dynamic projection and self-contained
    interactive Bright-Space HTML renderer for Ending Ω (`《光荣的进化》`), keeping static client bundles free of spoilers.
 """
 from __future__ import annotations
@@ -15,6 +16,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+from .agent_protocol import AgentProtocolCompiler
 from .errors import GraphVerificationError, UnregisteredReferenceError
 from .registry import MonetRegistry
 
@@ -26,6 +28,12 @@ def _require_frozen(reg: MonetRegistry) -> None:
         raise GraphVerificationError(
             f"Registry '{reg.project_id}' must call .freeze() and pass static verification before exporting."
         )
+
+
+def export_agent_executor_bundle(reg: MonetRegistry) -> dict[str, Any]:
+    """Exports the decoupled `monet.agent_protocol.v1` execution bundle for `Vinnish-A/Mogents`."""
+    _require_frozen(reg)
+    return AgentProtocolCompiler.export_agent_executor_bundle(reg)
 
 
 def export_mogents_contracts(reg: MonetRegistry) -> dict[str, Any]:
@@ -45,6 +53,7 @@ def export_mogents_contracts(reg: MonetRegistry) -> dict[str, Any]:
             "epistemic_channels": list(p.epistemic_channels),
             "blindspots": list(p.blindspots),
             "linter_contract": asdict(p.voice),
+            "compiled_voice_linter": asdict(AgentProtocolCompiler.compile_voice_linter(p)),
             "secret_dispositions": {d.secret_id: asdict(d) for d in p.dispositions},
         }
 
@@ -116,6 +125,7 @@ def export_visualizer_payload(reg: MonetRegistry) -> dict[str, Any]:
     """Exports the complete human-readable authoring & constellation graph payload for the web workbench."""
     _require_frozen(reg)
     report = reg.freeze()
+    agent_bundle = AgentProtocolCompiler.export_agent_executor_bundle(reg)
 
     return {
         "project_id": reg.project_id,
@@ -131,6 +141,30 @@ def export_visualizer_payload(reg: MonetRegistry) -> dict[str, Any]:
         "supernodes": [asdict(reg.supernodes[nid]) for nid in report.topological_order],
         "edges": [asdict(e) for e in reg.edges.values()],
         "preset_traces": {k: asdict(t) for k, t in reg.preset_traces.items()},
+        "agent_dispatch_summary": {
+            cid: {
+                "actor_actions": [
+                    {
+                        "actor_id": a["actor_id"],
+                        "output_channel": a["output_channel"],
+                        "disposition_stance": a["disposition_stance"],
+                        "has_truth_payload": a["truth_payload"] is not None,
+                        "max_chars": a["voice_linter"]["max_chars"],
+                        "serious_context": a["serious_context"],
+                    }
+                    for a in plan["actor_actions"]
+                ],
+                "cast_exits": plan["cast_exits"],
+                "embodied": {
+                    "motion_code": plan["embodied_action"]["motion_code"],
+                    "motion_plan_id": plan["embodied_action"]["motion_plan_id"],
+                    "visage_id": plan["embodied_action"]["visage_id"],
+                    "same_frame_sfx_id": plan["embodied_action"]["same_frame_sfx_id"],
+                    "effector_count": len(plan["embodied_action"]["effectors"]),
+                },
+            }
+            for cid, plan in agent_bundle["choice_execution_templates"].items()
+        },
     }
 
 
@@ -227,7 +261,6 @@ def render_omega_bright_space_html(
     viz_data["preset_traces"] = ordered_traces
     viz_data["live_session_audit"] = projected
 
-    # Embed verified data inline and boot directly into Ending Ω Bright-Space surface
     inlined_js = app_js.replace(
         "import { MONET_DATA } from './generated/monet_bundle.js';",
         f"const MONET_DATA = {json.dumps(viz_data, ensure_ascii=False)};",

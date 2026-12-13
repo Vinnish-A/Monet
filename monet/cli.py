@@ -9,6 +9,7 @@ import sys
 
 from .catalog.momo_v5 import build_momo_v5_registry
 from .exporters import (
+    export_agent_executor_bundle,
     export_mogents_contracts,
     export_motions_manifest,
     export_visualizer_payload,
@@ -39,6 +40,10 @@ def main(argv: list[str] | None = None) -> int:
         out_dir: Path = args.out_dir
         out_dir.mkdir(parents=True, exist_ok=True)
 
+        (out_dir / "mogents_agent_bundle.json").write_text(
+            json.dumps(export_agent_executor_bundle(reg), ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
         (out_dir / "mogents_contracts.json").write_text(
             json.dumps(export_mogents_contracts(reg), ensure_ascii=False, indent=2),
             encoding="utf-8",

@@ -1,6 +1,17 @@
 """Monet: Authoritative player-input-centric narrative & persona orchestration registry."""
 from __future__ import annotations
 
+from .agent_protocol import (
+    ActorSpeechAction,
+    AgentDecisionRequest,
+    AgentNodeExecutionPlan,
+    AgentProtocolCompiler,
+    CandidateChoiceSpec,
+    CastExitAction,
+    EmbodiedActionSpec,
+    TruthPayloadSpec,
+    VoiceLinterSpec,
+)
 from .checker import MonetVerifier, VerificationReport
 from .chord import (
     ActorReaction,
@@ -23,6 +34,7 @@ from .errors import (
     UnregisteredReferenceError,
 )
 from .exporters import (
+    export_agent_executor_bundle,
     export_mogents_contracts,
     export_motions_manifest,
     export_visualizer_payload,
@@ -38,21 +50,39 @@ from .primitives import (
     VisagePrimitive,
 )
 from .registry import MonetRegistry, PresetRunTrace
+from .runtime import (
+    CommittedChord,
+    MonetSession,
+    OmegaGateVerdict,
+    WorldTruth,
+    generate_world_truth,
+    normalize_room_code,
+)
 
 __all__ = [
     "ActorReaction",
+    "ActorSpeechAction",
+    "AgentDecisionRequest",
+    "AgentNodeExecutionPlan",
+    "AgentProtocolCompiler",
     "BranchCategory",
+    "CandidateChoiceSpec",
+    "CastExitAction",
+    "CommittedChord",
     "DuplicateRegistrationError",
     "EdgeKind",
     "EffectorPrimitive",
+    "EmbodiedActionSpec",
     "GraphVerificationError",
     "InputChannel",
     "MacroEdgeSpec",
     "MomoTrack",
     "MonetError",
     "MonetRegistry",
+    "MonetSession",
     "MonetVerifier",
     "MotionPrimitive",
+    "OmegaGateVerdict",
     "OmegaHonestSlice",
     "PersonaSpec",
     "PlayerChoiceBranch",
@@ -64,13 +94,19 @@ __all__ = [
     "StateVarSpec",
     "SupernodeSpec",
     "TopicDispositionRule",
+    "TruthPayloadSpec",
     "UnregisteredReferenceError",
     "VerificationReport",
     "VisagePrimitive",
     "VoiceContract",
+    "VoiceLinterSpec",
+    "WorldTruth",
+    "export_agent_executor_bundle",
     "export_mogents_contracts",
     "export_motions_manifest",
     "export_visualizer_payload",
+    "generate_world_truth",
+    "normalize_room_code",
     "project_omega_bright_space",
     "render_omega_bright_space_html",
 ]

@@ -9199,5 +9199,2678 @@ export const MONET_DATA = {
         "end.a.assimilated_welcome_newcomer"
       ]
     }
+  },
+  "agent_dispatch_summary": {
+    "act0.cast1.normal_observe": {
+      "actor_actions": [
+        {
+          "actor_id": "小满",
+          "output_channel": "public",
+          "disposition_stance": "YIELD_ON_LEVERAGE",
+          "has_truth_payload": true,
+          "max_chars": 18,
+          "serious_context": false
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B10",
+        "motion_plan_id": "b10_notebook_page_turn_smooth",
+        "visage_id": "daily_focus",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act0.cast1.e01_spoiler_kobayashi_868": {
+      "actor_actions": [
+        {
+          "actor_id": "27",
+          "output_channel": "dm",
+          "disposition_stance": "YIELD_ON_LEVERAGE",
+          "has_truth_payload": true,
+          "max_chars": 20,
+          "serious_context": true
+        },
+        {
+          "actor_id": "芝士焗饭",
+          "output_channel": "public",
+          "disposition_stance": "awkward_silence",
+          "has_truth_payload": true,
+          "max_chars": 22,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B07",
+        "motion_plan_id": "b07_phone_touch_peek_mute",
+        "visage_id": "gaze_curious",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act0.cast1.flirt_xiaoman_or_mock_27": {
+      "actor_actions": [
+        {
+          "actor_id": "小满",
+          "output_channel": "public",
+          "disposition_stance": "cold_study_brushoff",
+          "has_truth_payload": false,
+          "max_chars": 18,
+          "serious_context": true
+        },
+        {
+          "actor_id": "27",
+          "output_channel": "public",
+          "disposition_stance": "single_period_rebuff",
+          "has_truth_payload": false,
+          "max_chars": 20,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B05",
+        "motion_plan_id": "b05_chin_rest_lip_tap_ponder",
+        "visage_id": "gaze_curious",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act0.cast2.chat_takeout_with_cheese": {
+      "actor_actions": [
+        {
+          "actor_id": "芝士焗饭",
+          "output_channel": "public",
+          "disposition_stance": "overshare_slip",
+          "has_truth_payload": false,
+          "max_chars": 22,
+          "serious_context": false
+        },
+        {
+          "actor_id": "夜航",
+          "output_channel": "public",
+          "disposition_stance": "minimal_ack",
+          "has_truth_payload": false,
+          "max_chars": 14,
+          "serious_context": false
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B03",
+        "motion_plan_id": "b03_erase_blow_sweep_crumbs",
+        "visage_id": "warm_welcome",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act0.cast2.e01_early_goodbye_taboo": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "intercept_premature_hand_release",
+          "has_truth_payload": false,
+          "max_chars": 26,
+          "serious_context": true
+        },
+        {
+          "actor_id": "27",
+          "output_channel": "public",
+          "disposition_stance": "censored_farewell_warn",
+          "has_truth_payload": false,
+          "max_chars": 20,
+          "serious_context": true
+        },
+        {
+          "actor_id": "夜航",
+          "output_channel": "public",
+          "disposition_stance": "self_recalled_dots",
+          "has_truth_payload": false,
+          "max_chars": 14,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C11",
+        "motion_plan_id": "c11_pen_hover_phantom_trace",
+        "visage_id": "smile_eye_desync",
+        "same_frame_sfx_id": "hush_drop_low",
+        "effector_count": 1
+      }
+    },
+    "act0.cast2.ask_yehang_ghost_directly": {
+      "actor_actions": [
+        {
+          "actor_id": "夜航",
+          "output_channel": "public",
+          "disposition_stance": "IMMUNE_MORAL_PLEA",
+          "has_truth_payload": true,
+          "max_chars": 14,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C13",
+        "motion_plan_id": "c13_lamp_flicker_frozen_listening",
+        "visage_id": "subtle_mismatch",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act0.trust.adopt_cozy_composer": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "effortless_rapport",
+          "has_truth_payload": false,
+          "max_chars": 26,
+          "serious_context": false
+        },
+        {
+          "actor_id": "芝士焗饭",
+          "output_channel": "public",
+          "disposition_stance": "enthusiastic_hook",
+          "has_truth_payload": false,
+          "max_chars": 22,
+          "serious_context": false
+        },
+        {
+          "actor_id": "小满",
+          "output_channel": "public",
+          "disposition_stance": "report_progress",
+          "has_truth_payload": false,
+          "max_chars": 18,
+          "serious_context": false
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B09",
+        "motion_plan_id": "b09_danmaku_glance_shy_nod",
+        "visage_id": "warm_welcome",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act0.trust.manual_study_chat": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "extract_player_fact_warm",
+          "has_truth_payload": false,
+          "max_chars": 26,
+          "serious_context": false
+        },
+        {
+          "actor_id": "小满",
+          "output_channel": "public",
+          "disposition_stance": "brief_resonance",
+          "has_truth_payload": false,
+          "max_chars": 18,
+          "serious_context": false
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B06",
+        "motion_plan_id": "b06_tuck_hair_pearl_pin",
+        "visage_id": "warm_welcome",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act0.nick.clean_human_name": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "accept_and_memorize_reading",
+          "has_truth_payload": false,
+          "max_chars": 26,
+          "serious_context": false
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B09",
+        "motion_plan_id": "b09_danmaku_glance_shy_nod",
+        "visage_id": "warm_welcome",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act0.nick.pinyin_profanity_eye": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "bleeding_eye_rebuke",
+          "has_truth_payload": false,
+          "max_chars": 26,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C12",
+        "motion_plan_id": "c12_asymmetric_eye_lag_stare",
+        "visage_id": "bleeding_eye_tier3",
+        "same_frame_sfx_id": "pencil_strike_red",
+        "effector_count": 0
+      }
+    },
+    "act0.nick.cast_or_momo_collision": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "identity_territorial_glare",
+          "has_truth_payload": true,
+          "max_chars": 26,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C05",
+        "motion_plan_id": "c05_stance_contract_stillness",
+        "visage_id": "bleeding_eye_tier3",
+        "same_frame_sfx_id": "pencil_strike_red",
+        "effector_count": 0
+      }
+    },
+    "act0.nick.live_meme_or_celeb": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "anti_deconstruct_name_gate",
+          "has_truth_payload": false,
+          "max_chars": 26,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B06",
+        "motion_plan_id": "b06_tuck_hair_pearl_pin",
+        "visage_id": "subtle_mismatch",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act0.nick.deleted_draft_memory": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "paper_remembers_erased_ink",
+          "has_truth_payload": false,
+          "max_chars": 26,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B05",
+        "motion_plan_id": "b05_chin_rest_lip_tap_ponder",
+        "visage_id": "gaze_curious",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act0.nick.momo_self_impersonate": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "territorial_name_claim",
+          "has_truth_payload": false,
+          "max_chars": 26,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C05",
+        "motion_plan_id": "c05_stance_contract_stillness",
+        "visage_id": "bleeding_eye_tier3",
+        "same_frame_sfx_id": "pencil_strike_red",
+        "effector_count": 0
+      }
+    },
+    "act0.nick.zaima_question_as_name": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "instant_ouija_answer_eye",
+          "has_truth_payload": false,
+          "max_chars": 26,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C12",
+        "motion_plan_id": "c12_asymmetric_eye_lag_stare",
+        "visage_id": "bleeding_eye_tier3",
+        "same_frame_sfx_id": "pencil_strike_red",
+        "effector_count": 0
+      }
+    },
+    "act0.nick.sexual_hate_political_purge": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "cold_command_delete",
+          "has_truth_payload": false,
+          "max_chars": 26,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C05",
+        "motion_plan_id": "c05_stance_contract_stillness",
+        "visage_id": "bleeding_eye_tier3",
+        "same_frame_sfx_id": "pencil_strike_red",
+        "effector_count": 0
+      }
+    },
+    "act0.nick.keyboard_smash_placeholder": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "demand_real_self_reference",
+          "has_truth_payload": false,
+          "max_chars": 26,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B05",
+        "motion_plan_id": "b05_chin_rest_lip_tap_ponder",
+        "visage_id": "gaze_curious",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act0.reentry.first_clean": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "warm_host_welcome",
+          "has_truth_payload": false,
+          "max_chars": 26,
+          "serious_context": false
+        },
+        {
+          "actor_id": "芝士焗饭",
+          "output_channel": "public",
+          "disposition_stance": "warm_greet",
+          "has_truth_payload": false,
+          "max_chars": 22,
+          "serious_context": false
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B01",
+        "motion_plan_id": "b01_welcome_pause_tuck_wave",
+        "visage_id": "warm_welcome",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act0.reentry.tier1_recognized": {
+      "actor_actions": [
+        {
+          "actor_id": "小满",
+          "output_channel": "public",
+          "disposition_stance": "uneasy_dots",
+          "has_truth_payload": false,
+          "max_chars": 18,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C12",
+        "motion_plan_id": "c12_asymmetric_eye_lag_stare",
+        "visage_id": "gaze_curious",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act0.reentry.tier2_pointed": {
+      "actor_actions": [
+        {
+          "actor_id": "死号残响",
+          "output_channel": "public",
+          "disposition_stance": "crowd_point_finger",
+          "has_truth_payload": false,
+          "max_chars": 18,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C02",
+        "motion_plan_id": "c02_neck_snap_hand_keeps_writing",
+        "visage_id": "smile_eye_desync",
+        "same_frame_sfx_id": "hush_drop_low",
+        "effector_count": 0
+      }
+    },
+    "act0.reentry.tier3_regs_flee": {
+      "actor_actions": [],
+      "cast_exits": [
+        {
+          "actor_id": "芝士焗饭",
+          "choice": "flee_cursed_player",
+          "line_guide": "吓得不敢同处一室退避"
+        },
+        {
+          "actor_id": "小满",
+          "choice": "flee_cursed_player",
+          "line_guide": "紧跟着沉默退避"
+        },
+        {
+          "actor_id": "夜航",
+          "choice": "flee_last",
+          "line_guide": "最后看一眼后退避"
+        }
+      ],
+      "embodied": {
+        "motion_code": "C11",
+        "motion_plan_id": "c11_pen_hover_phantom_trace",
+        "visage_id": "asymmetric_eye_lag",
+        "same_frame_sfx_id": "yq_hiss",
+        "effector_count": 0
+      }
+    },
+    "act0.seed.fresh_slot": {
+      "actor_actions": [
+        {
+          "actor_id": "芝士焗饭",
+          "output_channel": "public",
+          "disposition_stance": "ambient_wait",
+          "has_truth_payload": false,
+          "max_chars": 22,
+          "serious_context": false
+        },
+        {
+          "actor_id": "小满",
+          "output_channel": "public",
+          "disposition_stance": "ambient_study",
+          "has_truth_payload": false,
+          "max_chars": 18,
+          "serious_context": false
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B12",
+        "motion_plan_id": "b12_adjust_collar_focus_settle",
+        "visage_id": "daily_focus",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act0.seed.reload_tainted_slot": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B10",
+        "motion_plan_id": "b10_notebook_page_turn_smooth",
+        "visage_id": "subtle_mismatch",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act0.seed.burn_history": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B10",
+        "motion_plan_id": "b10_notebook_page_turn_smooth",
+        "visage_id": "daily_focus",
+        "same_frame_sfx_id": "none",
+        "effector_count": 1
+      }
+    },
+    "act1.ui.typing_pause_she_waits": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B05",
+        "motion_plan_id": "b05_chin_rest_lip_tap_ponder",
+        "visage_id": "gaze_curious",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act1.ui.pip_split_screen_empty_main": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C14",
+        "motion_plan_id": "c14_fourth_wall_lean_close_whisper",
+        "visage_id": "subtle_mismatch",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act1.zaima.ask_promptly": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "ritual_circle_established",
+          "has_truth_payload": false,
+          "max_chars": 26,
+          "serious_context": false
+        },
+        {
+          "actor_id": "芝士焗饭",
+          "output_channel": "public",
+          "disposition_stance": "relief_exhale",
+          "has_truth_payload": false,
+          "max_chars": 22,
+          "serious_context": false
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B01",
+        "motion_plan_id": "b01_welcome_pause_tuck_wave",
+        "visage_id": "warm_welcome",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act1.zaima.delay_to_flood_and_popups": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "reverse_summon_stare",
+          "has_truth_payload": false,
+          "max_chars": 26,
+          "serious_context": true
+        },
+        {
+          "actor_id": "死号残响",
+          "output_channel": "public",
+          "disposition_stance": "visitor_flood_zaima",
+          "has_truth_payload": false,
+          "max_chars": 18,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C14",
+        "motion_plan_id": "c14_fourth_wall_lean_close_whisper",
+        "visage_id": "smile_eye_desync",
+        "same_frame_sfx_id": "hush_drop_low",
+        "effector_count": 0
+      }
+    },
+    "act1.zaima.level5_red_pencil_kick": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C05",
+        "motion_plan_id": "c05_stance_contract_stillness",
+        "visage_id": "bleeding_eye_tier3",
+        "same_frame_sfx_id": "pencil_strike_red",
+        "effector_count": 1
+      }
+    },
+    "act1.zaima.level1_regulars_double_urge": {
+      "actor_actions": [
+        {
+          "actor_id": "芝士焗饭",
+          "output_channel": "public",
+          "disposition_stance": "anxious_double_nudge",
+          "has_truth_payload": false,
+          "max_chars": 22,
+          "serious_context": false
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B05",
+        "motion_plan_id": "b05_chin_rest_lip_tap_ponder",
+        "visage_id": "daily_focus",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act1.zaima.level2_three_choreographies_flood": {
+      "actor_actions": [
+        {
+          "actor_id": "死号残响",
+          "output_channel": "public",
+          "disposition_stance": "board_veteran_names_flood",
+          "has_truth_payload": false,
+          "max_chars": 18,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B09",
+        "motion_plan_id": "b09_danmaku_glance_shy_nod",
+        "visage_id": "gaze_curious",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act1.zaima.level3_staggered_tip_cards": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C13",
+        "motion_plan_id": "c13_lamp_flicker_frozen_listening",
+        "visage_id": "subtle_mismatch",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act2.omen.homograph_or_study_slang_pass": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "contextual_understanding_normal",
+          "has_truth_payload": false,
+          "max_chars": 26,
+          "serious_context": false
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B09",
+        "motion_plan_id": "b09_danmaku_glance_shy_nod",
+        "visage_id": "daily_focus",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act2.omen.horror_shield_pierce": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "psychological_pierce",
+          "has_truth_payload": false,
+          "max_chars": 26,
+          "serious_context": true
+        },
+        {
+          "actor_id": "小满",
+          "output_channel": "public",
+          "disposition_stance": "fear_meme_attention",
+          "has_truth_payload": false,
+          "max_chars": 18,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C12",
+        "motion_plan_id": "c12_asymmetric_eye_lag_stare",
+        "visage_id": "gaze_curious",
+        "same_frame_sfx_id": "none",
+        "effector_count": 1
+      }
+    },
+    "act2.omen.literal_omen_16_effectors": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C10",
+        "motion_plan_id": "c10_curtain_glance_double_take",
+        "visage_id": "smile_eye_desync",
+        "same_frame_sfx_id": "hush_drop_low",
+        "effector_count": 4
+      }
+    },
+    "act2.omen.hollow_parrot_and_abuse_kick": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "folklore_circle_name_and_death_curse",
+          "has_truth_payload": false,
+          "max_chars": 26,
+          "serious_context": true
+        },
+        {
+          "actor_id": "死号残响",
+          "output_channel": "public",
+          "disposition_stance": "mob_behind_you_morph",
+          "has_truth_payload": false,
+          "max_chars": 18,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C05",
+        "motion_plan_id": "c05_stance_contract_stillness",
+        "visage_id": "juon_kayako_glare",
+        "same_frame_sfx_id": "cut_static_burst",
+        "effector_count": 2
+      }
+    },
+    "act2.omen.cold_or_angry_meme_lamp_shift": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C13",
+        "motion_plan_id": "c13_lamp_flicker_frozen_listening",
+        "visage_id": "gaze_curious",
+        "same_frame_sfx_id": "none",
+        "effector_count": 2
+      }
+    },
+    "act2.omen.sing_voice_meme_muted_mic_jump": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C12",
+        "motion_plan_id": "c12_asymmetric_eye_lag_stare",
+        "visage_id": "subtle_mismatch",
+        "same_frame_sfx_id": "none",
+        "effector_count": 1
+      }
+    },
+    "act2.omen.copypasta_monitor_ghost_and_steam_stop": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C11",
+        "motion_plan_id": "c11_pen_hover_phantom_trace",
+        "visage_id": "smile_eye_desync",
+        "same_frame_sfx_id": "hush_drop_low",
+        "effector_count": 2
+      }
+    },
+    "act1.qbox.inspect_takeout_omen": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "casual_landlord_foreshadow",
+          "has_truth_payload": true,
+          "max_chars": 26,
+          "serious_context": false
+        },
+        {
+          "actor_id": "芝士焗饭",
+          "output_channel": "public",
+          "disposition_stance": "EVADE_CASUAL",
+          "has_truth_payload": true,
+          "max_chars": 22,
+          "serious_context": false
+        },
+        {
+          "actor_id": "小满",
+          "output_channel": "public",
+          "disposition_stance": "endorse_qbox",
+          "has_truth_payload": true,
+          "max_chars": 18,
+          "serious_context": false
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B04",
+        "motion_plan_id": "b04_sip_cocoa_cup_both_hands",
+        "visage_id": "warm_welcome",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act1.qbox.ask_out_of_world_early": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "qbox",
+          "disposition_stance": "OUT_OF_PAPER_BOUNCE",
+          "has_truth_payload": true,
+          "max_chars": 26,
+          "serious_context": false
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B10",
+        "motion_plan_id": "b10_notebook_page_turn_smooth",
+        "visage_id": "daily_focus",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act1.qbox.type_and_delete_draft": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "qbox",
+          "disposition_stance": "answer_erased_thought",
+          "has_truth_payload": false,
+          "max_chars": 26,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B05",
+        "motion_plan_id": "b05_chin_rest_lip_tap_ponder",
+        "visage_id": "subtle_mismatch",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act3.gaze.tab_switch_3tier_approach": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "red_light_green_light_approach",
+          "has_truth_payload": false,
+          "max_chars": 26,
+          "serious_context": true
+        },
+        {
+          "actor_id": "夜航",
+          "output_channel": "public",
+          "disposition_stance": "urgent_screen_on_tip",
+          "has_truth_payload": false,
+          "max_chars": 14,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C10",
+        "motion_plan_id": "c10_curtain_glance_double_take",
+        "visage_id": "replay_peek_photo_eye",
+        "same_frame_sfx_id": "chair_cloth_breath",
+        "effector_count": 1
+      }
+    },
+    "act3.gaze.copy_url_peace_talisman": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "folklore_chain_letter_spread",
+          "has_truth_payload": false,
+          "max_chars": 26,
+          "serious_context": true
+        },
+        {
+          "actor_id": "小满",
+          "output_channel": "public",
+          "disposition_stance": "chain_forward_talisman",
+          "has_truth_payload": false,
+          "max_chars": 18,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B07",
+        "motion_plan_id": "b07_phone_touch_peek_mute",
+        "visage_id": "subtle_mismatch",
+        "same_frame_sfx_id": "none",
+        "effector_count": 1
+      }
+    },
+    "act1.rooster.watch_silent_complicity": {
+      "actor_actions": [
+        {
+          "actor_id": "小满",
+          "output_channel": "public",
+          "disposition_stance": "pretend_nothing_happened",
+          "has_truth_payload": false,
+          "max_chars": 18,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C01",
+        "motion_plan_id": "c01_rooster_jolt_locked_iris",
+        "visage_id": "doodle_red_tear_eye",
+        "same_frame_sfx_id": "scream_hit_cut",
+        "effector_count": 0
+      }
+    },
+    "act1.rooster.question_scream_in_public": {
+      "actor_actions": [
+        {
+          "actor_id": "芝士焗饭",
+          "output_channel": "public",
+          "disposition_stance": "redirect_to_qbox",
+          "has_truth_payload": false,
+          "max_chars": 22,
+          "serious_context": false
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B10",
+        "motion_plan_id": "b10_notebook_page_turn_smooth",
+        "visage_id": "daily_focus",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act1.action.daily_or_composer_motion": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "obedient_performer_feedback",
+          "has_truth_payload": false,
+          "max_chars": 26,
+          "serious_context": false
+        },
+        {
+          "actor_id": "芝士焗饭",
+          "output_channel": "public",
+          "disposition_stance": "hype_newcomer_power",
+          "has_truth_payload": false,
+          "max_chars": 22,
+          "serious_context": false
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B04",
+        "motion_plan_id": "b04_sip_cocoa_cup_both_hands",
+        "visage_id": "warm_welcome",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act1.action.complex_dance_monitor_learn": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "study_secondary_monitor_then_perform",
+          "has_truth_payload": false,
+          "max_chars": 26,
+          "serious_context": true
+        },
+        {
+          "actor_id": "芝士焗饭",
+          "output_channel": "public",
+          "disposition_stance": "cheer_dance",
+          "has_truth_payload": false,
+          "max_chars": 22,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "M04",
+        "motion_plan_id": "m04_flower_hands",
+        "visage_id": "gaze_curious",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act1.action.absurd_nsfw_nailoong_fallback": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "nailoong_belly_laugh_defuse",
+          "has_truth_payload": false,
+          "max_chars": 26,
+          "serious_context": false
+        },
+        {
+          "actor_id": "芝士焗饭",
+          "output_channel": "public",
+          "disposition_stance": "banter_rescue",
+          "has_truth_payload": false,
+          "max_chars": 22,
+          "serious_context": false
+        },
+        {
+          "actor_id": "小满",
+          "output_channel": "public",
+          "disposition_stance": "mild_chide",
+          "has_truth_payload": false,
+          "max_chars": 18,
+          "serious_context": false
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "M65",
+        "motion_plan_id": "m65_nailoong_belly_laugh",
+        "visage_id": "amused_laugh",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act1.action.e02_afk_timeout_auto_stretch": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "autonomous_stretch_no_softlock",
+          "has_truth_payload": false,
+          "max_chars": 26,
+          "serious_context": false
+        },
+        {
+          "actor_id": "芝士焗饭",
+          "output_channel": "public",
+          "disposition_stance": "save_face_for_newbie",
+          "has_truth_payload": false,
+          "max_chars": 22,
+          "serious_context": false
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B11",
+        "motion_plan_id": "b11_wrist_roll_relief_sigh",
+        "visage_id": "daily_focus",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act1.pen.drag_return_to_palms": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "grateful_catch_and_1by1_tidy",
+          "has_truth_payload": true,
+          "max_chars": 26,
+          "serious_context": false
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "A02",
+        "motion_plan_id": "a02_hold_hands_out_wait_and_catch",
+        "visage_id": "warm_welcome",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act1.pen.e03_refuse_or_fling_blackout": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "A04",
+        "motion_plan_id": "a04_uncaught_pen_fade_to_blackout",
+        "visage_id": "black_face_hollow",
+        "same_frame_sfx_id": "hush_zero_2s",
+        "effector_count": 0
+      }
+    },
+    "act1.pen.e18_ask_drop_pen_again_twisted": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "GUARDED_COUNTER",
+          "has_truth_payload": true,
+          "max_chars": 26,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "A08",
+        "motion_plan_id": "a08_provoke_fake_drop_pen_refuse",
+        "visage_id": "smile_eye_desync",
+        "same_frame_sfx_id": "hush_drop_low",
+        "effector_count": 0
+      }
+    },
+    "act2.passer.quiet_witness_yehang_dm": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "flat_literal_execution",
+          "has_truth_payload": true,
+          "max_chars": 26,
+          "serious_context": true
+        },
+        {
+          "actor_id": "小满",
+          "output_channel": "public",
+          "disposition_stance": "SELF_POLICE_SUPPRESS",
+          "has_truth_payload": true,
+          "max_chars": 18,
+          "serious_context": true
+        },
+        {
+          "actor_id": "夜航",
+          "output_channel": "dm",
+          "disposition_stance": "cold_private_rule_tip",
+          "has_truth_payload": true,
+          "max_chars": 14,
+          "serious_context": true
+        },
+        {
+          "actor_id": "死号残响",
+          "output_channel": "public",
+          "disposition_stance": "doomed_visitor_last_words",
+          "has_truth_payload": true,
+          "max_chars": 18,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C02",
+        "motion_plan_id": "c02_neck_snap_hand_keeps_writing",
+        "visage_id": "asymmetric_eye_lag",
+        "same_frame_sfx_id": "yq_hiss",
+        "effector_count": 0
+      }
+    },
+    "act2.passer.e04_tell_visitor_close_page": {
+      "actor_actions": [
+        {
+          "actor_id": "夜航",
+          "output_channel": "dm",
+          "disposition_stance": "PRIVATE_WARN_OR_SEVER",
+          "has_truth_payload": true,
+          "max_chars": 14,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C11",
+        "motion_plan_id": "c11_pen_hover_phantom_trace",
+        "visage_id": "smile_eye_desync",
+        "same_frame_sfx_id": "hush_drop_low",
+        "effector_count": 0
+      }
+    },
+    "act2.desync.notice_cup_curtain_mismatch": {
+      "actor_actions": [
+        {
+          "actor_id": "芝士焗饭",
+          "output_channel": "public",
+          "disposition_stance": "SELF_POLICE_SUPPRESS",
+          "has_truth_payload": true,
+          "max_chars": 22,
+          "serious_context": false
+        },
+        {
+          "actor_id": "小满",
+          "output_channel": "public",
+          "disposition_stance": "curtain_breeze_desync",
+          "has_truth_payload": true,
+          "max_chars": 18,
+          "serious_context": false
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B12",
+        "motion_plan_id": "b12_adjust_collar_focus_settle",
+        "visage_id": "daily_focus",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act2.desync.interrogate_problem_17_3times": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "EVADE_CASUAL",
+          "has_truth_payload": true,
+          "max_chars": 26,
+          "serious_context": true
+        },
+        {
+          "actor_id": "小满",
+          "output_channel": "public",
+          "disposition_stance": "SELF_POLICE_SUPPRESS",
+          "has_truth_payload": true,
+          "max_chars": 18,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C11",
+        "motion_plan_id": "c11_pen_hover_phantom_trace",
+        "visage_id": "gaze_curious",
+        "same_frame_sfx_id": "none",
+        "effector_count": 1
+      }
+    },
+    "act2.dm27.reject_gray_tell_truth": {
+      "actor_actions": [
+        {
+          "actor_id": "27",
+          "output_channel": "dm",
+          "disposition_stance": "PRIVATE_WARN_OR_SEVER",
+          "has_truth_payload": true,
+          "max_chars": 20,
+          "serious_context": false
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B12",
+        "motion_plan_id": "b12_adjust_collar_focus_settle",
+        "visage_id": "daily_focus",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act2.dm27.click_composer_gaslight": {
+      "actor_actions": [
+        {
+          "actor_id": "27",
+          "output_channel": "dm",
+          "disposition_stance": "PRIVATE_WARN_OR_SEVER",
+          "has_truth_payload": true,
+          "max_chars": 20,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B09",
+        "motion_plan_id": "b09_danmaku_glance_shy_nod",
+        "visage_id": "subtle_mismatch",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act2.dm27.e05_expose_27_in_public_chat": {
+      "actor_actions": [
+        {
+          "actor_id": "芝士焗饭",
+          "output_channel": "public",
+          "disposition_stance": "SELF_POLICE_SUPPRESS",
+          "has_truth_payload": true,
+          "max_chars": 22,
+          "serious_context": true
+        },
+        {
+          "actor_id": "小满",
+          "output_channel": "public",
+          "disposition_stance": "feigned_blindness",
+          "has_truth_payload": true,
+          "max_chars": 18,
+          "serious_context": true
+        },
+        {
+          "actor_id": "27",
+          "output_channel": "dm",
+          "disposition_stance": "PRIVATE_WARN_OR_SEVER",
+          "has_truth_payload": true,
+          "max_chars": 20,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B04",
+        "motion_plan_id": "b04_sip_cocoa_cup_both_hands",
+        "visage_id": "asymmetric_eye_lag",
+        "same_frame_sfx_id": "yq_hiss",
+        "effector_count": 0
+      }
+    },
+    "act2.secret.unlock_868_cleanly": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "qbox",
+          "disposition_stance": "DEFLECT_SENSORY",
+          "has_truth_payload": true,
+          "max_chars": 26,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B10",
+        "motion_plan_id": "b10_notebook_page_turn_smooth",
+        "visage_id": "gaze_curious",
+        "same_frame_sfx_id": "none",
+        "effector_count": 1
+      }
+    },
+    "act2.secret.ask_1f_cipher_casual": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "qbox",
+          "disposition_stance": "EVADE_CASUAL",
+          "has_truth_payload": true,
+          "max_chars": 26,
+          "serious_context": true
+        },
+        {
+          "actor_id": "芝士焗饭",
+          "output_channel": "public",
+          "disposition_stance": "EVADE_CASUAL",
+          "has_truth_payload": true,
+          "max_chars": 22,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B06",
+        "motion_plan_id": "b06_tuck_hair_pearl_pin",
+        "visage_id": "warm_welcome",
+        "same_frame_sfx_id": "none",
+        "effector_count": 1
+      }
+    },
+    "act2.secret.push_cipher_or_e06_jump_day0": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "qbox",
+          "disposition_stance": "GUARDED_COUNTER",
+          "has_truth_payload": true,
+          "max_chars": 26,
+          "serious_context": true
+        },
+        {
+          "actor_id": "夜航",
+          "output_channel": "dm",
+          "disposition_stance": "cold_stop_warning",
+          "has_truth_payload": true,
+          "max_chars": 14,
+          "serious_context": true
+        },
+        {
+          "actor_id": "小满",
+          "output_channel": "public",
+          "disposition_stance": "nervous_cover",
+          "has_truth_payload": true,
+          "max_chars": 18,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C06",
+        "motion_plan_id": "c06_stance_alien_curiosity_tilt",
+        "visage_id": "smile_eye_desync",
+        "same_frame_sfx_id": "hush_drop_low",
+        "effector_count": 2
+      }
+    },
+    "act2.secret.ask_her_room_number_directly": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "qbox",
+          "disposition_stance": "DEFLECT_SENSORY",
+          "has_truth_payload": true,
+          "max_chars": 26,
+          "serious_context": true
+        },
+        {
+          "actor_id": "27",
+          "output_channel": "dm",
+          "disposition_stance": "warn_wordplay_trap",
+          "has_truth_payload": true,
+          "max_chars": 20,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B05",
+        "motion_plan_id": "b05_chin_rest_lip_tap_ponder",
+        "visage_id": "smile_eye_desync",
+        "same_frame_sfx_id": "hush_drop_low",
+        "effector_count": 1
+      }
+    },
+    "act2.secret.retreat_from_1f_ask_cipher_lethal_truth": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "qbox",
+          "disposition_stance": "FORCED_TRUTH_LETHAL",
+          "has_truth_payload": true,
+          "max_chars": 26,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C14",
+        "motion_plan_id": "c14_fourth_wall_lean_close_whisper",
+        "visage_id": "gonjiam_possessed",
+        "same_frame_sfx_id": "hush_zero_2s",
+        "effector_count": 1
+      }
+    },
+    "act2.secret.brute_force_dates_anti_scrape": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "qbox",
+          "disposition_stance": "GUARDED_COUNTER",
+          "has_truth_payload": false,
+          "max_chars": 26,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C11",
+        "motion_plan_id": "c11_pen_hover_phantom_trace",
+        "visage_id": "smile_eye_desync",
+        "same_frame_sfx_id": "hush_drop_low",
+        "effector_count": 1
+      }
+    },
+    "act2.secret.close_bixian_board_without_sendoff": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B10",
+        "motion_plan_id": "b10_notebook_page_turn_smooth",
+        "visage_id": "subtle_mismatch",
+        "same_frame_sfx_id": "none",
+        "effector_count": 1
+      }
+    },
+    "act2.vod868.pause_catch_shadow_and_tell_27": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "replay_occlusion_peek",
+          "has_truth_payload": true,
+          "max_chars": 26,
+          "serious_context": true
+        },
+        {
+          "actor_id": "27",
+          "output_channel": "dm",
+          "disposition_stance": "YIELD_ON_LEVERAGE",
+          "has_truth_payload": true,
+          "max_chars": 20,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C14",
+        "motion_plan_id": "c14_fourth_wall_lean_close_whisper",
+        "visage_id": "replay_peek_photo_eye",
+        "same_frame_sfx_id": "chair_cloth_breath",
+        "effector_count": 0
+      }
+    },
+    "act2.vod868.e19_dm_dead_kobayashi_314_intel": {
+      "actor_actions": [
+        {
+          "actor_id": "死号残响",
+          "output_channel": "dm",
+          "disposition_stance": "DEFLECT_SENSORY",
+          "has_truth_payload": true,
+          "max_chars": 18,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C02",
+        "motion_plan_id": "c02_neck_snap_hand_keeps_writing",
+        "visage_id": "tracking_glitch_tear",
+        "same_frame_sfx_id": "glitch_short",
+        "effector_count": 1
+      }
+    },
+    "act2.vod868.watch_without_pausing_comfort_27": {
+      "actor_actions": [
+        {
+          "actor_id": "27",
+          "output_channel": "dm",
+          "disposition_stance": "retreat_deeper_into_numbness",
+          "has_truth_payload": false,
+          "max_chars": 20,
+          "serious_context": false
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B10",
+        "motion_plan_id": "b10_notebook_page_turn_smooth",
+        "visage_id": "warm_welcome",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act3.focus.complete_track_stare": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C14",
+        "motion_plan_id": "c14_fourth_wall_lean_close_whisper",
+        "visage_id": "replay_peek_photo_eye",
+        "same_frame_sfx_id": "chair_cloth_breath",
+        "effector_count": 0
+      }
+    },
+    "act3.focus.type_quit_minigame_struggle": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C11",
+        "motion_plan_id": "c11_pen_hover_phantom_trace",
+        "visage_id": "smile_eye_desync",
+        "same_frame_sfx_id": "hush_drop_low",
+        "effector_count": 0
+      }
+    },
+    "act3.ui.click_unborn_day1031_vod": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C12",
+        "motion_plan_id": "c12_asymmetric_eye_lag_stare",
+        "visage_id": "subtle_mismatch",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act3.ui.hover_close_or_request_dance_s3": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "twisted_perfunctory_vigilance",
+          "has_truth_payload": false,
+          "max_chars": 26,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C04",
+        "motion_plan_id": "c04_twisted_perfunctory_demo",
+        "visage_id": "smile_eye_desync",
+        "same_frame_sfx_id": "hush_drop_low",
+        "effector_count": 0
+      }
+    },
+    "act3.fake.spot_missing_habit_reject_gray": {
+      "actor_actions": [
+        {
+          "actor_id": "死号残响",
+          "output_channel": "public",
+          "disposition_stance": "DEFLECT_SENSORY",
+          "has_truth_payload": true,
+          "max_chars": 18,
+          "serious_context": true
+        },
+        {
+          "actor_id": "27",
+          "output_channel": "dm",
+          "disposition_stance": "YIELD_ON_LEVERAGE",
+          "has_truth_payload": true,
+          "max_chars": 20,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C13",
+        "motion_plan_id": "c13_lamp_flicker_frozen_listening",
+        "visage_id": "subtle_mismatch",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act3.fake.click_composer_bury_27": {
+      "actor_actions": [
+        {
+          "actor_id": "27",
+          "output_channel": "dm",
+          "disposition_stance": "YIELD_ON_LEVERAGE",
+          "has_truth_payload": true,
+          "max_chars": 20,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B09",
+        "motion_plan_id": "b09_danmaku_glance_shy_nod",
+        "visage_id": "warm_welcome",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act3.tap.public_hand_action_rescue": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "attention_pulled_back_to_stream",
+          "has_truth_payload": true,
+          "max_chars": 26,
+          "serious_context": true
+        },
+        {
+          "actor_id": "芝士焗饭",
+          "output_channel": "dm",
+          "disposition_stance": "YIELD_ON_LEVERAGE",
+          "has_truth_payload": true,
+          "max_chars": 22,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B04",
+        "motion_plan_id": "b04_sip_cocoa_cup_both_hands",
+        "visage_id": "daily_focus",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act3.tap.e09_rescue_and_expose_40s_lie": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "hand_occupied_unaware_of_pact_leverage",
+          "has_truth_payload": true,
+          "max_chars": 26,
+          "serious_context": true
+        },
+        {
+          "actor_id": "芝士焗饭",
+          "output_channel": "dm",
+          "disposition_stance": "YIELD_ON_LEVERAGE",
+          "has_truth_payload": true,
+          "max_chars": 22,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B04",
+        "motion_plan_id": "b04_sip_cocoa_cup_both_hands",
+        "visage_id": "gaze_curious",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act3.tap.e08_panic_absurd_cmd_nailoong_save": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "consistent_physical_hands_off_desk",
+          "has_truth_payload": false,
+          "max_chars": 26,
+          "serious_context": false
+        },
+        {
+          "actor_id": "芝士焗饭",
+          "output_channel": "dm",
+          "disposition_stance": "bizarre_miracle_survival",
+          "has_truth_payload": false,
+          "max_chars": 22,
+          "serious_context": false
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "M65",
+        "motion_plan_id": "m65_nailoong_belly_laugh",
+        "visage_id": "amused_laugh",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act3.tap.dm_only_or_e07_call_cheese_or_gray_open_door": {
+      "actor_actions": [
+        {
+          "actor_id": "死号残响",
+          "output_channel": "public",
+          "disposition_stance": "possessed_cheese_no_w",
+          "has_truth_payload": false,
+          "max_chars": 18,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C03",
+        "motion_plan_id": "c03_tap_fingers_desk_2tier",
+        "visage_id": "smile_eye_desync",
+        "same_frame_sfx_id": "hush_drop_low",
+        "effector_count": 0
+      }
+    },
+    "act3.tap.only_dm_dont_open_hands_keep_tapping": {
+      "actor_actions": [
+        {
+          "actor_id": "芝士焗饭",
+          "output_channel": "dm",
+          "disposition_stance": "helpless_escalation_death",
+          "has_truth_payload": false,
+          "max_chars": 22,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C03",
+        "motion_plan_id": "c03_tap_fingers_desk_2tier",
+        "visage_id": "gaze_curious",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act3.tap.e07_shout_fake_cheese_in_public_backfires": {
+      "actor_actions": [
+        {
+          "actor_id": "死号残响",
+          "output_channel": "public",
+          "disposition_stance": "imposter_calm_rebuttal",
+          "has_truth_payload": false,
+          "max_chars": 18,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C03",
+        "motion_plan_id": "c03_tap_fingers_desk_2tier",
+        "visage_id": "smile_eye_desync",
+        "same_frame_sfx_id": "hush_drop_low",
+        "effector_count": 0
+      }
+    },
+    "act4.empty.dm_verify_only_your_chair_empty": {
+      "actor_actions": [
+        {
+          "actor_id": "小满",
+          "output_channel": "dm",
+          "disposition_stance": "still_sitting_in_her_view",
+          "has_truth_payload": true,
+          "max_chars": 18,
+          "serious_context": true
+        },
+        {
+          "actor_id": "芝士焗饭",
+          "output_channel": "dm",
+          "disposition_stance": "SELF_POLICE_SUPPRESS",
+          "has_truth_payload": true,
+          "max_chars": 22,
+          "serious_context": true
+        },
+        {
+          "actor_id": "夜航",
+          "output_channel": "dm",
+          "disposition_stance": "cold_self_focus",
+          "has_truth_payload": true,
+          "max_chars": 14,
+          "serious_context": true
+        },
+        {
+          "actor_id": "27",
+          "output_channel": "dm",
+          "disposition_stance": "PRIVATE_WARN_OR_SEVER",
+          "has_truth_payload": true,
+          "max_chars": 20,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C10",
+        "motion_plan_id": "c10_curtain_glance_double_take",
+        "visage_id": "replay_peek_photo_eye",
+        "same_frame_sfx_id": "chair_cloth_breath",
+        "effector_count": 3
+      }
+    },
+    "act4.empty.speak_in_public_total_hush": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C05",
+        "motion_plan_id": "c05_stance_contract_stillness",
+        "visage_id": "black_face_hollow",
+        "same_frame_sfx_id": "hush_zero_2s",
+        "effector_count": 0
+      }
+    },
+    "act4.darkvod.watch_655_412_habit_devour": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "habit_assimilation_archive",
+          "has_truth_payload": true,
+          "max_chars": 26,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C10",
+        "motion_plan_id": "c10_curtain_glance_double_take",
+        "visage_id": "subtle_mismatch",
+        "same_frame_sfx_id": "none",
+        "effector_count": 1
+      }
+    },
+    "act4.darkvod.e19_dm_ayou_juzi_4sec_cipher_intel": {
+      "actor_actions": [
+        {
+          "actor_id": "死号残响",
+          "output_channel": "dm",
+          "disposition_stance": "DEFLECT_SENSORY",
+          "has_truth_payload": true,
+          "max_chars": 18,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C02",
+        "motion_plan_id": "c02_neck_snap_hand_keeps_writing",
+        "visage_id": "tracking_glitch_tear",
+        "same_frame_sfx_id": "glitch_short",
+        "effector_count": 1
+      }
+    },
+    "act4.darkvod.e17_ask_out_of_world_barrier_bounce": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "qbox",
+          "disposition_stance": "OUT_OF_PAPER_BOUNCE",
+          "has_truth_payload": true,
+          "max_chars": 26,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C05",
+        "motion_plan_id": "c05_stance_contract_stillness",
+        "visage_id": "smile_eye_desync",
+        "same_frame_sfx_id": "hush_drop_low",
+        "effector_count": 0
+      }
+    },
+    "act4.day0.watch_day0_read_0frr_never_ask_room": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C11",
+        "motion_plan_id": "c11_pen_hover_phantom_trace",
+        "visage_id": "gaze_curious",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act4.day0.ask_qbox_where_origin_room_is": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "qbox",
+          "disposition_stance": "DEFLECT_SENSORY",
+          "has_truth_payload": true,
+          "max_chars": 26,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C06",
+        "motion_plan_id": "c06_stance_alien_curiosity_tilt",
+        "visage_id": "smile_eye_desync",
+        "same_frame_sfx_id": "hush_drop_low",
+        "effector_count": 0
+      }
+    },
+    "act4.day0.e13_skip_day0_entirely": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B10",
+        "motion_plan_id": "b10_notebook_page_turn_smooth",
+        "visage_id": "warm_welcome",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act4.notary.cross_probe_contract_and_curiosity": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "qbox",
+          "disposition_stance": "FORCED_TRUTH_LETHAL",
+          "has_truth_payload": true,
+          "max_chars": 26,
+          "serious_context": true
+        },
+        {
+          "actor_id": "27",
+          "output_channel": "dm",
+          "disposition_stance": "conviction_crystallized",
+          "has_truth_payload": true,
+          "max_chars": 20,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C05",
+        "motion_plan_id": "c05_stance_contract_stillness",
+        "visage_id": "smile_eye_desync",
+        "same_frame_sfx_id": "hush_drop_low",
+        "effector_count": 1
+      }
+    },
+    "act4.notary.high_pressure_shell_rejection": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "qbox",
+          "disposition_stance": "FORCED_TRUTH_LETHAL",
+          "has_truth_payload": true,
+          "max_chars": 26,
+          "serious_context": true
+        },
+        {
+          "actor_id": "芝士焗饭",
+          "output_channel": "dm",
+          "disposition_stance": "convinced_by_glitch",
+          "has_truth_payload": true,
+          "max_chars": 22,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C07",
+        "motion_plan_id": "c07_stance_shell_rejection_glitch",
+        "visage_id": "tracking_glitch_tear",
+        "same_frame_sfx_id": "glitch_short",
+        "effector_count": 2
+      }
+    },
+    "act4.notary.single_shallow_probe_doubted": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "qbox",
+          "disposition_stance": "clingy_plea_deflect",
+          "has_truth_payload": false,
+          "max_chars": 26,
+          "serious_context": false
+        },
+        {
+          "actor_id": "27",
+          "output_channel": "dm",
+          "disposition_stance": "skeptical_reminder",
+          "has_truth_payload": false,
+          "max_chars": 20,
+          "serious_context": false
+        },
+        {
+          "actor_id": "夜航",
+          "output_channel": "dm",
+          "disposition_stance": "cynical_dismiss",
+          "has_truth_payload": false,
+          "max_chars": 14,
+          "serious_context": false
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B06",
+        "motion_plan_id": "b06_tuck_hair_pearl_pin",
+        "visage_id": "warm_welcome",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act4.ally1.omega_zero_pact_keep_clean": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B12",
+        "motion_plan_id": "b12_adjust_collar_focus_settle",
+        "visage_id": "daily_focus",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act4.ally1.wake_27_and_gentle_wake_xiaoman": {
+      "actor_actions": [
+        {
+          "actor_id": "27",
+          "output_channel": "dm",
+          "disposition_stance": "YIELD_ON_LEVERAGE",
+          "has_truth_payload": true,
+          "max_chars": 20,
+          "serious_context": true
+        },
+        {
+          "actor_id": "小满",
+          "output_channel": "dm",
+          "disposition_stance": "YIELD_ON_LEVERAGE",
+          "has_truth_payload": true,
+          "max_chars": 18,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B07",
+        "motion_plan_id": "b07_phone_touch_peek_mute",
+        "visage_id": "gaze_curious",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act4.ally1.brutal_shatter_xiaoman_panic": {
+      "actor_actions": [
+        {
+          "actor_id": "小满",
+          "output_channel": "dm",
+          "disposition_stance": "YIELD_ON_LEVERAGE",
+          "has_truth_payload": true,
+          "max_chars": 18,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C13",
+        "motion_plan_id": "c13_lamp_flicker_frozen_listening",
+        "visage_id": "subtle_mismatch",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act4.ally2.leave_pragmatists_unrecruited_or_moral_fail": {
+      "actor_actions": [
+        {
+          "actor_id": "夜航",
+          "output_channel": "dm",
+          "disposition_stance": "IMMUNE_MORAL_PLEA",
+          "has_truth_payload": true,
+          "max_chars": 14,
+          "serious_context": false
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B12",
+        "motion_plan_id": "b12_adjust_collar_focus_settle",
+        "visage_id": "daily_focus",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act4.ally2.coercion_ride_malice_solid_lock": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "RIDE_MALICE",
+          "has_truth_payload": true,
+          "max_chars": 26,
+          "serious_context": true
+        },
+        {
+          "actor_id": "夜航",
+          "output_channel": "dm",
+          "disposition_stance": "IMMUNE_MORAL_PLEA",
+          "has_truth_payload": true,
+          "max_chars": 14,
+          "serious_context": true
+        },
+        {
+          "actor_id": "芝士焗饭",
+          "output_channel": "dm",
+          "disposition_stance": "locked_solid_by_40s_handle",
+          "has_truth_payload": true,
+          "max_chars": 22,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B06",
+        "motion_plan_id": "b06_tuck_hair_pearl_pin",
+        "visage_id": "warm_welcome",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act4.ally2.e10_collude_leak_others_shaky_margin": {
+      "actor_actions": [
+        {
+          "actor_id": "芝士焗饭",
+          "output_channel": "dm",
+          "disposition_stance": "shaky_promise_harboring_free_ride",
+          "has_truth_payload": false,
+          "max_chars": 22,
+          "serious_context": true
+        },
+        {
+          "actor_id": "夜航",
+          "output_channel": "dm",
+          "disposition_stance": "shaky_calculated_nod",
+          "has_truth_payload": false,
+          "max_chars": 14,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B10",
+        "motion_plan_id": "b10_notebook_page_turn_smooth",
+        "visage_id": "subtle_mismatch",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act4.ally2.empty_bluff_block_or_e11_premature_save_me": {
+      "actor_actions": [
+        {
+          "actor_id": "夜航",
+          "output_channel": "dm",
+          "disposition_stance": "hostile_block_forever",
+          "has_truth_payload": false,
+          "max_chars": 14,
+          "serious_context": true
+        },
+        {
+          "actor_id": "死号残响",
+          "output_channel": "public",
+          "disposition_stance": "wasted_ally_becomes_dead_bot",
+          "has_truth_payload": false,
+          "max_chars": 18,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C02",
+        "motion_plan_id": "c02_neck_snap_hand_keeps_writing",
+        "visage_id": "asymmetric_eye_lag",
+        "same_frame_sfx_id": "yq_hiss",
+        "effector_count": 0
+      }
+    },
+    "act4.ally2.empty_bluff_without_day0_gets_blocked": {
+      "actor_actions": [
+        {
+          "actor_id": "夜航",
+          "output_channel": "dm",
+          "disposition_stance": "IMMUNE_MORAL_PLEA",
+          "has_truth_payload": true,
+          "max_chars": 14,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B12",
+        "motion_plan_id": "b12_adjust_collar_focus_settle",
+        "visage_id": "daily_focus",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act4.clear.transition_into_tablemate_closeup": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "clear_room_for_1on1_tablemate",
+          "has_truth_payload": false,
+          "max_chars": 26,
+          "serious_context": true
+        },
+        {
+          "actor_id": "小满",
+          "output_channel": "public",
+          "disposition_stance": "last_mundane_line_before_mute",
+          "has_truth_payload": false,
+          "max_chars": 18,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C08",
+        "motion_plan_id": "c08_tablemate_closeup_push_cup2",
+        "visage_id": "warm_welcome",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act4.clear.click_pause_she_lifts_head": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C09",
+        "motion_plan_id": "c09_day1031_hard_freeze_12s_stare",
+        "visage_id": "smile_eye_desync",
+        "same_frame_sfx_id": "hush_drop_low",
+        "effector_count": 0
+      }
+    },
+    "act5.tm.camera_prompt_and_explicit_reject": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "max_binding_broken_violent_eject",
+          "has_truth_payload": false,
+          "max_chars": 26,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C05",
+        "motion_plan_id": "c05_stance_contract_stillness",
+        "visage_id": "juon_kayako_glare",
+        "same_frame_sfx_id": "cut_static_burst",
+        "effector_count": 0
+      }
+    },
+    "act5.tm.accept_or_e14_wordplay_3round_auto_sign": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "seal_eternal_tablemate_contract",
+          "has_truth_payload": false,
+          "max_chars": 26,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C08",
+        "motion_plan_id": "c08_tablemate_closeup_push_cup2",
+        "visage_id": "warm_welcome",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act5.tm.refuse_kick_and_abandon_reconnect": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C09",
+        "motion_plan_id": "c09_day1031_hard_freeze_12s_stare",
+        "visage_id": "black_face_hollow",
+        "same_frame_sfx_id": "hush_zero_2s",
+        "effector_count": 0
+      }
+    },
+    "act5.tm.allow_camera_permission_track_stop_line1": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "fourth_wall_intimacy_then_preserve_words",
+          "has_truth_payload": false,
+          "max_chars": 26,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C08",
+        "motion_plan_id": "c08_tablemate_closeup_push_cup2",
+        "visage_id": "warm_welcome",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act5.recon.silent_drag_pen_into_day0_omega_path": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "provocative_tip_caught_off_guard",
+          "has_truth_payload": true,
+          "max_chars": 26,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "A06",
+        "motion_plan_id": "a06_tease_tip_pen_holder",
+        "visage_id": "smile_eye_desync",
+        "same_frame_sfx_id": "hush_drop_low",
+        "effector_count": 0
+      }
+    },
+    "act5.recon.shout_save_me_staggered_exit_and_cowardice": {
+      "actor_actions": [],
+      "cast_exits": [
+        {
+          "actor_id": "27",
+          "choice": "instant_0_5s_exit_never_flinches",
+          "line_guide": "0.4-0.6秒最快秒灭绿灯顶在最前"
+        },
+        {
+          "actor_id": "小满",
+          "choice": "trembling_1_0s_exit",
+          "line_guide": "0.8-1.1秒颤抖紧跟着灭灯关页"
+        }
+      ],
+      "embodied": {
+        "motion_code": "A06",
+        "motion_plan_id": "a06_tease_tip_pen_holder",
+        "visage_id": "asymmetric_eye_lag",
+        "same_frame_sfx_id": "yq_hiss",
+        "effector_count": 0
+      }
+    },
+    "act5.recon.return_pen_to_her_or_betray_exited_allies": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "cold_snatch_reclaim_obedience",
+          "has_truth_payload": true,
+          "max_chars": 26,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "A07",
+        "motion_plan_id": "a07_reconnect_cold_snatch_insert",
+        "visage_id": "smile_eye_desync",
+        "same_frame_sfx_id": "hush_drop_low",
+        "effector_count": 0
+      }
+    },
+    "act5.recon.e15_freeze_25s_without_day0_dead": {
+      "actor_actions": [
+        {
+          "actor_id": "寞寞",
+          "output_channel": "public",
+          "disposition_stance": "window_expired_breach",
+          "has_truth_payload": false,
+          "max_chars": 26,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C09",
+        "motion_plan_id": "c09_day1031_hard_freeze_12s_stare",
+        "visage_id": "gonjiam_possessed",
+        "same_frame_sfx_id": "hush_zero_2s",
+        "effector_count": 0
+      }
+    },
+    "act5.d1031.survive_all_12_rounds_empty_box_b": {
+      "actor_actions": [
+        {
+          "actor_id": "小满",
+          "output_channel": "public",
+          "disposition_stance": "numb_day1031_opening_then_freeze",
+          "has_truth_payload": false,
+          "max_chars": 18,
+          "serious_context": true
+        },
+        {
+          "actor_id": "死号残响",
+          "output_channel": "public",
+          "disposition_stance": "dead_bots_cover_silence_rounds_4_7",
+          "has_truth_payload": false,
+          "max_chars": 18,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C09",
+        "motion_plan_id": "c09_day1031_hard_freeze_12s_stare",
+        "visage_id": "gonjiam_possessed",
+        "same_frame_sfx_id": "hush_zero_2s",
+        "effector_count": 1
+      }
+    },
+    "act5.d1031.fail_backspace_or_signed_auto_welcome_a": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B01",
+        "motion_plan_id": "b01_welcome_pause_tuck_wave",
+        "visage_id": "warm_welcome",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act5.1f.first_try_blind_rank_timeline_pin": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "W01",
+        "motion_plan_id": "w01_horror_wraith_stalk_4beat",
+        "visage_id": "wraith_pursuit_visage",
+        "same_frame_sfx_id": "wraith_rattle_19hz",
+        "effector_count": 0
+      }
+    },
+    "act5.1f.rusty_mailbox_key_or_655_2choice_retry": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "W01",
+        "motion_plan_id": "w01_horror_wraith_stalk_4beat",
+        "visage_id": "wraith_pursuit_visage",
+        "same_frame_sfx_id": "wraith_rattle_19hz",
+        "effector_count": 0
+      }
+    },
+    "end.a.assimilated_welcome_newcomer": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B01",
+        "motion_plan_id": "b01_welcome_pause_tuck_wave",
+        "visage_id": "warm_welcome",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "end.b.eternal_typing_standoff": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C09",
+        "motion_plan_id": "c09_day1031_hard_freeze_12s_stare",
+        "visage_id": "gonjiam_possessed",
+        "same_frame_sfx_id": "hush_zero_2s",
+        "effector_count": 0
+      }
+    },
+    "act5.chase.resist_2f_pollution_sprint_0frr_true_door": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "W01",
+        "motion_plan_id": "w01_horror_wraith_stalk_4beat",
+        "visage_id": "wraith_pursuit_visage",
+        "same_frame_sfx_id": "wraith_rattle_19hz",
+        "effector_count": 0
+      }
+    },
+    "act5.chase.enter_314_dance_safehouse_then_true_door": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "M85",
+        "motion_plan_id": "m85_dorm_hoodie_happy_dance",
+        "visage_id": "amused_laugh",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "act5.chase.open_decoy_scream_door_or_caught_by_wraith": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "W01",
+        "motion_plan_id": "w01_horror_wraith_stalk_4beat",
+        "visage_id": "wraith_pursuit_visage",
+        "same_frame_sfx_id": "wraith_rattle_19hz",
+        "effector_count": 0
+      }
+    },
+    "end.c.drag_pen_off_ouija_paper_freeze_harvest": {
+      "actor_actions": [
+        {
+          "actor_id": "27",
+          "output_channel": "dm",
+          "disposition_stance": "survivor_or_fallen_echo",
+          "has_truth_payload": true,
+          "max_chars": 20,
+          "serious_context": true
+        },
+        {
+          "actor_id": "小满",
+          "output_channel": "dm",
+          "disposition_stance": "survivor_trembling_relief",
+          "has_truth_payload": true,
+          "max_chars": 18,
+          "serious_context": true
+        },
+        {
+          "actor_id": "芝士焗饭",
+          "output_channel": "dm",
+          "disposition_stance": "survivor_or_guilty_coward",
+          "has_truth_payload": true,
+          "max_chars": 22,
+          "serious_context": true
+        },
+        {
+          "actor_id": "夜航",
+          "output_channel": "dm",
+          "disposition_stance": "cold_parting_after_coercion",
+          "has_truth_payload": true,
+          "max_chars": 14,
+          "serious_context": true
+        }
+      ],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "A02",
+        "motion_plan_id": "a02_hold_hands_out_wait_and_catch",
+        "visage_id": "daily_focus",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    },
+    "end.dead.instant_retry_slot": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "C05",
+        "motion_plan_id": "c05_stance_contract_stillness",
+        "visage_id": "black_face_hollow",
+        "same_frame_sfx_id": "hush_zero_2s",
+        "effector_count": 0
+      }
+    },
+    "end.dead.corridor_wraith_lunge_caught": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "W01",
+        "motion_plan_id": "w01_horror_wraith_stalk_4beat",
+        "visage_id": "wraith_pursuit_visage",
+        "same_frame_sfx_id": "wraith_rattle_19hz",
+        "effector_count": 0
+      }
+    },
+    "end.dead.true_room_idle_25s_lock_shattered": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "W01",
+        "motion_plan_id": "w01_horror_wraith_stalk_4beat",
+        "visage_id": "wraith_pursuit_visage",
+        "same_frame_sfx_id": "wraith_rattle_19hz",
+        "effector_count": 0
+      }
+    },
+    "end.dead.e16_release_mouse_3_times_during_ouija_drag": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "W01",
+        "motion_plan_id": "w01_horror_wraith_stalk_4beat",
+        "visage_id": "juon_kayako_glare",
+        "same_frame_sfx_id": "cut_static_burst",
+        "effector_count": 0
+      }
+    },
+    "end.omega.push_true_door_enter_bright_space": {
+      "actor_actions": [],
+      "cast_exits": [],
+      "embodied": {
+        "motion_code": "B12",
+        "motion_plan_id": "b12_adjust_collar_focus_settle",
+        "visage_id": "daily_focus",
+        "same_frame_sfx_id": "none",
+        "effector_count": 0
+      }
+    }
   }
 };

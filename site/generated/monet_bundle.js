@@ -5,7 +5,7 @@ export const MONET_DATA = {
   "version": "0.1.0",
   "stats": {
     "project_id": "momo_v5",
-    "motion_count": 143,
+    "motion_count": 155,
     "visage_count": 15,
     "effector_count": 18,
     "state_var_count": 25,
@@ -2250,6 +2250,17 @@ export const MONET_DATA = {
       "clip_name": null,
       "is_twisted_anomaly": false
     },
+    "M109": {
+      "code": "M109",
+      "plan_id": "m109_ape_scratch_head_groove",
+      "skill_id": "ape_scratch_head_groove",
+      "zh": "猩猩挠头搞怪律动",
+      "category": "street_popular_dance",
+      "leave_chair": true,
+      "learn_first": true,
+      "clip_name": null,
+      "is_twisted_anomaly": false
+    },
     "A01": {
       "code": "A01",
       "plan_id": "a01_act1_return_knock_holder_spill",
@@ -2622,6 +2633,127 @@ export const MONET_DATA = {
       "leave_chair": false,
       "learn_first": false,
       "clip_name": "fourth_wall_lean_close_whisper",
+      "is_twisted_anomaly": true
+    },
+    "D01": {
+      "code": "D01",
+      "plan_id": "d01_taunt_lonely_chuckle",
+      "skill_id": "play_clip",
+      "zh": "孤立嘲讽轻笑托腮半垂眼睑冷笑点笔杆",
+      "category": "branch_and_ib",
+      "leave_chair": false,
+      "learn_first": false,
+      "clip_name": "taunt_lonely_chuckle",
+      "is_twisted_anomaly": true
+    },
+    "D02": {
+      "code": "D02",
+      "plan_id": "d02_smirk_freeze_iris_lock",
+      "skill_id": "play_clip",
+      "zh": "冷笑骤敛三帧归零双瞳死锁镜头",
+      "category": "branch_and_ib",
+      "leave_chair": false,
+      "learn_first": false,
+      "clip_name": "smirk_freeze_iris_lock",
+      "is_twisted_anomaly": true
+    },
+    "D03": {
+      "code": "D03",
+      "plan_id": "d03_patronizing_retrieve_pen",
+      "skill_id": "play_clip",
+      "zh": "反悔还笔从容拈笔朝镜头虚点安抚再插回",
+      "category": "branch_and_ib",
+      "leave_chair": false,
+      "learn_first": false,
+      "clip_name": "patronizing_retrieve_pen",
+      "is_twisted_anomaly": true
+    },
+    "D04": {
+      "code": "D04",
+      "plan_id": "d04_qbox_casual_brush_off",
+      "skill_id": "play_clip",
+      "zh": "提问箱低头写题随手拨页轻摆敷衍岔开",
+      "category": "branch_and_ib",
+      "leave_chair": false,
+      "learn_first": false,
+      "clip_name": "qbox_casual_brush_off",
+      "is_twisted_anomaly": false
+    },
+    "D05": {
+      "code": "D05",
+      "plan_id": "d05_qbox_boundary_lean_bite",
+      "skill_id": "play_clip",
+      "zh": "提问箱结界弹回停笔撑桌前倾冷审反咬",
+      "category": "branch_and_ib",
+      "leave_chair": false,
+      "learn_first": false,
+      "clip_name": "qbox_boundary_lean_bite",
+      "is_twisted_anomaly": true
+    },
+    "D06": {
+      "code": "D06",
+      "plan_id": "d06_vod_dm_intercept_erase",
+      "skill_id": "play_clip",
+      "zh": "回放私聊抓包停笔猛偏头桌沿干脆横抹删消息",
+      "category": "branch_and_ib",
+      "leave_chair": false,
+      "learn_first": false,
+      "clip_name": "vod_dm_intercept_erase",
+      "is_twisted_anomaly": true
+    },
+    "D07": {
+      "code": "D07",
+      "plan_id": "d07_soft_call_out_regular",
+      "skill_id": "play_clip",
+      "zh": "视线斜飘右侧在线列表再回眸弯眼轻笑点名",
+      "category": "branch_and_ib",
+      "leave_chair": false,
+      "learn_first": false,
+      "clip_name": "soft_call_out_regular",
+      "is_twisted_anomaly": false
+    },
+    "D08": {
+      "code": "D08",
+      "plan_id": "d08_tablemate_evasion_3tier",
+      "skill_id": "play_clip",
+      "zh": "同桌装傻三轮步步紧逼替你按下发送键",
+      "category": "branch_and_ib",
+      "leave_chair": false,
+      "learn_first": false,
+      "clip_name": "tablemate_evasion_3tier",
+      "is_twisted_anomaly": true
+    },
+    "D09": {
+      "code": "D09",
+      "plan_id": "d09_ib_blackout_crawl_demand_pen",
+      "skill_id": "play_clip",
+      "zh": "Ib黑屏破框迫近手撑桌面爬近玻璃伸手索笔",
+      "category": "branch_and_ib",
+      "leave_chair": false,
+      "learn_first": false,
+      "clip_name": "ib_blackout_crawl_demand_pen",
+      "is_twisted_anomaly": true
+    },
+    "D09b": {
+      "code": "D09b",
+      "plan_id": "d09b_ib_crawl_lunge_snatch_blackout",
+      "skill_id": "play_clip",
+      "zh": "Ib黑屏索笔超时贴脸扑出屏幕抓走旧笔黑屏",
+      "category": "branch_and_ib",
+      "leave_chair": false,
+      "learn_first": false,
+      "clip_name": "ib_crawl_lunge_snatch_blackout",
+      "is_twisted_anomaly": true
+    },
+    "D10": {
+      "code": "D10",
+      "plan_id": "d10_ib_spot_escape_brace_frame_exit",
+      "skill_id": "play_clip",
+      "zh": "察觉有人逃跑单手扶住直播间画框边缘跨出屏幕追杀",
+      "category": "branch_and_ib",
+      "leave_chair": false,
+      "learn_first": false,
+      "clip_name": "ib_spot_escape_brace_frame_exit",
       "is_twisted_anomaly": true
     },
     "W01": {
@@ -5859,7 +5991,7 @@ export const MONET_DATA = {
           "player_input": {
             "channel": "qbox",
             "intent_id": "ask_1f_cipher_after_visiting_underworld_door",
-            "label": "曾见过一楼防盗铁门退回后在提问箱逼问密码（既成事实封死借口：直吐真码并当场拽入断电追杀！）",
+            "label": "曾见过一楼防盗铁门退回后在提问箱逼问密码（既成事实封死借口：结界冷审反咬（绝不泄4位密码）并当场拽入断电追杀！）",
             "examples": [
               "去过一楼看清掉漆锁盘退回再投问：那扇铁门密码到底是多少"
             ],
@@ -5869,7 +6001,7 @@ export const MONET_DATA = {
           "momo": {
             "disposition": "FORCED_TRUTH_LETHAL",
             "speech_contract": "笔仙契约在既成事实前无路可绕：漆黑满瞳瞬闪直报本局4位真密码，下一秒直接砸碎直播间拽入全黑追杀",
-            "sample_line": "你去过那里了 是 {door_password}",
+            "sample_line": "你都走到那扇铁门前了 纸上没有的数字我写不出来",
             "visage_id": "gonjiam_possessed",
             "motion_code": "C14",
             "effectors": [

@@ -222,16 +222,16 @@ class AgentProtocolCompiler:
         visited_1f = st.get("door_1f_entry", "UNOPENED") != "UNOPENED"
 
         if secret_id == "secret_1f_cipher":
-            if visited_1f and wt is not None:
+            if visited_1f:
                 return TruthPayloadSpec(
                     secret_id=secret_id,
                     stance="FORCED_TRUTH_LETHAL",
                     topic=sec.zh,
-                    allowed_clue=f"你去过那里了 是 {wt.door_1f_password}",
+                    allowed_clue="你都走到那扇铁门前了 纸上没有的数字我写不出来",
                     sensory_cues=(),
-                    strict_ban="直报真码并立刻触发断电追杀，不加任何解释",
+                    strict_ban="严禁输出任何四位阿拉伯数字密码，以结界反咬回应并立刻触发断电追杀",
                     response_pattern=pattern,
-                    exact_code_unlocked=wt.door_1f_password,
+                    exact_code_unlocked=None,
                     trigger_immediate_chase=True,
                 )
             clue = wt.cipher_rule_metaphor if wt is not None else "房东刚换过锁 我平时不出门哪记那个"

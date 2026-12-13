@@ -32,7 +32,7 @@ def test_mogents_and_motions_exports_contain_full_contracts() -> None:
     assert len(mogents_bundle["routing_nodes"]) == 40
 
     assert motions_bundle["engine_target"] == "Vinnish-A/Motions"
-    assert len(motions_bundle["motions"]) == 143
+    assert len(motions_bundle["motions"]) == 155
     assert "M65" in motions_bundle["motions"]
     assert "A08" in motions_bundle["motions"]
     assert "C06" in motions_bundle["motions"]

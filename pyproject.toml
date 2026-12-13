@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "monet"
+version = "0.1.0"
+description = "Authoritative player-input-centric narrative & persona orchestration registry, static finite-state verifier, and dual-mode visualizer for Momo v5, Mogents, and Motions"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+monet = "monet.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["monet*"]

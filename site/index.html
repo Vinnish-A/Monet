@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-surface="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monet · 剧情与人物编排注册中心 & Ω 光荣结局情节网络</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-mark">M</div>
+        <div>
+          <div class="brand-title-row">
+            <h1 class="brand-title">Monet</h1>
+            <span class="brand-sub">权威剧情·人物·具身编排注册表</span>
+          </div>
+          <div class="metrics-bar" id="metrics-bar"></div>
+        </div>
+      </div>
+
+      <div class="mode-controls">
+        <div class="seg-switch" role="tablist" aria-label="主视图模式">
+          <button type="button" class="seg-btn is-active" data-mode="studio">编排审阅工作台 (可读优先)</button>
+          <button type="button" class="seg-btn" data-mode="omega">Ω 光荣结局·全景星图</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MODE 1: AUTHORING & READABILITY STUDIO -->
+    <main class="studio-layout" id="studio-view">
+      <aside class="left-rail">
+        <div class="search-box">
+          <input id="studio-search" type="search" placeholder="搜索玩家输入、人物、鬼脸、动作码(如 C06/A08/M65)...">
+        </div>
+        <div class="rail-tabs" role="tablist">
+          <button type="button" class="rail-tab is-active" data-tab="nodes">五幕节点</button>
+          <button type="button" class="rail-tab" data-tab="personas">人物设定</button>
+          <button type="button" class="rail-tab" data-tab="secrets">秘密攻防</button>
+          <button type="button" class="rail-tab" data-tab="assets">鬼脸动作</button>
+        </div>
+        <div class="rail-list" id="rail-list"></div>
+      </aside>
+
+      <section class="center-stage">
+        <div class="stage-head" id="studio-stage-head"></div>
+        <div class="causal-canvas-wrap" id="studio-canvas-wrap">
+          <svg id="studio-svg" class="causal-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div class="entity-focus-card" id="entity-focus-card" hidden></div>
+      </section>
+
+      <aside class="right-inspector" id="chord-inspector"></aside>
+    </main>
+
+    <!-- MODE 2: ENDING OMEGA BRIGHT-SPACE CONSTELLATION -->
+    <main class="omega-layout" id="omega-view" hidden>
+      <div class="omega-toolbar">
+        <div class="trace-bar" id="trace-bar"></div>
+        <div class="omega-actions">
+          <button type="button" class="action-pill is-active" id="btn-bloom-all">展开全图 126 条玩家分支星环</button>
+          <button type="button" class="action-pill" id="btn-omega-theme">明亮空间 / 暗室底片</button>
+          <button type="button" class="action-pill" id="btn-reset-zoom">复位视图</button>
+        </div>
+      </div>
+
+      <div class="omega-body">
+        <div class="constellation-viewport" id="omega-viewport">
+          <svg id="omega-svg" class="constellation-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div class="omega-legend">
+            <span><i class="dot dot-trace"></i>本局实走光轨</span>
+            <span><i class="dot dot-omega"></i>Ω 纯净选择</span>
+            <span><i class="dot dot-fallback"></i>世界观内化兜底</span>
+            <span><i class="dot dot-trap"></i>犯忌/夺舍陷阱</span>
+            <span><i class="line-latch"></i>跨幕因果锁边</span>
+          </div>
+        </div>
+
+        <aside class="omega-drawer" id="omega-drawer"></aside>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

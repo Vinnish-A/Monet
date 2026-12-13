@@ -677,18 +677,17 @@ function renderTraceButtons() {
 }
 
 function computeSupernodeCoords() {
-  const colX = [150, 420, 690, 960, 1230, 1520];
-  const laneY = [105, 225, 345, 465, 585, 705, 825];
-  const slotCounters = new Map();
+  // 7 collision-free columns: Acts 0..4, Act 5 non-terminal, and Column 6 Terminal Endings
+  const colX = [165, 445, 725, 1005, 1285, 1565, 1865];
+  const laneY = [120, 250, 380, 510, 640, 770, 900];
   const coords = new Map();
 
   for (const sn of MONET_DATA.supernodes) {
-    const key = `${sn.act}:${sn.lane}`;
-    const idx = slotCounters.get(key) || 0;
-    slotCounters.set(key, idx + 1);
+    const col = sn.is_terminal ? 6 : sn.act;
+    const wave = Math.sin(col * 0.8 + sn.lane * 0.4) * 10;
     coords.set(sn.node_id, {
-      x: colX[sn.act] + idx * 128,
-      y: laneY[sn.lane] + (idx % 2 === 1 ? 26 : 0),
+      x: colX[col],
+      y: sn.ending_code === 'OMEGA' ? 125 : laneY[sn.lane] + wave,
     });
   }
   return { coords, colX, laneY };
@@ -698,7 +697,7 @@ function renderOmega() {
   renderTraceButtons();
   const svg = document.getElementById('omega-svg');
   svg.replaceChildren();
-  svg.setAttribute('viewBox', '0 0 1760 940');
+  svg.setAttribute('viewBox', '0 0 2060 1010');
 
   const trace = MONET_DATA.preset_traces[state.activeTraceId];
   const chosenSet = new Set(trace ? trace.chosen_branch_ids : []);
@@ -716,15 +715,16 @@ function renderOmega() {
   });
 
   // Swimlane & Act Grid Guides
-  colX.forEach((cx, actIdx) => {
+  const COL7_TITLES = [...ACT_TITLES, '终局坍缩 · 五大结局'];
+  colX.forEach((cx, colIdx) => {
     const t = svgEl('text', { x: cx, y: 42, 'text-anchor': 'middle', fill: 'var(--ink-secondary)', 'font-size': 14, 'font-weight': 600 });
-    t.textContent = ACT_TITLES[actIdx];
+    t.textContent = COL7_TITLES[colIdx];
     world.appendChild(t);
   });
 
   laneY.forEach((ly, lIdx) => {
     world.appendChild(svgEl('line', {
-      x1: 50, y1: ly, x2: 1700, y2: ly,
+      x1: 45, y1: ly, x2: 2000, y2: ly,
       stroke: 'var(--border-subtle)', 'stroke-width': 1, 'stroke-dasharray': '4 6',
     }));
     const lt = svgEl('text', { x: 54, y: ly - 44, fill: 'var(--ink-muted)', 'font-size': 11.5 });

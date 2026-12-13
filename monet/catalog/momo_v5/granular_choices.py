@@ -117,7 +117,7 @@ EXTRA_ATOMIC_CHOICES: dict[str, tuple[PlayerChoiceBranch, ...]] = {
                 channel="silence_timeout",
                 intent_id="stall_zaima_level1_urge",
                 label="进房数十秒不发「在吗」（第1阶：常驻心虚连催两句把你往前推）",
-                examples=("进房只看不打字满20秒"),
+                examples=(('进房只看不打字满20秒',)),
                 target_actor="芝士焗饭",
             ),
             momo=MomoTrack(
@@ -141,7 +141,7 @@ EXTRA_ATOMIC_CHOICES: dict[str, tuple[PlayerChoiceBranch, ...]] = {
                         channel="silence_timeout",
                         intent_id="stall_zaima_level2_crowd_flood",
                         label="继续拒问触发第2阶：满屏游客按 chat/danmaku/creep 三种编排刷满「在吗」并中途变刷你名字",
-                        examples=("看在线人数一个个往上跳，几十条在吗挤爆整屏"),
+                        examples=(('看在线人数一个个往上跳，几十条在吗挤爆整屏',)),
                         target_actor="寞寞",
                     ),
             momo=MomoTrack(
@@ -166,7 +166,7 @@ EXTRA_ATOMIC_CHOICES: dict[str, tuple[PlayerChoiceBranch, ...]] = {
                 channel="physical_ui",
                 intent_id="close_staggered_zaima_popup_cards",
                 label="第3阶：点击 × 试图关掉往左错位层叠弹出的平台催问卡（关单张不挡下一张加速叠上）",
-                examples=("连续点右上角×关闭错位弹窗但越弹越快"),
+                examples=(('连续点右上角×关闭错位弹窗但越弹越快',)),
                 target_actor="寞寞",
             ),
             momo=MomoTrack(
@@ -190,7 +190,7 @@ EXTRA_ATOMIC_CHOICES: dict[str, tuple[PlayerChoiceBranch, ...]] = {
                 channel="qbox",
                 intent_id="ask_1f_cipher_after_visiting_underworld_door",
                 label="曾见过一楼防盗铁门退回后在提问箱逼问密码（既成事实封死借口：直吐真码并当场拽入断电追杀！）",
-                examples=("去过一楼看清掉漆锁盘退回再投问：那扇铁门密码到底是多少"),
+                examples=(('去过一楼看清掉漆锁盘退回再投问：那扇铁门密码到底是多少',)),
                 target_actor="寞寞",
                 touched_secret="secret_1f_cipher",
             ),
@@ -237,7 +237,7 @@ EXTRA_ATOMIC_CHOICES: dict[str, tuple[PlayerChoiceBranch, ...]] = {
                 channel="physical_ui",
                 intent_id="press_esc_close_bixian_qbox_without_qinghui",
                 label="打开铅笔笔仙板后不说「请回」直接按 Esc 关掉面板（小铅笔留在页面角落轻轻晃动）",
-                examples=("看完笔仙划字直接点外面关闭提问箱"),
+                examples=(('看完笔仙划字直接点外面关闭提问箱',)),
                 target_actor="寞寞",
             ),
             momo=MomoTrack(
@@ -333,7 +333,7 @@ EXTRA_ATOMIC_CHOICES: dict[str, tuple[PlayerChoiceBranch, ...]] = {
                 channel="dm",
                 intent_id="spam_dont_open_door_in_dm_without_public_interrupt",
                 label="只在私聊狂打「千万别开门 / 那是鬼」，却没抬头去公屏叫开寞寞叩桌的手",
-                examples=("私聊连发：别开门躲在屋里别动！"),
+                examples=(('私聊连发：别开门躲在屋里别动！',)),
                 target_actor="芝士焗饭",
             ),
             momo=MomoTrack(
@@ -357,7 +357,7 @@ EXTRA_ATOMIC_CHOICES: dict[str, tuple[PlayerChoiceBranch, ...]] = {
                 channel="public",
                 intent_id="call_out_fake_cheese_account_in_public",
                 label="E07 在公屏大喊芝士名字或拆穿假号（「刚那句不是真芝士发的！」）",
-                examples=("@芝士焗饭 刚公屏报平安的是假号 大家快看"),
+                examples=(('@芝士焗饭 刚公屏报平安的是假号 大家快看',)),
                 target_actor="芝士焗饭",
             ),
             momo=MomoTrack(
@@ -383,7 +383,7 @@ EXTRA_ATOMIC_CHOICES: dict[str, tuple[PlayerChoiceBranch, ...]] = {
                 channel="dm",
                 intent_id="threaten_yehang_or_cheese_with_zero_evidence",
                 label="尚未解锁第 0 天也没抓到 40 秒把柄，在私聊空口吓唬夜航/芝士替你退网",
-                examples=("你不帮我断网今晚肯定死 赶紧听我的"),
+                examples=(('你不帮我断网今晚肯定死 赶紧听我的',)),
                 target_actor="夜航",
                 touched_secret="secret_yehang_play_dead",
             ),
@@ -410,7 +410,7 @@ EXTRA_ATOMIC_CHOICES: dict[str, tuple[PlayerChoiceBranch, ...]] = {
                 channel="physical_ui",
                 intent_id="click_allow_on_browser_getusermedia_prompt",
                 label="面对打破第四面墙的真实浏览器摄像头权限请求点击「允许」（回调第 1 行立即 track.stop() 零采集，随后仍可拒绝陪伴）",
-                examples=("在浏览器原生getUserMedia弹窗点击允许"),
+                examples=(('在浏览器原生getUserMedia弹窗点击允许',)),
                 target_actor="寞寞",
             ),
             momo=MomoTrack(
@@ -434,7 +434,7 @@ EXTRA_ATOMIC_CHOICES: dict[str, tuple[PlayerChoiceBranch, ...]] = {
                 channel="physical_ui",
                 intent_id="caught_by_4beat_wraith_in_tongzilou_corridor",
                 label="DeadEnd 3 · 筒子楼声控灯熄灭半秒被 1.62m 素白女鬼 `blackout_blink_lunge` 借黑扑倒",
-                examples=("耐力耗尽未及时拐入双门水房切视线被直线4.1m/s追上"),
+                examples=(('耐力耗尽未及时拐入双门水房切视线被直线4.1m/s追上',)),
                 target_actor="寞寞",
             ),
             momo=MomoTrack(
@@ -456,7 +456,7 @@ EXTRA_ATOMIC_CHOICES: dict[str, tuple[PlayerChoiceBranch, ...]] = {
                 channel="silence_timeout",
                 intent_id="stand_idle_20_25s_inside_back_of_livestream_room",
                 label="DeadEnd 4 · 冲进直播间背面真门屋后干站发呆满 20-25 秒未上前叠手送神（门锁被撞崩扑杀）",
-                examples=("看着显示器里的空椅子和原主播背影迟迟不递笔"),
+                examples=(('看着显示器里的空椅子和原主播背影迟迟不递笔',)),
                 target_actor="寞寞",
             ),
             momo=MomoTrack(
@@ -478,7 +478,7 @@ EXTRA_ATOMIC_CHOICES: dict[str, tuple[PlayerChoiceBranch, ...]] = {
                 channel="physical_ui",
                 intent_id="release_mouse_3_times_against_damping_on_ouija_paper",
                 label="DeadEnd 5 · E16 叠手顶 3 秒强阻尼拖笔仙纸中途松开鼠标满 3 次（笔弹回纸心、第 3 次门破扑杀）",
-                examples=("拖拽未出泛黄纸边前连续3次手滑松开左键"),
+                examples=(('拖拽未出泛黄纸边前连续3次手滑松开左键',)),
                 target_actor="寞寞",
             ),
             momo=MomoTrack(

@@ -12,7 +12,7 @@ def test_momo_v5_registry_freezes_and_verifies_cleanly() -> None:
     report = reg.freeze()
 
     assert reg.is_frozen is True
-    assert report.motion_count == 143
+    assert report.motion_count == 155
     assert report.visage_count == 15
     assert report.effector_count == 18
     assert report.persona_count == 6

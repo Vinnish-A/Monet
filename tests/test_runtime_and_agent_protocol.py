@@ -106,7 +106,8 @@ def test_agent_protocol_truth_payload_never_leaks_1f_cipher_before_underworld() 
     )
     assert retreat_truth is not None
     assert retreat_truth.stance == "FORCED_TRUTH_LETHAL"
-    assert retreat_truth.exact_code_unlocked == clean_sess.world_truth.door_1f_password
+    assert retreat_truth.exact_code_unlocked is None
+    assert clean_sess.world_truth.door_1f_password not in retreat_truth.allowed_clue
     assert retreat_truth.trigger_immediate_chase is True
 
 

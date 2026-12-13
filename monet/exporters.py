@@ -2,18 +2,23 @@
 
 Targets:
 1. `export_mogents_contracts`: Node-scoped SemanticJudge schemas, persona prompts, Linter rules, & routing tables.
-2. `export_motions_manifest`: All registered 3D motion clips, horror visages, & 16 room/UI effectors with paired SFX.
+2. `export_motions_manifest`: All registered 3D motion clips, horror visages, & 18 room/UI effectors with paired SFX.
 3. `export_visualizer_payload`: Complete dual-mode human-readable authoring & constellation graph JSON.
-4. `project_omega_bright_space`: Server-only dynamic projection combining a player's verified run trace with the
-   registered network for Ending Ω (`《光荣的进化》`), keeping static client bundles free of `omega` spoilers.
+4. `project_omega_bright_space` & `render_omega_bright_space_html`: Server-only dynamic projection and self-contained
+   interactive Bright-Space HTML renderer for Ending Ω (`《光荣的进化》`), keeping static client bundles free of spoilers.
 """
 from __future__ import annotations
 
+from copy import deepcopy
 from dataclasses import asdict
+import json
+from pathlib import Path
 from typing import Any
 
 from .errors import GraphVerificationError, UnregisteredReferenceError
 from .registry import MonetRegistry
+
+PACKAGE_ROOT = Path(__file__).resolve().parents[1]
 
 
 def _require_frozen(reg: MonetRegistry) -> None:
@@ -33,6 +38,7 @@ def export_mogents_contracts(reg: MonetRegistry) -> dict[str, Any]:
             "actor_id": p.actor_id,
             "display_name": p.display_name,
             "role_kind": p.role_kind,
+            "public_identity": p.public_identity,
             "core_drive": p.core_drive,
             "hidden_truth": p.hidden_truth,
             "leverage_point": p.leverage_point,
@@ -47,7 +53,9 @@ def export_mogents_contracts(reg: MonetRegistry) -> dict[str, Any]:
         judge_intents = [
             {
                 "choice_id": ch.choice_id,
+                "category": ch.category,
                 "intent_id": ch.player_input.intent_id,
+                "label": ch.player_input.label,
                 "channel": ch.player_input.channel,
                 "target_actor": ch.player_input.target_actor,
                 "touched_secret": ch.player_input.touched_secret,
@@ -65,9 +73,13 @@ def export_mogents_contracts(reg: MonetRegistry) -> dict[str, Any]:
             {
                 "node_id": nid,
                 "act": node.act,
+                "lane": node.lane,
                 "title": node.title,
+                "subtitle": node.subtitle,
                 "precondition": {k: list(v) for k, v in node.precondition.items()},
                 "exit_port_key": node.exit_port_key,
+                "is_terminal": node.is_terminal,
+                "ending_code": node.ending_code,
                 "judge_enum_intents": [c.player_input.intent_id for c in node.choices],
                 "branches": judge_intents,
             }
@@ -79,6 +91,9 @@ def export_mogents_contracts(reg: MonetRegistry) -> dict[str, Any]:
         "version": reg.version,
         "state_domains": {k: asdict(sv) for k, sv in reg.state_vars.items()},
         "secrets": {k: asdict(sec) for k, sec in reg.secrets.items()},
+        "visages": {k: asdict(v) for k, v in reg.visages.items()},
+        "motions": {k: asdict(m) for k, m in reg.motions.items()},
+        "effectors": {k: asdict(e) for k, e in reg.effectors.items()},
         "personas": personas_out,
         "routing_nodes": nodes_out,
     }
@@ -126,6 +141,9 @@ def project_omega_bright_space(
     run_seed: int,
     door_1f_password: str,
     day0_duration_room: str,
+    viewer_projections_1to1: dict[str, str] | None = None,
+    attribution_5layer_log: list[dict[str, Any]] | None = None,
+    worn_digits: list[int] | None = None,
 ) -> dict[str, Any]:
     """Server-side Ending Ω (`《光荣的进化》`) projection builder.
 
@@ -161,10 +179,71 @@ def project_omega_bright_space(
         "mode": "OMEGA_BRIGHT_SPACE",
         "run_truth": {
             "seed": run_seed,
+            "worn_digits": list(worn_digits or []),
             "door_1f_password": door_1f_password,
             "day0_duration_room": day0_duration_room,
         },
+        "live_viewer_projections_1to1": dict(viewer_projections_1to1 or {}),
+        "live_attribution_5layer": list(attribution_5layer_log or []),
         "visited_supernodes": visited_supernodes,
         "chosen_branch_ids": list(chosen_branch_ids),
         "turn_slices": highlighted_choices,
     }
+
+
+def render_omega_bright_space_html(
+    reg: MonetRegistry,
+    projected: dict[str, Any],
+) -> str:
+    """Renders a self-contained, zero-CDN Ending Ω Bright-Space interactive constellation HTML page.
+
+    Served dynamically by Momo/Mogents server ONLY after verifying all 4 objective Ω hard thresholds,
+    guaranteeing zero static `omega` files or strings in the public frontend bundle.
+    """
+    _require_frozen(reg)
+    site_dir = PACKAGE_ROOT / "site"
+    index_html = (site_dir / "index.html").read_text(encoding="utf-8")
+    style_css = (site_dir / "style.css").read_text(encoding="utf-8")
+    app_js = (site_dir / "app.js").read_text(encoding="utf-8")
+
+    viz_data = deepcopy(export_visualizer_payload(reg))
+    rt = projected["run_truth"]
+    live_trace_id = "trace_live_session"
+    live_summary = (
+        f"本局真实运行记录 · Seed={rt['seed']} · 1F密码={rt['door_1f_password']} · "
+        f"第0天时长真门={rt['day0_duration_room']} · 零真门求助 · 0活人献祭 · 1F一次盲开 · 零误开非真门"
+    )
+
+    ordered_traces: dict[str, Any] = {
+        live_trace_id: {
+            "trace_id": live_trace_id,
+            "title": "★ 本局实走光轨 · Ω《光荣的进化》",
+            "ending_code": "OMEGA",
+            "summary": live_summary,
+            "chosen_branch_ids": list(projected["chosen_branch_ids"]),
+        }
+    }
+    ordered_traces.update(viz_data["preset_traces"])
+    viz_data["preset_traces"] = ordered_traces
+    viz_data["live_session_audit"] = projected
+
+    # Embed verified data inline and boot directly into Ending Ω Bright-Space surface
+    inlined_js = app_js.replace(
+        "import { MONET_DATA } from './generated/monet_bundle.js';",
+        f"const MONET_DATA = {json.dumps(viz_data, ensure_ascii=False)};",
+    )
+    inlined_js = inlined_js.replace("mode: 'studio',", "mode: 'omega',")
+    inlined_js = inlined_js.replace("activeTraceId: 'trace_omega',", f"activeTraceId: '{live_trace_id}',")
+
+    html = index_html.replace('data-surface="studio"', 'data-surface="omega-bright"')
+    html = html.replace('<link rel="stylesheet" href="./style.css">', f"<style>\n{style_css}\n</style>")
+    html = html.replace(
+        'class="seg-btn is-active" data-mode="studio"',
+        'class="seg-btn" data-mode="studio"',
+    )
+    html = html.replace(
+        'class="seg-btn" data-mode="omega"',
+        'class="seg-btn is-active" data-mode="omega"',
+    )
+    html = html.replace('<script type="module" src="./app.js"></script>', f"<script type=\"module\">\n{inlined_js}\n</script>")
+    return html

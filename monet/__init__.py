@@ -1,6 +1,7 @@
 """Monet: Authoritative player-input-centric narrative & persona orchestration registry."""
 from __future__ import annotations
 
+from .checker import MonetVerifier, VerificationReport
 from .chord import (
     ActorReaction,
     BranchCategory,
@@ -26,6 +27,7 @@ from .exporters import (
     export_motions_manifest,
     export_visualizer_payload,
     project_omega_bright_space,
+    render_omega_bright_space_html,
 )
 from .personas import PersonaSpec, TopicDispositionRule, VoiceContract
 from .primitives import (
@@ -36,7 +38,6 @@ from .primitives import (
     VisagePrimitive,
 )
 from .registry import MonetRegistry, PresetRunTrace
-from .checker import MonetVerifier, VerificationReport
 
 __all__ = [
     "ActorReaction",
@@ -71,4 +72,5 @@ __all__ = [
     "export_motions_manifest",
     "export_visualizer_payload",
     "project_omega_bright_space",
+    "render_omega_bright_space_html",
 ]

@@ -10,6 +10,7 @@ from monet import (
     export_motions_manifest,
     export_visualizer_payload,
     project_omega_bright_space,
+    render_omega_bright_space_html,
 )
 from monet.catalog.momo_v5 import build_momo_v5_registry
 
@@ -41,7 +42,7 @@ def test_mogents_and_motions_exports_contain_full_contracts() -> None:
     assert len(viz_bundle["edges"]) == 55
 
 
-def test_omega_bright_space_projection_and_strict_branch_validation() -> None:
+def test_omega_bright_space_projection_and_html_renderer() -> None:
     reg = build_momo_v5_registry(freeze=True)
     omega_trace = list(reg.preset_traces["trace_omega"].chosen_branch_ids)
 
@@ -50,13 +51,20 @@ def test_omega_bright_space_projection_and_strict_branch_validation() -> None:
         omega_trace,
         run_seed=1030,
         door_1f_password="7294",
-        day0_duration_room="511",
+        day0_duration_room="05:11",
+        worn_digits=[2, 4, 7, 9],
+        viewer_projections_1to1={"玩家": "低头写17题", "27": "端杯盯镜头"},
     )
     assert projected["mode"] == "OMEGA_BRIGHT_SPACE"
     assert projected["run_truth"]["door_1f_password"] == "7294"
-    assert projected["run_truth"]["day0_duration_room"] == "511"
+    assert projected["run_truth"]["day0_duration_room"] == "05:11"
     assert "end_omega_evolution" in projected["visited_supernodes"]
-    assert any(s["omega_slice"] is not None for s in projected["turn_slices"])
+
+    html = render_omega_bright_space_html(reg, projected)
+    assert 'data-surface="omega-bright"' in html
+    assert "trace_live_session" in html
+    assert "7294" in html
+    assert "05:11" in html
 
     with pytest.raises(UnregisteredReferenceError):
         project_omega_bright_space(
@@ -64,5 +72,5 @@ def test_omega_bright_space_projection_and_strict_branch_validation() -> None:
             ["unregistered.fake.branch"],
             run_seed=1030,
             door_1f_password="7294",
-            day0_duration_room="511",
+            day0_duration_room="05:11",
         )

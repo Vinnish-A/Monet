@@ -4,7 +4,7 @@
 1. Instantiates and freezes `build_momo_v5_registry()` (running full static finite-state verification).
 2. Emits `site/generated/monet_bundle.js` so `site/` runs directly in any modern browser with zero external CDNs.
 3. Builds `dist/` containing the standalone dual-mode visualizer workbench and compiled JSON contracts
-   (`dist/contracts/mogents_contracts.json`, `motions_manifest.json`, `monet_visualizer.json`).
+   (`dist/contracts/mogents_agent_bundle.json`, `mogents_contracts.json`, `motions_manifest.json`, `monet_visualizer.json`).
 """
 from __future__ import annotations
 
@@ -19,6 +19,7 @@ if str(ROOT) not in sys.path:
 
 from monet.catalog.momo_v5 import build_momo_v5_registry  # noqa: E402
 from monet.exporters import (  # noqa: E402
+    export_agent_executor_bundle,
     export_mogents_contracts,
     export_motions_manifest,
     export_visualizer_payload,
@@ -30,6 +31,7 @@ def build() -> None:
     report = reg.freeze()
 
     viz_payload = export_visualizer_payload(reg)
+    agent_bundle_payload = export_agent_executor_bundle(reg)
     mogents_payload = export_mogents_contracts(reg)
     motions_payload = export_motions_manifest(reg)
 
@@ -51,6 +53,9 @@ def build() -> None:
     (contracts_dir / "monet_visualizer.json").write_text(
         json.dumps(viz_payload, ensure_ascii=False, indent=2), encoding="utf-8"
     )
+    (contracts_dir / "mogents_agent_bundle.json").write_text(
+        json.dumps(agent_bundle_payload, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
     (contracts_dir / "mogents_contracts.json").write_text(
         json.dumps(mogents_payload, ensure_ascii=False, indent=2), encoding="utf-8"
     )
@@ -62,6 +67,7 @@ def build() -> None:
         f"[Monet] Verified & built successfully: "
         f"{report.supernode_count} supernodes, "
         f"{report.choice_branch_count} player-input chords, "
+        f"{len(agent_bundle_payload['choice_execution_templates'])} agent execution plans, "
         f"{report.motion_count} motions, "
         f"{report.visage_count} visages, "
         f"{report.effector_count} effectors, "

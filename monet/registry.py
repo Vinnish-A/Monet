@@ -201,6 +201,8 @@ class MonetRegistry:
                     f"{ctx} exit_port_value '{ch.exit_port_value}' not in '{spec.exit_port_key}' domain {exit_sv.domain}."
                 )
 
+            if not isinstance(ch.player_input.examples, tuple) or not ch.player_input.examples:
+                raise GraphVerificationError(f"{ctx} player_input.examples must be a non-empty tuple[str, ...].")
             target = ch.player_input.target_actor
             if target not in ("all", "system") and target not in self.personas:
                 raise UnregisteredReferenceError(f"{ctx} target_actor '{target}' is not a registered PersonaSpec.")

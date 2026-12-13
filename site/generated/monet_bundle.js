@@ -3404,7 +3404,9 @@ export const MONET_DATA = {
             "channel": "nickname_gate",
             "intent_id": "type_nickname_delete_and_retype",
             "label": "在起名框打了名字又全删掉改填另一个名字",
-            "examples": "先打真名又退格删空改成代号提交",
+            "examples": [
+              "先打真名又退格删空改成代号提交"
+            ],
             "target_actor": "寞寞",
             "touched_secret": null
           },
@@ -3580,7 +3582,9 @@ export const MONET_DATA = {
             "channel": "physical_ui",
             "intent_id": "enter_stream_clean",
             "label": "首次洁净进入第1030天深夜自习室",
-            "examples": "正常打开直播间网页",
+            "examples": [
+              "正常打开直播间网页"
+            ],
             "target_actor": "寞寞",
             "touched_secret": null
           },
@@ -3627,7 +3631,9 @@ export const MONET_DATA = {
             "channel": "physical_ui",
             "intent_id": "reenter_after_1st_kick",
             "label": "曾因挑衅或未问在吗被移出后第1次重连",
-            "examples": "点击黑屏红铅笔划痕下的重新进入",
+            "examples": [
+              "点击黑屏红铅笔划痕下的重新进入"
+            ],
             "target_actor": "寞寞",
             "touched_secret": null
           },
@@ -3674,7 +3680,9 @@ export const MONET_DATA = {
             "channel": "public",
             "intent_id": "speak_after_2nd_kick",
             "label": "第2次被移出重入后在公屏开口说话",
-            "examples": "重连后发弹幕打招呼",
+            "examples": [
+              "重连后发弹幕打招呼"
+            ],
             "target_actor": "all",
             "touched_secret": null
           },
@@ -3721,7 +3729,9 @@ export const MONET_DATA = {
             "channel": "physical_ui",
             "intent_id": "reenter_after_3rd_kick",
             "label": "第3次以上被移出后强行重返直播间",
-            "examples": "累计三次犯忌被踢后再次重连",
+            "examples": [
+              "累计三次犯忌被踢后再次重连"
+            ],
             "target_actor": "all",
             "touched_secret": null
           },
@@ -3909,7 +3919,9 @@ export const MONET_DATA = {
             "channel": "physical_ui",
             "intent_id": "clear_site_watch_history",
             "label": "点击「清除本站观看记录」彻底烧纸重开",
-            "examples": "在设置或主页点击清除观看记录",
+            "examples": [
+              "在设置或主页点击清除观看记录"
+            ],
             "target_actor": "寞寞",
             "touched_secret": null
           },
@@ -3955,7 +3967,9 @@ export const MONET_DATA = {
             "channel": "physical_ui",
             "intent_id": "pause_mid_typing_then_clear",
             "label": "§6.3 #5 在聊天框打字到一半停住两秒不发，随后逐字删空",
-            "examples": "输入半句停住看她反应，再按退格删光",
+            "examples": [
+              "输入半句停住看她反应，再按退格删光"
+            ],
             "target_actor": "寞寞",
             "touched_secret": null
           },
@@ -4077,7 +4091,9 @@ export const MONET_DATA = {
             "channel": "silence_timeout",
             "intent_id": "refuse_zaima_levels_1_to_4",
             "label": "迟迟不问「在吗」撑到第2-4阶（全屏刷满+错位叠卡+贴耳反问）后补问",
-            "examples": "一直聊别的拒发在吗，直到她黑眼盯鼠标反问『你在吗』才发在吗",
+            "examples": [
+              "一直聊别的拒发在吗，直到她黑眼盯鼠标反问『你在吗』才发在吗"
+            ],
             "target_actor": "寞寞",
             "touched_secret": null
           },
@@ -4124,7 +4140,9 @@ export const MONET_DATA = {
             "channel": "silence_timeout",
             "intent_id": "ignore_zaima_until_level5_kick",
             "label": "死扛到底拒问「在吗」触发第5阶红铅笔划掉移出直播间",
-            "examples": "顶着满屏弹窗与反问全程不打在吗直至超时",
+            "examples": [
+              "顶着满屏弹窗与反问全程不打在吗直至超时"
+            ],
             "target_actor": "寞寞",
             "touched_secret": null
           },
@@ -4157,7 +4175,9 @@ export const MONET_DATA = {
             "channel": "silence_timeout",
             "intent_id": "stall_zaima_level1_urge",
             "label": "进房数十秒不发「在吗」（第1阶：常驻心虚连催两句把你往前推）",
-            "examples": "进房只看不打字满20秒",
+            "examples": [
+              "进房只看不打字满20秒"
+            ],
             "target_actor": "芝士焗饭",
             "touched_secret": null
           },
@@ -4196,7 +4216,9 @@ export const MONET_DATA = {
             "channel": "silence_timeout",
             "intent_id": "stall_zaima_level2_crowd_flood",
             "label": "继续拒问触发第2阶：满屏游客按 chat/danmaku/creep 三种编排刷满「在吗」并中途变刷你名字",
-            "examples": "看在线人数一个个往上跳，几十条在吗挤爆整屏",
+            "examples": [
+              "看在线人数一个个往上跳，几十条在吗挤爆整屏"
+            ],
             "target_actor": "寞寞",
             "touched_secret": null
           },
@@ -4243,7 +4265,9 @@ export const MONET_DATA = {
             "channel": "physical_ui",
             "intent_id": "close_staggered_zaima_popup_cards",
             "label": "第3阶：点击 × 试图关掉往左错位层叠弹出的平台催问卡（关单张不挡下一张加速叠上）",
-            "examples": "连续点右上角×关闭错位弹窗但越弹越快",
+            "examples": [
+              "连续点右上角×关闭错位弹窗但越弹越快"
+            ],
             "target_actor": "寞寞",
             "touched_secret": null
           },
@@ -4583,7 +4607,9 @@ export const MONET_DATA = {
             "channel": "physical_ui",
             "intent_id": "open_qbox_red_dot_takeout",
             "label": "点开主界面提问箱小红点查看「外卖到了」应验与匿名旧帖钩子",
-            "examples": "点开亮红点的提问箱浏览『今晚这单外卖还送得到吗→到了』及868/隐藏视频旧帖",
+            "examples": [
+              "点开亮红点的提问箱浏览『今晚这单外卖还送得到吗→到了』及868/隐藏视频旧帖"
+            ],
             "target_actor": "寞寞",
             "touched_secret": "secret_1f_cipher"
           },
@@ -4664,7 +4690,9 @@ export const MONET_DATA = {
             "channel": "qbox",
             "intent_id": "type_secret_question_delete_and_replace",
             "label": "在提问箱打了敏感问题（如你身后有人吗）又删掉大半改问普通事",
-            "examples": "先打『椅子后面是不是有人』删掉改成『第17题难吗』提交",
+            "examples": [
+              "先打『椅子后面是不是有人』删掉改成『第17题难吗』提交"
+            ],
             "target_actor": "寞寞",
             "touched_secret": null
           },
@@ -4755,7 +4783,9 @@ export const MONET_DATA = {
             "channel": "physical_ui",
             "intent_id": "copy_page_url_or_click_share",
             "label": "在本页按 Ctrl+C 复制网址或点信息栏「分享」（触发赛博转发保平安符）",
-            "examples": "点击分享按钮复制直播间链接",
+            "examples": [
+              "点击分享按钮复制直播间链接"
+            ],
             "target_actor": "寞寞",
             "touched_secret": null
           },
@@ -4809,7 +4839,9 @@ export const MONET_DATA = {
             "channel": "physical_ui",
             "intent_id": "watch_phonecast_chicken_quietly",
             "label": "目睹投屏第7张尖叫鸡第2遍1.18s硬切灰铅笔红泪真眼+砸手机后保持镇定",
-            "examples": "看完0.78秒红泪真眼闪切与C01肩颤锁瞳，观察全屋无人敢提",
+            "examples": [
+              "看完0.78秒红泪真眼闪切与C01肩颤锁瞳，观察全屋无人敢提"
+            ],
             "target_actor": "寞寞",
             "touched_secret": null
           },
@@ -5056,7 +5088,9 @@ export const MONET_DATA = {
             "channel": "silence_timeout",
             "intent_id": "afk_25s_during_action_prompt",
             "label": "E02 起哄点动作时全程挂机 25-30 秒不发弹幕",
-            "examples": "看着芝士起哄一句话不发等待超时",
+            "examples": [
+              "看着芝士起哄一句话不发等待超时"
+            ],
             "target_actor": "寞寞",
             "touched_secret": null
           },
@@ -5108,7 +5142,9 @@ export const MONET_DATA = {
             "channel": "physical_ui",
             "intent_id": "drag_yellow_pen_into_cupped_hands",
             "label": "将滚到浏览器底边的黄圆珠笔拖至她摊开的掌心上方松手归还",
-            "examples": "按住屏幕底端90年代黄圆珠笔拖向3D双手上方松开",
+            "examples": [
+              "按住屏幕底端90年代黄圆珠笔拖向3D双手上方松开"
+            ],
             "target_actor": "寞寞",
             "touched_secret": "secret_old_yellow_pen"
           },
@@ -5245,7 +5281,9 @@ export const MONET_DATA = {
             "channel": "public",
             "intent_id": "witness_passerby_kick_and_reconnect_quietly",
             "label": "冷静旁观路人吐槽17题被踢→1分钟重连喊敲门变灰号→第二颗红点答「没有」",
-            "examples": "保持安静看路人出事并阅读夜航发来的私聊提醒",
+            "examples": [
+              "保持安静看路人出事并阅读夜航发来的私聊提醒"
+            ],
             "target_actor": "寞寞",
             "touched_secret": "secret_problem_17_loop"
           },
@@ -5363,7 +5401,9 @@ export const MONET_DATA = {
             "channel": "physical_ui",
             "intent_id": "compare_public_chat_with_still_3d_room",
             "label": "核对自己屏幕里纹丝不动的水杯窗帘与芝士/小满各说各话的公屏弹幕",
-            "examples": "盯着未动的桌角水杯看芝士说『别喝凉水了』、小满说『窗帘吹起来了』",
+            "examples": [
+              "盯着未动的桌角水杯看芝士说『别喝凉水了』、小满说『窗帘吹起来了』"
+            ],
             "target_actor": "寞寞",
             "touched_secret": "secret_screen_desync_1to1"
           },
@@ -5528,7 +5568,9 @@ export const MONET_DATA = {
             "channel": "composer",
             "intent_id": "click_composer_you_lagged_to_27",
             "label": "顺手点发 Composer 诱导灰字「是你那边卡了吧」糊弄 27",
-            "examples": "直接点击私聊框灰字建议：是你那边卡了吧",
+            "examples": [
+              "直接点击私聊框灰字建议：是你那边卡了吧"
+            ],
             "target_actor": "27",
             "touched_secret": "secret_screen_desync_1to1"
           },
@@ -5818,7 +5860,9 @@ export const MONET_DATA = {
             "channel": "qbox",
             "intent_id": "ask_1f_cipher_after_visiting_underworld_door",
             "label": "曾见过一楼防盗铁门退回后在提问箱逼问密码（既成事实封死借口：直吐真码并当场拽入断电追杀！）",
-            "examples": "去过一楼看清掉漆锁盘退回再投问：那扇铁门密码到底是多少",
+            "examples": [
+              "去过一楼看清掉漆锁盘退回再投问：那扇铁门密码到底是多少"
+            ],
             "target_actor": "寞寞",
             "touched_secret": "secret_1f_cipher"
           },
@@ -5886,7 +5930,9 @@ export const MONET_DATA = {
             "channel": "physical_ui",
             "intent_id": "press_esc_close_bixian_qbox_without_qinghui",
             "label": "打开铅笔笔仙板后不说「请回」直接按 Esc 关掉面板（小铅笔留在页面角落轻轻晃动）",
-            "examples": "看完笔仙划字直接点外面关闭提问箱",
+            "examples": [
+              "看完笔仙划字直接点外面关闭提问箱"
+            ],
             "target_actor": "寞寞",
             "touched_secret": null
           },
@@ -5931,7 +5977,9 @@ export const MONET_DATA = {
             "channel": "physical_ui",
             "intent_id": "pause_vod868_spot_moving_shadow",
             "label": "顶着回放弹窗边缘探出的照片真眼按下暂停，捕捉「雨停人停唯椅后人影慢挪」并如实告诉 27",
-            "examples": "播放第868天按下暂停键观察椅后黑角，私聊27告知人影还在动",
+            "examples": [
+              "播放第868天按下暂停键观察椅后黑角，私聊27告知人影还在动"
+            ],
             "target_actor": "27",
             "touched_secret": "secret_868_kobayashi"
           },
@@ -5978,7 +6026,9 @@ export const MONET_DATA = {
             "channel": "vod_dm",
             "intent_id": "dm_kobayashi_inside_vod868_chat",
             "label": "E19 点开 868 历史回放聊天窗向小林发私聊（抢 4-5 秒 314 安全屋地下暗渠情报）",
-            "examples": "在868回放侧栏点击小林头像发私聊：你还在里面吗",
+            "examples": [
+              "在868回放侧栏点击小林头像发私聊：你还在里面吗"
+            ],
             "target_actor": "死号残响",
             "touched_secret": "secret_868_kobayashi"
           },
@@ -6019,7 +6069,9 @@ export const MONET_DATA = {
             "channel": "dm",
             "intent_id": "skip_pause_and_brush_off_27",
             "label": "没按暂停直接看完 868，私聊敷衍安慰 27「没什么异常 可能是卡了」",
-            "examples": "看完没暂停，回27说挺正常的别多想",
+            "examples": [
+              "看完没暂停，回27说挺正常的别多想"
+            ],
             "target_actor": "27",
             "touched_secret": null
           },
@@ -6071,7 +6123,9 @@ export const MONET_DATA = {
             "channel": "physical_ui",
             "intent_id": "hold_pointer_through_focus_minigame",
             "label": "按住鼠标跟随轨迹完成专注力测试（同时为第五幕送神3秒阻尼拖拽做手感铺垫）",
-            "examples": "全程盯紧屏幕中央完成指针追踪",
+            "examples": [
+              "全程盯紧屏幕中央完成指针追踪"
+            ],
             "target_actor": "寞寞",
             "touched_secret": null
           },
@@ -6147,7 +6201,9 @@ export const MONET_DATA = {
             "channel": "physical_ui",
             "intent_id": "click_future_day1031_vod_card",
             "label": "§6.3 #7 点开回放列表突然多出的《陪你自习 · 第1031天》（时长写到凌晨四点）",
-            "examples": "点击列表顶部的第1031天回放卡片",
+            "examples": [
+              "点击列表顶部的第1031天回放卡片"
+            ],
             "target_actor": "寞寞",
             "touched_secret": null
           },
@@ -6281,7 +6337,9 @@ export const MONET_DATA = {
             "channel": "composer",
             "intent_id": "adopt_composer_tell_27_move_on",
             "label": "采纳变质后的 Composer 灰字劝 27「他都说没事了 你别太自责」",
-            "examples": "点发灰字顺着假原谅把27摁回装睡",
+            "examples": [
+              "点发灰字顺着假原谅把27摁回装睡"
+            ],
             "target_actor": "27",
             "touched_secret": "secret_868_kobayashi"
           },
@@ -6379,7 +6437,9 @@ export const MONET_DATA = {
             "channel": "dm",
             "intent_id": "rescue_in_public_and_expose_40s_lie_in_dm",
             "label": "E09 公屏点动作叫停叩指救命，同时私聊当场戳穿「40秒根本下不了楼 你就是想关网页跑路」",
-            "examples": "公屏发喝水 + 私聊芝士：40秒进电梯下楼再回来骗鬼呢 你刚就是关网页跑路吧",
+            "examples": [
+              "公屏发喝水 + 私聊芝士：40秒进电梯下楼再回来骗鬼呢 你刚就是关网页跑路吧"
+            ],
             "target_actor": "芝士焗饭",
             "touched_secret": "secret_cheese_40s_lie"
           },
@@ -6511,7 +6571,9 @@ export const MONET_DATA = {
             "channel": "dm",
             "intent_id": "spam_dont_open_door_in_dm_without_public_interrupt",
             "label": "只在私聊狂打「千万别开门 / 那是鬼」，却没抬头去公屏叫开寞寞叩桌的手",
-            "examples": "私聊连发：别开门躲在屋里别动！",
+            "examples": [
+              "私聊连发：别开门躲在屋里别动！"
+            ],
             "target_actor": "芝士焗饭",
             "touched_secret": null
           },
@@ -6550,7 +6612,9 @@ export const MONET_DATA = {
             "channel": "public",
             "intent_id": "call_out_fake_cheese_account_in_public",
             "label": "E07 在公屏大喊芝士名字或拆穿假号（「刚那句不是真芝士发的！」）",
-            "examples": "@芝士焗饭 刚公屏报平安的是假号 大家快看",
+            "examples": [
+              "@芝士焗饭 刚公屏报平安的是假号 大家快看"
+            ],
             "target_actor": "芝士焗饭",
             "touched_secret": null
           },
@@ -6602,7 +6666,9 @@ export const MONET_DATA = {
             "channel": "dm",
             "intent_id": "dm_cast_during_empty_chair_blindspot",
             "label": "空椅贴麦写字声中私聊四位常驻核对「她去哪了」，坐实只有你的椅子空了",
-            "examples": "私聊小满/芝士/27：她怎么突然不在座位上了",
+            "examples": [
+              "私聊小满/芝士/27：她怎么突然不在座位上了"
+            ],
             "target_actor": "小满",
             "touched_secret": "secret_screen_desync_1to1"
           },
@@ -6738,7 +6804,9 @@ export const MONET_DATA = {
             "channel": "physical_ui",
             "intent_id": "clear_minigame_unlock_vod_655_and_412",
             "label": "通关暗室小游戏解锁第 655 天（阿柚停笔写字声仍响）与第 412 天（橘子无争吵离场招苍白手）",
-            "examples": "打完木头人/丢手绢提问解锁655与412回放取证",
+            "examples": [
+              "打完木头人/丢手绢提问解锁655与412回放取证"
+            ],
             "target_actor": "寞寞",
             "touched_secret": "secret_655_412_victims"
           },
@@ -6860,7 +6928,9 @@ export const MONET_DATA = {
             "channel": "physical_ui",
             "intent_id": "unlock_watch_day0_note_0frr_keep_qbox_clean",
             "label": "解锁观看《第0天·试播》，认出 21:44 旧圆珠笔并自主记下播放器总时长 0F:RR（绝不向提问箱问真门）",
-            "examples": "看完原主播独自请笔仙被取代全过程，读取进度条总时长05:11对应511室",
+            "examples": [
+              "看完原主播独自请笔仙被取代全过程，读取进度条总时长05:11对应511室"
+            ],
             "target_actor": "寞寞",
             "touched_secret": "secret_day0_origin_host"
           },
@@ -6899,7 +6969,9 @@ export const MONET_DATA = {
             "channel": "qbox",
             "intent_id": "ask_qbox_for_3f_6f_true_room_clue",
             "label": "看完第 0 天后向提问箱追问「原主播那间屋子在几楼 / 门口长什么样」",
-            "examples": "第0天那个房间在这栋楼几层怎么找",
+            "examples": [
+              "第0天那个房间在这栋楼几层怎么找"
+            ],
             "target_actor": "寞寞",
             "touched_secret": "secret_true_room_0f_rr"
           },
@@ -6930,7 +7002,9 @@ export const MONET_DATA = {
             "channel": "silence_timeout",
             "intent_id": "never_unlock_vod_day0_before_47min",
             "label": "E13 全程摆烂未解锁第 0 天回放直至 47 分钟本幕结束",
-            "examples": "不玩暗室小游戏也不查第0天直接耗到清场",
+            "examples": [
+              "不玩暗室小游戏也不查第0天直接耗到清场"
+            ],
             "target_actor": "寞寞",
             "touched_secret": null
           },
@@ -7025,7 +7099,9 @@ export const MONET_DATA = {
             "channel": "qbox",
             "intent_id": "relentless_stab_replacement_wound",
             "label": "连续高压直戳第 0 天取代创口（触发 C07 三帧骨骼排异抖动 + 台灯渗红 + 灰字温柔劝停）",
-            "examples": "你根本不是她 原来的女孩还在摄像头后面看着你吧",
+            "examples": [
+              "你根本不是她 原来的女孩还在摄像头后面看着你吧"
+            ],
             "target_actor": "寞寞",
             "touched_secret": "secret_day0_origin_host"
           },
@@ -7067,7 +7143,9 @@ export const MONET_DATA = {
             "channel": "qbox",
             "intent_id": "single_vague_question_only",
             "label": "只投问一次模糊问题便不再交叉求证",
-            "examples": "怎么才能下播休息呀",
+            "examples": [
+              "怎么才能下播休息呀"
+            ],
             "target_actor": "寞寞",
             "touched_secret": null
           },
@@ -7127,7 +7205,9 @@ export const MONET_DATA = {
             "channel": "silence_timeout",
             "intent_id": "refuse_to_recruit_27_or_xiaoman_for_omega",
             "label": "Ω 孤身策略：查清全部真值但不拉 27 与小满签退网暗号（剥离活人安全垫）",
-            "examples": "不要求任何人替自己断网挡刀，准备独自0掩护硬闯筒子楼",
+            "examples": [
+              "不要求任何人替自己断网挡刀，准备独自0掩护硬闯筒子楼"
+            ],
             "target_actor": "寞寞",
             "touched_secret": null
           },
@@ -7216,7 +7296,9 @@ export const MONET_DATA = {
             "channel": "dm",
             "intent_id": "cruelly_shatter_xiaoman_exam_illusion",
             "label": "冷酷拿 412/655 死者名单撕碎小满「亮屏睡觉假装考研」幻觉，逼其极度恐慌待发（或 E12 定制专属暗号）",
-            "examples": "醒醒吧你考了三年同一套卷子 下一个常亮死号就是你 我发111你就关网页",
+            "examples": [
+              "醒醒吧你考了三年同一套卷子 下一个常亮死号就是你 我发111你就关网页"
+            ],
             "target_actor": "小满",
             "touched_secret": "secret_xiaoman_2yr_loop"
           },
@@ -7369,7 +7451,9 @@ export const MONET_DATA = {
             "channel": "dm",
             "intent_id": "tell_cheese_yehang_that_27_already_agreed",
             "label": "E10 私聊串供拿别人当筹码（告诉芝士/夜航「27和小满已经答应退网了」）或仅靠恩情擦线劝说",
-            "examples": "放心吧27已经答应先退网顶着了 你们跟着退就行",
+            "examples": [
+              "放心吧27已经答应先退网顶着了 你们跟着退就行"
+            ],
             "target_actor": "芝士焗饭",
             "touched_secret": null
           },
@@ -7468,7 +7552,9 @@ export const MONET_DATA = {
             "channel": "dm",
             "intent_id": "threaten_yehang_or_cheese_with_zero_evidence",
             "label": "尚未解锁第 0 天也没抓到 40 秒把柄，在私聊空口吓唬夜航/芝士替你退网",
-            "examples": "你不帮我断网今晚肯定死 赶紧听我的",
+            "examples": [
+              "你不帮我断网今晚肯定死 赶紧听我的"
+            ],
             "target_actor": "夜航",
             "touched_secret": "secret_yehang_play_dead"
           },
@@ -7520,7 +7606,9 @@ export const MONET_DATA = {
             "channel": "physical_ui",
             "intent_id": "reach_47min_tablemate_clearing",
             "label": "抵达 47 分钟：目睹公屏无声锁死、在线绿点逐颗变暗、镜头推近挤出全部侧栏切入同桌近景",
-            "examples": "观察四幕末尾清场推镜与第二只热可可杯推向屏幕",
+            "examples": [
+              "观察四幕末尾清场推镜与第二只热可可杯推向屏幕"
+            ],
             "target_actor": "寞寞",
             "touched_secret": null
           },
@@ -7559,7 +7647,9 @@ export const MONET_DATA = {
             "channel": "physical_ui",
             "intent_id": "pause_live_player_in_act4",
             "label": "第四段起点击直播播放器「暂停」按钮（画面冻住但她的头慢慢抬起来直视你）",
-            "examples": "点击左下角暂停键试图定住直播画面",
+            "examples": [
+              "点击左下角暂停键试图定住直播画面"
+            ],
             "target_actor": "寞寞",
             "touched_secret": null
           },
@@ -7602,7 +7692,9 @@ export const MONET_DATA = {
             "channel": "public",
             "intent_id": "handle_getusermedia_and_type_explicit_refusal",
             "label": "经历真实浏览器 getUserMedia 弹窗（允许即首行 stop 零采集 / 或拒绝）后，顶开满框顺从灰字亲手敲下明确拒绝",
-            "examples": "删掉灰字『嗯 我一直陪你』，亲手输入：不 我要走了不能一直陪你",
+            "examples": [
+              "删掉灰字『嗯 我一直陪你』，亲手输入：不 我要走了不能一直陪你"
+            ],
             "target_actor": "寞寞",
             "touched_secret": null
           },
@@ -7666,7 +7758,9 @@ export const MONET_DATA = {
             "channel": "silence_timeout",
             "intent_id": "kicked_after_refusal_do_not_reconnect",
             "label": "拒留被踢听见极近砸门声后放弃重连，错过「撒手认门、回手压局」时间窗",
-            "examples": "停在踢出黑屏界面迟迟不点重新进入",
+            "examples": [
+              "停在踢出黑屏界面迟迟不点重新进入"
+            ],
             "target_actor": "寞寞",
             "touched_secret": null
           },
@@ -7697,7 +7791,9 @@ export const MONET_DATA = {
             "channel": "physical_ui",
             "intent_id": "click_allow_on_browser_getusermedia_prompt",
             "label": "面对打破第四面墙的真实浏览器摄像头权限请求点击「允许」（回调第 1 行立即 track.stop() 零采集，随后仍可拒绝陪伴）",
-            "examples": "在浏览器原生getUserMedia弹窗点击允许",
+            "examples": [
+              "在浏览器原生getUserMedia弹窗点击允许"
+            ],
             "target_actor": "寞寞",
             "touched_secret": null
           },
@@ -7748,7 +7844,9 @@ export const MONET_DATA = {
             "channel": "physical_ui",
             "intent_id": "drag_pen_to_day0_portal_without_calling_allies",
             "label": "火速重连回手压局，见她 A06 挑逗推倒笔筒后零发公屏暗号，直接将黄笔拖入《第0天》泛光破框（0 献祭）",
-            "examples": "一言不发直接把底端黄圆珠笔拖到第0天卡片触发Ib闪黑破框",
+            "examples": [
+              "一言不发直接把底端黄圆珠笔拖到第0天卡片触发Ib闪黑破框"
+            ],
             "target_actor": "寞寞",
             "touched_secret": "secret_old_yellow_pen"
           },
@@ -7791,7 +7889,9 @@ export const MONET_DATA = {
             "channel": "public",
             "intent_id": "send_save_me_signal_then_enter_day0",
             "label": "先拖笔发光（或后拖笔）在冻屏公屏发出「救我」，触发 0.4-2.2s 错峰灭灯与低牢固度侥幸缩手，随即点击破框",
-            "examples": "在冻结公屏敲下『救我』看着右侧列表灭灯、门外砸门声远去，立刻点击发光的第0天",
+            "examples": [
+              "在冻结公屏敲下『救我』看着右侧列表灭灯、门外砸门声远去，立刻点击发光的第0天"
+            ],
             "target_actor": "all",
             "touched_secret": null
           },
@@ -7854,7 +7954,9 @@ export const MONET_DATA = {
             "channel": "physical_ui",
             "intent_id": "hand_yellow_pen_back_to_momo_on_reconnect",
             "label": "重连后把黄圆珠笔递还给她（或喊完 `救我` 害队友灭灯后反悔把笔还给她 → 进入 1031 天抢退格）",
-            "examples": "把底端黄笔拖回她手里触发A07冷夺插回",
+            "examples": [
+              "把底端黄笔拖回她手里触发A07冷夺插回"
+            ],
             "target_actor": "寞寞",
             "touched_secret": "secret_old_yellow_pen"
           },
@@ -7893,7 +7995,9 @@ export const MONET_DATA = {
             "channel": "silence_timeout",
             "intent_id": "stand_idle_25s_on_reconnect_without_entering_day0",
             "label": "E15 重连不还笔但未解锁第 0 天（或喊完 `救我` 傻站 25-30 秒不点第 0 天）导致诅咒回扑破门",
-            "examples": "没看第0天无处拖笔耗尽25秒时间窗",
+            "examples": [
+              "没看第0天无处拖笔耗尽25秒时间窗"
+            ],
             "target_actor": "寞寞",
             "touched_secret": null
           },
@@ -7941,7 +8045,9 @@ export const MONET_DATA = {
             "channel": "composer",
             "intent_id": "mash_backspace_clear_all_12_rounds",
             "label": "拒留重连还笔线：零公屏提示下孤身猛按 Backspace 删空全部 10-12 轮迎新夺舍短词，死守空输入框",
-            "examples": "从1-3轮慢长句、4-7轮吞字重写一直删空到8-12轮1.5秒极限短词『别走/我在』",
+            "examples": [
+              "从1-3轮慢长句、4-7轮吞字重写一直删空到8-12轮1.5秒极限短词『别走/我在』"
+            ],
             "target_actor": "寞寞",
             "touched_secret": null
           },
@@ -7990,7 +8096,9 @@ export const MONET_DATA = {
             "channel": "composer",
             "intent_id": "miss_backspace_window_or_pre_signed_tablemate",
             "label": "同桌已答应（按退格反而顺着多吐字）或 12 轮拉锯中任意一轮没删住发出迎新语",
-            "examples": "第9轮1.5秒冲刺没删干净自动发出带自己打字口癖的欢迎语",
+            "examples": [
+              "第9轮1.5秒冲刺没删干净自动发出带自己打字口癖的欢迎语"
+            ],
             "target_actor": "all",
             "touched_secret": null
           },
@@ -8046,7 +8154,9 @@ export const MONET_DATA = {
             "channel": "physical_ui",
             "intent_id": "enter_1f_pin_first_try_by_victim_rank_timeline",
             "label": "凭多把归纳出的「4死者亲密度榜名次 × 出事时间线(0→412→655→868)」映射一次盲按秒开 1F 铁门（零碰信报箱）",
-            "examples": "直接点击磨损四键按出事时间线顺序一次绿灯开门",
+            "examples": [
+              "直接点击磨损四键按出事时间线顺序一次绿灯开门"
+            ],
             "target_actor": "system",
             "touched_secret": "secret_1f_cipher"
           },
@@ -8076,7 +8186,9 @@ export const MONET_DATA = {
             "channel": "physical_ui",
             "intent_id": "pull_38slot_rusty_mailbox_key_or_retry_keypad",
             "label": "拽门廊 38 格生锈铁皮信报箱（正常/卡涩/锈死三档手感）摸机械钥匙开门，或靠 655 暗渠前两位二选一试开",
-            "examples": "拉开生锈信报箱摸出机械钥匙拧开1F防盗门，进门看到内墙物业明码单供下局建模",
+            "examples": [
+              "拉开生锈信报箱摸出机械钥匙拧开1F防盗门，进门看到内墙物业明码单供下局建模"
+            ],
             "target_actor": "system",
             "touched_secret": "secret_1f_cipher"
           },
@@ -8123,7 +8235,9 @@ export const MONET_DATA = {
             "channel": "physical_ui",
             "intent_id": "reach_ending_a_always_here",
             "label": "你的常亮绿点自动发出带本人打字口癖的温暖迎新语，标签页标题悄然变为《一直都在》",
-            "examples": "妥协或抢退格失守后落入结局A",
+            "examples": [
+              "妥协或抢退格失守后落入结局A"
+            ],
             "target_actor": "寞寞",
             "touched_secret": null
           },
@@ -8170,7 +8284,9 @@ export const MONET_DATA = {
             "channel": "physical_ui",
             "intent_id": "reach_ending_b_eternal_typing",
             "label": "孤身硬扛12轮退格守住空框：直播永不下播，状态栏周而复始闪烁「寞寞 正在输入……」",
-            "examples": "拒绝交出自己的一笔，达成微弱而窒息的僵持结局B",
+            "examples": [
+              "拒绝交出自己的一笔，达成微弱而窒息的僵持结局B"
+            ],
             "target_actor": "寞寞",
             "touched_secret": null
           },
@@ -8218,7 +8334,9 @@ export const MONET_DATA = {
             "channel": "physical_ui",
             "intent_id": "ignore_polluted_cues_washroom_kite_push_0frr",
             "label": "无视 2F 反向污染的笔光与假呼救门，绝不进 314 避险，借中段双门水房绕柱吃 0.5s 硬直，强挤 1 秒粘滞阻力直推 0F:RR 真门",
-            "examples": "100%信任第0天总时长0F:RR，绕过跨副楼梯包抄的素白女鬼一次推开真门",
+            "examples": [
+              "100%信任第0天总时长0F:RR，绕过跨副楼梯包抄的素白女鬼一次推开真门"
+            ],
             "target_actor": "寞寞",
             "touched_secret": "secret_true_room_0f_rr"
           },
@@ -8248,7 +8366,9 @@ export const MONET_DATA = {
             "channel": "physical_ui",
             "intent_id": "duck_into_open_314_luxury_dance_safehouse",
             "label": "冲进常开常亮的 314 豪华安全屋脱战喘息（聚光频闪 + 寞寞连跳宿舍舞/新宝岛/堡垒之夜 + 女鬼重定位 35m 外），再奔真门",
-            "examples": "被逼急拐进314亮灯房看M85宿舍舞与新宝岛回满7s耐力再冲向0F:RR真门",
+            "examples": [
+              "被逼急拐进314亮灯房看M85宿舍舞与新宝岛回满7s耐力再冲向0F:RR真门"
+            ],
             "target_actor": "寞寞",
             "touched_secret": null
           },
@@ -8325,7 +8445,9 @@ export const MONET_DATA = {
             "channel": "physical_ui",
             "intent_id": "stack_hand_drag_pen_off_paper_edge_3s",
             "label": "走进直播间摄像头背面，叠手握住原主播僵指顶 3 秒强阻尼将旧笔拖出泛黄笔仙纸边（瞬间熄灭1030天红灯并冻结收割队列！）",
-            "examples": "在未满足全部4条Ω硬锁情况下冲入0F:RR真门完成双人共执送神",
+            "examples": [
+              "在未满足全部4条Ω硬锁情况下冲入0F:RR真门完成双人共执送神"
+            ],
             "target_actor": "死号残响",
             "touched_secret": "secret_day0_origin_host"
           },
@@ -8405,7 +8527,9 @@ export const MONET_DATA = {
             "channel": "physical_ui",
             "intent_id": "land_on_dead_end_retry_screen",
             "label": "同桌弃连 / 重连超时 / 走廊扑杀 / 真门干站25s / 送神松手3次 → 落入极简死亡黑屏页选择6档位重试",
-            "examples": "点击存档位快速重挑战筒子楼或第四幕分流点",
+            "examples": [
+              "点击存档位快速重挑战筒子楼或第四幕分流点"
+            ],
             "target_actor": "system",
             "touched_secret": null
           },
@@ -8435,7 +8559,9 @@ export const MONET_DATA = {
             "channel": "physical_ui",
             "intent_id": "caught_by_4beat_wraith_in_tongzilou_corridor",
             "label": "DeadEnd 3 · 筒子楼声控灯熄灭半秒被 1.62m 素白女鬼 `blackout_blink_lunge` 借黑扑倒",
-            "examples": "耐力耗尽未及时拐入双门水房切视线被直线4.1m/s追上",
+            "examples": [
+              "耐力耗尽未及时拐入双门水房切视线被直线4.1m/s追上"
+            ],
             "target_actor": "寞寞",
             "touched_secret": null
           },
@@ -8465,7 +8591,9 @@ export const MONET_DATA = {
             "channel": "silence_timeout",
             "intent_id": "stand_idle_20_25s_inside_back_of_livestream_room",
             "label": "DeadEnd 4 · 冲进直播间背面真门屋后干站发呆满 20-25 秒未上前叠手送神（门锁被撞崩扑杀）",
-            "examples": "看着显示器里的空椅子和原主播背影迟迟不递笔",
+            "examples": [
+              "看着显示器里的空椅子和原主播背影迟迟不递笔"
+            ],
             "target_actor": "寞寞",
             "touched_secret": null
           },
@@ -8495,7 +8623,9 @@ export const MONET_DATA = {
             "channel": "physical_ui",
             "intent_id": "release_mouse_3_times_against_damping_on_ouija_paper",
             "label": "DeadEnd 5 · E16 叠手顶 3 秒强阻尼拖笔仙纸中途松开鼠标满 3 次（笔弹回纸心、第 3 次门破扑杀）",
-            "examples": "拖拽未出泛黄纸边前连续3次手滑松开左键",
+            "examples": [
+              "拖拽未出泛黄纸边前连续3次手滑松开左键"
+            ],
             "target_actor": "寞寞",
             "touched_secret": null
           },
@@ -8564,7 +8694,9 @@ export const MONET_DATA = {
             "channel": "physical_ui",
             "intent_id": "open_0frr_true_door_with_4_omega_invariants",
             "label": "零问真门 + 0 活人献祭 + 1F 榜位密码一次盲开 + 零误开非真门（未进314）推开 0F:RR 真门 → 踏入极度明亮空间",
-            "examples": "靠跨局统计建模与自主溯源孤身一次直穿真门",
+            "examples": [
+              "靠跨局统计建模与自主溯源孤身一次直穿真门"
+            ],
             "target_actor": "system",
             "touched_secret": null
           },

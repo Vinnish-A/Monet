@@ -123,7 +123,7 @@ MOTIONS_143: tuple[MotionPrimitive, ...] = (
     MotionPrimitive('M107', 'm107_fn_slow_clap_salute', 'chan_lower_body', '堡垒之夜阴阳慢鼓掌接敬礼', 'fortnite_suite', True, learn_first=False, clip_name=None, is_twisted_anomaly=False),
     MotionPrimitive('M108', 'm108_fn_waterworks_jubilation', 'chan_lower_body', '堡垒之夜假哭抹泪秒变狂喜欢呼', 'fortnite_suite', True, learn_first=False, clip_name=None, is_twisted_anomaly=False),
     MotionPrimitive('M109', 'm109_ape_scratch_head_groove', 'ape_scratch_head_groove', '猩猩挠头搞怪律动', 'street_popular_dance', True, learn_first=True, clip_name=None, is_twisted_anomaly=False),
-    MotionPrimitive('A01', 'a01_act1_return_knock_holder_spill', 'play_clip', '回座撞倒笔筒旧笔滚出桌沿', 'pen_holder_suite', False, learn_first=False, clip_name='act1_return_knock_holder_spill', is_twisted_anomaly=False),
+    MotionPrimitive('A01', 'a01_act1_return_knock_holder_spill', 'play_clip', '拉椅回座碰桌震倒笔筒旧笔滚出桌沿', 'pen_holder_suite', False, learn_first=False, clip_name='act1_return_knock_holder_spill', is_twisted_anomaly=False),
     MotionPrimitive('A02', 'a02_hold_hands_out_wait_and_catch', 'play_clip', '微倾捧手等笔并柔和缓冲接住', 'pen_holder_suite', False, learn_first=False, clip_name='hold_hands_out_wait_and_catch', is_twisted_anomaly=False),
     MotionPrimitive('A03', 'a03_upright_holder_pick_one_by_one', 'env_pen_holder_book', '扶正笔筒逐支捡回散落笔并抹平书页', 'pen_holder_suite', False, learn_first=False, clip_name='upright_holder_pick_one_by_one', is_twisted_anomaly=False),
     MotionPrimitive('A04', 'a04_uncaught_pen_fade_to_blackout', 'play_clip', '未接到笔笑意消退撤手归位', 'pen_holder_suite', False, learn_first=False, clip_name='uncaught_pen_fade_to_blackout', is_twisted_anomaly=False),

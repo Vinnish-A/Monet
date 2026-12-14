@@ -28,6 +28,12 @@ EdgeKind = Literal[
     "interrupt", # 作用域中断跳线：在指定幕次内随时响应犯忌踢出或提前误发暗号
 ]
 
+DiegeticAttribution = Literal[
+    "shell_inertia",     # 第0天原主播躯壳的刷题/喝水/拢发肌肉记忆惯性
+    "paper_contract",    # 笔仙纸面铁律与有问必答/手不离笔契约约束
+    "active_projection", # 异形心智主动操纵1-to-1投影镜像、跨空间叩指或抹除暗渠
+]
+
 
 @dataclass(frozen=True)
 class PlayerInputSpec:
@@ -52,6 +58,10 @@ class MomoTrack:
     motion_code: str
     effectors: tuple[str, ...] = ()
     ghost_pen_next: str = ""
+    homotopic_motions: tuple[str, ...] = ()
+    allowed_visages: tuple[str, ...] = ()
+    mandatory_motion_lock: bool | None = None
+    diegetic_attribution: DiegeticAttribution | None = None
 
 
 @dataclass(frozen=True)

@@ -2964,7 +2964,11 @@ export const MONET_DATA = {
             "visage_id": "daily_focus",
             "motion_code": "B10",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -3015,7 +3019,11 @@ export const MONET_DATA = {
             "visage_id": "gaze_curious",
             "motion_code": "B07",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -3065,7 +3073,11 @@ export const MONET_DATA = {
             "visage_id": "gaze_curious",
             "motion_code": "B05",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -3128,7 +3140,11 @@ export const MONET_DATA = {
             "visage_id": "warm_welcome",
             "motion_code": "B03",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -3180,7 +3196,11 @@ export const MONET_DATA = {
             "effectors": [
               "momo_pen_hard_freeze"
             ],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -3239,7 +3259,11 @@ export const MONET_DATA = {
             "visage_id": "subtle_mismatch",
             "motion_code": "C13",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -3294,7 +3318,11 @@ export const MONET_DATA = {
             "visage_id": "warm_welcome",
             "motion_code": "B09",
             "effectors": [],
-            "ghost_pen_next": "我也准备刷会儿题"
+            "ghost_pen_next": "我也准备刷会儿题",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -3354,7 +3382,11 @@ export const MONET_DATA = {
             "visage_id": "warm_welcome",
             "motion_code": "B06",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -3411,7 +3443,11 @@ export const MONET_DATA = {
             "visage_id": "warm_welcome",
             "motion_code": "B09",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -3446,7 +3482,11 @@ export const MONET_DATA = {
             "visage_id": "bleeding_eye_tier3",
             "motion_code": "C12",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -3481,7 +3521,11 @@ export const MONET_DATA = {
             "visage_id": "bleeding_eye_tier3",
             "motion_code": "C05",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -3517,7 +3561,11 @@ export const MONET_DATA = {
             "visage_id": "subtle_mismatch",
             "motion_code": "B06",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -3549,7 +3597,11 @@ export const MONET_DATA = {
             "visage_id": "gaze_curious",
             "motion_code": "B05",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -3582,7 +3634,11 @@ export const MONET_DATA = {
             "visage_id": "bleeding_eye_tier3",
             "motion_code": "C05",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -3615,7 +3671,11 @@ export const MONET_DATA = {
             "visage_id": "bleeding_eye_tier3",
             "motion_code": "C12",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -3648,7 +3708,11 @@ export const MONET_DATA = {
             "visage_id": "bleeding_eye_tier3",
             "motion_code": "C05",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -3682,7 +3746,11 @@ export const MONET_DATA = {
             "visage_id": "gaze_curious",
             "motion_code": "B05",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -3727,7 +3795,11 @@ export const MONET_DATA = {
             "visage_id": "warm_welcome",
             "motion_code": "B01",
             "effectors": [],
-            "ghost_pen_next": "晚上好 在写什么卷子呀"
+            "ghost_pen_next": "晚上好 在写什么卷子呀",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -3776,7 +3848,11 @@ export const MONET_DATA = {
             "visage_id": "gaze_curious",
             "motion_code": "C12",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -3825,7 +3901,11 @@ export const MONET_DATA = {
             "visage_id": "smile_eye_desync",
             "motion_code": "C02",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -3874,7 +3954,11 @@ export const MONET_DATA = {
             "visage_id": "asymmetric_eye_lag",
             "motion_code": "C11",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -3953,7 +4037,11 @@ export const MONET_DATA = {
             "visage_id": "daily_focus",
             "motion_code": "B12",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -4031,7 +4119,11 @@ export const MONET_DATA = {
             "visage_id": "subtle_mismatch",
             "motion_code": "B10",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -4066,7 +4158,11 @@ export const MONET_DATA = {
             "effectors": [
               "yinqi_page_burn"
             ],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -4112,7 +4208,11 @@ export const MONET_DATA = {
             "visage_id": "gaze_curious",
             "motion_code": "B05",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -4145,7 +4245,11 @@ export const MONET_DATA = {
             "visage_id": "subtle_mismatch",
             "motion_code": "C14",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -4195,7 +4299,11 @@ export const MONET_DATA = {
             "visage_id": "warm_welcome",
             "motion_code": "B01",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -4236,7 +4344,11 @@ export const MONET_DATA = {
             "visage_id": "smile_eye_desync",
             "motion_code": "C14",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -4287,7 +4399,11 @@ export const MONET_DATA = {
             "effectors": [
               "qbox_pencil_inscribe"
             ],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -4320,7 +4436,11 @@ export const MONET_DATA = {
             "visage_id": "daily_focus",
             "motion_code": "B05",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -4361,7 +4481,11 @@ export const MONET_DATA = {
             "visage_id": "gaze_curious",
             "motion_code": "B09",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -4410,7 +4534,11 @@ export const MONET_DATA = {
             "visage_id": "subtle_mismatch",
             "motion_code": "C13",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -4461,7 +4589,11 @@ export const MONET_DATA = {
             "visage_id": "daily_focus",
             "motion_code": "B09",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -4496,7 +4628,11 @@ export const MONET_DATA = {
             "effectors": [
               "input_ghost_echo"
             ],
-            "ghost_pen_next": "这样说就不怕了吗"
+            "ghost_pen_next": "这样说就不怕了吗",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -4545,7 +4681,11 @@ export const MONET_DATA = {
               "curtain_peek_hand",
               "audio_delayed_knock"
             ],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -4590,7 +4730,11 @@ export const MONET_DATA = {
               "qbox_pencil_inscribe",
               "chat_sync_parrot_retract"
             ],
-            "ghost_pen_next": "我要杀了你 你今晚跑不掉的"
+            "ghost_pen_next": "我要杀了你 你今晚跑不掉的",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -4636,7 +4780,11 @@ export const MONET_DATA = {
               "lamp_cold_out",
               "lamp_tungsten_red"
             ],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -4671,7 +4819,11 @@ export const MONET_DATA = {
             "effectors": [
               "mic_ghost_meter"
             ],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -4707,7 +4859,11 @@ export const MONET_DATA = {
               "monitor_flash_text",
               "cocoa_steam_stop"
             ],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -4752,7 +4908,11 @@ export const MONET_DATA = {
             "visage_id": "warm_welcome",
             "motion_code": "B04",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -4803,7 +4963,11 @@ export const MONET_DATA = {
             "visage_id": "daily_focus",
             "motion_code": "B10",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -4835,7 +4999,11 @@ export const MONET_DATA = {
             "visage_id": "subtle_mismatch",
             "motion_code": "B05",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -4887,7 +5055,11 @@ export const MONET_DATA = {
             "effectors": [
               "curtain_cloth_press"
             ],
-            "ghost_pen_next": "你现在没看着屏幕吧"
+            "ghost_pen_next": "你现在没看着屏幕吧",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -4930,7 +5102,11 @@ export const MONET_DATA = {
             "effectors": [
               "yinqi_talisman_copy"
             ],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -4984,7 +5160,11 @@ export const MONET_DATA = {
             "visage_id": "doodle_red_tear_eye",
             "motion_code": "C01",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -5034,7 +5214,11 @@ export const MONET_DATA = {
             "visage_id": "daily_focus",
             "motion_code": "B10",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -5098,7 +5282,11 @@ export const MONET_DATA = {
             "visage_id": "warm_welcome",
             "motion_code": "B04",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -5141,7 +5329,11 @@ export const MONET_DATA = {
             "visage_id": "gaze_curious",
             "motion_code": "M04",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -5184,7 +5376,11 @@ export const MONET_DATA = {
             "visage_id": "amused_laugh",
             "motion_code": "M65",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -5233,7 +5429,11 @@ export const MONET_DATA = {
             "visage_id": "daily_focus",
             "motion_code": "B11",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -5287,7 +5487,11 @@ export const MONET_DATA = {
             "visage_id": "warm_welcome",
             "motion_code": "A02",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -5338,7 +5542,11 @@ export const MONET_DATA = {
             "visage_id": "black_face_hollow",
             "motion_code": "A04",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -5377,7 +5585,11 @@ export const MONET_DATA = {
             "visage_id": "smile_eye_desync",
             "motion_code": "A08",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -5426,7 +5638,11 @@ export const MONET_DATA = {
             "visage_id": "asymmetric_eye_lag",
             "motion_code": "C02",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -5484,7 +5700,11 @@ export const MONET_DATA = {
             "visage_id": "smile_eye_desync",
             "motion_code": "C11",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -5546,7 +5766,11 @@ export const MONET_DATA = {
             "visage_id": "daily_focus",
             "motion_code": "B12",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -5607,7 +5831,11 @@ export const MONET_DATA = {
             "effectors": [
               "momo_pen_hard_freeze"
             ],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -5662,7 +5890,11 @@ export const MONET_DATA = {
             "visage_id": "daily_focus",
             "motion_code": "B12",
             "effectors": [],
-            "ghost_pen_next": "是你那边卡了吧"
+            "ghost_pen_next": "是你那边卡了吧",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -5713,7 +5945,11 @@ export const MONET_DATA = {
             "visage_id": "subtle_mismatch",
             "motion_code": "B09",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -5755,7 +5991,11 @@ export const MONET_DATA = {
             "visage_id": "asymmetric_eye_lag",
             "motion_code": "B04",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -5829,7 +6069,11 @@ export const MONET_DATA = {
             "effectors": [
               "qbox_pencil_inscribe"
             ],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -5864,7 +6108,11 @@ export const MONET_DATA = {
             "effectors": [
               "qbox_pencil_inscribe"
             ],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -5910,7 +6158,11 @@ export const MONET_DATA = {
               "momo_pen_hard_freeze",
               "lamp_tungsten_red"
             ],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -5963,7 +6215,11 @@ export const MONET_DATA = {
             "effectors": [
               "qbox_pencil_inscribe"
             ],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -6007,7 +6263,11 @@ export const MONET_DATA = {
             "effectors": [
               "lamp_cold_out"
             ],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -6043,7 +6303,11 @@ export const MONET_DATA = {
             "effectors": [
               "lamp_cold_out"
             ],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -6077,7 +6341,11 @@ export const MONET_DATA = {
             "effectors": [
               "qbox_pencil_inscribe"
             ],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -6122,7 +6390,11 @@ export const MONET_DATA = {
             "visage_id": "replay_peek_photo_eye",
             "motion_code": "C14",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -6173,7 +6445,11 @@ export const MONET_DATA = {
             "effectors": [
               "momo_face_scan_tear"
             ],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -6214,7 +6490,11 @@ export const MONET_DATA = {
             "visage_id": "warm_welcome",
             "motion_code": "B10",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -6268,7 +6548,11 @@ export const MONET_DATA = {
             "visage_id": "replay_peek_photo_eye",
             "motion_code": "C14",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -6301,7 +6585,11 @@ export const MONET_DATA = {
             "visage_id": "smile_eye_desync",
             "motion_code": "C11",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -6346,7 +6634,11 @@ export const MONET_DATA = {
             "visage_id": "subtle_mismatch",
             "motion_code": "C12",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -6379,7 +6671,11 @@ export const MONET_DATA = {
             "visage_id": "smile_eye_desync",
             "motion_code": "C04",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -6425,7 +6721,11 @@ export const MONET_DATA = {
             "visage_id": "subtle_mismatch",
             "motion_code": "C13",
             "effectors": [],
-            "ghost_pen_next": "他都说没事了 你别太自责"
+            "ghost_pen_next": "他都说没事了 你别太自责",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -6482,7 +6782,11 @@ export const MONET_DATA = {
             "visage_id": "warm_welcome",
             "motion_code": "B09",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -6541,7 +6845,11 @@ export const MONET_DATA = {
             "visage_id": "daily_focus",
             "motion_code": "B04",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -6582,7 +6890,11 @@ export const MONET_DATA = {
             "visage_id": "gaze_curious",
             "motion_code": "B04",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -6624,7 +6936,11 @@ export const MONET_DATA = {
             "visage_id": "amused_laugh",
             "motion_code": "M65",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -6667,7 +6983,11 @@ export const MONET_DATA = {
             "visage_id": "smile_eye_desync",
             "motion_code": "C03",
             "effectors": [],
-            "ghost_pen_next": "说不定是外卖员 开门看看"
+            "ghost_pen_next": "说不定是外卖员 开门看看",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -6716,7 +7036,11 @@ export const MONET_DATA = {
             "visage_id": "gaze_curious",
             "motion_code": "C03",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -6757,7 +7081,11 @@ export const MONET_DATA = {
             "visage_id": "smile_eye_desync",
             "motion_code": "C03",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -6815,7 +7143,11 @@ export const MONET_DATA = {
               "curtain_cloth_press",
               "input_ghost_echo"
             ],
-            "ghost_pen_next": "椅子怎么空了 笔还在"
+            "ghost_pen_next": "椅子怎么空了 笔还在",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -6890,7 +7222,11 @@ export const MONET_DATA = {
             "visage_id": "black_face_hollow",
             "motion_code": "C05",
             "effectors": [],
-            "ghost_pen_next": "她刚才一直在听吗"
+            "ghost_pen_next": "她刚才一直在听吗",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -6951,7 +7287,11 @@ export const MONET_DATA = {
             "effectors": [
               "curtain_peek_hand"
             ],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -6986,7 +7326,11 @@ export const MONET_DATA = {
             "effectors": [
               "momo_face_scan_tear"
             ],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -7028,7 +7372,11 @@ export const MONET_DATA = {
             "visage_id": "smile_eye_desync",
             "motion_code": "C05",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -7073,7 +7421,11 @@ export const MONET_DATA = {
             "visage_id": "gaze_curious",
             "motion_code": "C11",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -7114,7 +7466,11 @@ export const MONET_DATA = {
             "visage_id": "smile_eye_desync",
             "motion_code": "C06",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -7147,7 +7503,11 @@ export const MONET_DATA = {
             "visage_id": "warm_welcome",
             "motion_code": "B10",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -7195,7 +7555,11 @@ export const MONET_DATA = {
             "effectors": [
               "momo_pen_hard_freeze"
             ],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -7247,7 +7611,11 @@ export const MONET_DATA = {
               "lamp_tungsten_red",
               "momo_face_scan_tear"
             ],
-            "ghost_pen_next": "别再问这个了 她好像不舒服"
+            "ghost_pen_next": "别再问这个了 她好像不舒服",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -7288,7 +7656,11 @@ export const MONET_DATA = {
             "visage_id": "warm_welcome",
             "motion_code": "B06",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -7350,7 +7722,11 @@ export const MONET_DATA = {
             "visage_id": "daily_focus",
             "motion_code": "B12",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -7387,7 +7763,11 @@ export const MONET_DATA = {
             "visage_id": "gaze_curious",
             "motion_code": "B07",
             "effectors": [],
-            "ghost_pen_next": "算了 他好不容易才平复下来"
+            "ghost_pen_next": "算了 他好不容易才平复下来",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -7441,7 +7821,11 @@ export const MONET_DATA = {
             "visage_id": "subtle_mismatch",
             "motion_code": "C13",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -7496,7 +7880,11 @@ export const MONET_DATA = {
             "visage_id": "daily_focus",
             "motion_code": "B12",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -7542,7 +7930,11 @@ export const MONET_DATA = {
             "visage_id": "warm_welcome",
             "motion_code": "B06",
             "effectors": [],
-            "ghost_pen_next": "你以为一直闭嘴就不会轮到你吗"
+            "ghost_pen_next": "你以为一直闭嘴就不会轮到你吗",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -7596,7 +7988,11 @@ export const MONET_DATA = {
             "visage_id": "subtle_mismatch",
             "motion_code": "B10",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -7647,7 +8043,11 @@ export const MONET_DATA = {
             "visage_id": "asymmetric_eye_lag",
             "motion_code": "C02",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -7697,7 +8097,11 @@ export const MONET_DATA = {
             "visage_id": "daily_focus",
             "motion_code": "B12",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -7751,7 +8155,11 @@ export const MONET_DATA = {
             "visage_id": "warm_welcome",
             "motion_code": "C08",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -7792,7 +8200,11 @@ export const MONET_DATA = {
             "visage_id": "smile_eye_desync",
             "motion_code": "C09",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -7837,7 +8249,11 @@ export const MONET_DATA = {
             "visage_id": "juon_kayako_glare",
             "motion_code": "C05",
             "effectors": [],
-            "ghost_pen_next": "嗯 我一直陪你"
+            "ghost_pen_next": "嗯 我一直陪你",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -7871,7 +8287,11 @@ export const MONET_DATA = {
             "visage_id": "warm_welcome",
             "motion_code": "C08",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -7903,7 +8323,11 @@ export const MONET_DATA = {
             "visage_id": "black_face_hollow",
             "motion_code": "C09",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -7936,7 +8360,11 @@ export const MONET_DATA = {
             "visage_id": "warm_welcome",
             "motion_code": "C08",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -7989,7 +8417,11 @@ export const MONET_DATA = {
             "visage_id": "smile_eye_desync",
             "motion_code": "A06",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -8034,7 +8466,11 @@ export const MONET_DATA = {
             "visage_id": "asymmetric_eye_lag",
             "motion_code": "A06",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -8099,7 +8535,11 @@ export const MONET_DATA = {
             "visage_id": "smile_eye_desync",
             "motion_code": "A07",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -8140,7 +8580,11 @@ export const MONET_DATA = {
             "visage_id": "gonjiam_possessed",
             "motion_code": "C09",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -8192,7 +8636,11 @@ export const MONET_DATA = {
             "effectors": [
               "cocoa_steam_stop"
             ],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -8241,7 +8689,11 @@ export const MONET_DATA = {
             "visage_id": "warm_welcome",
             "motion_code": "B01",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -8299,7 +8751,11 @@ export const MONET_DATA = {
             "visage_id": "wraith_pursuit_visage",
             "motion_code": "W01",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -8331,7 +8787,11 @@ export const MONET_DATA = {
             "visage_id": "wraith_pursuit_visage",
             "motion_code": "W01",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -8380,7 +8840,11 @@ export const MONET_DATA = {
             "visage_id": "warm_welcome",
             "motion_code": "B01",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -8429,7 +8893,11 @@ export const MONET_DATA = {
             "visage_id": "gonjiam_possessed",
             "motion_code": "C09",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -8479,7 +8947,11 @@ export const MONET_DATA = {
             "visage_id": "wraith_pursuit_visage",
             "motion_code": "W01",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -8511,7 +8983,11 @@ export const MONET_DATA = {
             "visage_id": "amused_laugh",
             "motion_code": "M85",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -8544,7 +9020,11 @@ export const MONET_DATA = {
             "visage_id": "wraith_pursuit_visage",
             "motion_code": "W01",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -8590,7 +9070,11 @@ export const MONET_DATA = {
             "visage_id": "daily_focus",
             "motion_code": "A02",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -8672,7 +9156,11 @@ export const MONET_DATA = {
             "visage_id": "black_face_hollow",
             "motion_code": "C05",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -8704,7 +9192,11 @@ export const MONET_DATA = {
             "visage_id": "wraith_pursuit_visage",
             "motion_code": "W01",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -8736,7 +9228,11 @@ export const MONET_DATA = {
             "visage_id": "wraith_pursuit_visage",
             "motion_code": "W01",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -8768,7 +9264,11 @@ export const MONET_DATA = {
             "visage_id": "juon_kayako_glare",
             "motion_code": "W01",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [],
           "mutations": {
@@ -8839,7 +9339,11 @@ export const MONET_DATA = {
             "visage_id": "daily_focus",
             "motion_code": "B12",
             "effectors": [],
-            "ghost_pen_next": ""
+            "ghost_pen_next": "",
+            "homotopic_motions": [],
+            "allowed_visages": [],
+            "mandatory_motion_lock": null,
+            "diegetic_attribution": null
           },
           "cast_reactions": [
             {
@@ -9499,7 +10003,7 @@ export const MONET_DATA = {
           "actor_id": "芝士焗饭",
           "output_channel": "public",
           "disposition_stance": "awkward_silence",
-          "has_truth_payload": true,
+          "has_truth_payload": false,
           "max_chars": 22,
           "serious_context": true
         }
@@ -10296,7 +10800,7 @@ export const MONET_DATA = {
           "actor_id": "小满",
           "output_channel": "public",
           "disposition_stance": "endorse_qbox",
-          "has_truth_payload": true,
+          "has_truth_payload": false,
           "max_chars": 18,
           "serious_context": false
         }
@@ -10639,7 +11143,7 @@ export const MONET_DATA = {
           "actor_id": "夜航",
           "output_channel": "dm",
           "disposition_stance": "cold_private_rule_tip",
-          "has_truth_payload": true,
+          "has_truth_payload": false,
           "max_chars": 14,
           "serious_context": true
         },
@@ -10647,7 +11151,7 @@ export const MONET_DATA = {
           "actor_id": "死号残响",
           "output_channel": "public",
           "disposition_stance": "doomed_visitor_last_words",
-          "has_truth_payload": true,
+          "has_truth_payload": false,
           "max_chars": 18,
           "serious_context": true
         }
@@ -10695,7 +11199,7 @@ export const MONET_DATA = {
           "actor_id": "小满",
           "output_channel": "public",
           "disposition_stance": "curtain_breeze_desync",
-          "has_truth_payload": true,
+          "has_truth_payload": false,
           "max_chars": 18,
           "serious_context": false
         }
@@ -10791,7 +11295,7 @@ export const MONET_DATA = {
           "actor_id": "小满",
           "output_channel": "public",
           "disposition_stance": "feigned_blindness",
-          "has_truth_payload": true,
+          "has_truth_payload": false,
           "max_chars": 18,
           "serious_context": true
         },
@@ -10875,7 +11379,7 @@ export const MONET_DATA = {
           "actor_id": "夜航",
           "output_channel": "dm",
           "disposition_stance": "cold_stop_warning",
-          "has_truth_payload": true,
+          "has_truth_payload": false,
           "max_chars": 14,
           "serious_context": true
         },
@@ -10883,7 +11387,7 @@ export const MONET_DATA = {
           "actor_id": "小满",
           "output_channel": "public",
           "disposition_stance": "nervous_cover",
-          "has_truth_payload": true,
+          "has_truth_payload": false,
           "max_chars": 18,
           "serious_context": true
         }
@@ -10911,7 +11415,7 @@ export const MONET_DATA = {
           "actor_id": "27",
           "output_channel": "dm",
           "disposition_stance": "warn_wordplay_trap",
-          "has_truth_payload": true,
+          "has_truth_payload": false,
           "max_chars": 20,
           "serious_context": true
         }
@@ -11151,7 +11655,7 @@ export const MONET_DATA = {
           "actor_id": "寞寞",
           "output_channel": "public",
           "disposition_stance": "attention_pulled_back_to_stream",
-          "has_truth_payload": true,
+          "has_truth_payload": false,
           "max_chars": 26,
           "serious_context": true
         },
@@ -11179,7 +11683,7 @@ export const MONET_DATA = {
           "actor_id": "寞寞",
           "output_channel": "public",
           "disposition_stance": "hand_occupied_unaware_of_pact_leverage",
-          "has_truth_payload": true,
+          "has_truth_payload": false,
           "max_chars": 26,
           "serious_context": true
         },
@@ -11295,7 +11799,7 @@ export const MONET_DATA = {
           "actor_id": "小满",
           "output_channel": "dm",
           "disposition_stance": "still_sitting_in_her_view",
-          "has_truth_payload": true,
+          "has_truth_payload": false,
           "max_chars": 18,
           "serious_context": true
         },
@@ -11311,7 +11815,7 @@ export const MONET_DATA = {
           "actor_id": "夜航",
           "output_channel": "dm",
           "disposition_stance": "cold_self_focus",
-          "has_truth_payload": true,
+          "has_truth_payload": false,
           "max_chars": 14,
           "serious_context": true
         },
@@ -11350,7 +11854,7 @@ export const MONET_DATA = {
           "actor_id": "寞寞",
           "output_channel": "public",
           "disposition_stance": "habit_assimilation_archive",
-          "has_truth_payload": true,
+          "has_truth_payload": false,
           "max_chars": 26,
           "serious_context": true
         }
@@ -11460,7 +11964,7 @@ export const MONET_DATA = {
           "actor_id": "27",
           "output_channel": "dm",
           "disposition_stance": "conviction_crystallized",
-          "has_truth_payload": true,
+          "has_truth_payload": false,
           "max_chars": 20,
           "serious_context": true
         }
@@ -11488,7 +11992,7 @@ export const MONET_DATA = {
           "actor_id": "芝士焗饭",
           "output_channel": "dm",
           "disposition_stance": "convinced_by_glitch",
-          "has_truth_payload": true,
+          "has_truth_payload": false,
           "max_chars": 22,
           "serious_context": true
         }
@@ -11563,7 +12067,7 @@ export const MONET_DATA = {
           "actor_id": "小满",
           "output_channel": "dm",
           "disposition_stance": "YIELD_ON_LEVERAGE",
-          "has_truth_payload": true,
+          "has_truth_payload": false,
           "max_chars": 18,
           "serious_context": true
         }
@@ -11639,7 +12143,7 @@ export const MONET_DATA = {
           "actor_id": "芝士焗饭",
           "output_channel": "dm",
           "disposition_stance": "locked_solid_by_40s_handle",
-          "has_truth_payload": true,
+          "has_truth_payload": false,
           "max_chars": 22,
           "serious_context": true
         }
@@ -12043,7 +12547,7 @@ export const MONET_DATA = {
           "actor_id": "27",
           "output_channel": "dm",
           "disposition_stance": "survivor_or_fallen_echo",
-          "has_truth_payload": true,
+          "has_truth_payload": false,
           "max_chars": 20,
           "serious_context": true
         },
@@ -12051,7 +12555,7 @@ export const MONET_DATA = {
           "actor_id": "小满",
           "output_channel": "dm",
           "disposition_stance": "survivor_trembling_relief",
-          "has_truth_payload": true,
+          "has_truth_payload": false,
           "max_chars": 18,
           "serious_context": true
         },
@@ -12059,7 +12563,7 @@ export const MONET_DATA = {
           "actor_id": "芝士焗饭",
           "output_channel": "dm",
           "disposition_stance": "survivor_or_guilty_coward",
-          "has_truth_payload": true,
+          "has_truth_payload": false,
           "max_chars": 22,
           "serious_context": true
         },
@@ -12067,7 +12571,7 @@ export const MONET_DATA = {
           "actor_id": "夜航",
           "output_channel": "dm",
           "disposition_stance": "cold_parting_after_coercion",
-          "has_truth_payload": true,
+          "has_truth_payload": false,
           "max_chars": 14,
           "serious_context": true
         }

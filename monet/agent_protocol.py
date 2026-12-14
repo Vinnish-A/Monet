@@ -2,22 +2,59 @@
 
 Cleanly separates orchestration ownership (`Monet`) from agent node execution (`Mogents`):
 1. `Monet` resolves active `Supernode`s, finite candidate choices, state transitions, secret truth boundaries,
-   character voice linter contracts, and embodied motion/visage/effector bindings.
+   character voice linter contracts, and bounded `EmbodiedEnvelopeSpec`s (registered motion clusters, visage
+   ceilings, dynamics ranges, hard locks, and diegetic attribution).
 2. `Mogents` executes ONLY bounded Agent Node Tasks:
    - `AgentDecisionRequest` -> classify free-form player utterance into one registered `choice_id`.
-   - `AgentNodeExecutionPlan` -> realize `ActorSpeechAction`s under strict `VoiceLinterSpec` + `TruthPayloadSpec`,
-     and compile `EmbodiedActionSpec` into live 3D/UI motion schedules.
+   - `AgentNodeExecutionPlan` -> modulate embodied execution strictly within `EmbodiedEnvelopeSpec` using live
+     60 Hz proprioception & session memory, then realize `ActorSpeechAction`s aware of the chosen physical action.
 """
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 from typing import Any, Literal
 
-from .chord import PlayerChoiceBranch
+from .chord import DiegeticAttribution, PlayerChoiceBranch, SupernodeSpec
 from .errors import GraphVerificationError, UnregisteredReferenceError
 from .personas import PersonaSpec, TopicDispositionRule
 from .registry import MonetRegistry
 from .runtime import MonetSession, WorldTruth
+
+HARD_LOCKED_MOTION_CODES: frozenset[str] = frozenset({
+    "A01", "A02", "A03", "A04", "A05", "A06", "A07", "A08",
+    "C01", "C03", "C07", "C08", "C09",
+    "D01", "D02", "D03", "D05", "D06", "D07", "D08", "D09", "D09b", "D10",
+    "W01",
+})
+
+ACTION_OVERRIDE_CHOICES: frozenset[str] = frozenset({
+    "act1.action.daily_or_composer_motion",
+    "act1.action.complex_dance_monitor_learn",
+    "act1.action.absurd_nsfw_nailoong_fallback",
+    "act3.ui.hover_close_or_request_dance_s3",
+    "act3.tap.public_hand_action_rescue",
+    "act3.tap.e09_rescue_and_expose_40s_lie",
+    "act3.tap.e08_panic_absurd_cmd_nailoong_save",
+})
+
+DAILY_HOMOTOPIC_CLUSTER: tuple[str, ...] = (
+    "B01", "B03", "B04", "B05", "B06", "B07", "B08", "B09", "B10", "B11", "B12", "M58", "M60", "D04",
+)
+POST_GATE_HOMOTOPIC_CLUSTER: tuple[str, ...] = (
+    "B03", "B05", "B06", "B09", "B10", "B11", "B12", "M60",
+    "C02", "C04", "C05", "C06", "C10", "C11", "C12", "C13",
+)
+PRE_GATE_VISAGE_POOL: tuple[str, ...] = (
+    "daily_focus", "warm_welcome", "amused_laugh", "gaze_curious", "subtle_mismatch",
+)
+POST_GATE_VISAGE_POOL: tuple[str, ...] = (
+    "daily_focus", "warm_welcome", "amused_laugh", "gaze_curious",
+    "subtle_mismatch", "smile_eye_desync", "asymmetric_eye_lag",
+)
+
+
+def _dedup_preserve(items: list[str]) -> tuple[str, ...]:
+    return tuple(dict.fromkeys(items))
 
 
 @dataclass(frozen=True)
@@ -43,8 +80,8 @@ class VoiceLinterSpec:
 class TruthPayloadSpec:
     """Bounded truth envelope handed to an Agent speech executor when a secret disposition fires.
 
-    Structural anti-leak guarantee: `exact_code_unlocked` is `None` unless the player has already visited
-    the 1F underworld gate (`door_1f_entry != "UNOPENED"`), making premature 4-digit password leaks impossible.
+    Structural anti-leak guarantee: `exact_code_unlocked` is `None` unless explicitly unlocked,
+    and designer meta-rationales are never exposed to actor prompts.
     """
 
     secret_id: str
@@ -121,8 +158,25 @@ class CastExitAction:
 
 
 @dataclass(frozen=True)
+class EmbodiedEnvelopeSpec:
+    """Registered homotopic behavioral envelope bounding `Mogents`'s proprioceptive modulation."""
+
+    anchor_motion_code: str
+    homotopic_motions: tuple[str, ...]
+    allowed_visages: tuple[str, ...]
+    max_eye_state: Literal["daily", "gaze", "anomaly"]
+    mandatory_motion_lock: bool
+    allow_player_action_override: bool
+    allow_idle_suppression: tuple[str, ...]
+    diegetic_attribution: DiegeticAttribution
+    speed_range: tuple[float, float]
+    intensity_range: tuple[float, float]
+    desync_pause_range_ms: tuple[int, int]
+
+
+@dataclass(frozen=True)
 class EmbodiedActionSpec:
-    """Deterministic 3D motion, horror visage, same-frame SFX, and room/UI effector bundle."""
+    """Deterministic 3D motion, horror visage, same-frame SFX, room/UI effector bundle, and modulation envelope."""
 
     visage_id: str
     visage_zh: str
@@ -142,6 +196,7 @@ class EmbodiedActionSpec:
     is_twisted_anomaly: bool
     effectors: tuple[dict[str, Any], ...]
     ghost_pen_next: str
+    envelope: EmbodiedEnvelopeSpec
 
 
 @dataclass(frozen=True)
@@ -153,6 +208,7 @@ class AgentNodeExecutionPlan:
     node_id: str
     act: int
     choice_id: str
+    input_channel: str
     category: str
     ending_code: str
     next_cursor_node_id: str
@@ -199,6 +255,98 @@ class AgentProtocolCompiler:
         return None
 
     @staticmethod
+    def compile_embodied_envelope(
+        reg: MonetRegistry,
+        node: SupernodeSpec,
+        ch: PlayerChoiceBranch,
+    ) -> EmbodiedEnvelopeSpec:
+        anchor_code = ch.momo.motion_code
+        mot = reg.motions[anchor_code]
+        vis = reg.visages[ch.momo.visage_id]
+
+        allow_override = ch.choice_id in ACTION_OVERRIDE_CHOICES
+        if ch.momo.mandatory_motion_lock is not None:
+            hard_lock = ch.momo.mandatory_motion_lock
+        elif allow_override:
+            hard_lock = False
+        else:
+            hard_lock = anchor_code in HARD_LOCKED_MOTION_CODES or node.is_terminal
+
+        pre_gate_safe = node.act <= 1 and vis.eye_state != "anomaly" and not mot.is_twisted_anomaly
+        max_eye: Literal["daily", "gaze", "anomaly"] = "gaze" if pre_gate_safe else "anomaly"
+
+        if ch.momo.homotopic_motions:
+            hm_candidates = [anchor_code, *ch.momo.homotopic_motions]
+        elif hard_lock:
+            hm_candidates = [anchor_code]
+        elif pre_gate_safe:
+            hm_candidates = [
+                anchor_code,
+                *(c for c in DAILY_HOMOTOPIC_CLUSTER if c in reg.motions and not reg.motions[c].is_twisted_anomaly),
+            ]
+            if allow_override:
+                hm_candidates.extend(
+                    c for c, m in reg.motions.items()
+                    if c.startswith("M") and not m.is_twisted_anomaly
+                )
+        else:
+            hm_candidates = [
+                anchor_code,
+                *(c for c in POST_GATE_HOMOTOPIC_CLUSTER if c in reg.motions),
+            ]
+            if allow_override:
+                hm_candidates.extend(
+                    c for c in reg.motions
+                    if c.startswith("M") or c.startswith("B") or c == "C04"
+                )
+
+        if ch.momo.allowed_visages:
+            av_candidates = [vis.visage_id, *ch.momo.allowed_visages]
+        elif vis.layer != "vrm_3d" or hard_lock and vis.eye_state == "anomaly":
+            av_candidates = [vis.visage_id]
+        elif pre_gate_safe:
+            av_candidates = [
+                vis.visage_id,
+                *(v for v in PRE_GATE_VISAGE_POOL if v in reg.visages and reg.visages[v].eye_state != "anomaly"),
+            ]
+        else:
+            av_candidates = [
+                vis.visage_id,
+                *(v for v in POST_GATE_VISAGE_POOL if v in reg.visages),
+            ]
+
+        if ch.momo.diegetic_attribution is not None:
+            attr: DiegeticAttribution = ch.momo.diegetic_attribution
+        elif (
+            anchor_code in ("C03", "A06", "A07", "A08", "D06", "D07", "D08", "D09", "D09b", "D10", "C14", "W01")
+            or node.node_id in ("act3_tapping_rescue", "act4_empty_chair")
+            or ch.player_input.touched_secret == "secret_screen_desync_1to1"
+        ):
+            attr = "active_projection"
+        elif (
+            ch.player_input.channel in ("qbox", "nickname_gate")
+            or anchor_code in ("A01", "A02", "C05", "D04", "D05")
+            or ch.player_input.touched_secret is not None
+        ):
+            attr = "paper_contract"
+        else:
+            attr = "shell_inertia"
+
+        return EmbodiedEnvelopeSpec(
+            anchor_motion_code=anchor_code,
+            homotopic_motions=_dedup_preserve(hm_candidates),
+            allowed_visages=_dedup_preserve(av_candidates),
+            max_eye_state=max_eye,
+            mandatory_motion_lock=hard_lock,
+            allow_player_action_override=allow_override,
+            allow_idle_suppression=("drink", "window", "cosy"),
+            diegetic_attribution=attr,
+            speed_range=(0.78, 1.38),
+            intensity_range=(0.48, 1.25),
+            desync_pause_range_ms=(0, 320) if pre_gate_safe else (0, 950),
+        )
+
+    @staticmethod
     def compile_truth_payload(
         reg: MonetRegistry,
         persona: PersonaSpec,
@@ -214,6 +362,12 @@ class AgentProtocolCompiler:
             raise UnregisteredReferenceError(f"Unregistered secret_id '{secret_id}'.")
         sec = reg.secrets[secret_id]
         disp = AgentProtocolCompiler.find_disposition(persona, secret_id)
+
+        # Secondary cast members without a registered disposition on this secret hold zero secret payload
+        # (prevents omniscient designer notes in `SecretTopicSpec.description` from leaking into cast prompts).
+        if persona.role_kind != "entity_host" and disp is None:
+            return None
+
         stance = disp.stance if disp else "EVADE_CASUAL"
         pattern = disp.response_pattern if disp else ""
 
@@ -222,6 +376,16 @@ class AgentProtocolCompiler:
         visited_1f = st.get("door_1f_entry", "UNOPENED") != "UNOPENED"
 
         if secret_id == "secret_1f_cipher":
+            if persona.role_kind != "entity_host":
+                return TruthPayloadSpec(
+                    secret_id=secret_id,
+                    stance=stance,
+                    topic=sec.zh,
+                    allowed_clue=pattern,
+                    sensory_cues=(),
+                    strict_ban="不知道具体四位密码，只按日常视角顺嘴抱怨掉漆按键",
+                    response_pattern=pattern,
+                )
             if visited_1f:
                 return TruthPayloadSpec(
                     secret_id=secret_id,
@@ -247,7 +411,7 @@ class AgentProtocolCompiler:
                 trigger_immediate_chase=False,
             )
 
-        if secret_id == "secret_true_room_0f_rr":
+        if secret_id == "secret_true_room_0f_rr" and persona.role_kind == "entity_host":
             floor_hint = f"在{wt.target_floor}楼水房那边" if wt is not None else "在楼上中段水房那边"
             cues = wt.target_room_cues[:2] if wt is not None else ("门口水表老滴水", "声控灯一闪一闪的")
             return TruthPayloadSpec(
@@ -273,13 +437,16 @@ class AgentProtocolCompiler:
                 response_pattern=pattern,
             )
 
+        if not pattern:
+            return None
+
         return TruthPayloadSpec(
             secret_id=secret_id,
             stance=stance,
             topic=sec.zh,
-            allowed_clue=disp.rationale if disp else sec.description,
+            allowed_clue=pattern,
             sensory_cues=(),
-            strict_ban="严格遵守角色私有认知盲区与口癖限制，禁止剧透终局术语",
+            strict_ban="严格遵守角色私有认知盲区与口癖限制，禁止剧透未解锁回放或终局术语",
             response_pattern=pattern,
         )
 
@@ -340,6 +507,7 @@ class AgentProtocolCompiler:
         vis = reg.visages[ch.momo.visage_id]
         mot = reg.motions[ch.momo.motion_code]
         effs = tuple(asdict(reg.effectors[eid]) for eid in ch.momo.effectors)
+        envelope = AgentProtocolCompiler.compile_embodied_envelope(reg, node, ch)
 
         embodied = EmbodiedActionSpec(
             visage_id=vis.visage_id,
@@ -360,6 +528,7 @@ class AgentProtocolCompiler:
             is_twisted_anomaly=mot.is_twisted_anomaly,
             effectors=effs,
             ghost_pen_next=ch.momo.ghost_pen_next,
+            envelope=envelope,
         )
 
         serious = (
@@ -458,6 +627,7 @@ class AgentProtocolCompiler:
             node_id=node_id,
             act=node.act,
             choice_id=ch.choice_id,
+            input_channel=ch.player_input.channel,
             category=ch.category,
             ending_code=ending_code,
             next_cursor_node_id=next_cursor_node_id,
@@ -568,12 +738,16 @@ class AgentProtocolCompiler:
 
         return {
             "schema_version": "monet.agent_protocol.v1",
+            "protocol_capabilities": ["proprioceptive_envelope_v1"],
             "engine_target": "Vinnish-A/Mogents",
             "project_id": reg.project_id,
             "version": reg.version,
             "topological_order": list(report.topological_order),
             "state_vars": {k: asdict(sv) for k, sv in reg.state_vars.items()},
             "secrets": {k: asdict(sec) for k, sec in reg.secrets.items()},
+            "motions": {k: asdict(m) for k, m in reg.motions.items()},
+            "visages": {k: asdict(v) for k, v in reg.visages.items()},
+            "effectors": {k: asdict(e) for k, e in reg.effectors.items()},
             "personas": personas_bundle,
             "nodes": nodes_bundle,
             "choice_execution_templates": choice_plans_bundle,

@@ -207,3 +207,65 @@ def test_non_terminal_without_default_absorption_fails() -> None:
                 ),
             )
         )
+
+
+def test_unregistered_or_pregate_anomaly_envelope_fails_fast() -> None:
+    reg = _minimal_base_registry()
+    reg.register_motion(
+        MotionPrimitive("C99", "c99_anom", "play_clip", "异变动作", "horror", False, is_twisted_anomaly=True)
+    )
+
+    with pytest.raises(UnregisteredReferenceError, match="homotopic_motions references unregistered"):
+        reg.register_supernode(
+            SupernodeSpec(
+                node_id="n_bad_hm",
+                act=0,
+                lane=0,
+                title="错误同伦包络",
+                subtitle="未注册动作",
+                precondition={},
+                exit_port_key="gate",
+                is_terminal=True,
+                choices=(
+                    PlayerChoiceBranch(
+                        choice_id="c_bad_hm",
+                        category="omega_pure",
+                        guard={},
+                        player_input=PlayerInputSpec("public", "hi", "打招呼", ("你好",)),
+                        momo=MomoTrack("warm", "点头", "你好", "daily_focus", "B01", homotopic_motions=("NO_SUCH_MOTION",)),
+                        cast_reactions=(),
+                        mutations={"gate": "OPEN"},
+                        exit_port_value="OPEN",
+                    ),
+                ),
+            )
+        )
+
+    # Pre-gate Act 0 daily branch illegally allowing a twisted anomaly motion in its envelope must fail at freeze()
+    reg.register_supernode(
+        SupernodeSpec(
+            node_id="n_pregate_leak",
+            act=0,
+            lane=0,
+            title="早幕越界包络",
+            subtitle="门控前混入异变动作",
+            precondition={},
+            exit_port_key="gate",
+            is_terminal=True,
+            ending_code="OMEGA",
+            choices=(
+                PlayerChoiceBranch(
+                    choice_id="c_pregate_leak",
+                    category="omega_pure",
+                    guard={},
+                    player_input=PlayerInputSpec("public", "hi", "打招呼", ("你好",)),
+                    momo=MomoTrack("warm", "点头", "你好", "daily_focus", "B01", homotopic_motions=("C99",), mandatory_motion_lock=False),
+                    cast_reactions=(),
+                    mutations={"gate": "OPEN"},
+                    exit_port_value="OPEN",
+                ),
+            ),
+        )
+    )
+    with pytest.raises(GraphVerificationError, match="Pre-gate choice 'c_pregate_leak'"):
+        reg.freeze()

@@ -151,3 +151,34 @@ def test_clean_4_lock_omega_run_and_agent_bundle_export() -> None:
     assert len(bundle["choice_execution_templates"]) == 126
     assert bundle["personas"]["芝士焗饭"]["voice_linter"]["halfwidth_qmark"] is True
     assert bundle["personas"]["27"]["voice_linter"]["allow_lone_period"] is True
+
+
+def test_embodied_envelope_and_secondary_cast_zero_rationale_leak() -> None:
+    reg = build_momo_v5_registry(freeze=True)
+    bundle = export_agent_executor_bundle(reg)
+
+    assert "proprioceptive_envelope_v1" in bundle["protocol_capabilities"]
+    assert len(bundle["motions"]) == 155
+    assert len(bundle["visages"]) == 15
+
+    # Pre-gate Act 0 branch envelope cannot escalate to anomaly or twisted motions
+    env_act0 = bundle["choice_execution_templates"]["act0.trust.adopt_cozy_composer"]["embodied_action"]["envelope"]
+    assert env_act0["max_eye_state"] == "gaze"
+    assert env_act0["mandatory_motion_lock"] is False
+    assert "B03" in env_act0["homotopic_motions"]
+    assert all(not bundle["motions"][m]["is_twisted_anomaly"] for m in env_act0["homotopic_motions"])
+
+    # Hard-locked plot beat A02 cannot drift to other motions
+    env_pen = bundle["choice_execution_templates"]["act1.pen.drag_return_to_palms"]["embodied_action"]["envelope"]
+    assert env_pen["mandatory_motion_lock"] is True
+    assert tuple(env_pen["homotopic_motions"]) == ("A02",)
+
+    # Tapping rescue allows player hand-action override while keeping active_projection attribution
+    env_tap = bundle["choice_execution_templates"]["act3.tap.public_hand_action_rescue"]["embodied_action"]["envelope"]
+    assert env_tap["allow_player_action_override"] is True
+    assert env_tap["diegetic_attribution"] == "active_projection"
+
+    # Secondary cast without disposition on secret_problem_17_loop must receive truth_payload=None (zero designer leak)
+    passer_plan = bundle["choice_execution_templates"]["act2.passer.quiet_witness_yehang_dm"]
+    dead_act = next(a for a in passer_plan["actor_actions"] if a["actor_id"] == "死号残响")
+    assert dead_act["truth_payload"] is None

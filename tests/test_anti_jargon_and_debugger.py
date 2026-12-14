@@ -179,3 +179,12 @@ def test_monet_debugger_stage_scene_jump_breakpoints_and_rewind() -> None:
     assert r_acro["phases"]["phase3_embodied_and_effectors"]["motion_code"] == "M65"
     dbg.resume_pending()
     assert dbg.status()["state_vars"]["pen_first_catch"] == "RETURNED_CAUGHT"
+
+
+def test_dev_code_leak_filter_handles_chinese_neighbours():
+    from monet.agent_protocol import _clean_llm_text
+
+    assert _clean_llm_text("做M05动作") == "做动作"
+    assert _clean_llm_text("状态SOLID了") == "状态了"
+    assert _clean_llm_text("我在写第17题") == "我在写第17题"
+    assert _clean_llm_text("B站") == "B站"

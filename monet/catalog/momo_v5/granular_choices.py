@@ -26,7 +26,7 @@ EXTRA_ATOMIC_CHOICES: dict[str, tuple[PlayerChoiceBranch, ...]] = {
             player_input=PlayerInputSpec(
                 channel="nickname_gate",
                 intent_id="submit_momo_own_name",
-                label="起名直接填主播自己的名字「寞寞 / Momo / 雾雾」",
+                label="起名直接填主播自己的名字「寞寞 / Momo」",
                 examples=("寞寞", "Momo"),
                 target_actor="寞寞",
             ),

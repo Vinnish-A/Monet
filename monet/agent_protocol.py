@@ -23,7 +23,8 @@ from .stage_cards import export_stage_cards_payload
 
 import re as _re
 
-_LLM_DEV_LEAK_RE = _re.compile(r"\b(_audit_shadow|SemanticJudge|SilenceArbiter|TAINTED_ASKED|HOSTILE_LOCKED|SOLID|SHAKY|C0\d|C1\d|M\d{2,3}|B\d{2}|A0\d)\b")
+# ASCII-only boundaries: Python's \b treats Chinese characters as word characters, so "做M05动作" would slip through
+_LLM_DEV_LEAK_RE = _re.compile(r"(?<![A-Za-z0-9_])(_audit_shadow|SemanticJudge|SilenceArbiter|TAINTED_ASKED|HOSTILE_LOCKED|SOLID|SHAKY|C0\d|C1\d|M\d{2,3}|B\d{2}|A0\d)(?![A-Za-z0-9_])")
 _LLM_BRACKET_NOTE_RE = _re.compile(r"[（(](?!小声[）)])[^）)\n]{3,120}[）)]")
 
 

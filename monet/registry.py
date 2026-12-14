@@ -220,6 +220,16 @@ class MonetRegistry:
                 raise UnregisteredReferenceError(
                     f"{ctx} references unregistered motion_code '{ch.momo.motion_code}'."
                 )
+            for hm in ch.momo.homotopic_motions:
+                if hm not in self.motions:
+                    raise UnregisteredReferenceError(
+                        f"{ctx} homotopic_motions references unregistered motion_code '{hm}'."
+                    )
+            for av in ch.momo.allowed_visages:
+                if av not in self.visages:
+                    raise UnregisteredReferenceError(
+                        f"{ctx} allowed_visages references unregistered visage_id '{av}'."
+                    )
             for eff_id in ch.momo.effectors:
                 if eff_id not in self.effectors:
                     raise UnregisteredReferenceError(

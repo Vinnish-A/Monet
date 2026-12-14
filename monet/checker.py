@@ -7,6 +7,9 @@ Proves:
 4. Progress guarantee: every non-terminal Supernode has at least one outgoing `advance` edge.
 5. Full coverage of all 5 canonical endings (`DEAD_END`, `A`, `B`, `C`, `OMEGA`).
 6. Ending OMEGA purity guard isolation across `omega_audit` state variables.
+7. Embodied envelope closure & pre-gate horror safety (`EmbodiedEnvelopeSpec`): every homotopic motion
+   and visage is registered, hard locks disallow drift, and Act 0-1 pre-gate envelopes cannot escalate
+   into twisted anomaly motions or `anomaly` eye states.
 """
 from __future__ import annotations
 
@@ -14,6 +17,7 @@ from collections import deque
 from dataclasses import dataclass
 import math
 
+from .agent_protocol import AgentProtocolCompiler
 from .errors import GraphVerificationError
 from .registry import MonetRegistry
 
@@ -67,6 +71,43 @@ class MonetVerifier:
                 raise GraphVerificationError(
                     f"Terminal Supernode '{nid}' (ending={node.ending_code}) cannot have outgoing 'advance' edges."
                 )
+
+            # Static compile-time verification of every branch's EmbodiedEnvelopeSpec
+            for ch in node.choices:
+                env = AgentProtocolCompiler.compile_embodied_envelope(reg, node, ch)
+                if env.anchor_motion_code not in env.homotopic_motions:
+                    raise GraphVerificationError(
+                        f"Choice '{ch.choice_id}' envelope omits anchor_motion_code '{env.anchor_motion_code}'."
+                    )
+                if ch.momo.visage_id not in env.allowed_visages:
+                    raise GraphVerificationError(
+                        f"Choice '{ch.choice_id}' envelope omits anchor visage_id '{ch.momo.visage_id}'."
+                    )
+                if env.mandatory_motion_lock and (
+                    len(env.homotopic_motions) != 1 or env.allow_player_action_override
+                ):
+                    raise GraphVerificationError(
+                        f"Choice '{ch.choice_id}' declares mandatory_motion_lock=True "
+                        f"but exposes multiple homotopic motions {env.homotopic_motions} or player override."
+                    )
+                anchor_mot = reg.motions[ch.momo.motion_code]
+                anchor_vis = reg.visages[ch.momo.visage_id]
+                pre_gate_safe = node.act <= 1 and anchor_vis.eye_state != "anomaly" and not anchor_mot.is_twisted_anomaly
+                if pre_gate_safe:
+                    if env.max_eye_state == "anomaly":
+                        raise GraphVerificationError(
+                            f"Pre-gate choice '{ch.choice_id}' in Act {node.act} cannot permit max_eye_state='anomaly'."
+                        )
+                    for hm in env.homotopic_motions:
+                        if reg.motions[hm].is_twisted_anomaly:
+                            raise GraphVerificationError(
+                                f"Pre-gate choice '{ch.choice_id}' in Act {node.act} envelope permits twisted anomaly motion '{hm}'."
+                            )
+                    for av in env.allowed_visages:
+                        if reg.visages[av].eye_state == "anomaly":
+                            raise GraphVerificationError(
+                                f"Pre-gate choice '{ch.choice_id}' in Act {node.act} envelope permits anomaly visage '{av}'."
+                            )
 
         queue: deque[str] = deque(sorted(nid for nid, deg in indeg_advance.items() if deg == 0))
         topo: list[str] = []

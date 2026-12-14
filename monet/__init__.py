@@ -9,6 +9,7 @@ from .agent_protocol import (
     CandidateChoiceSpec,
     CastExitAction,
     EmbodiedActionSpec,
+    EmbodiedEnvelopeSpec,
     TruthPayloadSpec,
     VoiceLinterSpec,
 )
@@ -16,6 +17,7 @@ from .checker import MonetVerifier, VerificationReport
 from .chord import (
     ActorReaction,
     BranchCategory,
+    DiegeticAttribution,
     EdgeKind,
     InputChannel,
     MacroEdgeSpec,
@@ -69,10 +71,12 @@ __all__ = [
     "CandidateChoiceSpec",
     "CastExitAction",
     "CommittedChord",
+    "DiegeticAttribution",
     "DuplicateRegistrationError",
     "EdgeKind",
     "EffectorPrimitive",
     "EmbodiedActionSpec",
+    "EmbodiedEnvelopeSpec",
     "GraphVerificationError",
     "InputChannel",
     "MacroEdgeSpec",

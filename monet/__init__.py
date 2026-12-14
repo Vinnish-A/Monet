@@ -1,4 +1,4 @@
-"""Monet: Authoritative player-input-centric narrative & persona orchestration registry."""
+"""Monet: 剧情状态图、阶段角色卡编排与交互断点调试注册中心."""
 from __future__ import annotations
 
 from .agent_protocol import (
@@ -27,6 +27,7 @@ from .chord import (
     PlayerInputSpec,
     SupernodeSpec,
 )
+from .debugger import BreakpointSpec, MonetDebugger
 from .errors import (
     DuplicateRegistrationError,
     GraphVerificationError,
@@ -60,6 +61,14 @@ from .runtime import (
     generate_world_truth,
     normalize_room_code,
 )
+from .stage_cards import (
+    CAST_STAGE_CARDS,
+    MONET_STAGE_CARDS,
+    SHARED_CORE_PREFIX,
+    StageCardSpec,
+    export_stage_cards_payload,
+    resolve_stage_card_key,
+)
 
 __all__ = [
     "ActorReaction",
@@ -68,6 +77,8 @@ __all__ = [
     "AgentNodeExecutionPlan",
     "AgentProtocolCompiler",
     "BranchCategory",
+    "BreakpointSpec",
+    "CAST_STAGE_CARDS",
     "CandidateChoiceSpec",
     "CastExitAction",
     "CommittedChord",
@@ -79,8 +90,10 @@ __all__ = [
     "EmbodiedEnvelopeSpec",
     "GraphVerificationError",
     "InputChannel",
+    "MONET_STAGE_CARDS",
     "MacroEdgeSpec",
     "MomoTrack",
+    "MonetDebugger",
     "MonetError",
     "MonetRegistry",
     "MonetSession",
@@ -93,7 +106,9 @@ __all__ = [
     "PlayerInputSpec",
     "PresetRunTrace",
     "RegistryFrozenError",
+    "SHARED_CORE_PREFIX",
     "SecretTopicSpec",
+    "StageCardSpec",
     "StateDomainError",
     "StateVarSpec",
     "SupernodeSpec",
@@ -108,9 +123,11 @@ __all__ = [
     "export_agent_executor_bundle",
     "export_mogents_contracts",
     "export_motions_manifest",
+    "export_stage_cards_payload",
     "export_visualizer_payload",
     "generate_world_truth",
     "normalize_room_code",
     "project_omega_bright_space",
     "render_omega_bright_space_html",
+    "resolve_stage_card_key",
 ]

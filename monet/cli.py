@@ -1,4 +1,4 @@
-"""Command-line interface for Monet (`python3 -m monet check | export`)."""
+"""Command-line interface for Monet (`python3 -m monet check | export | debug-server`)."""
 from __future__ import annotations
 
 import argparse
@@ -19,16 +19,29 @@ from .exporters import (
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="monet",
-        description="Monet authoritative narrative & persona orchestration registry compiler",
+        description="Monet 剧情状态图、阶段角色卡编译与断点调试工具",
     )
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    sub.add_parser("check", help="Freeze and run exhaustive finite-state verification on Momo v5 registry")
+    sub.add_parser("check", help="冻结并校验 Momo v5 全部 40 个剧情节点与状态域")
 
-    exp_p = sub.add_parser("export", help="Compile and write Mogents, Motions, and Visualizer JSON bundles")
-    exp_p.add_argument("--out-dir", type=Path, default=Path("dist/contracts"), help="Target output directory")
+    exp_p = sub.add_parser("export", help="导出 Mogents、Motions 与可视化工作台 JSON 数据包")
+    exp_p.add_argument("--out-dir", type=Path, default=Path("dist/contracts"), help="输出目录")
+
+    dbg_p = sub.add_parser("debug-server", help="启动 Monet 交互式分阶段/逐场景断点调试工作台")
+    dbg_p.add_argument("--host", type=str, default="127.0.0.1", help="监听地址")
+    dbg_p.add_argument("--port", type=int, default=19121, help="监听端口")
+    dbg_p.add_argument("--seed", type=int, default=20261213, help="初始随机种子")
 
     args = parser.parse_args(argv)
+
+    if args.cmd == "debug-server":
+        from .debug_server import MonetDebugHTTPServer
+
+        srv = MonetDebugHTTPServer(host=args.host, port=args.port, seed=args.seed)
+        srv.serve_forever()
+        return 0
+
     reg = build_momo_v5_registry()
     report = reg.freeze()
 
@@ -52,10 +65,17 @@ def main(argv: list[str] | None = None) -> int:
             json.dumps(export_motions_manifest(reg), ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
+        viz_payload = export_visualizer_payload(reg)
         (out_dir / "monet_visualizer.json").write_text(
-            json.dumps(export_visualizer_payload(reg), ensure_ascii=False, indent=2),
+            json.dumps(viz_payload, ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
+        site_gen = Path(__file__).resolve().parent.parent / "site" / "generated"
+        if site_gen.is_dir():
+            (site_gen / "monet_bundle.js").write_text(
+                f"export const MONET_DATA = {json.dumps(viz_payload, ensure_ascii=False)};\n",
+                encoding="utf-8",
+            )
         print(f"Exported verified bundles to {out_dir.resolve()}")
         return 0
 

@@ -20,7 +20,7 @@ from .registry import MonetRegistry
 
 @dataclass(frozen=True)
 class WorldTruth:
-    """Deterministic per-seed puzzle truths generated and owned by Monet (never invented by LLM agents)."""
+    """Deterministic per-seed puzzle truths generated and owned by Monet (shared across Mogents & Momo)."""
 
     seed: int
     worn_digits: tuple[int, int, int, int]
@@ -30,28 +30,27 @@ class WorldTruth:
     target_room: str
     day0_duration_room: str
     target_room_cues: tuple[str, str, str]
+    victim_ranks: dict[str, int] | None = None
 
 
 def generate_world_truth(seed: int) -> WorldTruth:
-    """Deterministically derives 1F worn digits, ordering cipher, and Day-0 `0F:RR` true room from `seed`."""
-    rng = random.Random(seed)
-    digits = tuple(sorted(rng.sample(range(0, 10), 4)))
-    rule_kind = seed % 3
-    if rule_kind == 0:
-        ordered = sorted(digits, reverse=True)
-        metaphor = "磨损最狠的四个键里 从最大的数一路退到最小的数 就像下楼梯一样"
-    elif rule_kind == 1:
-        evens = [d for d in digits if d % 2 == 0]
-        odds = [d for d in digits if d % 2 == 1]
-        ordered = evens + odds
-        metaphor = "那四个掉漆的键 先按成双的 再按落单的 各自从小往大走"
-    else:
-        ordered = [digits[0], digits[3], digits[1], digits[2]]
-        metaphor = "掉漆的四个数 先掐一头一尾 再按中间剩下的一小一大"
+    """Deterministically derives 1F 4-victim rank PIN (1..9 ordered Day 0 -> 412 -> 655 -> 868) and Day-0 `0F:RR` room."""
+    rng = random.Random(int(seed) & 0xFFFFFFFF)
+    ranks = rng.sample(list(range(1, 10)), 4)
+    victim_ranks = {
+        "host0": ranks[0],
+        "juzi412": ranks[1],
+        "ayou655": ranks[2],
+        "xiaolin868": ranks[3],
+    }
+    digits = tuple(sorted(ranks))
+    password = f"{ranks[0]}{ranks[1]}{ranks[2]}{ranks[3]}"
+    metaphor = "一楼锁盘磨掉漆的那四个键 按陪伴榜上最早没下线的四个人出事先后顺序走"
 
-    password = "".join(str(d) for d in ordered)
     floor = rng.choice([3, 4, 5, 6])
     room_idx = rng.randint(5, 12)
+    if floor == 3 and room_idx == 14:
+        room_idx = 11
     room_code = f"{floor}{room_idx:02d}"
     duration_str = f"0{floor}:{room_idx:02d}"
 
@@ -70,6 +69,7 @@ def generate_world_truth(seed: int) -> WorldTruth:
         target_room=room_code,
         day0_duration_room=duration_str,
         target_room_cues=cues,
+        victim_ranks=victim_ranks,
     )
 
 

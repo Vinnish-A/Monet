@@ -12,19 +12,19 @@ function svgEl(tag, attrs = {}) {
 const CHANNEL_ZH = {
   public: '公屏弹幕',
   dm: '私聊常驻',
-  qbox: '提问箱/笔仙板',
-  composer: 'Composer灰字',
-  physical_ui: '跨屏/网页UI',
-  vod_dm: '回放私聊暗渠',
+  qbox: '提问箱',
+  composer: '输入框候选灰字',
+  physical_ui: '页面与窗口操作',
+  vod_dm: '历史回放私聊',
   nickname_gate: '起名审查门',
   silence_timeout: '沉默/挂机超时',
 };
 
 const CAT_INFO = {
   omega_pure: { zh: 'Ω 纯净主干', badge: 'badge-omega', colorVar: 'var(--cat-omega)' },
-  c_gambit: { zh: 'C 线博弈/暗渠', badge: 'badge-gambit', colorVar: 'var(--cat-gambit)' },
-  diegetic_fallback: { zh: '世界观内化兜底', badge: 'badge-fallback', colorVar: 'var(--cat-fallback)' },
-  curse_trap: { zh: '犯忌/夺舍陷阱', badge: 'badge-trap', colorVar: 'var(--cat-trap)' },
+  c_gambit: { zh: 'C 线调查与捷径', badge: 'badge-gambit', colorVar: 'var(--cat-gambit)' },
+  diegetic_fallback: { zh: '日常自然接话', badge: 'badge-fallback', colorVar: 'var(--cat-fallback)' },
+  curse_trap: { zh: '犯忌与危险分支', badge: 'badge-trap', colorVar: 'var(--cat-trap)' },
 };
 
 const ACT_TITLES = [
@@ -33,21 +33,21 @@ const ACT_TITLES = [
   'Act 2 · 裂痕失步与秘密攻防',
   'Act 3 · 专注惊吓与叩指抢手',
   'Act 4 · 空椅溯源与活人博弈',
-  'Act 5 · 同桌重连与终局坍缩',
+  'Act 5 · 同桌重连与五大结局',
 ];
 
 const LANE_TITLES = [
   '真值与 Ω 纯净锁',
-  '暗渠与隐藏回放',
-  '主线沙漏脊柱 A',
-  '主线沙漏脊柱 B',
+  '隐藏回放与回放私聊',
+  '主线流程 A',
+  '主线流程 B',
   '27 / 小满角色弧',
   '芝士 / 夜航角色弧',
-  '壳子感知与一语成谶',
+  '画面动静与玩笑应验',
 ];
 
 const state = {
-  mode: 'studio', // 'studio' | 'omega'
+  mode: 'studio', // 'studio' | 'omega' | 'debugger'
   railTab: 'nodes', // 'nodes' | 'personas' | 'secrets' | 'assets'
   search: '',
   selectedNodeId: 'act2_qbox_secret_defense',
@@ -81,8 +81,8 @@ function escapeHtml(str) {
 function renderMetrics() {
   const s = MONET_DATA.stats;
   document.getElementById('metrics-bar').innerHTML = [
-    `<span class="metric-chip"><strong>${s.supernode_count}</strong> 复合超节点</span>`,
-    `<span class="metric-chip"><strong>${s.choice_branch_count}</strong> 玩家输入和弦</span>`,
+    `<span class="metric-chip"><strong>${s.supernode_count}</strong> 剧情节点</span>`,
+    `<span class="metric-chip"><strong>${s.choice_branch_count}</strong> 玩家操作分支</span>`,
     `<span class="metric-chip"><strong>${s.persona_count}</strong> 角色底卡</span>`,
     `<span class="metric-chip"><strong>${s.secret_count}</strong> 秘密倾向</span>`,
     `<span class="metric-chip"><strong>${s.motion_count}</strong> 3D动作</span>`,
@@ -201,7 +201,7 @@ function renderRail() {
         </button>
       `;
     }
-    html += '<div class="act-group-label">Motions 143 项具身动作库</div>';
+    html += `<div class="act-group-label">Motions ${MONET_DATA.stats.motion_count} 项 3D 动作库</div>`;
     for (const m of Object.values(MONET_DATA.motions)) {
       if (q && !`${m.code} ${m.zh} ${m.plan_id}`.toLowerCase().includes(q)) continue;
       const key = `motion:${m.code}`;
@@ -300,10 +300,10 @@ function renderEntityFocus() {
       <div class="ef-grid">
         <div class="ef-box"><div class="ef-label">核心执念与恐惧驱动 (Core Drive)</div><div class="ef-val">${escapeHtml(p.core_drive)}</div></div>
         <div class="ef-box"><div class="ef-label">真实隐瞒秘密 (Hidden Truth)</div><div class="ef-val">${escapeHtml(p.hidden_truth)}</div></div>
-        <div class="ef-box"><div class="ef-label">撬动杠杆与破防条件 (Leverage)</div><div class="ef-val">${escapeHtml(p.leverage_point)}</div></div>
-        <div class="ef-box"><div class="ef-label">口癖与句法 Linter 契约</div><div class="ef-val">上限 ≤${p.voice.max_chars}字 · 禁标点 [${escapeHtml(p.voice.forbidden_chars.join(' '))}] · 特征词 [${escapeHtml(p.voice.signature_tokens.join(' / '))}]<br>${escapeHtml(p.voice.stress_shift_rule)}</div></div>
+        <div class="ef-box"><div class="ef-label">撬动条件与破防软肋 (Leverage)</div><div class="ef-val">${escapeHtml(p.leverage_point)}</div></div>
+        <div class="ef-box"><div class="ef-label">口癖与句法检查规则</div><div class="ef-val">上限 ≤${p.voice.max_chars}字 · 禁标点 [${escapeHtml(p.voice.forbidden_chars.join(' '))}] · 特征词 [${escapeHtml(p.voice.signature_tokens.join(' / '))}]<br>${escapeHtml(p.voice.stress_shift_rule)}</div></div>
       </div>
-      <div class="ef-label">已注册秘密话题倾向矩阵 (Secret Dispositions)</div>
+      <div class="ef-label">已注册秘密话题回答倾向 (Secret Dispositions)</div>
       <div class="hit-list">
         ${p.dispositions.map((d) => {
           const sec = MONET_DATA.secrets[d.secret_id];
@@ -314,7 +314,7 @@ function renderEntityFocus() {
           </div>`;
         }).join('')}
       </div>
-      <div class="ef-label">点击跳转到该角色参与的玩家输入编排节点 (${related.length})</div>
+      <div class="ef-label">点击跳转到该角色参与的玩家操作分支 (${related.length})</div>
       <div class="hit-list">
         ${related.map(({ sn, ch }) => `
           <div class="hit-card" data-jump-node="${escapeHtml(sn.node_id)}" data-jump-choice="${escapeHtml(ch.choice_id)}">
@@ -345,7 +345,7 @@ function renderEntityFocus() {
         <h2 class="sh-title">秘密攻防注册切片 · ${escapeHtml(sec.zh)}</h2>
         <div class="sh-sub">真值来源：${escapeHtml(sec.ground_truth_source)}</div>
       </div>
-      <span class="port-pill">${sec.taints_omega_on_direct_solution_ask ? '直问谜底永久污染 Ω 资格' : '常规世界观秘密'}</span>
+      <span class="port-pill">${sec.taints_omega_on_direct_solution_ask ? '直问谜底永久失去本局 Ω 资格' : '常规世界观秘密'}</span>
     `;
     focusCard.innerHTML = `
       <div class="ef-box"><div class="ef-label">秘密机制说明</div><div class="ef-val">${escapeHtml(sec.description)}</div></div>
@@ -359,7 +359,7 @@ function renderEntityFocus() {
           </div>
         `).join('')}
       </div>
-      <div class="ef-label">触碰该秘密的全部玩家输入分支 (${related.length}，点击查看完整五轨鬼脸动作反应)</div>
+      <div class="ef-label">触碰该秘密的全部玩家操作分支 (${related.length}，点击查看完整演出详情)</div>
       <div class="hit-list">
         ${related.map(({ sn, ch }) => `
           <div class="hit-card" data-jump-node="${escapeHtml(sn.node_id)}" data-jump-choice="${escapeHtml(ch.choice_id)}">
@@ -392,15 +392,15 @@ function renderEntityFocus() {
       <span class="port-pill">全剧编排调用点: ${related.length} 处</span>
     `;
     focusCard.innerHTML = `
-      <div class="ef-box"><div class="ef-label">原语契约参数</div><div class="ef-val"><pre style="margin:0;white-space:pre-wrap;font-size:12px">${escapeHtml(JSON.stringify(obj, null, 2))}</pre></div></div>
-      <div class="ef-label">调用该原语的玩家输入分支 (${related.length})</div>
+      <div class="ef-box"><div class="ef-label">原语注册参数</div><div class="ef-val"><pre style="margin:0;white-space:pre-wrap;font-size:12px">${escapeHtml(JSON.stringify(obj, null, 2))}</pre></div></div>
+      <div class="ef-label">调用该原语的玩家操作分支 (${related.length})</div>
       <div class="hit-list">
         ${related.length ? related.map(({ sn, ch }) => `
           <div class="hit-card" data-jump-node="${escapeHtml(sn.node_id)}" data-jump-choice="${escapeHtml(ch.choice_id)}">
             <div><strong>[Act ${sn.act} · ${escapeHtml(sn.title)}]</strong> ${escapeHtml(ch.player_input.label)}</div>
             <span class="ri-badge">${escapeHtml(ch.choice_id)}</span>
           </div>
-        `).join('') : '<div class="ef-box">该目录动作为玩家在公屏自由点单时通过 143 动作库动态匹配调用。</div>'}
+        `).join('') : `<div class="ef-box">该目录动作为玩家在公屏自由点单时通过 ${MONET_DATA.stats.motion_count} 项动作库动态匹配调用。</div>`}
       </div>
     `;
   }
@@ -492,14 +492,13 @@ function renderCausalSVG(sn) {
       cx: mx - mw / 2 + 14, cy: cy - 10, r: 4.5, fill: cat.colorVar,
     }));
     const chTop = svgEl('text', { x: mx - mw / 2 + 25, y: cy - 6, fill: 'var(--ink-secondary)', 'font-size': 11 });
-    chTop.textContent = `[${CHANNEL_ZH[ch.player_input.channel]}] ${cat.zh}${ch.is_default_absorption ? ' · 默认兜底' : ''}`;
+    chTop.textContent = `[${CHANNEL_ZH[ch.player_input.channel]}] ${cat.zh}${ch.is_default_absorption ? ' · 默认接话' : ''}`;
     const chMain = svgEl('text', { x: mx - mw / 2 + 14, y: cy + 13, fill: 'var(--ink-primary)', 'font-size': 12.2 });
     chMain.textContent = ch.player_input.label.length > 21 ? `${ch.player_input.label.slice(0, 21)}…` : ch.player_input.label;
     g.append(chTop, chMain);
 
     // Multi-Track Reaction Summary Box
     const vis = MONET_DATA.visages[ch.momo.visage_id];
-    const mot = MONET_DATA.motions[ch.momo.motion_code];
     g.appendChild(svgEl('rect', {
       x: rx - rw / 2, y: cy - rh / 2, width: rw, height: rh, rx: 14,
       fill: sel ? 'var(--bg-elevated)' : 'var(--bg-canvas)',
@@ -541,7 +540,7 @@ function buildChordInspectorHTML(sn, ch) {
       <div class="tag-row">
         <span class="badge ${cat.badge}">${escapeHtml(cat.zh)}</span>
         <span class="badge badge-omega">${escapeHtml(CHANNEL_ZH[ch.player_input.channel])} → ${escapeHtml(ch.player_input.target_actor)}</span>
-        ${ch.is_default_absorption ? '<span class="badge badge-fallback">完备默认吸收桶</span>' : ''}
+        ${ch.is_default_absorption ? '<span class="badge badge-fallback">默认接话分支</span>' : ''}
       </div>
     </div>
 
@@ -554,10 +553,10 @@ function buildChordInspectorHTML(sn, ch) {
     </div>
 
     <div class="track-section">
-      <div class="ts-head"><span>2. 寞寞设定倾向与台词契约</span><span class="ts-code">${escapeHtml(ch.momo.disposition)}</span></div>
+      <div class="ts-head"><span>2. 寞寞设定倾向与台词说明</span><span class="ts-code">${escapeHtml(ch.momo.disposition)}</span></div>
       <div class="ts-body">${escapeHtml(ch.momo.speech_contract)}</div>
       ${ch.momo.sample_line ? `<div class="quote-sample">寞寞：「${escapeHtml(ch.momo.sample_line)}」</div>` : ''}
-      ${ch.momo.ghost_pen_next ? `<div style="font-size:12px;color:var(--ink-secondary);margin-top:3px">Composer 下一步灰字诱导：「${escapeHtml(ch.momo.ghost_pen_next)}」</div>` : ''}
+      ${ch.momo.ghost_pen_next ? `<div style="font-size:12px;color:var(--ink-secondary);margin-top:3px">输入框下一步灰字诱导：「${escapeHtml(ch.momo.ghost_pen_next)}」</div>` : ''}
     </div>
 
     <div class="track-section">
@@ -577,7 +576,7 @@ function buildChordInspectorHTML(sn, ch) {
     </div>
 
     <div class="track-section">
-      <div class="ts-head"><span>5. 在场常驻各自动机选择 (${ch.cast_reactions.length})</span><span class="ts-code">群像分化</span></div>
+      <div class="ts-head"><span>5. 在场常驻各自动机反应 (${ch.cast_reactions.length})</span><span class="ts-code">群像分化</span></div>
       <div class="ts-body" style="display:flex;flex-direction:column;gap:5px">
         ${ch.cast_reactions.length ? ch.cast_reactions.map((cr) => `
           <div class="cast-row">
@@ -587,12 +586,12 @@ function buildChordInspectorHTML(sn, ch) {
             </div>
             <div style="font-size:12px;color:var(--ink-secondary)">${escapeHtml(cr.line_guide)}</div>
           </div>
-        `).join('') : '<span style="color:var(--ink-secondary)">此分支为 1-to-1 独处或纯界面暗涌，常驻无公屏发言。</span>'}
+        `).join('') : '<span style="color:var(--ink-secondary)">此分支为独立画面独处或纯界面异象，常驻无公屏发言。</span>'}
       </div>
     </div>
 
     <div class="track-section">
-      <div class="ts-head"><span>6. 确定性有限状态跃迁</span><span class="ts-code">出口 → ${escapeHtml(ch.exit_port_value)}</span></div>
+      <div class="ts-head"><span>6. 确定性有限状态变更</span><span class="ts-code">出口 → ${escapeHtml(ch.exit_port_value)}</span></div>
       <div class="ts-body" style="font-family:ui-monospace,Menlo,monospace;font-size:12px">
         ${escapeHtml(mutEntries.join(' ; '))}
       </div>
@@ -602,13 +601,13 @@ function buildChordInspectorHTML(sn, ch) {
       const ad = (MONET_DATA.agent_dispatch_summary || {})[ch.choice_id];
       if (!ad) return '';
       const actRows = ad.actor_actions.map((a) =>
-        `<div class="cast-row"><div class="cast-row-head"><span>ActorSpeechAction → ${escapeHtml(a.actor_id)} [${escapeHtml(a.output_channel)}]</span><span class="ts-code">${escapeHtml(a.disposition_stance)} · ≤${a.max_chars}字${a.has_truth_payload ? ' · 受限真值载荷' : ''}</span></div></div>`
+        `<div class="cast-row"><div class="cast-row-head"><span>ActorSpeechAction → ${escapeHtml(a.actor_id)} [${escapeHtml(a.output_channel)}]</span><span class="ts-code">${escapeHtml(a.disposition_stance)} · ≤${a.max_chars}字${a.has_truth_payload ? ' · 本轮线索与保密底线' : ''}</span></div></div>`
       ).join('');
       return `
         <div class="track-section">
-          <div class="ts-head"><span>7. 派发给 Mogents 的解耦代理动作 (AgentProtocol v1)</span><span class="ts-code">${ad.actor_actions.length} 发言任务</span></div>
+          <div class="ts-head"><span>7. 派发角色发言与具身动作 (AgentProtocol v1)</span><span class="ts-code">${ad.actor_actions.length} 发言任务</span></div>
           <div class="ts-body" style="display:flex;flex-direction:column;gap:5px">
-            ${actRows || '<span style="color:var(--ink-secondary)">纯确定性具身/状态节点（零 LLM 台词调用）</span>'}
+            ${actRows || '<span style="color:var(--ink-secondary)">纯确定性动作/状态节点（零大模型台词调用）</span>'}
             <div style="font-size:12px;color:var(--ink-secondary)">EmbodiedActionSpec → ${escapeHtml(ad.embodied.motion_code)} (${escapeHtml(ad.embodied.motion_plan_id)}) + ${escapeHtml(ad.embodied.visage_id)} (sfx:${escapeHtml(ad.embodied.same_frame_sfx_id)})</div>
           </div>
         </div>
@@ -617,7 +616,7 @@ function buildChordInspectorHTML(sn, ch) {
 
     ${ch.omega_slice ? `
       <div class="track-section" style="border-color:var(--accent)">
-        <div class="ts-head"><span>Ω 明亮空间诚实运行档案切片</span><span class="ts-code">Honest Audit</span></div>
+        <div class="ts-head"><span>Ω 明亮空间诚实运行档案切片</span><span class="ts-code">五层因果与四屏对比</span></div>
         <div class="ts-body">
           ${Object.entries(ch.omega_slice.viewer_projections_1to1 || {}).map(([k, v]) => `<div><strong>${escapeHtml(k)}：</strong>${escapeHtml(v)}</div>`).join('')}
           ${(ch.omega_slice.attribution_5layer || []).map((line) => `<div>${escapeHtml(line)}</div>`).join('')}
@@ -637,9 +636,9 @@ function renderStudio() {
     document.getElementById('studio-stage-head').innerHTML = `
       <div>
         <h2 class="sh-title">[Act ${sn.act}] ${escapeHtml(sn.title)} — ${escapeHtml(sn.subtitle)}</h2>
-        <div class="sh-sub">所属泳道：${escapeHtml(LANE_TITLES[sn.lane])} · 点击画布中任意「玩家输入分支」检视全员五轨鬼脸动作反应</div>
+        <div class="sh-sub">所属泳道：${escapeHtml(LANE_TITLES[sn.lane])} · 点击画布中任意「玩家操作分支」检视全员表情动作与群像反应</div>
       </div>
-      <span class="port-pill">${escapeHtml(sn.exit_port_key)} (${sn.choices.length} 条玩家输入分支)</span>
+      <span class="port-pill">${escapeHtml(sn.exit_port_key)} (${sn.choices.length} 条玩家操作分支)</span>
     `;
     renderCausalSVG(sn);
   }
@@ -715,7 +714,7 @@ function renderOmega() {
   });
 
   // Swimlane & Act Grid Guides
-  const COL7_TITLES = [...ACT_TITLES, '终局坍缩 · 五大结局'];
+  const COL7_TITLES = [...ACT_TITLES, '终局收束 · 五大结局'];
   colX.forEach((cx, colIdx) => {
     const t = svgEl('text', { x: cx, y: 42, 'text-anchor': 'middle', fill: 'var(--ink-secondary)', 'font-size': 14, 'font-weight': 600 });
     t.textContent = COL7_TITLES[colIdx];
@@ -807,7 +806,7 @@ function renderOmega() {
 
     const ng = svgEl('g', { style: 'cursor:pointer' });
     ng.appendChild(svgEl('rect', {
-      x: p.x - 58, y: p.y - 22, width: 116, height: 44, rx: 16,
+      x: p.x - 74, y: p.y - 22, width: 148, height: 44, rx: 16,
       fill: isSelNode ? 'var(--accent-soft)' : 'var(--bg-panel)',
       stroke: onTrace ? 'var(--trace-glow)' : 'var(--border-strong)',
       'stroke-width': isSelNode ? 2.4 : (onTrace ? 1.9 : 1),
@@ -817,7 +816,7 @@ function renderOmega() {
       fill: onTrace || isSelNode ? 'var(--ink-primary)' : 'var(--ink-secondary)',
       'font-size': 11.8, 'font-weight': onTrace ? 600 : 400,
     });
-    nt1.textContent = sn.title.length > 8 ? sn.title.slice(0, 8) : sn.title;
+    nt1.textContent = sn.title.length > 13 ? sn.title.slice(0, 12) + '…' : sn.title;
     const nt2 = svgEl('text', {
       x: p.x, y: p.y + 12, 'text-anchor': 'middle',
       fill: 'var(--ink-muted)', 'font-size': 10.5,
@@ -891,16 +890,108 @@ function wirePanZoom() {
   }, { passive: false });
 }
 
+async function dbgApi(path, body = null) {
+  const res = await fetch(path, body ? {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  } : undefined);
+  return res.json();
+}
+
+function renderDebuggerStatus(st) {
+  const el = document.getElementById('dbg-state-inspector');
+  if (!el || !st) return;
+  const locks = st.omega_locks || {};
+  el.innerHTML = `
+    <div class="ef-box" style="margin-bottom:8px">
+      <div class="ef-label">当前游标与阶段角色卡</div>
+      <div class="ef-val"><strong>[Act ${st.act}] ${escapeHtml(st.node_title)}</strong> (<code>${escapeHtml(st.cursor_node_id)}</code>)</div>
+      <div style="font-size:12px;margin-top:4px;color:var(--accent)">角色卡：${escapeHtml(st.active_stage_card?.title || '')} (${escapeHtml(st.active_stage_card?.action_compliance || '')})</div>
+      <div style="font-size:12px;margin-top:2px">暂停状态：<strong>${st.paused ? '⏸ 断点已拦截(未提交)' : '▶ 就绪'}</strong> · 历史快照深：${st.history_depth}</div>
+    </div>
+    <div class="ef-box" style="margin-bottom:8px">
+      <div class="ef-label">四项隐藏达成条件实时状态</div>
+      <div style="font-size:12px;line-height:1.6">
+        1. 未问真门房号：<strong>${escapeHtml(locks.qbox_solution_clean)}</strong><br>
+        2. 0人断网牵制：<strong>${escapeHtml(locks.exited_allies_count)}</strong><br>
+        3. 一楼首次盲开：<strong>${escapeHtml(locks.door_1f_entry)}</strong><br>
+        4. 未进假门/314：<strong>${escapeHtml(locks.non_true_rooms)}</strong>
+      </div>
+    </div>
+    <div class="ef-box">
+      <div class="ef-label">本局真值 (Seed=${st.world_truth?.seed})</div>
+      <div style="font-size:12px">1F密码：<code>${escapeHtml(st.world_truth?.door_1f_password)}</code> · 真门：<code>${escapeHtml(st.world_truth?.day0_duration_room)}</code></div>
+    </div>
+  `;
+  const bpEl = document.getElementById('dbg-bp-list');
+  if (bpEl) {
+    bpEl.innerHTML = (st.breakpoints || []).map((b) =>
+      `<div class="cast-row" style="display:flex;justify-content:space-between"><span>[${escapeHtml(b.bp_id)}] ${escapeHtml(b.kind)}:${escapeHtml(b.target)}</span></div>`
+    ).join('') || '<span style="color:var(--ink-muted)">暂无断点</span>';
+  }
+}
+
+function wireDebuggerOnce() {
+  if (window.__monetDbgWired) return;
+  const sel = document.getElementById('dbg-scene-select');
+  if (!sel) return;
+  window.__monetDbgWired = true;
+  sel.innerHTML = MONET_DATA.supernodes.map((n) =>
+    `<option value="${escapeHtml(n.node_id)}">[Act ${n.act}] ${escapeHtml(n.title)} (${escapeHtml(n.node_id)})</option>`
+  ).join('');
+  const actBox = document.getElementById('dbg-act-btns');
+  actBox.innerHTML = [0, 1, 2, 3, 4, 5].map((a) =>
+    `<button type="button" class="action-pill" data-dbg-act="${a}">Act ${a}</button>`
+  ).join('');
+  actBox.querySelectorAll('[data-dbg-act]').forEach((b) => {
+    b.addEventListener('click', async () => {
+      const r = await dbgApi('/api/debug/jump-stage', { act: Number(b.dataset.dbgAct) });
+      if (r.debugger) { renderDebuggerStatus(r.debugger); sel.value = r.debugger.cursor_node_id; }
+    });
+  });
+  document.getElementById('dbg-btn-jump-scene').addEventListener('click', async () => {
+    const r = await dbgApi('/api/debug/jump-scene', { node_id: sel.value });
+    if (r.debugger) renderDebuggerStatus(r.debugger);
+  });
+  document.getElementById('dbg-btn-add-bp').addEventListener('click', async () => {
+    const kind = document.getElementById('dbg-bp-kind').value;
+    const target = document.getElementById('dbg-bp-target').value.trim();
+    const r = await dbgApi('/api/debug/breakpoints/add', { kind, target });
+    if (r.debugger) renderDebuggerStatus(r.debugger);
+  });
+  const showStep = (r) => {
+    if (r.debugger) renderDebuggerStatus(r.debugger);
+    const out = document.getElementById('dbg-whitebox-out');
+    if (out) out.innerHTML = `<pre style="margin:0;white-space:pre-wrap;font-size:12px">${escapeHtml(JSON.stringify({ status: r.status, hit_breakpoints: r.hit_breakpoints, phases: r.phases || r.trace }, null, 2))}</pre>`;
+  };
+  document.getElementById('dbg-btn-step').addEventListener('click', async () => {
+    const channel = document.getElementById('dbg-channel').value;
+    const window_tag = document.getElementById('dbg-window').value.trim() || null;
+    const text = document.getElementById('dbg-text').value;
+    showStep(await dbgApi('/api/debug/step', { channel, text, window_tag }));
+  });
+  document.getElementById('dbg-btn-resume').addEventListener('click', async () => showStep(await dbgApi('/api/debug/resume', {})));
+  document.getElementById('dbg-btn-abort').addEventListener('click', async () => showStep(await dbgApi('/api/debug/abort', {})));
+  document.getElementById('dbg-btn-back').addEventListener('click', async () => showStep(await dbgApi('/api/debug/step-back', {})));
+}
+
 function syncMode() {
   const isOmega = state.mode === 'omega';
-  document.getElementById('studio-view').hidden = isOmega;
+  const isDbg = state.mode === 'debugger';
+  document.getElementById('studio-view').hidden = isOmega || isDbg;
   document.getElementById('omega-view').hidden = !isOmega;
+  const dbgView = document.getElementById('debugger-view');
+  if (dbgView) dbgView.hidden = !isDbg;
   document.documentElement.setAttribute(
     'data-surface',
     isOmega && state.omegaBrightSurface ? 'omega-bright' : 'studio'
   );
   if (isOmega) renderOmega();
-  else renderStudio();
+  else if (isDbg) {
+    wireDebuggerOnce();
+    dbgApi('/api/debug/status').then((r) => { if (r.ok) renderDebuggerStatus(r); }).catch(() => {});
+  } else renderStudio();
 }
 
 // Wire Top-Level Events

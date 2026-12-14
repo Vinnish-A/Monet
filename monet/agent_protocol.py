@@ -19,6 +19,19 @@ from .errors import GraphVerificationError, UnregisteredReferenceError
 from .personas import PersonaSpec, TopicDispositionRule
 from .registry import MonetRegistry
 from .runtime import MonetSession, WorldTruth
+from .stage_cards import export_stage_cards_payload
+
+import re as _re
+
+_LLM_DEV_LEAK_RE = _re.compile(r"\b(_audit_shadow|SemanticJudge|SilenceArbiter|TAINTED_ASKED|HOSTILE_LOCKED|SOLID|SHAKY|C0\d|C1\d|M\d{2,3}|B\d{2}|A0\d)\b")
+_LLM_BRACKET_NOTE_RE = _re.compile(r"[（(](?!小声[）)])[^）)\n]{3,120}[）)]")
+
+
+def _clean_llm_text(val: str) -> str:
+    t = _LLM_BRACKET_NOTE_RE.sub("", val or "")
+    t = _LLM_DEV_LEAK_RE.sub("", t)
+    return _re.sub(r"\s{2,}", " ", t).strip()
+
 
 HARD_LOCKED_MOTION_CODES: frozenset[str] = frozenset({
     "A01", "A02", "A03", "A04", "A05", "A06", "A07", "A08",
@@ -566,13 +579,13 @@ class AgentProtocolCompiler:
                     display_name=momo_persona.display_name,
                     role_kind=momo_persona.role_kind,
                     output_channel=momo_out_ch,
-                    public_identity=momo_persona.public_identity,
-                    core_drive=momo_persona.core_drive,
+                    public_identity=_clean_llm_text(momo_persona.public_identity),
+                    core_drive=_clean_llm_text(momo_persona.core_drive),
                     blindspots=momo_persona.blindspots,
                     epistemic_channels=momo_persona.epistemic_channels,
                     disposition_stance=ch.momo.disposition,
-                    speech_directive=ch.momo.speech_contract,
-                    seed_line=seed_line,
+                    speech_directive=_clean_llm_text(ch.momo.speech_contract),
+                    seed_line=_clean_llm_text(seed_line),
                     truth_payload=momo_truth,
                     voice_linter=AgentProtocolCompiler.compile_voice_linter(momo_persona),
                     serious_context=serious,
@@ -606,13 +619,13 @@ class AgentProtocolCompiler:
                     display_name=p.display_name,
                     role_kind=p.role_kind,
                     output_channel=out_channel,
-                    public_identity=p.public_identity,
-                    core_drive=p.core_drive,
+                    public_identity=_clean_llm_text(p.public_identity),
+                    core_drive=_clean_llm_text(p.core_drive),
                     blindspots=p.blindspots,
                     epistemic_channels=p.epistemic_channels,
                     disposition_stance=disp.stance if disp else ar.choice,
-                    speech_directive=f"[{ar.choice}] {ar.line_guide}".strip(),
-                    seed_line=ar.line_guide,
+                    speech_directive=_clean_llm_text(ar.line_guide),
+                    seed_line=_clean_llm_text(ar.line_guide),
                     truth_payload=cast_truth,
                     voice_linter=AgentProtocolCompiler.compile_voice_linter(p),
                     serious_context=serious or ar.recall_immediately or (ar.system_delete_ms is not None),
@@ -738,6 +751,7 @@ class AgentProtocolCompiler:
 
         return {
             "schema_version": "monet.agent_protocol.v1",
+            "stage_cards": export_stage_cards_payload(),
             "protocol_capabilities": ["proprioceptive_envelope_v1"],
             "engine_target": "Vinnish-A/Mogents",
             "project_id": reg.project_id,

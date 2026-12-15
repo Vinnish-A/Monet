@@ -60,3 +60,67 @@ def test_first_drop(script, intro, order, returned):
     assert s.state.values["spent"] == bool(order)
     assert s.state.values["unreturned"] == (not returned)
     assert replay(script, s.export()).state == s.state
+
+
+def second_act(script, spent=False):
+    s = Session(script)
+    choose(s, "exam")
+    for _ in range(3):
+        settle(s)
+    if spent:
+        choose(s, "paid_action")
+    else:
+        timeout(s)
+    settle(s)
+    settle(s)
+    choose(s, "return_pen")
+    settle(s)
+    return s
+
+
+def tap(s):
+    for _ in range(4):
+        settle(s)
+    choose(s, "honest")
+    settle(s)
+    choose(s, "continue")
+    for _ in range(4):
+        settle(s)
+    assert s.state.node == "tapping"
+
+
+def test_vod_and_double(script):
+    s = second_act(script)
+    report(s, "ask_412")
+    report(s, "ask_655")
+    with pytest.raises(ValueError):
+        report(s, "ask_hidden")
+    report(s, "ask_868")
+    report(s, "ask_hidden")
+    tap(s)
+    choose(s, "throw_pen")
+    settle(s)
+    choose(s, "drag")
+    assert "shortcut" in s.path and s.state.values["saved"]
+    s = second_act(script, True)
+    tap(s)
+    assert "throw_pen" not in s.stage()["choices"]
+
+
+@pytest.mark.parametrize("response", ["drink", "paid_action", "timeout", "open_door"])
+def test_rescue(script, response):
+    s = second_act(script)
+    tap(s)
+    report(s, "expose40")
+    s.report(None, {"channel": "public", "text": "别敲了"})
+    assert s.state.node == "tapping"
+    if response == "timeout":
+        timeout(s)
+    elif response == "open_door":
+        report(s, response)
+    else:
+        choose(s, response)
+    assert s.stage()["critical"]
+    settle(s)
+    assert s.state.node == "focus"
+    assert s.state.values["saved"] == (response in ("drink", "paid_action"))

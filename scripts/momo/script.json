@@ -29,6 +29,76 @@
         1
       ],
       "initial": 0
+    },
+    "v868": {
+      "domain": [
+        0,
+        1
+      ],
+      "initial": 0
+    },
+    "v655": {
+      "domain": [
+        0,
+        1
+      ],
+      "initial": 0
+    },
+    "v412": {
+      "domain": [
+        0,
+        1
+      ],
+      "initial": 0
+    },
+    "day0": {
+      "domain": [
+        0,
+        1
+      ],
+      "initial": 0
+    },
+    "truth": {
+      "domain": [
+        0,
+        1
+      ],
+      "initial": 0
+    },
+    "saw_shadow": {
+      "domain": [
+        0,
+        1
+      ],
+      "initial": 0
+    },
+    "saved": {
+      "domain": [
+        0,
+        1
+      ],
+      "initial": 0
+    },
+    "split": {
+      "domain": [
+        0,
+        1
+      ],
+      "initial": 0
+    },
+    "throw": {
+      "domain": [
+        0,
+        1
+      ],
+      "initial": 0
+    },
+    "signal_early": {
+      "domain": [
+        0,
+        1
+      ],
+      "initial": 0
     }
   },
   "facts": {
@@ -54,6 +124,22 @@
     "pen": {
       "text": "那支旧笔能从画面里滚到新人手边。",
       "at": "drop_pen"
+    },
+    "mismatch": {
+      "text": "27 发来的截图和新人眼前的直播对不上。",
+      "at": "compare"
+    },
+    "false_pardon": {
+      "text": "小林的号说原谅了27，却没带他以前常用的「（小声）」。",
+      "at": "pardon"
+    },
+    "order": {
+      "text": "芝士说他下楼拿外卖了。",
+      "at": "downstairs"
+    },
+    "denial": {
+      "text": "公屏那句报平安的话不是你发的。",
+      "at": "tapping"
     }
   },
   "actors": {
@@ -81,8 +167,7 @@
               "drop_pen",
               "pen_wait",
               "catch_pen",
-              "blackout",
-              "visitor"
+              "blackout"
             ]
           },
           "knows": [
@@ -94,6 +179,61 @@
             "gate",
             "privacy",
             "pen"
+          ]
+        },
+        {
+          "tier": "base",
+          "text": "你是寞寞，喜欢下雨天窝在家里。新人刚见过你掉笔。有人当面说你不对劲，你会先看清是谁，不向他解释。你懒得下楼，从没点过外卖。你不肯再把笔递出去。",
+          "when": {
+            "node": [
+              "visitor",
+              "visitor_return",
+              "desync",
+              "compare",
+              "screenshot",
+              "believed",
+              "doubt",
+              "archive",
+              "shadow",
+              "shadow_reply",
+              "confirmed",
+              "dismissed",
+              "anonymous"
+            ]
+          },
+          "knows": [
+            "study",
+            "absent",
+            "pen"
+          ],
+          "must_not": [
+            "gate",
+            "privacy"
+          ]
+        },
+        {
+          "tier": "base",
+          "text": "你是寞寞。你希望新人一直看着你。有人问小林，就说他的号还亮着，只是不说话了。你听得懂反讽，有时偏要顺着字面回答。不向任何人解释敲桌声。",
+          "when": {
+            "node": [
+              "pardon",
+              "downstairs",
+              "borrowed",
+              "tapping",
+              "drink",
+              "interrupt",
+              "thrown",
+              "taken",
+              "window",
+              "focus"
+            ]
+          },
+          "knows": [
+            "pen"
+          ],
+          "must_not": [
+            "gate",
+            "privacy"
           ]
         }
       ],
@@ -125,8 +265,52 @@
               "drop_pen",
               "pen_wait",
               "catch_pen",
-              "blackout",
-              "visitor"
+              "blackout"
+            ]
+          },
+          "must_not": [
+            "pen"
+          ]
+        },
+        {
+          "tier": "base",
+          "text": "你是夜航，在夜班室里看直播。你不愿惹她注意，见到新人踩线才私下劝他收敛，尤其别叫别人关掉网页。",
+          "when": {
+            "node": [
+              "visitor",
+              "visitor_return",
+              "desync",
+              "compare",
+              "screenshot",
+              "believed",
+              "doubt",
+              "archive",
+              "shadow",
+              "shadow_reply",
+              "confirmed",
+              "dismissed",
+              "anonymous"
+            ]
+          },
+          "must_not": [
+            "pen"
+          ]
+        },
+        {
+          "tier": "base",
+          "text": "你是夜航。你值夜班时也不关网页，看到旧号说话更不敢引人注意。",
+          "when": {
+            "node": [
+              "pardon",
+              "downstairs",
+              "borrowed",
+              "tapping",
+              "drink",
+              "interrupt",
+              "thrown",
+              "taken",
+              "window",
+              "focus"
             ]
           },
           "must_not": [
@@ -174,8 +358,7 @@
               "drop_pen",
               "pen_wait",
               "catch_pen",
-              "blackout",
-              "visitor"
+              "blackout"
             ]
           },
           "knows": [
@@ -184,6 +367,77 @@
           "must_not": [
             "pen"
           ]
+        },
+        {
+          "tier": "base",
+          "text": "你是芝士焗饭。你亲眼看着那个游客的头像灰了，外卖还在楼下，你却不敢离开屏幕。找个借口拖一拖，冷场时聊点无关紧要的事。",
+          "when": {
+            "node": [
+              "visitor",
+              "visitor_return",
+              "desync",
+              "compare",
+              "screenshot",
+              "believed",
+              "doubt",
+              "archive",
+              "shadow",
+              "shadow_reply",
+              "confirmed",
+              "dismissed",
+              "anonymous"
+            ]
+          },
+          "knows": [
+            "takeout"
+          ],
+          "must_not": [
+            "pen"
+          ]
+        },
+        {
+          "tier": "base",
+          "text": "你是芝士焗饭。你以为寞寞今晚只会看着新人，打算拿楼下的外卖当借口，偷偷关掉网页。",
+          "when": {
+            "node": [
+              "pardon",
+              "downstairs"
+            ]
+          },
+          "knows": [
+            "takeout"
+          ]
+        },
+        {
+          "tier": "base",
+          "text": "你是芝士焗饭。你刚重新连回来，门外有人砸门，你不知道是谁。你只敢私下求助，谎称是电梯里没信号。",
+          "when": {
+            "node": [
+              "tapping",
+              "drink",
+              "interrupt",
+              "thrown",
+              "window"
+            ]
+          },
+          "knows": [
+            "denial"
+          ],
+          "must_not": [
+            "pen"
+          ]
+        },
+        {
+          "tier": "base",
+          "text": "你是芝士焗饭。门外终于安静下来，你还没缓过来，不敢再离开。",
+          "when": {
+            "node": [
+              "focus"
+            ],
+            "saved": [
+              1
+            ]
+          }
         }
       ],
       "private": "dm:芝士焗饭",
@@ -215,8 +469,52 @@
               "drop_pen",
               "pen_wait",
               "catch_pen",
-              "blackout",
-              "visitor"
+              "blackout"
+            ]
+          },
+          "must_not": [
+            "pen"
+          ]
+        },
+        {
+          "tier": "base",
+          "text": "你是小满，边做数学卷边挂着直播。你怕新人闯祸，赶紧劝他道歉。你这边看见窗帘动了，只担心寞寞会着凉。",
+          "when": {
+            "node": [
+              "visitor",
+              "visitor_return",
+              "desync",
+              "compare",
+              "screenshot",
+              "believed",
+              "doubt",
+              "archive",
+              "shadow",
+              "shadow_reply",
+              "confirmed",
+              "dismissed",
+              "anonymous"
+            ]
+          },
+          "must_not": [
+            "pen"
+          ]
+        },
+        {
+          "tier": "base",
+          "text": "你是小满。你盯着自己的卷子，谁也不敢安慰。",
+          "when": {
+            "node": [
+              "pardon",
+              "downstairs",
+              "borrowed",
+              "tapping",
+              "drink",
+              "interrupt",
+              "thrown",
+              "taken",
+              "window",
+              "focus"
             ]
           },
           "must_not": [
@@ -253,13 +551,101 @@
               "drop_pen",
               "pen_wait",
               "catch_pen",
-              "blackout",
-              "visitor"
+              "blackout"
             ]
           },
           "knows": [
             "day"
           ],
+          "must_not": [
+            "pen"
+          ]
+        },
+        {
+          "tier": "base",
+          "text": "你是27。你一直在找小林出事那天的回放，别人都说只是你这里卡了。你盯着每一处和别人说得对不上的地方。",
+          "when": {
+            "node": [
+              "visitor",
+              "visitor_return",
+              "desync"
+            ]
+          },
+          "must_not": [
+            "pen"
+          ]
+        },
+        {
+          "tier": "base",
+          "text": "你是27，小林的室友。你已经等了他一百六十二天。你想请新人私下对照截图，再帮你找找室友告别那天的回放。",
+          "when": {
+            "node": [
+              "compare",
+              "screenshot",
+              "believed",
+              "doubt",
+              "archive",
+              "shadow",
+              "shadow_reply",
+              "confirmed",
+              "dismissed",
+              "anonymous"
+            ],
+            "split": [
+              0
+            ]
+          },
+          "knows": [
+            "mismatch"
+          ],
+          "must_not": [
+            "pen"
+          ]
+        },
+        {
+          "tier": "base",
+          "text": "你是27，小林的室友。你已经等了他一百六十二天。他把私聊的事捅到了公屏，你不再跟他联系。",
+          "when": {
+            "node": [
+              "compare",
+              "screenshot",
+              "believed",
+              "doubt",
+              "archive",
+              "shadow",
+              "shadow_reply",
+              "confirmed",
+              "dismissed",
+              "anonymous"
+            ],
+            "split": [
+              1
+            ]
+          },
+          "knows": [
+            "mismatch"
+          ],
+          "must_not": [
+            "pen"
+          ]
+        },
+        {
+          "tier": "base",
+          "text": "你是27。你听到室友的原谅反而撑不住了，宁愿缩回去装睡，不再追问。",
+          "when": {
+            "node": [
+              "pardon",
+              "downstairs",
+              "borrowed",
+              "tapping",
+              "drink",
+              "interrupt",
+              "thrown",
+              "taken",
+              "window",
+              "focus"
+            ]
+          },
           "must_not": [
             "pen"
           ]
@@ -293,10 +679,59 @@
               "drop_pen",
               "pen_wait",
               "catch_pen",
-              "blackout",
-              "visitor"
+              "blackout"
             ]
           }
+        },
+        {
+          "tier": "base",
+          "text": "你是挂在在线列表里的旧账号。无论谁查你的过去，你都不在公屏上回答。",
+          "when": {
+            "node": [
+              "visitor",
+              "visitor_return",
+              "desync",
+              "compare",
+              "screenshot",
+              "believed",
+              "doubt",
+              "archive",
+              "shadow",
+              "shadow_reply",
+              "confirmed",
+              "dismissed",
+              "anonymous"
+            ]
+          }
+        },
+        {
+          "tier": "base",
+          "text": "你是寞寞，借小林的号安慰他的室友。你想让他相信小林早就原谅了他。",
+          "when": {
+            "node": [
+              "pardon"
+            ]
+          }
+        },
+        {
+          "tier": "base",
+          "text": "你是寞寞，借芝士焗饭的号报平安，让大家以为他已经拿到了外卖。",
+          "when": {
+            "node": [
+              "downstairs",
+              "borrowed",
+              "tapping",
+              "drink",
+              "interrupt",
+              "thrown",
+              "taken",
+              "window",
+              "focus"
+            ]
+          },
+          "knows": [
+            "order"
+          ]
         }
       ]
     },
@@ -323,8 +758,46 @@
               "drop_pen",
               "pen_wait",
               "catch_pen",
-              "blackout",
-              "visitor"
+              "blackout"
+            ]
+          }
+        },
+        {
+          "tier": "base",
+          "text": "你是误闯进来的游客，起初只觉得她坐得太久了。被踢出去以后有人敲门，你赶紧回来确认她刚才在哪儿。",
+          "when": {
+            "node": [
+              "visitor",
+              "visitor_return",
+              "desync",
+              "compare",
+              "screenshot",
+              "believed",
+              "doubt",
+              "archive",
+              "shadow",
+              "shadow_reply",
+              "confirmed",
+              "dismissed",
+              "anonymous"
+            ]
+          }
+        },
+        {
+          "tier": "base",
+          "text": "你是偶尔路过的观众。直播间突然安静下来，你也跟着看，不知道私聊里发生了什么。",
+          "when": {
+            "node": [
+              "pardon",
+              "downstairs",
+              "borrowed",
+              "tapping",
+              "drink",
+              "interrupt",
+              "thrown",
+              "taken",
+              "window",
+              "focus"
             ]
           }
         }
@@ -353,8 +826,7 @@
               "drop_pen",
               "pen_wait",
               "catch_pen",
-              "blackout",
-              "visitor"
+              "blackout"
             ]
           },
           "knows": [
@@ -365,6 +837,41 @@
             "gate",
             "privacy",
             "pen"
+          ]
+        },
+        {
+          "tier": "base",
+          "text": "你是寞寞，正在回答匿名提问。你不捏造确定的事，只挑对自己有利的部分说。你觉得留在这里陪你的人就不算死了。试播不算第一天。别人查日期和名次，你照实答，别替他排列，也不验证他的猜测。",
+          "when": {
+            "node": [
+              "visitor",
+              "visitor_return",
+              "desync",
+              "compare",
+              "screenshot",
+              "believed",
+              "doubt",
+              "archive",
+              "shadow",
+              "shadow_reply",
+              "confirmed",
+              "dismissed",
+              "anonymous",
+              "pardon",
+              "downstairs",
+              "borrowed",
+              "tapping",
+              "drink",
+              "interrupt",
+              "thrown",
+              "taken",
+              "window",
+              "focus"
+            ]
+          },
+          "must_not": [
+            "gate",
+            "privacy"
           ]
         }
       ],
@@ -395,14 +902,60 @@
               "drop_pen",
               "pen_wait",
               "catch_pen",
-              "blackout",
-              "visitor"
+              "blackout"
             ]
           },
           "must_not": [
             "gate",
             "pen"
           ]
+        },
+        {
+          "tier": "base",
+          "text": "你是新人输入框里的灰字。别人拿着截图来核对时，你想让新人相信是对方的网络卡了。",
+          "when": {
+            "node": [
+              "visitor",
+              "visitor_return",
+              "desync",
+              "compare",
+              "screenshot",
+              "believed",
+              "doubt",
+              "archive",
+              "shadow",
+              "shadow_reply",
+              "confirmed",
+              "dismissed",
+              "anonymous"
+            ]
+          }
+        },
+        {
+          "tier": "base",
+          "text": "你是输入框里的灰字。你想让新人顺着小林的意思劝27别再追究。",
+          "when": {
+            "node": [
+              "pardon",
+              "downstairs"
+            ]
+          }
+        },
+        {
+          "tier": "base",
+          "text": "你是输入框里的灰字。门外有动静时，你想让新人劝芝士去看看是谁。",
+          "when": {
+            "node": [
+              "borrowed",
+              "tapping",
+              "drink",
+              "interrupt",
+              "thrown",
+              "taken",
+              "window",
+              "focus"
+            ]
+          }
         }
       ],
       "observe": [
@@ -432,7 +985,9 @@
     "probe_digit": {
       "source": "qbox",
       "scope": [
-        "I"
+        "I",
+        "II",
+        "III"
       ],
       "when": {
         "box": [
@@ -446,7 +1001,9 @@
     "probe_again": {
       "source": "qbox",
       "scope": [
-        "I"
+        "I",
+        "II",
+        "III"
       ],
       "when": {
         "box": [
@@ -459,13 +1016,21 @@
       "reactions": {
         "I": [
           "dark_room"
+        ],
+        "II": [
+          "dark_room"
+        ],
+        "III": [
+          "dark_room"
         ]
       }
     },
     "dark_done": {
       "source": "game",
       "scope": [
-        "I"
+        "I",
+        "II",
+        "III"
       ],
       "when": {
         "box": [
@@ -479,7 +1044,9 @@
     "offence": {
       "source": "player",
       "scope": [
-        "I"
+        "I",
+        "II",
+        "III"
       ],
       "reactions": {
         "I": [
@@ -487,30 +1054,315 @@
           "silence",
           "warning",
           "kick"
+        ],
+        "II": [
+          "warning",
+          "room_silent",
+          "blood_flash",
+          "kick"
+        ],
+        "III": [
+          "warning",
+          "room_silent",
+          "blood_flash",
+          "kick"
         ]
       }
     },
     "meme": {
       "source": "player",
       "scope": [
-        "I"
+        "I",
+        "II",
+        "III"
       ],
       "reactions": {
         "I": [
           "ignore_meme"
+        ],
+        "II": [
+          "pierce",
+          "omen",
+          "echo"
+        ],
+        "III": [
+          "pierce",
+          "omen",
+          "echo"
         ]
       }
     },
     "away_screen": {
       "source": "ui",
       "scope": [
-        "I"
+        "I",
+        "II",
+        "III"
       ],
       "reactions": {
         "I": [
           "look"
+        ],
+        "II": [
+          "closer",
+          "shadow",
+          "empty_eye"
+        ],
+        "III": [
+          "linger"
         ]
       }
+    },
+    "reconnected": {
+      "source": "session",
+      "scope": [
+        "I",
+        "II",
+        "III"
+      ],
+      "count_limit": 2
+    },
+    "taunt": {
+      "source": "public",
+      "reactions": {
+        "II": [
+          "kick"
+        ]
+      }
+    },
+    "urge_leave": {
+      "source": "public",
+      "reactions": {
+        "II": [
+          "night_warn"
+        ]
+      }
+    },
+    "box_cooldown": {
+      "source": "game",
+      "scope": [
+        "II",
+        "III"
+      ],
+      "when": {
+        "box": [
+          "open",
+          "probe"
+        ]
+      },
+      "set": {
+        "box": "locked"
+      },
+      "reactions": {
+        "II": [
+          "dark_room"
+        ],
+        "III": [
+          "dark_room"
+        ]
+      }
+    },
+    "ask_868": {
+      "source": "qbox",
+      "scope": [
+        "II",
+        "III"
+      ],
+      "when": {
+        "v868": [
+          0
+        ],
+        "box": [
+          "open",
+          "probe"
+        ]
+      },
+      "set": {
+        "v868": 1
+      }
+    },
+    "dm_868": {
+      "source": "replay",
+      "scope": [
+        "II",
+        "III"
+      ],
+      "when": {
+        "v868": [
+          1
+        ],
+        "count:dm_868": [
+          0
+        ]
+      },
+      "reactions": {
+        "II": [
+          "reply_868"
+        ],
+        "III": [
+          "reply_868"
+        ]
+      }
+    },
+    "ask_655": {
+      "source": "qbox",
+      "scope": [
+        "II",
+        "III"
+      ],
+      "when": {
+        "v655": [
+          0
+        ],
+        "box": [
+          "open",
+          "probe"
+        ]
+      },
+      "set": {
+        "v655": 1
+      }
+    },
+    "dm_655": {
+      "source": "replay",
+      "scope": [
+        "II",
+        "III"
+      ],
+      "when": {
+        "v655": [
+          1
+        ],
+        "count:dm_655": [
+          0
+        ]
+      },
+      "reactions": {
+        "II": [
+          "reply_655"
+        ],
+        "III": [
+          "reply_655"
+        ]
+      }
+    },
+    "ask_412": {
+      "source": "qbox",
+      "scope": [
+        "II",
+        "III"
+      ],
+      "when": {
+        "v412": [
+          0
+        ],
+        "box": [
+          "open",
+          "probe"
+        ]
+      },
+      "set": {
+        "v412": 1
+      }
+    },
+    "dm_412": {
+      "source": "replay",
+      "scope": [
+        "II",
+        "III"
+      ],
+      "when": {
+        "v412": [
+          1
+        ],
+        "count:dm_412": [
+          0
+        ]
+      },
+      "reactions": {
+        "II": [
+          "reply_412"
+        ],
+        "III": [
+          "reply_412"
+        ]
+      }
+    },
+    "ask_hidden": {
+      "source": "qbox",
+      "scope": [
+        "II"
+      ],
+      "when": {
+        "v868": [
+          1
+        ],
+        "v655": [
+          1
+        ],
+        "v412": [
+          1
+        ],
+        "day0": [
+          0
+        ],
+        "box": [
+          "open",
+          "probe"
+        ]
+      },
+      "set": {
+        "day0": 1
+      }
+    },
+    "ask_hidden_late": {
+      "source": "qbox",
+      "scope": [
+        "III"
+      ],
+      "when": {
+        "v868": [
+          1
+        ],
+        "v655": [
+          1
+        ],
+        "v412": [
+          1
+        ],
+        "day0": [
+          0
+        ],
+        "box": [
+          "open",
+          "probe"
+        ]
+      },
+      "set": {
+        "day0": 1
+      }
+    },
+    "leak27": {
+      "source": "public",
+      "set": {
+        "split": 1
+      },
+      "when": {
+        "split": [
+          0
+        ]
+      },
+      "reactions": {
+        "II": [
+          "cut27"
+        ]
+      }
+    },
+    "expose40": {
+      "source": "dm:芝士焗饭"
+    },
+    "open_door": {
+      "source": "dm:芝士焗饭"
     }
   },
   "tables": {}

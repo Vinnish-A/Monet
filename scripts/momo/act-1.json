@@ -412,9 +412,5 @@
         "to": "visitor"
       }
     ]
-  },
-  "visitor": {
-    "act": "I",
-    "ending": true
   }
 }

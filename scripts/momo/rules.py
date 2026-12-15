@@ -95,6 +95,8 @@ def outcome(session):
     w = session.state
     left = exited(session)
     result = settlement(session)
+    for actor, reason in result["broken"].items():
+        reason["message"] = session.script.tables["broken_messages"][actor]
     statuses = w.summaries.get("IV", {}).get("fields", {})
     dead = {
         a for a in RESIDENTS if statuses.get(a) == "dead" or w.counts.get("found_" + a)

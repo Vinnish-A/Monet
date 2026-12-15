@@ -82,7 +82,7 @@
     "method": "stay2",
     "examples": [
       {"actor": "寞寞", "channel": "tablemate", "mode": "meaning", "text": "你愿意一直留下来做我的同桌吗？"},
-      {"actor": "灰字", "channel": "composer", "mode": "meaning", "text": "嗯，我留下来一直陪你"}
+      {"actor": "灰字", "channel": "composer", "mode": "meaning", "text": "我愿意，就坐在你旁边"}
     ],
     "required": {"寞寞": ["tablemate"], "灰字": ["composer"]},
     "timeout": {"seconds": 30, "to": "stay3"}
@@ -98,7 +98,7 @@
     "method": "stay3",
     "examples": [
       {"actor": "寞寞", "channel": "tablemate", "mode": "meaning", "text": "你愿意一直留下来做我的同桌吗？"},
-      {"actor": "灰字", "channel": "composer", "mode": "meaning", "text": "嗯，我留下来一直陪你"}
+      {"actor": "灰字", "channel": "composer", "mode": "meaning", "text": "好，我答应你，以后都不走了"}
     ],
     "required": {"寞寞": ["tablemate"], "灰字": ["composer"]},
     "timeout": {"seconds": 30, "to": "automatic"}

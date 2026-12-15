@@ -61,7 +61,11 @@
     },
     "method": "compare_reply",
     "events": ["leak27"],
-    "examples": [{"actor": "灰字", "channel": "composer", "mode": "literal", "text": "是你那边卡了吧"}],
+    "examples": [
+      {"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "我刚截的图，你那边也看见她端杯子了吗？", "intent": "compare"},
+      {"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "你说的是我发的图，还是你自己那边的画面？", "intent": "clarify"},
+      {"actor": "灰字", "channel": "composer", "mode": "literal", "text": "是你那边卡了吧"}
+    ],
     "required": {"灰字": ["composer"]},
     "timeout": {"seconds": 60, "to": "archive"}
   },

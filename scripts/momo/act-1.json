@@ -98,7 +98,7 @@
     "wait": "action_settled",
     "routes": [{"to": "drop_pen"}],
     "examples": [
-      {"actor": "芝士焗饭", "channel": "public", "mode": "meaning", "text": "桌子就这么大，她哪儿施展得开啊？", "intent": "impossible"},
+      {"actor": "芝士焗饭", "channel": "public", "mode": "meaning", "text": "这小桌板哪施展得开？", "intent": "impossible"},
       {"actor": "芝士焗饭", "channel": "public", "mode": "meaning", "text": "大半夜的，别整这么瘆人的", "intent": "scary"},
       {"actor": "芝士焗饭", "channel": "public", "mode": "meaning", "text": "哥们，这是自习室，收着点", "intent": "inappropriate"}
     ],

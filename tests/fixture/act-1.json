@@ -1,0 +1,12 @@
+{
+ "start":{"act":"I","events":["answer"],"leave":{"seconds":5,"to":"fail"},
+   "choices":{
+     "next":{"to":"ask","set":{"local":1}},
+     "fast":{"to":"hub","requires":{"flag":[1]},"failure":"fail"},
+     "never":{"to":"unused","when":{"points":[3]}}
+   }},
+ "ask":{"act":"I","method":"prompt","goals":["ready"],"events":["answer"],
+   "timeout":{"seconds":8,"to":"fail"},"routes":[{"when":{"local":[1]},"to":"work"},{"to":"fail"}]},
+ "work":{"act":"I","method":"A","wait":"action_settled","critical":true,"fallback":"F",
+   "events":["switch","joke","offense"],"routes":[{"to":"hub"}]}
+}

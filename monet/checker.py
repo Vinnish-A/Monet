@@ -1,185 +1,169 @@
-"""Compile-time finite-state and graph topology checker (`MonetVerifier`).
+"""Finite quotient of the runtime. Presentation-only insertions can always drain."""
 
-Proves:
-1. Reference closure across motions, visages, effectors, personas, secrets, and state keys.
-2. Acyclicity of `advance` supernode spine via topological ordering.
-3. Structural reachability of 100% of registered Supernodes from Act 0 entry anchors.
-4. Progress guarantee: every non-terminal Supernode has at least one outgoing `advance` edge.
-5. Full coverage of all 5 canonical endings (`DEAD_END`, `A`, `B`, `C`, `OMEGA`).
-6. Ending OMEGA purity guard isolation across `omega_audit` state variables.
-7. Embodied envelope closure & pre-gate horror safety (`EmbodiedEnvelopeSpec`): every homotopic motion
-   and visage is registered, hard locks disallow drift, and Act 0-1 pre-gate envelopes cannot escalate
-   into twisted anomaly motions or `anomaly` eye states.
-"""
-from __future__ import annotations
-
-from collections import deque
-from dataclasses import dataclass
-import math
-
-from .agent_protocol import AgentProtocolCompiler
-from .dialogue import check_dialogue
-from .errors import GraphVerificationError
-from .registry import MonetRegistry
-
-REQUIRED_ENDINGS = ("DEAD_END", "A", "B", "C", "OMEGA")
+from collections import deque, defaultdict
+from .context import build
+from .runtime import allowed, available, initial, matches, read, step
+from .validate import require, targets, validate
 
 
-@dataclass(frozen=True)
-class VerificationReport:
-    project_id: str
-    motion_count: int
-    visage_count: int
-    effector_count: int
-    state_var_count: int
-    secret_count: int
-    persona_count: int
-    supernode_count: int
-    choice_branch_count: int
-    edge_count: int
-    log2_theoretical_state_upper_bound: float
-    max_exit_port_arity: int
-    reachable_endings: tuple[str, ...]
-    topological_order: tuple[str, ...]
-
-
-class MonetVerifier:
-    """Deterministic compile-time checker for a MonetRegistry."""
-
-    @staticmethod
-    def verify(reg: MonetRegistry) -> VerificationReport:
-        if not reg.supernodes:
-            raise GraphVerificationError("Registry contains zero Supernodes.")
-        if not reg.personas:
-            raise GraphVerificationError("Registry contains zero PersonaSpecs.")
-        if reg.project_id == "momo":
-            check_dialogue(reg.personas)
-
-        adj_all: dict[str, list[str]] = {nid: [] for nid in reg.supernodes}
-        adj_advance: dict[str, list[str]] = {nid: [] for nid in reg.supernodes}
-        indeg_advance: dict[str, int] = {nid: 0 for nid in reg.supernodes}
-
-        for edge in reg.edges.values():
-            adj_all[edge.from_node].append(edge.to_node)
-            if edge.kind == "advance":
-                adj_advance[edge.from_node].append(edge.to_node)
-                indeg_advance[edge.to_node] += 1
-
-        for nid, node in reg.supernodes.items():
-            if not node.is_terminal and not adj_advance[nid]:
-                raise GraphVerificationError(
-                    f"Non-terminal Supernode '{nid}' has zero outgoing 'advance' edges."
+def live_keys(s):
+    shared = set()
+    for actor in s.actors.values():
+        if actor.score:
+            shared.add(actor.score)
+        for card in actor.cards:
+            shared.update(card.when)
+    for f in s.facts.values():
+        shared.update(f.when)
+    for k, e in s.events.items():
+        if e.once:
+            shared.add("count:" + k)
+    live = {}
+    for key, n in s.beats.items():
+        keys = shared.copy()
+        for edge in n.choices.values():
+            keys.update(edge.when)
+            keys.update(edge.requires)
+        for r in n.routes:
+            keys.update(r.when or {})
+        for x in n.examples:
+            keys.update(x.when)
+        for k in n.events:
+            keys.update(s.events[k].when)
+        live[key] = keys
+    # Backward fixed point also handles cycles and shortcuts across acts.
+    changed = True
+    while changed:
+        changed = False
+        for key, n in reversed(list(s.beats.items())):
+            before = len(live[key])
+            for dest in targets(n):
+                live[key].update(
+                    k
+                    for k in live[dest]
+                    if n.act == s.beats[dest].act
+                    or k not in s.variables
+                    or not s.variables[k].reset
                 )
-            if node.is_terminal and adj_advance[nid]:
-                raise GraphVerificationError(
-                    f"Terminal Supernode '{nid}' (ending={node.ending_code}) cannot have outgoing 'advance' edges."
-                )
+            changed |= len(live[key]) != before
+    return {k: sorted(v) for k, v in live.items()}
 
-            # Static compile-time verification of every branch's EmbodiedEnvelopeSpec
-            for ch in node.choices:
-                env = AgentProtocolCompiler.compile_embodied_envelope(reg, node, ch)
-                if env.anchor_motion_code not in env.homotopic_motions:
-                    raise GraphVerificationError(
-                        f"Choice '{ch.choice_id}' envelope omits anchor_motion_code '{env.anchor_motion_code}'."
-                    )
-                if ch.momo.visage_id not in env.allowed_visages:
-                    raise GraphVerificationError(
-                        f"Choice '{ch.choice_id}' envelope omits anchor visage_id '{ch.momo.visage_id}'."
-                    )
-                if env.mandatory_motion_lock and (
-                    len(env.homotopic_motions) != 1 or env.allow_player_action_override
-                ):
-                    raise GraphVerificationError(
-                        f"Choice '{ch.choice_id}' declares mandatory_motion_lock=True "
-                        f"but exposes multiple homotopic motions {env.homotopic_motions} or player override."
-                    )
-                anchor_mot = reg.motions[ch.momo.motion_code]
-                anchor_vis = reg.visages[ch.momo.visage_id]
-                pre_gate_safe = node.act <= 1 and anchor_vis.eye_state != "anomaly" and not anchor_mot.is_twisted_anomaly
-                if pre_gate_safe:
-                    if env.max_eye_state == "anomaly":
-                        raise GraphVerificationError(
-                            f"Pre-gate choice '{ch.choice_id}' in Act {node.act} cannot permit max_eye_state='anomaly'."
-                        )
-                    for hm in env.homotopic_motions:
-                        if reg.motions[hm].is_twisted_anomaly:
-                            raise GraphVerificationError(
-                                f"Pre-gate choice '{ch.choice_id}' in Act {node.act} envelope permits twisted anomaly motion '{hm}'."
-                            )
-                    for av in env.allowed_visages:
-                        if reg.visages[av].eye_state == "anomaly":
-                            raise GraphVerificationError(
-                                f"Pre-gate choice '{ch.choice_id}' in Act {node.act} envelope permits anomaly visage '{av}'."
-                            )
 
-        queue: deque[str] = deque(sorted(nid for nid, deg in indeg_advance.items() if deg == 0))
-        topo: list[str] = []
-        indeg_work = dict(indeg_advance)
-        while queue:
-            cur = queue.popleft()
-            topo.append(cur)
-            for nxt in sorted(adj_advance[cur]):
-                indeg_work[nxt] -= 1
-                if indeg_work[nxt] == 0:
-                    queue.append(nxt)
-
-        if len(topo) != len(reg.supernodes):
-            cycle_nodes = sorted(set(reg.supernodes) - set(topo))
-            raise GraphVerificationError(
-                f"Detected cycle in 'advance' supernode graph involving nodes: {cycle_nodes}"
-            )
-
-        act0_roots = [nid for nid, node in reg.supernodes.items() if node.act == 0 and indeg_advance[nid] == 0]
-        if not act0_roots:
-            raise GraphVerificationError("Registry must define at least one Act 0 entry Supernode with in-degree 0.")
-
-        visited: set[str] = set(act0_roots)
-        bfs: deque[str] = deque(act0_roots)
-        while bfs:
-            cur = bfs.popleft()
-            for nxt in adj_all[cur]:
-                if nxt not in visited:
-                    visited.add(nxt)
-                    bfs.append(nxt)
-
-        unreachable = sorted(set(reg.supernodes) - visited)
-        if unreachable:
-            raise GraphVerificationError(f"Unreachable Supernodes from Act 0 entry roots: {unreachable}")
-
-        endings_found = sorted(
-            {n.ending_code for n in reg.supernodes.values() if n.is_terminal and n.ending_code != "NONE"}
+def inputs(s, w, serial):
+    n = s.beats[w.node]
+    if w.away:
+        for t in (0, n.leave.seconds + 1):
+            yield dict(op="return", elapsed=t)
+        return
+    for key, edge in n.choices.items():
+        if available(s, w, edge):
+            yield dict(op="choice", name=key)
+    if n.timeout:
+        yield dict(op="timeout", elapsed=n.timeout.seconds)
+    if n.leave:
+        yield dict(op="leave")
+    if n.wait == "action_settled":
+        yield dict(op="action_settled", name=n.method)
+    for i, x in enumerate(n.examples):
+        if x.qa and matches(s, w, x.when):
+            yield dict(op="display", index=i)
+    for key in n.events:
+        e = s.events[key]
+        if e.crisis or not allowed(s, w, key):
+            continue
+        event = dict(
+            type=key,
+            source=e.source,
+            origin=str(serial),
+            message_id=str(serial),
+            confidence=1,
         )
-        missing_endings = [e for e in REQUIRED_ENDINGS if e not in endings_found]
-        if missing_endings:
-            raise GraphVerificationError(f"Missing terminal Supernodes for required endings: {missing_endings}")
+        if e.verify:
+            table = w.qa if e.verify == "qa" else s.tables[e.verify]
+            record = e.record or next(iter(table), None)
+            if record not in table:
+                continue
+            event.update(key=record, content=table[record])
+        yield dict(op="report", event=event)
 
-        omega_audit_vars = [sv for sv in reg.state_vars.values() if sv.scope == "omega_audit"]
-        omega_nodes = [n for n in reg.supernodes.values() if n.ending_code == "OMEGA"]
-        for onode in omega_nodes:
-            for sv in omega_audit_vars:
-                if sv.key not in onode.precondition:
-                    raise GraphVerificationError(
-                        f"OMEGA terminal Supernode '{onode.node_id}' must explicitly guard omega_audit "
-                        f"state variable '{sv.key}' in its precondition."
-                    )
 
-        log2_bound = sum(math.log2(len(sv.domain)) for sv in reg.state_vars.values())
-        max_port_arity = max(len(reg.state_vars[n.exit_port_key].domain) for n in reg.supernodes.values())
-        total_choices = sum(len(n.choices) for n in reg.supernodes.values())
+def check(s):
+    validate(s)
+    live = live_keys(s)
+    unlocks = {f.at for f in s.facts.values() if f.at}
 
-        return VerificationReport(
-            project_id=reg.project_id,
-            motion_count=len(reg.motions),
-            visage_count=len(reg.visages),
-            effector_count=len(reg.effectors),
-            state_var_count=len(reg.state_vars),
-            secret_count=len(reg.secrets),
-            persona_count=len(reg.personas),
-            supernode_count=len(reg.supernodes),
-            choice_branch_count=total_choices,
-            edge_count=len(reg.edges),
-            log2_theoretical_state_upper_bound=round(log2_bound, 2),
-            max_exit_port_arity=max_port_arity,
-            reachable_endings=tuple(endings_found),
-            topological_order=tuple(topo),
+    def signature(w):
+        return (
+            w.node,
+            w.away,
+            tuple(read(s, w, k) for k in live[w.node]),
+            frozenset(w.visited & unlocks),
+            frozenset(w.bound),
+            frozenset(w.broken),
+            tuple(sorted(w.qa.items())),
         )
+
+    start, path = initial(s)
+    todo = deque([(start, [])])
+    seen = {signature(start)}
+    witnesses = {k: [] for k in path}
+    stable = set()
+    choices = set()
+    endings = set()
+    parents = defaultdict(set)
+    viable = set()
+    while todo:
+        w, history = todo.popleft()
+        source = signature(w)
+        n = s.beats[w.node]
+        if w.node not in stable:
+            witnesses[w.node] = history
+            stable.add(w.node)
+        for a, actor in s.actors.items():
+            for ch in actor.channels:
+                build(s, w, a, ch)
+        if n.ending:
+            endings.add(w.node)
+            viable.add(source)
+            continue
+        moves = list(inputs(s, w, len(history)))
+        require(moves, f"dead end {w.node}")
+        for cmd in moves:
+            if cmd["op"] == "choice":
+                choices.add((w.node, cmd["name"]))
+            dest, passed, _ = step(s, w, cmd)
+            trail = history + [cmd]
+            for k in passed:
+                witnesses.setdefault(k, trail)
+            while dest.active and dest.active[0] in ("insert", "draining"):
+                finish = dict(op="finish", name=dest.active[1])
+                dest, _, _ = step(s, dest, finish)
+                trail = trail + [finish]
+            key = signature(dest)
+            parents[key].add(source)
+            if key not in seen:
+                seen.add(key)
+                todo.append((dest, trail))
+    # A self-loop, a repeatable display or a report alone is not a way out.
+    frontier = list(viable)
+    while frontier:
+        for parent in parents[frontier.pop()] - viable:
+            viable.add(parent)
+            frontier.append(parent)
+    if seen - viable:
+        raise ValueError(
+            f"no path to ending from {sorted({k[0] for k in seen - viable})}"
+        )
+    return dict(
+        states=len(seen),
+        unreachable=sorted(s.beats.keys() - witnesses.keys()),
+        unreachable_choices=sorted(
+            [k, c]
+            for k, n in s.beats.items()
+            for c in n.choices
+            if (k, c) not in choices
+        ),
+        endings=sorted(endings),
+        witnesses=witnesses,
+        transient=sorted(witnesses.keys() - stable),
+    )

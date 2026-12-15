@@ -1,0 +1,17 @@
+{
+ "hub":{"act":"II","snapshot":true,"events":["clip","quote","minus","switch"],
+   "choices":{"bind":{"bind":"a","to":"bound"},"go":{"to":"gate"}},
+   "required":{"a":["open","dm"]},
+   "examples":[
+     {"actor":"a","channel":"open","mode":"literal","text":"P","facts":["public"],"qa":"q1","intent":"ask"},
+     {"actor":"a","channel":"dm","mode":"meaning","text":"P?","facts":["public"]},
+     {"actor":"a","channel":"dm","mode":"reference","text":"..."},
+     {"actor":"a","channel":"dm","mode":"meaning","text":"L","facts":["locked"],"when":{"tier:a":["high"]}}
+   ]},
+ "bound":{"act":"II","events":["minus","quote"],"choices":{"go":{"to":"gate"}}},
+ "gate":{"act":"II","wait":"accept","events":["accept"],
+   "routes":[{"when":{"pact:a":[1]},"to":"ok"},{"to":"fail"}]},
+ "ok":{"act":"II","ending":true},
+ "fail":{"act":"II","ending":true},
+ "unused":{"act":"II","ending":true}
+}

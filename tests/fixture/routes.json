@@ -1,0 +1,12 @@
+{
+ "ok":[
+   {"op":"choice","name":"next"},
+   {"op":"report","event":{"type":"answer","message_id":"m1","source":"open","origin":"open/1","confidence":1}},
+   {"op":"action_settled","name":"A"},
+   {"op":"report","event":{"type":"clip","message_id":"m2","source":"dm","origin":"dm/2","confidence":0.8,"key":"10","content":"X"}},
+   {"op":"choice","name":"bind"},
+   {"op":"choice","name":"go"},
+   {"op":"report","event":{"type":"accept","message_id":"m3","source":"open","origin":"open/3","confidence":1}}
+ ],
+ "fail":[{"op":"choice","name":"next"},{"op":"timeout","elapsed":8}]
+}

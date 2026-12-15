@@ -1,0 +1,36 @@
+{
+ "entry":"start",
+ "variables":{
+   "flag":{"domain":[0,1],"initial":0},
+   "local":{"domain":[0,1],"initial":0,"reset":true},
+   "points":{"domain":[-1,0,1,2,3],"initial":0}
+ },
+ "facts":{
+   "ready":{"when":{"flag":[1]},"text":"R"},
+   "public":{"text":"P"},
+   "locked":{"at":"hub","text":"L"},
+   "extra":{"at":"hub","text":"E"}
+ },
+ "actors":{
+   "a":{"channels":["open","dm"],"private":"dm","online":{"flag":[1]},
+        "score":"points","pact":2,"bands":[{"minimum":2,"tier":"high","unlock":["extra"]}],
+        "cards":[
+          {"tier":"base","text":"C","knows":["public"],"must_not":["locked"]},
+          {"tier":"high","text":"H","knows":["public","locked"],"may_hint":["extra"]},
+          {"tier":"broken","text":"B","knows":["public"]}
+        ]}
+ },
+ "tables":{"timeline":{"10":"X","20":"Y"}},
+ "affected":{"group":["a"]},
+ "events":{
+   "answer":{"source":"open","set":{"flag":1}},
+   "clip":{"source":"dm","verify":"timeline","record":"10","points":2,"score":"points","once":true},
+   "quote":{"source":"dm","verify":"qa","record":"q1","points":1,"score":"points","once":true},
+   "minus":{"source":"open","points":-1,"affected":"group"},
+   "switch":{"source":"ui","reactions":{"I":["s1","s2"],"II":["t1","t2","t3"]}},
+   "joke":{"source":"open","reactions":{"I":["j1"]}},
+   "offense":{"source":"open","reactions":{"I":["o1","o2","o3","kick"],"II":["o1","o2","o3","kick"]}},
+   "help":{"source":"open","crisis":"safe"},
+   "accept":{"source":"open"}
+ }
+}

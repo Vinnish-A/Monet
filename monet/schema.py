@@ -1,0 +1,169 @@
+"""Closed JSON vocabulary. All IDs and content come from the supplied directory."""
+
+import json
+from hashlib import sha256
+from pathlib import Path
+from typing import Annotated, Literal
+
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+
+ID = Annotated[str, StringConstraints(min_length=1, pattern=r"^\S(?:[\s\S]*\S)?$")]
+Text = Annotated[str, StringConstraints(pattern=r"\S")]
+Value = int | ID
+Guard = dict[ID, Annotated[list[Value], Field(min_length=1)]]
+
+
+class Model(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+
+class Variable(Model):
+    domain: Annotated[list[Value], Field(min_length=1)]
+    initial: Value
+    reset: bool = False
+
+
+class Fact(Model):
+    text: Text
+    at: ID | None = None
+    when: Guard = {}
+
+
+class Card(Model):
+    tier: ID
+    text: Text
+    when: Guard = {}
+    knows: list[ID] = []
+    may_hint: list[ID] = []
+    must_not: list[ID] = []
+
+
+class Band(Model):
+    minimum: int
+    tier: ID
+    unlock: list[ID] = []
+
+
+class Actor(Model):
+    online: Guard = {}
+    channels: list[ID]
+    cards: list[Card]
+    score: ID | None = None
+    bands: list[Band] = []
+    pact: int | None = None
+    private: ID | None = None
+
+
+class Example(Model):
+    actor: ID
+    channel: ID
+    mode: Literal["literal", "meaning", "reference"]
+    text: Text
+    facts: list[ID] = []
+    when: Guard = {}
+    intent: ID | None = None
+    qa: ID | None = None
+
+
+class Event(Model):
+    source: ID
+    when: Guard = {}
+    set: dict[ID, Value] = {}
+    known: list[ID] = []
+    points: int = 0
+    score: ID | None = None
+    affected: ID | None = None
+    once: bool = False
+    verify: ID | None = None
+    record: ID | None = None
+    count_limit: int = Field(default=1, ge=1)
+    reactions: dict[ID, Annotated[list[ID], Field(min_length=1)]] = {}
+    crisis: ID | None = None
+
+
+class Edge(Model):
+    to: ID
+    when: Guard = {}
+    set: dict[ID, Value] = {}
+    known: list[ID] = []
+    bind: ID | None = None
+    requires: Guard = {}
+    failure: ID | None = None
+
+
+class Route(Model):
+    when: Guard | None = None  # omitted for final else
+    to: ID
+
+
+class Deadline(Model):
+    seconds: int = Field(gt=0)
+    to: ID
+
+
+class Beat(Model):
+    act: ID
+    method: ID | None = None
+    goals: list[ID] = []
+    wait: ID | None = None
+    routes: list[Route] = []
+    choices: dict[ID, Edge] = {}
+    timeout: Deadline | None = None
+    leave: Deadline | None = None
+    events: list[ID] = []
+    ending: bool = False
+    critical: bool = False
+    fallback: ID = "retry"
+    examples: list[Example] = []
+    required: dict[ID, list[ID]] = {}
+    snapshot: bool = False
+
+
+class Script(Model):
+    entry: ID
+    variables: dict[ID, Variable] = {}
+    facts: dict[ID, Fact] = {}
+    actors: dict[ID, Actor] = {}
+    events: dict[ID, Event] = {}
+    affected: dict[ID, list[ID]] = {}
+    tables: dict[ID, dict[ID, Text]] = {}
+    beats: dict[ID, Beat]
+
+
+def canonical(obj):
+    return json.dumps(
+        obj, sort_keys=True, ensure_ascii=False, allow_nan=False, separators=(",", ":")
+    )
+
+
+def digest(obj):
+    return sha256(canonical(obj).encode()).hexdigest()
+
+
+def unique(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate key {key}")
+        result[key] = value
+    return result
+
+
+def load(directory):
+    from .validate import validate
+
+    path = Path(directory)
+
+    def read(file):
+        return json.loads(file.read_text(encoding="utf8"), object_pairs_hook=unique)
+
+    beats = {}
+    for file in sorted(path.glob("act-*.json")):
+        data = read(file)
+        if not isinstance(data, dict) or beats.keys() & data.keys():
+            raise ValueError(f"invalid or duplicate beats in {file}")
+        beats.update(data)
+    header = read(path / "script.json")
+    if not isinstance(header, dict) or "beats" in header:
+        raise ValueError("expected script header")
+    return validate(Script(**header, beats=beats))

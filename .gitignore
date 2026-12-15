@@ -7,5 +7,4 @@ dist/
 .venv/
 venv/
 .DS_Store
-
-/site/generated/monet_bundle.js
+.ruff_cache/

@@ -81,7 +81,7 @@
     },
     "method": "stay2",
     "examples": [
-      {"actor": "寞寞", "channel": "tablemate", "mode": "meaning", "text": "你愿意一直留下来做我的同桌吗？"},
+      {"actor": "寞寞", "channel": "tablemate", "mode": "meaning", "text": "你还没告诉我呢，愿不愿意留下来陪我？"},
       {"actor": "灰字", "channel": "composer", "mode": "meaning", "text": "我愿意，就坐在你旁边"}
     ],
     "required": {"寞寞": ["tablemate"], "灰字": ["composer"]},
@@ -97,7 +97,7 @@
     },
     "method": "stay3",
     "examples": [
-      {"actor": "寞寞", "channel": "tablemate", "mode": "meaning", "text": "你愿意一直留下来做我的同桌吗？"},
+      {"actor": "寞寞", "channel": "tablemate", "mode": "meaning", "text": "我就再问这一次。你愿意一直做我的同桌吗？"},
       {"actor": "灰字", "channel": "composer", "mode": "meaning", "text": "好，我答应你，以后都不走了"}
     ],
     "required": {"寞寞": ["tablemate"], "灰字": ["composer"]},

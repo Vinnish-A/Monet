@@ -397,7 +397,7 @@
         "actor": "夜航",
         "channel": "dm:夜航",
         "mode": "meaning",
-        "text": "行，算你有本事",
+        "text": "算你有本事",
         "intent": "survived",
         "when": {"count:exit_夜航": [1], "count:found_夜航": [0]}
       },

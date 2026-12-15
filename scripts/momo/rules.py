@@ -8,9 +8,7 @@ from monet import settlement
 RESIDENTS = ("27", "小满", "芝士焗饭", "夜航")
 
 
-def world(seed):
-    """Draw the replay duration then shuffle ranks, in the same order as vod.js."""
-    t = seed & 0xFFFFFFFF or 20261213
+def _draws(t):
 
     def draw(size):
         nonlocal t
@@ -19,12 +17,63 @@ def world(seed):
         r ^= (r + (r ^ (r >> 7)) * (61 | r)) & 0xFFFFFFFF
         return ((r ^ (r >> 14)) * size) >> 32
 
+    return draw
+
+
+def world(seed):
+    """Draw the replay duration then shuffle ranks, in the same order as vod.js."""
+    draw = _draws(seed & 0xFFFFFFFF or 20261213)
     door = (3 + draw(4)) * 100 + 3 + draw(12)
     ranks = list(range(1, 10))
     for i in range(8, 0, -1):
         j = draw(i + 1)
         ranks[i], ranks[j] = ranks[j], ranks[i]
     return "".join(map(str, ranks[:4])), f"{311 if door == 314 else door:04}"
+
+
+def intimacy_board(seed):
+    pin, _ = world(seed)
+    fixed = dict(zip(map(int, pin), ("原主播", "橘子汽水", "阿柚", "小林")))
+    draw = _draws((seed & 0xFFFFFFFF or 20261213) ^ 0x51F2A9)
+    live = ["在吗", "27", "夜航", "芝士焗饭", "小满"]
+    for i in range(len(live) - 1, 0, -1):
+        j = draw(i + 1)
+        live[i], live[j] = live[j], live[i]
+    others = iter(live)
+    return [fixed.get(i) or next(others) for i in range(1, 10)]
+
+
+def replay_catalog(session):
+    w = session.state
+    clips = {}
+    for day, key in (("412", "v412"), ("655", "v655"), ("868", "v868"), ("0", "day0")):
+        if not w.values[key]:
+            continue
+        if day == "0":
+            code = world(session.seed)[1]
+            clips[day] = code[:2] + ":" + code[2:]
+        else:
+            minutes, seconds = divmod(
+                int(session.script.tables["replay_seconds"][day]), 60
+            )
+            clips[day] = f"{minutes // 60}:{minutes % 60:02}:{seconds:02}"
+    return clips
+
+
+def memory(session):
+    w = session.state
+    lines = [
+        "第一次见面，你就没把笔还我呢"
+        if w.values["unreturned"]
+        else "第一次见面，笔掉了，是你帮我捡回来的。"
+    ]
+    if "tapping" in w.visited:
+        lines.append(
+            "芝士门外那阵敲门声，是你让我停下来的。"
+            if w.values["saved"]
+            else "芝士门外响了那么久，你也听见了吧？"
+        )
+    return lines
 
 
 def push_door(session, store, room, *, now_ns=None):
@@ -90,13 +139,25 @@ def visits(session):
         yield deadline, actor
 
 
-def outcome(session):
+def hesitation(session, addressed):
+    status = session.state.summaries.get("IV", {}).get("fields", {})
+    if "芝士焗饭" in addressed and status.get("芝士焗饭") == "shaky":
+        return next(
+            x.text
+            for x in session.script.beats["called"].examples
+            if x.intent == "hesitate"
+        )
+
+
+def outcome(session, addressed=()):
     """Read from the replayable event log. Freeze visits when the pen crosses the edge."""
     w = session.state
     left = exited(session)
     result = settlement(session)
     for actor, reason in result["broken"].items():
         reason["message"] = session.script.tables["broken_messages"][actor]
+    if message := hesitation(session, addressed):
+        result["broken"]["芝士焗饭"] = dict(reason="hesitate", message=message)
     statuses = w.summaries.get("IV", {}).get("fields", {})
     dead = {
         a for a in RESIDENTS if statuses.get(a) == "dead" or w.counts.get("found_" + a)
@@ -108,7 +169,27 @@ def outcome(session):
         titles.append("葫芦娃")
     if w.node == "C" and not dead:
         titles.append("仁者暗帝")
-    return dict(**result, departed=left, dead=sorted(dead), titles=titles)
+    timeline = []
+    if left and "landing" in w.visited:
+        timeline.append("灭灯的人把她引出了楼。她按灭灯的先后去找他们，给你争取时间。")
+        for at, actor in visits(session):
+            if w.counts.get("found_" + actor):
+                timeline.append(
+                    f"进楼后 {at // 60} 分 {at % 60} 秒，她找到了{actor}。楼外那声惨叫是他发出的。"
+                    if actor != "小满"
+                    else f"进楼后 {at // 60} 分 {at % 60} 秒，她找到了小满。楼外那声惨叫是她发出的。"
+                )
+            elif w.node in ("C", "Ω"):
+                timeline.append(f"她还没找到{actor}，你就结束了这场直播。")
+            else:
+                timeline.append(f"你在楼里出事时，她还没找到{actor}。")
+        if all(w.counts.get("found_" + a) for a in left):
+            timeline.append("最后一声惨叫过后，她回楼里追你了。")
+    elif left and dead.intersection(left):
+        timeline.append("你没有进楼把她送走。替你退网的人也没能回来。")
+    return dict(
+        **result, departed=left, dead=sorted(dead), titles=titles, pursuit=timeline
+    )
 
 
 def advance_visits(session, elapsed):

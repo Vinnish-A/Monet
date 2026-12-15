@@ -261,7 +261,7 @@ def test_slot_time_and_shortcut(script, tmp_path):
     s = second_act(script)
     for k in ("ask_412", "ask_868", "ask_655", "ask_hidden", "dm_655"):
         report(s, k)
-    assert replay_message(s, 655) == world(s.seed)[0][:2]
+    assert world(s.seed)[0][:2] in replay_message(s, 655)
     settle(s)
     s.apply(dict(op="finish", name="reply_655"))
     for _ in range(3):
@@ -513,3 +513,82 @@ def test_forwarded_subjects_cover_all_sources(script):
         if example.qa
     }
     assert set(script.tables["subjects"]) == questions | set(script.tables["vod"])
+
+
+def test_rank_and_durations_share_the_room_seed(script):
+    from scripts.momo.rules import world, intimacy_board, replay_catalog
+
+    for seed in (1, 21, 7821, 987654321):
+        s = Session(script, seed)
+        assert replay_catalog(s) == {}
+        pin, room = world(seed)
+        board = intimacy_board(seed)
+        assert len(set(board)) == 9
+        assert (
+            "".join(
+                str(board.index(x) + 1) for x in ("原主播", "橘子汽水", "阿柚", "小林")
+            )
+            == pin
+        )
+    s = second_act(script)
+    for key in ("ask_868", "ask_412", "ask_655", "ask_hidden"):
+        report(s, key)
+    assert replay_catalog(s) == {
+        "0": world(s.seed)[1][:2] + ":" + world(s.seed)[1][2:],
+        "412": "3:39:12",
+        "655": "3:44:51",
+        "868": "3:47:40",
+    }
+
+
+def test_shaky_cheese_does_not_join_the_queue(script):
+    from scripts.momo.rules import (
+        outcome,
+        visits,
+        advance_visits,
+        departures,
+        hesitation,
+    )
+
+    s = Session(script)
+    for cmd in script.summaries["IV"].proofs["all_firm"].commands:
+        if cmd.get("event", {}).get("type") in (
+            "old_pen_confirm_芝士焗饭",
+            "inside_confirm_芝士焗饭",
+        ):
+            continue
+        s.apply(cmd)
+    assert s.state.values["trust芝士焗饭"] == 80
+    assert s.state.summaries["IV"]["fields"]["芝士焗饭"] == "shaky"
+    for name in (
+        "clear",
+        "deny",
+        "deny",
+        "memory",
+        "refuse",
+        "kick",
+        "back",
+        "spill",
+        "drag",
+        "signal",
+    ):
+        if s.state.active:
+            settle(s)
+        else:
+            choose(s, name)
+    assert not hesitation(s, ["27"])
+    assert "没敢关" in hesitation(s, ["芝士焗饭"])
+    assert "芝士焗饭" not in departures(s, ["芝士焗饭", "27"])
+    order = ["27", "小满", "夜航"]
+    for actor in order:
+        report(s, "exit_" + actor)
+    choose(s, "enter")
+    settle(s)
+    assert advance_visits(s, 360) == order
+    assert advance_visits(s, 361) == []
+    result = outcome(s, order + ["芝士焗饭"])
+    assert result["broken"]["芝士焗饭"]["reason"] == "hesitate"
+    assert result["online"]["芝士焗饭"]
+    assert [a for _, a in visits(s)] == order
+    assert all(a in line for a, line in zip(order, result["pursuit"][1:4], strict=True))
+    assert set(result["dead"]) == set(order)

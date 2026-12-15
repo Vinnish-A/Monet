@@ -390,7 +390,7 @@
         "actor": "夜航",
         "channel": "dm:夜航",
         "mode": "meaning",
-        "text": "你先说清楚你怎么进去",
+        "text": "你怎么进去",
         "intent": "no_proof",
         "when": {
           "state夜航": ["open"],
@@ -442,7 +442,7 @@
         "actor": "27",
         "channel": "dm:27",
         "mode": "meaning",
-        "text": "待会儿你在公屏发“救我”，我第一个断网",
+        "text": "你发“救我”，我先断",
         "intent": "bind",
         "when": {"state27": ["open"], "pact:27": [1], "saved": [1], "count:false_27": [0, 1]}
       },
@@ -466,7 +466,7 @@
         "actor": "夜航",
         "channel": "dm:夜航",
         "mode": "meaning",
-        "text": "行，待会儿在公屏看见你发“救我”，我就拔网线",
+        "text": "看到救我就断",
         "intent": "bind",
         "when": {"state夜航": ["open"], "pact:夜航": [1], "count:false_夜航": [0, 1]}
       },

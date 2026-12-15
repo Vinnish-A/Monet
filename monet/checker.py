@@ -5,7 +5,7 @@ from .context import build
 from . import summary
 from .schema import canonical
 from .runtime import grace, allowed, available, initial, matches, read, step
-from .validate import require, targets, validate, in_scope
+from .validate import domains, reachable, require, targets, validate, in_scope
 
 
 def live_keys(s):
@@ -21,9 +21,12 @@ def live_keys(s):
         shared.update(f.when)
     # Before a summary, pure deductions below the first band cannot change
     # any tier. Direct guard reads of a score still keep its exact value.
-    increasing = {
-        k
-        for k, a in s.actors.items()
+    post_summary = set().union(
+        *(reachable(s, spec.to) for spec in s.summaries.values())
+    )
+    scored = {
+        a.score
+        for a in s.actors.values()
         if a.score and any(b.minimum <= s.variables[a.score].initial for b in a.bands)
     }
     awards = {
@@ -35,15 +38,18 @@ def live_keys(s):
         if change > 0
     }
     for k, e in s.events.items():
-        if e.points > 0 and any(
-            n.act not in s.summaries and in_scope(n, k, e) for n in s.beats.values()
+        if e.points and any(
+            n.act not in s.summaries
+            and (e.points > 0 or name in post_summary)
+            and in_scope(n, k, e)
+            for name, n in s.beats.items()
         ):
             awards.update(
                 [e.score]
                 if e.score
                 else [s.actors[a].score for a in s.affected[e.affected]]
             )
-    awards.update(s.actors[k].score for k in increasing)
+    scored.update(awards)
     live = {}
     for key, n in s.beats.items():
         if n.act in s.summaries:
@@ -81,20 +87,11 @@ def live_keys(s):
                         if e.score
                         else {s.actors[a].score for a in s.affected[e.affected]}
                     )
-                    keys.update(affected & awards)
+                    keys.update(affected & scored)
                     if e.affected:
                         for a in s.affected[e.affected]:
                             keys.update(s.actors[a].score_when)
         live[key] = keys
-    # A report can set a counter observed on another beat.
-    for key, n in s.beats.items():
-        if n.act in s.summaries:
-            continue
-        for name, e in s.events.items():
-            if in_scope(n, name, e) and any(
-                "count:" + name in keys for keys in live.values()
-            ):
-                live[key].update(e.when)
     # Backward fixed point also handles cycles and shortcuts across acts.
     changed = True
     while changed:
@@ -103,6 +100,12 @@ def live_keys(s):
             if n.act in s.summaries:
                 continue
             before = len(live[key])
+            for counter in tuple(live[key]):
+                if counter.startswith("count:"):
+                    name = counter[6:]
+                    if in_scope(n, name, s.events[name]):
+                        live[key].update(s.events[name].when)
+
             for dest in targets(n):
                 live[key].update(
                     k
@@ -197,16 +200,17 @@ def summary_classes(s):
         for guard in (a.online, a.score_when):
             for k, vs in guard.items():
                 guards[k].append(vs)
-    from .validate import domains
-
-    return {
-        k: {v: tuple(v in vs for vs in guards[k]) for v in values}
-        for k, values in domains(s).items()
-        if k.startswith("summary:")
-        and not s.summaries[k.split(":")[1]]
-        .fields[k.split(":", 2)[2]]
-        .startswith("tier:")
-    }
+    d = domains(s)
+    classes = {}
+    for act, spec in s.summaries.items():
+        for field, source in spec.fields.items():
+            if source.startswith("tier:"):
+                continue
+            key = f"summary:{act}:{field}"
+            classes[key] = {
+                v: tuple(v in values for values in guards[key]) for v in d[key]
+            }
+    return classes
 
 
 def check(s):

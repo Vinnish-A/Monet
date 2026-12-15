@@ -490,3 +490,16 @@ def test_penalties_and_order(script):
         "芝士焗饭",
         "小满",
     ]
+    from scripts.momo.rules import wait_seconds
+
+    assert wait_seconds(s, "夜航", True) == wait_seconds(s, "芝士焗饭", True)
+
+
+def test_unavailable_people_are_not_penalized(script):
+    s = play_proof(script, "another_light", lambda s: s.state.node == "question")
+    before = s.state.values.copy()
+    report(s, "mock_cheese")
+    assert s.state.values["trust27"] == before["trust27"]
+    assert s.state.values["trust芝士焗饭"] == before["trust芝士焗饭"]
+    assert s.state.values["trust夜航"] == before["trust夜航"] - 15
+    assert s.state.values["trust小满"] == before["trust小满"] - 15

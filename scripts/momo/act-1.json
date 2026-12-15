@@ -19,7 +19,8 @@
       {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "刚来就要走呀", "intent": "farewell"},
       {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "问这个干嘛呀，我又不点外卖", "intent": "password"}
     ],
-    "required": {"寞寞": ["public"], "芝士焗饭": ["public"], "提问箱": ["qbox"]}
+    "required": {"寞寞": ["public"], "芝士焗饭": ["public"], "提问箱": ["qbox"]},
+    "timeout": {"seconds": 45, "to": "visiting"}
   },
   "exam": {
     "act": "I",
@@ -115,8 +116,14 @@
   "pen_wait": {
     "act": "I",
     "choices": {"return_pen": {"to": "catch_pen"}, "withhold": {"to": "blackout", "set": {"unreturned": 1}}},
-    "method": "pen_wait"
+    "method": "pen_wait",
+    "timeout": {"seconds": 20, "to": "blackout"}
   },
   "catch_pen": {"act": "I", "method": "catch_pen", "wait": "action_settled", "routes": [{"to": "visitor"}]},
-  "blackout": {"act": "I", "method": "blackout", "wait": "action_settled", "routes": [{"to": "visitor"}]}
+  "blackout": {
+    "act": "I",
+    "method": "blackout",
+    "wait": "action_settled",
+    "routes": [{"to": "visitor", "set": {"unreturned": 1}}]
+  }
 }

@@ -506,7 +506,7 @@
     "act": "IV",
     "method": "premature",
     "wait": "action_settled",
-    "routes": [{"to": "after_loss"}],
+    "routes": [{"to": "loss0"}],
     "critical": true,
     "examples": [
       {
@@ -647,5 +647,21 @@
       },
       {"to": "clear", "set": {"final27": "idle"}}
     ]
+  },
+  "loss0": {
+    "act": "IV",
+    "routes": [{"when": {"state芝士焗饭": ["open", "closed"]}, "award": {"trust芝士焗饭": -20}, "to": "loss1"}, {"to": "loss1"}]
+  },
+  "loss1": {
+    "act": "IV",
+    "routes": [{"when": {"state27": ["open", "closed"]}, "award": {"trust27": -20}, "to": "loss2"}, {"to": "loss2"}]
+  },
+  "loss2": {
+    "act": "IV",
+    "routes": [{"when": {"state小满": ["open", "closed"]}, "award": {"trust小满": -20}, "to": "loss3"}, {"to": "loss3"}]
+  },
+  "loss3": {
+    "act": "IV",
+    "routes": [{"when": {"state夜航": ["open", "closed"]}, "award": {"trust夜航": -20}, "to": "after_loss"}, {"to": "after_loss"}]
   }
 }

@@ -94,7 +94,7 @@
     "act": "III",
     "method": "taken",
     "wait": "action_settled",
-    "routes": [{"to": "focus"}],
+    "routes": [{"to": "focus", "set": {"state芝士焗饭": "dead"}}],
     "critical": true,
     "examples": [{"actor": "死号借用", "channel": "public", "mode": "literal", "text": "没事了，吃两口"}],
     "required": {"死号借用": ["public"]}
@@ -102,7 +102,8 @@
   "window": {
     "act": "III",
     "choices": {"drag": {"to": "shortcut", "when": {"count:ask_hidden": [1]}}, "miss": {"to": "focus"}},
-    "method": "pen_window"
+    "method": "pen_window",
+    "timeout": {"seconds": 30, "to": "focus"}
   },
   "focus": {
     "act": "III",

@@ -103,6 +103,12 @@ def validate(s):
             and v.initial in v.domain,
             f"bad domain {key}",
         )
+    if s.disconnect:
+        require(
+            s.disconnect.to in s.beats and s.beats[s.disconnect.to].ending,
+            "disconnect must end",
+        )
+        refs([s.disconnect.counter], s.events)
     refs(scores, s.variables)
     for key in scores:
         values = d[key]
@@ -124,6 +130,7 @@ def validate(s):
             "foreign private channel",
         )
         guard(a.online)
+        guard(a.score_when)
         require(
             a.channels and len(set(a.channels)) == len(a.channels), "invalid channels"
         )
@@ -154,6 +161,16 @@ def validate(s):
         require(all(s.actors[a].score for a in group), "unscored actor")
     for name, e in s.events.items():
         effects(e)
+        if e.meter:
+            key = e.meter.key
+            refs([key], s.variables)
+            require(
+                key not in scores
+                and d[key] == list(range(len(d[key])))
+                and not e.crisis,
+                "bad meter",
+            )
+            writes(e.meter.empty)
         if isinstance(e.scope, list):
             refs(e.scope, {n.act for n in s.beats.values()})
         require(not e.record or e.verify, "record needs verification")
@@ -279,6 +296,9 @@ def downstream_reads(s, key):
     for name, event in s.events.items():
         if in_scope(n, name, event):
             yield from event.when
+            if event.affected:
+                for a in s.affected[event.affected]:
+                    yield from s.actors[a].score_when
     for x in n.examples:
         yield from x.when
         facts.update(x.facts)
@@ -348,6 +368,9 @@ def validate_summaries(s, d, scores):
             for name, e in s.events.items():
                 if in_scope(n, name, e):
                     changed.update(e.set)
+                    if e.meter:
+                        changed.add(e.meter.key)
+                        changed.update(e.meter.empty)
                     changed.update("known:" + f for f in e.known)
                     changed.add("count:" + name)
                     if e.points:

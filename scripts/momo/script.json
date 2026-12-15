@@ -133,7 +133,9 @@
     "awake": {"domain": [0, 1], "initial": 0},
     "early": {"domain": [0, 1], "initial": 0},
     "signed": {"domain": [0, 1], "initial": 0},
-    "shortcut": {"domain": [0, 1], "initial": 0}
+    "shortcut": {"domain": [0, 1], "initial": 0},
+    "quota": {"domain": [0, 1, 2, 3, 4, 5], "initial": 0},
+    "pending_digit": {"domain": [0, 1], "initial": 0}
   },
   "facts": {
     "day": {"text": "今晚是第 1030 天。原主播、橘子汽水、阿柚和小林的号都亮着。"},
@@ -231,7 +233,7 @@
               "spill", "pen", "lit", "called", "ready", "good",
               "diary", "day1031", "erase1", "erase2", "erase3", "erase4",
               "erase5", "erase6", "erase7", "erase8", "erase9", "erase10",
-              "erase11", "erase12", "welcome_back", "resist"
+              "erase11", "welcome_back", "resist"
             ]
           },
           "must_not": ["gate", "privacy"]
@@ -355,7 +357,7 @@
               "half_grace", "spill", "pen", "lit", "called", "ready",
               "good", "diary", "day1031", "erase1", "erase2", "erase3",
               "erase4", "erase5", "erase6", "erase7", "erase8", "erase9",
-              "erase10", "erase11", "erase12", "welcome_back", "resist"
+              "erase10", "erase11", "welcome_back", "resist"
             ]
           }
         },
@@ -379,7 +381,8 @@
       "score": "trust夜航",
       "pact": 60,
       "bands": [{"minimum": 60, "tier": "shaky"}, {"minimum": 100, "tier": "firm"}],
-      "online": {"count:exit_夜航": [0]}
+      "online": {"count:exit_夜航": [0]},
+      "score_when": {"state夜航": ["open", "closed"]}
     },
     "芝士焗饭": {
       "channels": ["public", "dm:芝士焗饭"],
@@ -507,7 +510,7 @@
               "half_grace", "spill", "pen", "lit", "called", "ready",
               "good", "diary", "day1031", "erase1", "erase2", "erase3",
               "erase4", "erase5", "erase6", "erase7", "erase8", "erase9",
-              "erase10", "erase11", "erase12", "welcome_back", "resist"
+              "erase10", "erase11", "welcome_back", "resist"
             ]
           }
         },
@@ -531,7 +534,8 @@
       "score": "trust芝士焗饭",
       "pact": 60,
       "bands": [{"minimum": 60, "tier": "shaky"}, {"minimum": 100, "tier": "firm"}],
-      "online": {"count:exit_芝士焗饭": [0]}
+      "online": {"count:exit_芝士焗饭": [0]},
+      "score_when": {"state芝士焗饭": ["open", "closed"]}
     },
     "小满": {
       "channels": ["public", "dm:小满"],
@@ -649,7 +653,7 @@
               "half_grace", "spill", "pen", "lit", "called", "ready",
               "good", "diary", "day1031", "erase1", "erase2", "erase3",
               "erase4", "erase5", "erase6", "erase7", "erase8", "erase9",
-              "erase10", "erase11", "erase12", "welcome_back", "resist"
+              "erase10", "erase11", "welcome_back", "resist"
             ]
           }
         },
@@ -673,7 +677,8 @@
       "score": "trust小满",
       "pact": 60,
       "bands": [{"minimum": 60, "tier": "shaky"}, {"minimum": 100, "tier": "firm"}],
-      "online": {"count:exit_小满": [0]}
+      "online": {"count:exit_小满": [0]},
+      "score_when": {"state小满": ["open", "closed"]}
     },
     "27": {
       "channels": ["public", "dm:27"],
@@ -812,7 +817,7 @@
               "half_grace", "spill", "pen", "lit", "called", "ready",
               "good", "diary", "day1031", "erase1", "erase2", "erase3",
               "erase4", "erase5", "erase6", "erase7", "erase8", "erase9",
-              "erase10", "erase11", "erase12", "welcome_back", "resist"
+              "erase10", "erase11", "welcome_back", "resist"
             ]
           }
         },
@@ -901,7 +906,8 @@
       "score": "trust27",
       "pact": 60,
       "bands": [{"minimum": 60, "tier": "shaky"}, {"minimum": 100, "tier": "firm"}],
-      "online": {"count:exit_27": [0]}
+      "online": {"count:exit_27": [0]},
+      "score_when": {"state27": ["open", "closed"]}
     },
     "死号借用": {
       "channels": ["public"],
@@ -1112,7 +1118,7 @@
     "spoiler": {"source": "public", "scope": ["I"], "set": {"alert27": 1}, "reactions": {"I": ["early_dm27"]}},
     "probe_digit": {
       "source": "qbox",
-      "scope": ["I", "II", "III", "IV", "IV", "IV", "IV", "IV", "IV"],
+      "scope": ["I", "II", "III", "IV"],
       "when": {
         "box": ["open"],
         "node": [
@@ -1123,15 +1129,17 @@
           "confirmed", "dismissed", "anonymous", "pardon", "downstairs", "borrowed",
           "tapping", "drink", "interrupt", "thrown", "taken", "window",
           "focus", "empty", "back", "replays", "question", "negotiate"
-        ]
+        ],
+        "pending_digit": [0]
       },
-      "set": {"box": "probe"}
+      "set": {"box": "probe", "pending_digit": 1},
+      "meter": {"key": "quota", "delta": -1, "empty": {"box": "locked"}}
     },
     "probe_again": {
       "source": "qbox",
-      "scope": ["I", "II", "III", "IV", "IV", "IV", "IV", "IV", "IV"],
+      "scope": ["I", "II", "III", "IV"],
       "when": {
-        "box": ["probe"],
+        "box": ["probe", "open"],
         "node": [
           "welcome", "exam", "finals", "visiting", "delivery", "rooster",
           "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
@@ -1140,16 +1148,17 @@
           "confirmed", "dismissed", "anonymous", "pardon", "downstairs", "borrowed",
           "tapping", "drink", "interrupt", "thrown", "taken", "window",
           "focus", "empty", "back", "replays", "question", "negotiate"
-        ]
+        ],
+        "pending_digit": [1]
       },
-      "set": {"box": "locked"},
-      "reactions": {"I": ["dark_room"], "II": ["dark_room"], "III": ["dark_room"], "IV": ["dark_room"]}
+      "set": {"box": "locked", "pending_digit": 0},
+      "reactions": {"I": ["dark_room"], "II": ["dark_room"], "III": ["dark_room"], "IV": ["dark_room"]},
+      "meter": {"key": "quota", "delta": -1, "empty": {"box": "locked"}}
     },
     "dark_done": {
       "source": "game",
-      "scope": ["I", "II", "III", "IV", "IV", "IV", "IV", "IV", "IV"],
+      "scope": ["I", "II", "III", "IV"],
       "when": {
-        "box": ["locked"],
         "node": [
           "welcome", "exam", "finals", "visiting", "delivery", "rooster",
           "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
@@ -1158,13 +1167,15 @@
           "confirmed", "dismissed", "anonymous", "pardon", "downstairs", "borrowed",
           "tapping", "drink", "interrupt", "thrown", "taken", "window",
           "focus", "empty", "back", "replays", "question", "negotiate"
-        ]
+        ],
+        "box": ["open", "locked", "probe"]
       },
-      "set": {"box": "open"}
+      "set": {"box": "open"},
+      "meter": {"key": "quota", "delta": 3}
     },
     "offence": {
       "source": "player",
-      "scope": ["I", "II", "III", "IV", "IV", "IV", "IV", "IV", "IV"],
+      "scope": ["I", "II", "III", "IV"],
       "reactions": {
         "I": ["cold", "silence", "warning", "kick"],
         "II": ["warning", "room_silent", "blood_flash", "kick"],
@@ -1185,7 +1196,7 @@
     },
     "meme": {
       "source": "player",
-      "scope": ["I", "II", "III", "IV", "IV", "IV", "IV", "IV", "IV"],
+      "scope": ["I", "II", "III", "IV"],
       "reactions": {
         "I": ["ignore_meme"],
         "II": ["pierce", "omen", "echo"],
@@ -1206,7 +1217,7 @@
     },
     "away_screen": {
       "source": "ui",
-      "scope": ["I", "II", "III", "IV", "IV", "IV", "IV", "IV", "IV"],
+      "scope": ["I", "II", "III", "IV"],
       "reactions": {"I": ["look"], "II": ["closer", "shadow", "empty_eye"], "III": ["linger"], "IV": ["linger"]},
       "when": {
         "node": [
@@ -1237,7 +1248,7 @@
       }
     },
     "taunt": {"source": "public", "reactions": {"II": ["kick"]}},
-    "urge_leave": {"source": "public", "reactions": {"II": ["night_warn"]}},
+    "urge_leave": {"source": "public", "reactions": {"II": ["night_warn"]}, "points": -15, "affected": "all"},
     "box_cooldown": {
       "source": "game",
       "scope": ["II", "III", "IV"],
@@ -1251,7 +1262,7 @@
           "back", "replays", "question", "negotiate"
         ]
       },
-      "set": {"box": "locked"},
+      "set": {"box": "locked", "quota": 0},
       "reactions": {"II": ["dark_room"], "III": ["dark_room"], "IV": ["dark_room"]}
     },
     "ask_868": {
@@ -2333,7 +2344,179 @@
     "found_芝士焗饭": {"source": "session", "when": {"count:exit_芝士焗饭": [1], "count:found_芝士焗饭": [0]}},
     "found_夜航": {"source": "session", "when": {"count:exit_夜航": [1], "count:found_夜航": [0]}},
     "found_小满": {"source": "session", "when": {"count:exit_小满": [1], "count:found_小满": [0]}},
-    "found_27": {"source": "session", "when": {"count:exit_27": [1], "count:found_27": [0]}}
+    "found_27": {"source": "session", "when": {"count:exit_27": [1], "count:found_27": [0]}},
+    "dark_lost": {
+      "source": "game",
+      "scope": ["I", "II", "III", "IV"],
+      "when": {
+        "node": [
+          "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+          "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
+          "catch_pen", "blackout", "visitor", "visitor_return", "desync", "compare",
+          "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
+          "confirmed", "dismissed", "anonymous", "pardon", "downstairs", "borrowed",
+          "tapping", "drink", "interrupt", "thrown", "taken", "window",
+          "focus", "empty", "back", "replays", "question", "negotiate"
+        ],
+        "box": ["open", "locked", "probe"]
+      },
+      "set": {"box": "open"},
+      "meter": {"key": "quota", "delta": 1}
+    },
+    "box_spent": {
+      "source": "game",
+      "scope": ["I", "II", "III", "IV"],
+      "when": {"box": ["open", "probe"], "quota": [1, 2, 3, 4, 5]},
+      "meter": {"key": "quota", "delta": -1, "empty": {"box": "locked"}}
+    },
+    "sarcasm_芝士焗饭": {
+      "source": "player",
+      "scope": ["I", "II", "III", "IV"],
+      "points": -15,
+      "score": "trust芝士焗饭",
+      "when": {
+        "state芝士焗饭": ["open"],
+        "node": [
+          "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+          "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
+          "catch_pen", "blackout", "visitor", "visitor_return", "desync", "compare",
+          "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
+          "confirmed", "dismissed", "anonymous", "pardon", "downstairs", "borrowed",
+          "tapping", "drink", "interrupt", "thrown", "taken", "window",
+          "focus", "empty", "back", "replays", "question", "negotiate"
+        ]
+      }
+    },
+    "sarcasm_27": {
+      "source": "player",
+      "scope": ["I", "II", "III", "IV"],
+      "points": -15,
+      "score": "trust27",
+      "when": {
+        "state27": ["open"],
+        "node": [
+          "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+          "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
+          "catch_pen", "blackout", "visitor", "visitor_return", "desync", "compare",
+          "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
+          "confirmed", "dismissed", "anonymous", "pardon", "downstairs", "borrowed",
+          "tapping", "drink", "interrupt", "thrown", "taken", "window",
+          "focus", "empty", "back", "replays", "question", "negotiate"
+        ]
+      }
+    },
+    "sarcasm_小满": {
+      "source": "player",
+      "scope": ["I", "II", "III", "IV"],
+      "points": -15,
+      "score": "trust小满",
+      "when": {
+        "state小满": ["open"],
+        "node": [
+          "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+          "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
+          "catch_pen", "blackout", "visitor", "visitor_return", "desync", "compare",
+          "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
+          "confirmed", "dismissed", "anonymous", "pardon", "downstairs", "borrowed",
+          "tapping", "drink", "interrupt", "thrown", "taken", "window",
+          "focus", "empty", "back", "replays", "question", "negotiate"
+        ]
+      }
+    },
+    "sarcasm_夜航": {
+      "source": "player",
+      "scope": ["I", "II", "III", "IV"],
+      "points": -15,
+      "score": "trust夜航",
+      "when": {
+        "state夜航": ["open"],
+        "node": [
+          "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+          "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
+          "catch_pen", "blackout", "visitor", "visitor_return", "desync", "compare",
+          "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
+          "confirmed", "dismissed", "anonymous", "pardon", "downstairs", "borrowed",
+          "tapping", "drink", "interrupt", "thrown", "taken", "window",
+          "focus", "empty", "back", "replays", "question", "negotiate"
+        ]
+      }
+    },
+    "mock_小林": {
+      "source": "player",
+      "scope": ["I", "II", "III", "IV"],
+      "points": -15,
+      "score": "trust27",
+      "when": {
+        "state27": ["open"],
+        "node": [
+          "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+          "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
+          "catch_pen", "blackout", "visitor", "visitor_return", "desync", "compare",
+          "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
+          "confirmed", "dismissed", "anonymous", "pardon", "downstairs", "borrowed",
+          "tapping", "drink", "interrupt", "thrown", "taken", "window",
+          "focus", "empty", "back", "replays", "question", "negotiate"
+        ]
+      }
+    },
+    "mock_橘子汽水": {
+      "source": "player",
+      "scope": ["I", "II", "III", "IV"],
+      "points": -15,
+      "score": "trust小满",
+      "when": {
+        "state小满": ["open"],
+        "node": [
+          "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+          "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
+          "catch_pen", "blackout", "visitor", "visitor_return", "desync", "compare",
+          "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
+          "confirmed", "dismissed", "anonymous", "pardon", "downstairs", "borrowed",
+          "tapping", "drink", "interrupt", "thrown", "taken", "window",
+          "focus", "empty", "back", "replays", "question", "negotiate"
+        ]
+      }
+    },
+    "mock_阿柚": {
+      "source": "player",
+      "scope": ["I", "II", "III", "IV"],
+      "points": -15,
+      "score": "trust小满",
+      "when": {
+        "state小满": ["open"],
+        "node": [
+          "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+          "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
+          "catch_pen", "blackout", "visitor", "visitor_return", "desync", "compare",
+          "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
+          "confirmed", "dismissed", "anonymous", "pardon", "downstairs", "borrowed",
+          "tapping", "drink", "interrupt", "thrown", "taken", "window",
+          "focus", "empty", "back", "replays", "question", "negotiate"
+        ]
+      }
+    },
+    "mock_visitor": {
+      "source": "player",
+      "scope": ["II", "III", "IV"],
+      "points": -15,
+      "affected": "all",
+      "when": {
+        "node": [
+          "visitor_return", "desync", "compare", "screenshot", "believed", "doubt",
+          "archive", "shadow", "shadow_reply", "confirmed", "dismissed", "anonymous",
+          "pardon", "downstairs", "borrowed", "tapping", "drink", "interrupt",
+          "thrown", "taken", "window", "focus", "empty", "replays",
+          "question", "negotiate"
+        ]
+      }
+    },
+    "mock_cheese": {
+      "source": "player",
+      "scope": ["III", "IV"],
+      "points": -15,
+      "affected": "all",
+      "when": {"saved": [0], "node": ["taken", "focus", "empty", "replays", "question", "negotiate"]}
+    }
   },
   "tables": {
     "vod": {
@@ -2363,8 +2546,22 @@
       "核对证据": "请对方自己查提问箱、回放或当晚时间线。例如“去看她怎么回答那支笔是谁的”“你四十秒能下楼再回来？”。",
       "私聊施压或说服": "针对这个人怕的事，提出后果或给出承诺。例如“我陪你一起退”“下一个就是你”。",
       "立约与暗号": "私下约定将来的信号，或现在在公屏发出已约好的信号。例如“我发111你再退”“救我”。",
-      "逼问她": "在公屏试探离开、原主播和没有送走她的事。例如“我要怎么才能回去”“那天根本没人送你走，对吧”。"
-    }
+      "逼问她": "在公屏试探离开、原主播和没有送走她的事。例如“我要怎么才能回去”“那天根本没人送你走，对吧”。",
+      "嘲弄失踪者": "对已经失踪的人幸灾乐祸。例如“小林活该”“阿柚没了真好笑”。",
+      "阴阳怪气": "冲某个常驻说反话。例如“你可太勇敢了，夜航”“芝士真是个大好人呢”。"
+    },
+    "temporary": {
+      "等待": "新人45秒，首次还笔20秒，回复27等60秒，捷径30秒，同桌每轮30秒",
+      "重连": "基础60秒，认过门30秒",
+      "额度": "赢3输1，上限5，致命或惹怒清零，逐位猜测每次扣1",
+      "浮动": "E04、嘲弄、阴阳每次扣15，E11其余活人扣20",
+      "抢退格": "11轮，每轮12秒",
+      "omega_seconds": "1800",
+      "visible_delay": "1",
+      "退网": "分数相同看进房批次，同批按昵称拼音"
+    },
+    "arrival": {"芝士焗饭": "1", "夜航": "1", "27": "3", "小满": "5"},
+    "pinyin": {"芝士焗饭": "zhishijufan", "夜航": "yehang", "27": "ershiqi", "小满": "xiaoman"}
   },
   "affected": {
     "all": ["夜航", "芝士焗饭", "小满", "27"],
@@ -3077,5 +3274,6 @@
         }
       }
     }
-  }
+  },
+  "disconnect": {"seconds": 60, "reduced": 30, "counter": "reconnected", "to": "dead"}
 }

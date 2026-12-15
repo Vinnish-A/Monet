@@ -308,8 +308,8 @@ def test_seed_and_survivors(script):
     choose(s, "signal")
     batch = departures(s, ["小满", "夜航", "芝士焗饭", "27"])
     assert batch[0] == "27"
-    assert wait_seconds(s, "27", True) == 0
-    assert 10 <= wait_seconds(s, "夜航", True) <= 20
+    assert wait_seconds(s, "27", True) == 1
+    assert 11 <= wait_seconds(s, "夜航", True) <= 21
     for a in batch:
         report(s, "exit_" + a)
     choose(s, "drag")
@@ -379,3 +379,114 @@ def test_early_signal_and_signal_timeout(script):
     s.apply(dict(op="leave"))
     s.apply(dict(op="return", elapsed=31))
     assert s.state.node == "dead"
+
+
+def test_interim_deadlines(script):
+    s = Session(script)
+    assert s.stage()["timeout"] == 45
+    timeout(s)
+    assert s.state.node == "visiting"
+    for _ in range(3):
+        settle(s)
+    timeout(s)
+    settle(s)
+    settle(s)
+    assert s.stage()["timeout"] == 20
+    timeout(s)
+    settle(s)
+    assert s.state.values["unreturned"]
+    for _ in range(4):
+        settle(s)
+    assert s.stage()["timeout"] == 60
+    timeout(s)
+    assert s.state.node == "archive"
+    s = to_pen(script)
+    choose(s, "return_pen")
+    for _ in range(3):
+        settle(s)
+    for i in range(1, 12):
+        assert s.stage()["timeout"] == 12
+        assert s.state.node == f"erase{i}"
+        choose(s, "cleared" if i < 11 else "last_clear")
+    settle(s)
+    assert s.state.node == "B"
+
+
+def test_disconnect_and_grace(script):
+    s = Session(script)
+    for elapsed in (60, 31):
+        s.apply(dict(op="leave"))
+        s.apply(dict(op="return", elapsed=elapsed))
+        if elapsed == 60:
+            assert s.stage()["grace"] == 30 and s.state.node == "welcome"
+    assert s.state.node == "dead"
+    for name, t in [("alone", 60), ("doors1", 30)]:
+        s = play_proof(script, name)
+        settle(s)
+        choose(s, "deny")
+        settle(s)
+        settle(s)
+        choose(s, "refuse")
+        settle(s)
+        assert s.stage()["timeout"] == t
+        timeout(s)
+        assert s.state.node == "dead"
+
+
+def test_dark_room(script):
+    s = play_proof(script, "alone", lambda s: s.state.node == "empty")
+    for key, expected in [
+        ("dark_lost", 1),
+        ("dark_done", 4),
+        ("dark_done", 5),
+        ("box_spent", 4),
+        ("probe_digit", 3),
+        ("probe_again", 2),
+    ]:
+        report(s, key)
+        assert s.state.values["quota"] == expected
+    assert s.state.values["box"] == "locked"
+    s.apply(dict(op="finish", name="dark_room"))
+    report(s, "dark_done")
+    report(s, "box_cooldown")
+    assert s.state.values["quota"] == 0 and s.state.values["box"] == "locked"
+    report(s, "dark_lost")
+    report(s, "probe_digit")
+    assert s.state.values["quota"] == 0 and s.state.values["box"] == "locked"
+    report(s, "dark_done")
+    report(s, "probe_again")
+    assert s.state.values["quota"] == 2 and s.state.values["box"] == "locked"
+    assert replay(script, s.export()).state == s.state
+
+
+def test_penalties_and_order(script):
+    from scripts.momo.rules import departures
+
+    s = second_act(script)
+    report(s, "urge_leave")
+    assert all(
+        s.state.values["trust" + a] == -15 for a in ("夜航", "27", "小满", "芝士焗饭")
+    )
+    report(s, "mock_小林")
+    report(s, "mock_阿柚")
+    report(s, "sarcasm_小满")
+    assert s.state.values["trust27"] == -30
+    assert s.state.values["trust小满"] == -45
+    s = play_proof(script, "all_firm", lambda s: len(s.state.bound) == 4)
+    before = s.state.values.copy()
+    choose(s, "early_27")
+    report(s, "also_小满")
+    settle(s)
+    for name in ("夜航", "27", "小满", "芝士焗饭"):
+        k = "trust" + name
+        assert s.state.values[k] == before[k] - (
+            20 if name in ("夜航", "芝士焗饭") else 0
+        )
+    s = to_pen(script)
+    choose(s, "signal")
+    assert departures(s, ["小满", "芝士焗饭", "夜航", "27"]) == [
+        "27",
+        "夜航",
+        "芝士焗饭",
+        "小满",
+    ]

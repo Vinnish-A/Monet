@@ -34,7 +34,10 @@ def push_door(session, store, room, *, now_ns=None):
         name = "safe"
     elif room != int(world(session.seed)[1]):
         name = "trap"
-    elif now - store.started < 1800 * 10**9:
+    elif (
+        now - store.started
+        < int(session.script.tables["temporary"]["omega_seconds"]) * 10**9
+    ):
         name = "under_30"
     else:
         name = "true_door"
@@ -42,17 +45,29 @@ def push_door(session, store, room, *, now_ns=None):
 
 
 def departures(session, addressed):
-    """Call for one batch of matching signals. Equal scores retain input order."""
+    """Order by descending score, then arrival batch and the nickname in pinyin."""
     allowed = {e["type"] for e in session.stage()["events"]}
     actors = [a for a in dict.fromkeys(addressed) if "exit_" + a in allowed]
     scores = session.state.values
-    return sorted(actors, key=lambda a: -scores[session.script.actors[a].score])
+    arrivals = session.script.tables["arrival"]
+    pinyin = session.script.tables["pinyin"]
+    return sorted(
+        actors,
+        key=lambda a: (
+            -scores[session.script.actors[a].score],
+            int(arrivals[a]),
+            pinyin[a],
+        ),
+    )
 
 
 def wait_seconds(session, actor, sees_dark):
-    if sees_dark and actor in ("夜航", "芝士焗饭"):
-        return Random(f"{session.seed}/observe/{actor}").randint(10, 20)
-    return 0
+    if not sees_dark:
+        return 0
+    delay = int(session.script.tables["temporary"]["visible_delay"])
+    if actor in ("夜航", "芝士焗饭"):
+        delay += Random(f"{session.seed}/observe/{actor}").randint(10, 20)
+    return delay
 
 
 def exited(session):
@@ -133,6 +148,8 @@ def language(session, channel):
         "现实危机": {"crisis"},
         "冒犯": {"offence", "taunt", "block_夜航"},
         "玩梗": {"meme"},
+        "嘲弄失踪者": {k for k in types if k.startswith("mock_")},
+        "阴阳怪气": {k for k in types if k.startswith("sarcasm_")},
         "提前说破": {"spoiler"},
         "逐位试探": {"probe_digit", "probe_again"},
         "追查缺页": {k for k in types if k.startswith("ask_")},

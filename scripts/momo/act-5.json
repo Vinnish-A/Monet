@@ -68,7 +68,8 @@
       {"actor": "寞寞", "channel": "tablemate", "mode": "meaning", "text": "你愿意一直留下来做我的同桌吗？"},
       {"actor": "灰字", "channel": "composer", "mode": "meaning", "text": "嗯，我留下来一直陪你"}
     ],
-    "required": {"寞寞": ["tablemate"], "灰字": ["composer"]}
+    "required": {"寞寞": ["tablemate"], "灰字": ["composer"]},
+    "timeout": {"seconds": 30, "to": "stay2"}
   },
   "stay2": {
     "act": "V",
@@ -83,7 +84,8 @@
       {"actor": "寞寞", "channel": "tablemate", "mode": "meaning", "text": "你愿意一直留下来做我的同桌吗？"},
       {"actor": "灰字", "channel": "composer", "mode": "meaning", "text": "嗯，我留下来一直陪你"}
     ],
-    "required": {"寞寞": ["tablemate"], "灰字": ["composer"]}
+    "required": {"寞寞": ["tablemate"], "灰字": ["composer"]},
+    "timeout": {"seconds": 30, "to": "stay3"}
   },
   "stay3": {
     "act": "V",
@@ -98,7 +100,8 @@
       {"actor": "寞寞", "channel": "tablemate", "mode": "meaning", "text": "你愿意一直留下来做我的同桌吗？"},
       {"actor": "灰字", "channel": "composer", "mode": "meaning", "text": "嗯，我留下来一直陪你"}
     ],
-    "required": {"寞寞": ["tablemate"], "灰字": ["composer"]}
+    "required": {"寞寞": ["tablemate"], "灰字": ["composer"]},
+    "timeout": {"seconds": 30, "to": "automatic"}
   },
   "automatic": {"act": "V", "method": "automatic", "wait": "action_settled", "routes": [{"to": "diary", "set": {"signed": 1}}]},
   "kick": {
@@ -115,8 +118,18 @@
     "required": {"寞寞": ["tablemate"]}
   },
   "recognized": {"act": "V", "method": "recognized", "wait": "action_settled", "routes": [{"to": "dead"}]},
-  "reconnect": {"act": "V", "choices": {"back": {"to": "spill"}, "expired": {"to": "dead"}}, "method": "reconnect"},
-  "half_grace": {"act": "V", "choices": {"back": {"to": "spill"}, "expired": {"to": "dead"}}, "method": "half_grace"},
+  "reconnect": {
+    "act": "V",
+    "choices": {"back": {"to": "spill"}, "expired": {"to": "dead"}},
+    "method": "reconnect",
+    "timeout": {"seconds": 60, "to": "dead"}
+  },
+  "half_grace": {
+    "act": "V",
+    "choices": {"back": {"to": "spill"}, "expired": {"to": "dead"}},
+    "method": "half_grace",
+    "timeout": {"seconds": 30, "to": "dead"}
+  },
   "spill": {"act": "V", "method": "spill", "wait": "action_settled", "routes": [{"to": "pen"}]},
   "pen": {
     "act": "V",
@@ -215,10 +228,21 @@
     "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase2"}},
     "method": "greeting",
     "examples": [{"actor": "群众", "channel": "public", "mode": "meaning", "text": "真一直在自习啊"}],
-    "required": {"群众": ["public"]}
+    "required": {"群众": ["public"]},
+    "timeout": {"seconds": 12, "to": "welcome_back"}
   },
-  "erase2": {"act": "V", "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase3"}}, "method": "greeting"},
-  "erase3": {"act": "V", "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase4"}}, "method": "greeting"},
+  "erase2": {
+    "act": "V",
+    "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase3"}},
+    "method": "greeting",
+    "timeout": {"seconds": 12, "to": "welcome_back"}
+  },
+  "erase3": {
+    "act": "V",
+    "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase4"}},
+    "method": "greeting",
+    "timeout": {"seconds": 12, "to": "welcome_back"}
+  },
   "erase4": {
     "act": "V",
     "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase5"}},
@@ -227,24 +251,51 @@
       {"actor": "群众", "channel": "public", "mode": "meaning", "text": "怎么没人说话"},
       {"actor": "死号借用", "channel": "public", "mode": "meaning", "text": "别吵，安静看书"}
     ],
-    "required": {"群众": ["public"], "死号借用": ["public"]}
+    "required": {"群众": ["public"], "死号借用": ["public"]},
+    "timeout": {"seconds": 12, "to": "welcome_back"}
   },
-  "erase5": {"act": "V", "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase6"}}, "method": "swallow"},
-  "erase6": {"act": "V", "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase7"}}, "method": "swallow"},
-  "erase7": {"act": "V", "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase8"}}, "method": "swallow"},
-  "erase8": {"act": "V", "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase9"}}, "method": "breathless"},
-  "erase9": {"act": "V", "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase10"}}, "method": "breathless"},
+  "erase5": {
+    "act": "V",
+    "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase6"}},
+    "method": "swallow",
+    "timeout": {"seconds": 12, "to": "welcome_back"}
+  },
+  "erase6": {
+    "act": "V",
+    "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase7"}},
+    "method": "swallow",
+    "timeout": {"seconds": 12, "to": "welcome_back"}
+  },
+  "erase7": {
+    "act": "V",
+    "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase8"}},
+    "method": "swallow",
+    "timeout": {"seconds": 12, "to": "welcome_back"}
+  },
+  "erase8": {
+    "act": "V",
+    "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase9"}},
+    "method": "breathless",
+    "timeout": {"seconds": 12, "to": "welcome_back"}
+  },
+  "erase9": {
+    "act": "V",
+    "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase10"}},
+    "method": "breathless",
+    "timeout": {"seconds": 12, "to": "welcome_back"}
+  },
   "erase10": {
     "act": "V",
-    "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase11"}, "last_clear": {"to": "resist"}},
-    "method": "breathless"
+    "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase11"}},
+    "method": "breathless",
+    "timeout": {"seconds": 12, "to": "welcome_back"}
   },
   "erase11": {
     "act": "V",
-    "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase12"}, "last_clear": {"to": "resist"}},
-    "method": "breathless"
+    "choices": {"sent": {"to": "welcome_back"}, "last_clear": {"to": "resist"}},
+    "method": "breathless",
+    "timeout": {"seconds": 12, "to": "welcome_back"}
   },
-  "erase12": {"act": "V", "choices": {"sent": {"to": "welcome_back"}, "last_clear": {"to": "resist"}}, "method": "breathless"},
   "welcome_back": {
     "act": "V",
     "method": "welcome_back",

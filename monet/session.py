@@ -10,7 +10,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 from .context import context, validate_line
-from .runtime import initial, step, available, vocabulary
+from .runtime import initial, step, available, vocabulary, grace
 from .schema import ID, Model, Text, canonical, digest, unique
 from .validate import require, validate
 
@@ -74,7 +74,7 @@ class Session:
             if paused
             else [k for k, c in n.choices.items() if available(self.script, w, c)],
             timeout=n.timeout.seconds if n.timeout else None,
-            grace=n.leave.seconds if n.leave else None,
+            grace=grace(self.script, w),
         )
 
     def report(self, event, line=None):

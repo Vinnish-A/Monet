@@ -45,6 +45,7 @@ class Band(Model):
 
 
 class Actor(Model):
+    score_when: Guard = {}
     online: Guard = {}
     channels: list[ID]
     observe: list[ID] = []
@@ -66,7 +67,14 @@ class Example(Model):
     qa: ID | None = None
 
 
+class Meter(Model):
+    key: ID
+    delta: int
+    empty: dict[ID, Value] = {}
+
+
 class Event(Model):
+    meter: Meter | None = None
     scope: Literal["local", "global"] | Annotated[list[ID], Field(min_length=1)] = (
         "local"
     )
@@ -107,6 +115,11 @@ class Deadline(Model):
     to: ID
 
 
+class Disconnect(Deadline):
+    counter: ID
+    reduced: int = Field(gt=0)
+
+
 class Beat(Model):
     act: ID
     method: ID | None = None
@@ -145,6 +158,7 @@ class Summary(Model):
 
 
 class Script(Model):
+    disconnect: Disconnect | None = None
     summaries: dict[ID, Summary] = {}
     entry: ID
     variables: dict[ID, Variable] = {}

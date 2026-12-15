@@ -62,7 +62,8 @@
     "method": "compare_reply",
     "events": ["leak27"],
     "examples": [{"actor": "灰字", "channel": "composer", "mode": "literal", "text": "是你那边卡了吧"}],
-    "required": {"灰字": ["composer"]}
+    "required": {"灰字": ["composer"]},
+    "timeout": {"seconds": 60, "to": "archive"}
   },
   "believed": {
     "act": "II",
@@ -113,7 +114,8 @@
       "comfort": {"to": "dismissed", "when": {"split": [0]}},
       "silent": {"to": "anonymous"}
     },
-    "events": ["leak27"]
+    "events": ["leak27"],
+    "timeout": {"seconds": 60, "to": "anonymous"}
   },
   "confirmed": {
     "act": "II",

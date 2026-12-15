@@ -148,7 +148,13 @@ def score(s, w, key, e, crossings):
     if not e.points or (e.once and w.counts[key] > 1):
         return
     scores = (
-        {e.score} if e.score else {s.actors[a].score for a in s.affected[e.affected]}
+        {e.score}
+        if e.score
+        else {
+            s.actors[a].score
+            for a in s.affected[e.affected]
+            if matches(s, w, s.actors[a].score_when)
+        }
     )
     for score_id in sorted(scores):
         adjust(s, w, score_id, e.points, key, crossings)
@@ -275,6 +281,17 @@ def verify(s, w, r, e):
     )
 
 
+def grace(s, w):
+    n = s.beats[w.node]
+    if n.ending:
+        return None
+    if n.leave:
+        return n.leave.seconds
+    if s.disconnect:
+        policy = s.disconnect
+        return policy.reduced if w.counts.get(policy.counter) else policy.seconds
+
+
 def step(s, state, command, *, checking=False):
     c = Command.model_validate(command).check()
     w = deepcopy(state)
@@ -323,6 +340,14 @@ def step(s, state, command, *, checking=False):
         w.seen.add(identity)
         w.counts[key] = w.counts.get(key, 0) + 1
         w.values.update(e.set)
+        if e.meter:
+            m = e.meter
+            previous = w.values[m.key]
+            w.values[m.key] = max(
+                0, min(s.variables[m.key].domain[-1], previous + m.delta)
+            )
+            if previous and not w.values[m.key]:
+                w.values.update(m.empty)
         w.known.update(e.known)
         score(s, w, key, e, crossings)
         if n.act in e.reactions and key not in w.pending:
@@ -346,15 +371,18 @@ def step(s, state, command, *, checking=False):
         )
         w.active, w.suspended = w.suspended, None
     elif op == "leave":
-        require(n.leave, "no grace policy")
+        require(grace(s, w), "no grace policy")
         w.away = True
     elif op == "return":
         require(w.away, "not away")
         w.away = False
-        if c.elapsed <= n.leave.seconds:
+        if c.elapsed <= grace(s, w):
             w.returned = True
+            if not n.leave:
+                k = s.disconnect.counter
+                w.counts[k] = w.counts.get(k, 0) + 1
         else:
-            target = n.leave.to
+            target = (n.leave or s.disconnect).to
             if w.active and w.active[0] == "action":
                 w.active = ("draining", w.active[1])
     elif op == "fault":

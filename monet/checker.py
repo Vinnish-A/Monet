@@ -4,7 +4,7 @@ from collections import deque, defaultdict
 from .context import build
 from . import summary
 from .schema import canonical
-from .runtime import allowed, available, initial, matches, read, step
+from .runtime import grace, allowed, available, initial, matches, read, step
 from .validate import require, targets, validate, in_scope
 
 
@@ -19,6 +19,31 @@ def live_keys(s):
                 shared.add(f"summary:{act}:{field}")
     for f in s.facts.values():
         shared.update(f.when)
+    # Before a summary, pure deductions below the first band cannot change
+    # any tier. Direct guard reads of a score still keep its exact value.
+    increasing = {
+        k
+        for k, a in s.actors.items()
+        if a.score and any(b.minimum <= s.variables[a.score].initial for b in a.bands)
+    }
+    awards = {
+        k
+        for n in s.beats.values()
+        if n.act not in s.summaries
+        for r in n.routes
+        for k, change in r.award.items()
+        if change > 0
+    }
+    for k, e in s.events.items():
+        if e.points > 0 and any(
+            n.act not in s.summaries and in_scope(n, k, e) for n in s.beats.values()
+        ):
+            awards.update(
+                [e.score]
+                if e.score
+                else [s.actors[a].score for a in s.affected[e.affected]]
+            )
+    awards.update(s.actors[k].score for k in increasing)
     live = {}
     for key, n in s.beats.items():
         if n.act in s.summaries:
@@ -42,15 +67,34 @@ def live_keys(s):
             for k, e in s.events.items():
                 if not in_scope(n, k, e):
                     continue
-                keys.update(e.when)
+                # A once-only presentation can never affect a later branch
+                # through its own suppression guard.
+                if e.points or e.set or e.known or e.meter or k == n.wait:
+                    keys.update(e.when)
+                if e.meter:
+                    keys.add(e.meter.key)
                 if e.points:
                     if e.once:
                         keys.add("count:" + k)
-                    if e.score:
-                        keys.add(e.score)
-                    else:
-                        keys.update(s.actors[a].score for a in s.affected[e.affected])
+                    affected = (
+                        {e.score}
+                        if e.score
+                        else {s.actors[a].score for a in s.affected[e.affected]}
+                    )
+                    keys.update(affected & awards)
+                    if e.affected:
+                        for a in s.affected[e.affected]:
+                            keys.update(s.actors[a].score_when)
         live[key] = keys
+    # A report can set a counter observed on another beat.
+    for key, n in s.beats.items():
+        if n.act in s.summaries:
+            continue
+        for name, e in s.events.items():
+            if in_scope(n, name, e) and any(
+                "count:" + name in keys for keys in live.values()
+            ):
+                live[key].update(e.when)
     # Backward fixed point also handles cycles and shortcuts across acts.
     changed = True
     while changed:
@@ -81,10 +125,10 @@ def event_input(s, key, serial):
     )
 
 
-def inputs(s, w, serial):
+def inputs(s, w, serial, live):
     n = s.beats[w.node]
     if w.away:
-        for t in (0, n.leave.seconds + 1):
+        for t in (0, grace(s, w) + 1):
             yield dict(op="return", elapsed=t)
         return
     for key, edge in n.choices.items():
@@ -92,7 +136,14 @@ def inputs(s, w, serial):
             yield dict(op="choice", name=key)
     if n.timeout:
         yield dict(op="timeout", elapsed=n.timeout.seconds)
-    if n.leave:
+    if n.leave or (
+        s.disconnect
+        and (
+            w.node == s.entry
+            or "returned" in live
+            or "count:" + s.disconnect.counter in live
+        )
+    ):
         yield dict(op="leave")
     if n.wait == "action_settled":
         yield dict(op="action_settled", name=n.method)
@@ -100,6 +151,20 @@ def inputs(s, w, serial):
         if x.qa and matches(s, w, x.when):
             yield dict(op="display", index=i)
     for key, e in s.events.items():
+        if not (
+            key == n.wait
+            or e.meter
+            or e.known
+            or e.set
+            or "count:" + key in live
+            or e.points
+            and (
+                e.score in live
+                or e.affected
+                and any(s.actors[a].score in live for a in s.affected[e.affected])
+            )
+        ):
+            continue
         if e.crisis or not allowed(s, w, key):
             continue
         event = event_input(s, key, serial)
@@ -112,9 +177,42 @@ def inputs(s, w, serial):
         yield dict(op="report", event=event)
 
 
+def summary_classes(s):
+    """Frozen results are interchangeable only if every guard sees them alike."""
+    guards = defaultdict(list)
+    for model in [
+        *s.events.values(),
+        *s.facts.values(),
+        *(c for a in s.actors.values() for c in a.cards),
+        *(
+            o
+            for b in s.beats.values()
+            for o in [*b.choices.values(), *b.routes, *b.examples]
+        ),
+    ]:
+        for guard in [model.when or {}, getattr(model, "requires", {})]:
+            for k, vs in guard.items():
+                guards[k].append(vs)
+    for a in s.actors.values():
+        for guard in (a.online, a.score_when):
+            for k, vs in guard.items():
+                guards[k].append(vs)
+    from .validate import domains
+
+    return {
+        k: {v: tuple(v in vs for vs in guards[k]) for v in values}
+        for k, values in domains(s).items()
+        if k.startswith("summary:")
+        and not s.summaries[k.split(":")[1]]
+        .fields[k.split(":", 2)[2]]
+        .startswith("tier:")
+    }
+
+
 def check(s):
     validate(s)
     live = live_keys(s)
+    classes = summary_classes(s)
     unlocks = {f.at for f in s.facts.values() if f.at}
     skipped = {k for k, n in s.beats.items() if n.act in s.summaries}
     witnesses = {}
@@ -134,7 +232,10 @@ def check(s):
             w.node,
             real and w.node not in skipped,
             w.away,
-            tuple(read(s, w, k) for k in live[w.node]),
+            tuple(
+                classes[k].get(read(s, w, k)) if k in classes else read(s, w, k)
+                for k in live[w.node]
+            ),
             frozenset(w.visited & unlocks),
             frozenset(w.bound),
             frozenset(w.broken),
@@ -206,7 +307,7 @@ def check(s):
         serial = len(history or [])
         while any(mid == str(serial) for mid, _ in w.seen):
             serial += 1
-        moves = list(inputs(s, w, serial))
+        moves = list(inputs(s, w, serial, live[w.node]))
         require(moves, f"dead end {w.node}")
         for cmd in moves:
             if cmd["op"] == "choice":

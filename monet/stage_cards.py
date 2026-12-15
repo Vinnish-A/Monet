@@ -265,5 +265,9 @@ def export_stage_cards_payload() -> dict[str, object]:
         "qbox_stage_cards": _serialize_card_map(QBOX_STAGE_CARDS),
         "composer_stage_cards": _serialize_card_map(COMPOSER_STAGE_CARDS),
         "cast_cards": dict(CAST_STAGE_CARDS),
+        "public_mention": SHARED_CORE_PREFIX + (
+            "\n你在直播间公屏被另一位观众点名。只代表自己回答，用她称呼主播。"
+            "不替主播回答私事，不解释异常，不公开私聊内容。只回一句短话，放进 replies。"
+        ),
         "regular_evidence_rules": {k: dict(v) for k, v in REGULAR_EVIDENCE_RULES.items()},
     }

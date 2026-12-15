@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from threading import Lock
-from typing import Any
+from typing import Any, Protocol
 
 from .catalog.momo import build_momo_registry
 from .chord import PlayerChoiceBranch
@@ -11,6 +11,15 @@ from .errors import StateDomainError
 from .runtime import MonetSession
 
 ENTRY_NODE = "act0_seed_slot"
+
+
+class SlotStore(Protocol):
+    """Storage is supplied by the host. A dict works for offline tests."""
+
+    def __contains__(self, sid: str) -> bool: ...
+    def __getitem__(self, sid: str) -> dict[str, Any]: ...
+    def __setitem__(self, sid: str, data: dict[str, Any]) -> None: ...
+    def __delitem__(self, sid: str) -> None: ...
 
 
 def _choice(branch: PlayerChoiceBranch) -> dict[str, str]:
@@ -24,7 +33,14 @@ def _choice(branch: PlayerChoiceBranch) -> dict[str, str]:
 @dataclass
 class _Run:
     session: MonetSession
-    saves: dict[int, dict[str, Any]] = field(default_factory=dict)
+    saves: dict[str, dict[str, Any]] = field(default_factory=dict)
+
+    def audit(self) -> dict[str, Any]:
+        # These facts outlive any individual checkpoint, including a clean older one.
+        return {
+            "omega": dict(self.session._omega_shadow_audit),
+            "failed_pin": self.session._failed_1f_pin_ever,
+        }
 
     def current(self) -> dict[str, Any]:
         s = self.session
@@ -41,7 +57,8 @@ class _Run:
 class StorySessions:
     """One frozen registry, one in-memory session and six save slots per player."""
 
-    def __init__(self) -> None:
+    def __init__(self, store: SlotStore) -> None:
+        self.store = store
         self.registry = build_momo_registry(freeze=True)
         self._runs: dict[str, _Run] = {}
         self._lock = Lock()
@@ -68,7 +85,13 @@ class StorySessions:
 
     def _run(self, sid: str) -> _Run:
         if sid not in self._runs:
-            self._runs[sid] = _Run(MonetSession(self.registry, initial_cursor=ENTRY_NODE))
+            run = _Run(MonetSession(self.registry, initial_cursor=ENTRY_NODE))
+            if sid in self.store:
+                data = self.store[sid]
+                run.saves = data["slots"]
+                run.session._omega_shadow_audit = dict(data["audit"]["omega"])
+                run.session._failed_1f_pin_ever = data["audit"]["failed_pin"]
+            self._runs[sid] = run
         return self._runs[sid]
 
     def current(self, sid: str) -> dict[str, Any]:
@@ -82,7 +105,10 @@ class StorySessions:
             node = s.registry.supernodes[s.cursor_node_id]
             if node.is_terminal or not any(ch.choice_id == choice_id for ch in node.choices):
                 raise StateDomainError(f"Choice {choice_id} does not belong to active node {node.node_id}")
+            before = run.audit()
             s.commit_choice(choice_id)
+            if run.saves and run.audit() != before:
+                self.store[sid] = {"slots": run.saves, "audit": run.audit()}
             return {"choice_id": choice_id, **run.current()}
 
     def save(self, sid: str, slot: int) -> dict[str, Any]:
@@ -90,17 +116,28 @@ class StorySessions:
             raise StateDomainError(f"Invalid save slot {slot}")
         with self._lock:
             run = self._run(sid)
-            run.saves[slot] = run.session.save_checkpoint()
+            slots = {**run.saves, str(slot): run.session.save_checkpoint()}
+            self.store[sid] = {"slots": slots, "audit": run.audit()}
+            run.saves = slots
             return {"slot": slot, **run.current()}
 
     def restore(self, sid: str, slot: int) -> dict[str, Any]:
         with self._lock:
             run = self._run(sid)
-            if slot not in run.saves:
+            if str(slot) not in run.saves:
                 raise StateDomainError(f"No checkpoint in slot {slot}")
-            run.session.restore_checkpoint(run.saves[slot])
+            run.session.restore_checkpoint(run.saves[str(slot)])
             return {"slot": slot, **run.current()}
+
+    def evict(self, sid: str) -> bool:
+        """Expire unsaved runtime progress without deleting save slots."""
+        with self._lock:
+            return self._runs.pop(sid, None) is not None
 
     def forget(self, sid: str) -> bool:
         with self._lock:
-            return self._runs.pop(sid, None) is not None
+            saved = sid in self.store
+            if saved:
+                del self.store[sid]
+            active = self._runs.pop(sid, None) is not None
+            return saved or active

@@ -40,7 +40,7 @@ from monet.catalog.momo import build_momo_registry
 from monet.story import StorySessions
 
 bundle = export_agent_executor_bundle(build_momo_registry(freeze=True))
-stories = StorySessions()
+stories = StorySessions({})
 graph = stories.graph()
 current = stories.current("session-1")
 stories.save("session-1", 1)
@@ -49,4 +49,4 @@ stories.restore("session-1", 1)
 stories.forget("session-1")
 ```
 
-`graph()` 只导出前端需要的节点、输入与连线。服务端按当前节点校验选择，并计算下个节点。每个会话有六个内存存档位，编号 1 至 6。读档保留不可逆的剧情标记，进程重启会清空存档。调试器模拟积分点播时需勾选「已付积分」。
+`graph()` 只导出前端需要的节点、输入与连线。服务端按当前节点校验选择，并计算下个节点。每个会话有六个存档位，编号 1 至 6。上例用字典做离线测试。Momo 注入磁盘存储，将剧情快照和不可逆标记写入 `MOMO_STATE/story/`。进程重启后需明确读档，未存档的普通进度会丢失。会话过期只释放运行时，主动清除记录会删除该会话的全部剧情存档。调试器模拟积分点播时需勾选「已付积分」。

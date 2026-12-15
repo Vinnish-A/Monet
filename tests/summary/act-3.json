@@ -1,0 +1,3 @@
+{
+  "start": {"act": "III", "choices": {"regular": {"to": "hub"}, "alternate": {"to": "hub", "set": {"entry_flag": 1}}}}
+}

@@ -2,10 +2,10 @@ from .runtime import matches, tier, unlocked
 from .validate import require
 
 
-def build(s, w, actor, channel):
+def build(s, w, actor, channel, *, summary_tier=None):
     a = s.actors[actor]
     require(channel in a.channels, "invisible channel")
-    level = tier(s, w, actor)
+    level = summary_tier or tier(s, w, actor)
     card = next((c for c in a.cards if c.tier == level and matches(s, w, c.when)), None)
     n = s.beats[w.node]
     examples = [

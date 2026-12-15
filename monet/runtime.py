@@ -6,6 +6,7 @@ from typing import Literal
 
 from pydantic import Field
 
+from .summary import capture
 from .schema import ID, Model, Text
 from .validate import cap, require, in_scope
 
@@ -74,6 +75,8 @@ class State:
     returned: bool = False
     snapshot: dict | None = None
     faults: list = field(default_factory=list)
+    summaries: dict = field(default_factory=dict)
+    order: list = field(default_factory=list)
 
 
 def tier(s, w, key):
@@ -93,6 +96,15 @@ def read(s, w, key):
     kind, _, name = key.partition(":")
     if not _:
         return w.values[key]
+    if kind in ("summary", "rank"):
+        act, field_name = name.split(":", 1)
+        result = w.summaries.get(act)
+        if result is None:
+            return None
+        if kind == "summary":
+            return result["fields"][field_name]
+        order = result["order"]
+        return order.index(field_name) + 1 if field_name in order else 0
     if kind == "known":
         return int(name in w.known)
     if kind == "tier":
@@ -170,16 +182,23 @@ def pump(s, w):
         w.active = ("action", n.method)
 
 
-def enter(s, w, target):
+def enter(s, w, target, *, checking=False):
     path = []
     while True:
         require(target not in path, f"automatic cycle {target}")
-        if s.beats[w.node].act != s.beats[target].act:
+        previous = s.beats[w.node].act
+        if previous != s.beats[target].act:
+            if previous in s.summaries and not checking:
+                capture(s, w, previous, final=True)
             w.values.update({k: v.initial for k, v in s.variables.items() if v.reset})
         w.node = target
         w.visited.add(target)
         path.append(target)
         n = s.beats[target]
+        if n.act in s.summaries:
+            if checking:
+                return path
+            capture(s, w, n.act)
         if n.snapshot:
             w.snapshot = {
                 a: matches(s, w, actor.online) for a, actor in s.actors.items()
@@ -209,9 +228,9 @@ def ensure_exit(s, w):
     )
 
 
-def initial(s):
+def initial(s, *, checking=False):
     w = State(s.entry, {k: v.initial for k, v in s.variables.items()})
-    return w, enter(s, w, s.entry)
+    return w, enter(s, w, s.entry, checking=checking)
 
 
 def allowed(s, w, key):
@@ -246,7 +265,7 @@ def verify(s, w, r, e):
     )
 
 
-def step(s, state, command):
+def step(s, state, command, *, checking=False):
     c = Command.model_validate(command).check()
     w = deepcopy(state)
     n = s.beats[w.node]
@@ -345,8 +364,10 @@ def step(s, state, command):
         w.known.update(n.goals)
         target = route(s, w)
     if target is not None:
-        path = enter(s, w, target)
+        path = enter(s, w, target, checking=checking)
     else:
+        if n.act in s.summaries:
+            capture(s, w, n.act)
         pump(s, w)
         ensure_exit(s, w)
     return w, path, crossings

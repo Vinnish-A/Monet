@@ -5,6 +5,7 @@ import os
 import re
 import time
 from dataclasses import asdict
+from copy import deepcopy
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
@@ -40,7 +41,15 @@ class Session:
         self.start = digest([seed, self.path, fingerprint(self.state)])
         self.records = []
         self.dialogue = []
-        self.checkpoints = [dict(at=0, node=self.state.node, op="start", crossings=[])]
+        self.checkpoints = [
+            dict(
+                at=0,
+                node=self.state.node,
+                op="start",
+                crossings=[],
+                summaries=deepcopy(self.state.summaries),
+            )
+        ]
         self.stopped = None
 
     def stage(self):
@@ -127,6 +136,9 @@ class Session:
                 after=fingerprint(new),
                 line=digest(text),
                 path=path,
+                summaries=deepcopy(
+                    {a: r for a, r in new.summaries.items() if a not in w.summaries}
+                ),
                 crossings=crossings,
             )
         )
@@ -134,7 +146,13 @@ class Session:
         self.state = new
         if cmd["op"] not in ("chat", "fault"):
             self.checkpoints.append(
-                dict(at=at, node=new.node, op=cmd["op"], crossings=crossings)
+                dict(
+                    at=at,
+                    node=new.node,
+                    op=cmd["op"],
+                    crossings=crossings,
+                    summaries=deepcopy(new.summaries),
+                )
             )
         return True
 
@@ -216,7 +234,7 @@ def replay(script, data, debug=False):
 
 
 def jump(script, report, node):
-    require(node in report["witnesses"], "unreachable")
+    require(node in report["witnesses"], "no proven witness")
     session = Session(script)
     for cmd in report["witnesses"][node]:
         session.apply(cmd)

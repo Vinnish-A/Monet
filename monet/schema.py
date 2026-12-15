@@ -123,7 +123,27 @@ class Beat(Model):
     snapshot: bool = False
 
 
+class Result(Model):
+    fields: dict[ID, Value]
+    order: list[ID] = []
+
+
+class Proof(Model):
+    commands: list[dict]
+    expect: Result
+
+
+class Summary(Model):
+    to: ID
+    fields: dict[ID, ID] = Field(min_length=1)
+    departed: dict[ID, Guard] = {}
+    exclude: list[Guard] = []
+    carry: list[ID] = []
+    proofs: dict[ID, Proof] = {}
+
+
 class Script(Model):
+    summaries: dict[ID, Summary] = {}
     entry: ID
     variables: dict[ID, Variable] = {}
     facts: dict[ID, Fact] = {}

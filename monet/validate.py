@@ -30,6 +30,18 @@ def domains(s):
         result["pact:" + key] = [0, 1]
     for key, event in s.events.items():
         result["count:" + key] = range(cap(event) + 1)
+    for act, spec in s.summaries.items():
+        require(":" not in act, "invalid summary act")
+        for field, source in spec.fields.items():
+            require(
+                source in result
+                and source != "node"
+                and not source.startswith(("summary:", "rank:")),
+                f"bad summary source {source}",
+            )
+            result[f"summary:{act}:{field}"] = result[source]
+        for a in spec.departed:
+            result[f"rank:{act}:{a}"] = range(len(spec.departed) + 1)
     return result
 
 
@@ -234,4 +246,150 @@ def validate(s):
                     any(x.actor == actor and x.channel == ch for x in n.examples),
                     f"missing example {key}/{actor}/{ch}",
                 )
+    validate_summaries(s, d, scores)
     return s
+
+
+def downstream_reads(s, key):
+    """All guards usable at this node, including indirect fact/card reads."""
+    n = s.beats[key]
+    facts = set(n.goals)
+    for edge in n.choices.values():
+        yield from edge.when
+        yield from edge.requires
+        if edge.bind:
+            yield s.actors[edge.bind].score
+    for r in n.routes:
+        yield from r.when or {}
+    for name, event in s.events.items():
+        if in_scope(n, name, event):
+            yield from event.when
+    for x in n.examples:
+        yield from x.when
+        facts.update(x.facts)
+    for a in s.actors.values():
+        if n.snapshot:
+            yield from a.online
+        for c in a.cards:
+            if key in c.when.get("node", [key]):
+                yield from c.when
+                facts.update(c.knows + c.may_hint)
+    for f in facts:
+        yield from s.facts[f].when
+        if s.facts[f].at:
+            yield "visited:" + s.facts[f].at
+
+
+def reachable(s, start, stop=()):
+    seen = set()
+    todo = [start]
+    while todo:
+        key = todo.pop()
+        if key not in seen and key not in stop:
+            seen.add(key)
+            todo.extend(targets(s.beats[key]))
+    return seen
+
+
+def validate_summaries(s, d, scores):
+    for act, spec in s.summaries.items():
+        nodes = {k for k, n in s.beats.items() if n.act == act}
+        exits = {
+            dest for k in nodes for dest in targets(s.beats[k]) if dest not in nodes
+        }
+        require(
+            exits == {spec.to} and not any(s.beats[k].ending for k in nodes),
+            f"summary {act} needs one exit",
+        )
+        after = reachable(s, spec.to)
+        require(not nodes & after, f"summary re-entry {act}")
+        require(not (set(spec.fields.values()) & scores), f"raw score in summary {act}")
+        require(set(spec.departed) <= s.actors.keys(), "unknown departing actor")
+        require(
+            len(set(spec.fields.values())) == len(spec.fields),
+            "duplicate summary source",
+        )
+        for g in [*spec.departed.values(), *spec.exclude]:
+            require(g, "empty summary guard")
+            for field, values in g.items():
+                require(
+                    field in spec.fields and set(values) <= set(d[spec.fields[field]]),
+                    f"bad summary guard {field}",
+                )
+        changed = set()
+        for k in nodes:
+            n = s.beats[k]
+            for edge in n.choices.values():
+                changed.update(edge.set)
+                changed.update("known:" + f for f in edge.known)
+                if edge.bind:
+                    changed.add("pact:" + edge.bind)
+            changed.update("known:" + f for f in n.goals)
+            if n.leave:
+                changed.add("returned")
+            for name, e in s.events.items():
+                if in_scope(n, name, e):
+                    changed.update(e.set)
+                    changed.update("known:" + f for f in e.known)
+                    changed.add("count:" + name)
+                    if e.points:
+                        changed.update(
+                            [e.score]
+                            if e.score
+                            else [s.actors[a].score for a in s.affected[e.affected]]
+                        )
+        for a, actor in s.actors.items():
+            if actor.score in changed:
+                changed.update(["pact:" + a, "tier:" + a])
+                for band in actor.bands:
+                    changed.update("known:" + f for f in band.unlock)
+        for name in spec.carry:
+            require(
+                name in d and not (name in s.variables and s.variables[name].reset),
+                f"bad carry {name}",
+            )
+            if name in changed:
+                require(
+                    name not in scores and not name.startswith("tier:"),
+                    f"internal score {name}",
+                )
+                if name.startswith("count:"):
+                    event = s.events[name[6:]]
+                    require(
+                        any(in_scope(s.beats[k], name[6:], event) for k in after),
+                        f"internal counter {name}",
+                    )
+                require(
+                    name in spec.fields.values(),
+                    f"changed carry needs summary field {name}",
+                )
+        allowed = {"node", *spec.carry}
+        for k in after:
+            later = s.summaries.get(s.beats[k].act)
+            if later:
+                for field in later.fields.values():
+                    if field in changed:
+                        require(
+                            field in allowed, f"internal read after {act}: {k}/{field}"
+                        )
+            for name in downstream_reads(s, k):
+                if name.startswith(("summary:", "rank:")):
+                    continue
+                if name.startswith("visited:") and name[8:] not in nodes:
+                    continue
+                require(name in allowed, f"internal read after {act}: {k}/{name}")
+            for actor, a in s.actors.items():
+                if a.score in changed and any(
+                    k in c.when.get("node", [k]) for c in a.cards
+                ):
+                    require(
+                        "tier:" + actor in spec.fields.values(),
+                        f"missing summary tier for card {actor} after {act}",
+                    )
+        # A shortcut bypassing the boundary must not read a missing result.
+        for k in reachable(s, s.entry, nodes) | nodes:
+            for name in downstream_reads(s, k):
+                require(
+                    not name.startswith((f"summary:{act}:", f"rank:{act}:")),
+                    f"missing summary {act} at {k}",
+                )

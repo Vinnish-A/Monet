@@ -1,0 +1,11 @@
+{
+  "r": {
+    "act": "V",
+    "routes": [
+      {"when": {"rank:IV:C": [1], "summary:IV:D": ["out"], "summary:IV:swap": [0], "entry_flag": [0]}, "to": "good"},
+      {"to": "bad"}
+    ]
+  },
+  "good": {"act": "V", "ending": true},
+  "bad": {"act": "V", "ending": true}
+}

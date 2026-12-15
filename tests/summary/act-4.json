@@ -1,0 +1,52 @@
+{
+  "hub": {
+    "act": "IV",
+    "events": [
+      "change",
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7",
+      "B0",
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "B7",
+      "C0",
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "D0",
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5",
+      "D6",
+      "D7"
+    ],
+    "choices": {
+      "go": {"to": "r"},
+      "pactA": {"to": "hub", "bind": "A", "set": {"stateA": "signed"}},
+      "outA": {"to": "hub", "when": {"pact:A": [1], "stateA": ["signed"]}, "set": {"stateA": "out"}},
+      "pactB": {"to": "hub", "bind": "B", "set": {"stateB": "signed"}},
+      "outB": {"to": "hub", "when": {"pact:B": [1], "stateB": ["signed"]}, "set": {"stateB": "out"}},
+      "pactC": {"to": "hub", "bind": "C", "set": {"stateC": "signed"}},
+      "outC": {"to": "hub", "when": {"pact:C": [1], "stateC": ["signed"]}, "set": {"stateC": "out"}},
+      "pactD": {"to": "hub", "bind": "D", "set": {"stateD": "signed"}},
+      "outD": {"to": "hub", "when": {"pact:D": [1], "stateD": ["signed"]}, "set": {"stateD": "out"}}
+    },
+    "timeout": {"seconds": 600, "to": "r"}
+  }
+}

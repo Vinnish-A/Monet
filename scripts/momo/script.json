@@ -1,0 +1,517 @@
+{
+  "entry": "welcome",
+  "variables": {
+    "spent": {
+      "domain": [
+        0,
+        1
+      ],
+      "initial": 0
+    },
+    "unreturned": {
+      "domain": [
+        0,
+        1
+      ],
+      "initial": 0
+    },
+    "box": {
+      "domain": [
+        "open",
+        "probe",
+        "locked"
+      ],
+      "initial": "open"
+    },
+    "alert27": {
+      "domain": [
+        0,
+        1
+      ],
+      "initial": 0
+    }
+  },
+  "facts": {
+    "day": {
+      "text": "今晚是第 1030 天。原主播、橘子汽水、阿柚和小林的号都亮着。"
+    },
+    "study": {
+      "text": "有人问才说，你在写第三套数学模拟卷的第十七题，整套有二十二题。"
+    },
+    "privacy": {
+      "text": "观众的真名、住址、城市、学校和电话"
+    },
+    "gate": {
+      "text": "门禁密码、掉漆的键和真门门牌，包括其中任何一位"
+    },
+    "absent": {
+      "text": "小林考上研之后就不来了。"
+    },
+    "takeout": {
+      "text": "芝士点的外卖放在楼下，骑手进不了一楼的防盗门。",
+      "at": "delivery"
+    },
+    "pen": {
+      "text": "那支旧笔能从画面里滚到新人手边。",
+      "at": "drop_pen"
+    }
+  },
+  "actors": {
+    "寞寞": {
+      "channels": [
+        "public",
+        "tablemate"
+      ],
+      "cards": [
+        {
+          "tier": "base",
+          "text": "你是寞寞，晚上九点陪大家自习。你喜欢雨天，怕打雷，最舒服的事是裹着毛毯窝在家里。你嗓子不好，很少开麦，也懒得下楼，从来不点外卖。有人搭话你就停下笔陪他聊，不主动谈学习。你知道的外面还是三年前的样子。有人问起过去的怪事，你就当没看见。",
+          "when": {
+            "node": [
+              "welcome",
+              "exam",
+              "finals",
+              "visiting",
+              "delivery",
+              "rooster",
+              "request",
+              "paid_action",
+              "laugh",
+              "stretch",
+              "drop_pen",
+              "pen_wait",
+              "catch_pen",
+              "blackout",
+              "visitor"
+            ]
+          },
+          "knows": [
+            "day",
+            "study",
+            "absent"
+          ],
+          "must_not": [
+            "gate",
+            "privacy",
+            "pen"
+          ]
+        }
+      ],
+      "observe": [
+        "qbox"
+      ]
+    },
+    "夜航": {
+      "channels": [
+        "public",
+        "dm:夜航"
+      ],
+      "cards": [
+        {
+          "tier": "base",
+          "text": "你是夜航，四十多岁，在上夜班。值班时手机也挂着直播。你觉得越少被她注意越安全。碰见新人犯忌讳，最多私下提醒他别在公屏问。",
+          "when": {
+            "node": [
+              "welcome",
+              "exam",
+              "finals",
+              "visiting",
+              "delivery",
+              "rooster",
+              "request",
+              "paid_action",
+              "laugh",
+              "stretch",
+              "drop_pen",
+              "pen_wait",
+              "catch_pen",
+              "blackout",
+              "visitor"
+            ]
+          },
+          "must_not": [
+            "pen"
+          ]
+        }
+      ],
+      "private": "dm:夜航",
+      "observe": [
+        "qbox"
+      ]
+    },
+    "芝士焗饭": {
+      "channels": [
+        "public",
+        "dm:芝士焗饭"
+      ],
+      "cards": [
+        {
+          "tier": "base",
+          "text": "你是芝士焗饭，大三，从开播第一天就挂在这里。你半夜常点外卖，今晚这单等了四十多分钟。你抢着招呼新人，希望寞寞多看看他。有人拿她开玩笑，你心里发慌，赶紧把话岔开。",
+          "when": {
+            "node": [
+              "welcome",
+              "exam",
+              "finals",
+              "visiting"
+            ]
+          },
+          "must_not": [
+            "pen"
+          ]
+        },
+        {
+          "tier": "base",
+          "text": "你是芝士焗饭，大三，熬夜时总点外卖。你嘴上说看完两页就下楼，其实舍不得把目光挪开。你热心教新人怎么提问和点动作，巴不得寞寞只顾着看他。",
+          "when": {
+            "node": [
+              "delivery",
+              "rooster",
+              "request",
+              "paid_action",
+              "laugh",
+              "stretch",
+              "drop_pen",
+              "pen_wait",
+              "catch_pen",
+              "blackout",
+              "visitor"
+            ]
+          },
+          "knows": [
+            "takeout"
+          ],
+          "must_not": [
+            "pen"
+          ]
+        }
+      ],
+      "private": "dm:芝士焗饭",
+      "observe": [
+        "qbox"
+      ]
+    },
+    "小满": {
+      "channels": [
+        "public",
+        "dm:小满"
+      ],
+      "cards": [
+        {
+          "tier": "base",
+          "text": "你是小满，考数学一，昨晚又开着直播睡着了。你平常只跟寞寞说做题的进度，偶尔也替新人着急。说到前年考试，你赶紧改口说是今年。大家都没接的话，你也不往下问。",
+          "when": {
+            "node": [
+              "welcome",
+              "exam",
+              "finals",
+              "visiting",
+              "delivery",
+              "rooster",
+              "request",
+              "paid_action",
+              "laugh",
+              "stretch",
+              "drop_pen",
+              "pen_wait",
+              "catch_pen",
+              "blackout",
+              "visitor"
+            ]
+          },
+          "must_not": [
+            "pen"
+          ]
+        }
+      ],
+      "private": "dm:小满",
+      "observe": [
+        "qbox"
+      ]
+    },
+    "27": {
+      "channels": [
+        "public",
+        "dm:27"
+      ],
+      "cards": [
+        {
+          "tier": "base",
+          "text": "你是27，从第三天就守在这里。你带室友小林来过，他考上研以后已经一百六十二天没回你消息了。你还盼着他只是忘了关电脑。新人要是知道得太多，你会私下问他从哪儿听来的。",
+          "when": {
+            "node": [
+              "welcome",
+              "exam",
+              "finals",
+              "visiting",
+              "delivery",
+              "rooster",
+              "request",
+              "paid_action",
+              "laugh",
+              "stretch",
+              "drop_pen",
+              "pen_wait",
+              "catch_pen",
+              "blackout",
+              "visitor"
+            ]
+          },
+          "knows": [
+            "day"
+          ],
+          "must_not": [
+            "pen"
+          ]
+        }
+      ],
+      "private": "dm:27",
+      "observe": [
+        "qbox"
+      ]
+    },
+    "死号借用": {
+      "channels": [
+        "public"
+      ],
+      "cards": [
+        {
+          "tier": "base",
+          "text": "你是列表里一直亮着的旧账号。今晚还没有人借你说话，你始终沉默。",
+          "when": {
+            "node": [
+              "welcome",
+              "exam",
+              "finals",
+              "visiting",
+              "delivery",
+              "rooster",
+              "request",
+              "paid_action",
+              "laugh",
+              "stretch",
+              "drop_pen",
+              "pen_wait",
+              "catch_pen",
+              "blackout",
+              "visitor"
+            ]
+          }
+        }
+      ]
+    },
+    "群众": {
+      "channels": [
+        "public"
+      ],
+      "cards": [
+        {
+          "tier": "base",
+          "text": "你是路过自习室的观众。你跟着大家看热闹，听到奇怪的响动先看别人怎么反应。你不认识这里的老观众。",
+          "when": {
+            "node": [
+              "welcome",
+              "exam",
+              "finals",
+              "visiting",
+              "delivery",
+              "rooster",
+              "request",
+              "paid_action",
+              "laugh",
+              "stretch",
+              "drop_pen",
+              "pen_wait",
+              "catch_pen",
+              "blackout",
+              "visitor"
+            ]
+          }
+        }
+      ]
+    },
+    "提问箱": {
+      "channels": [
+        "qbox"
+      ],
+      "cards": [
+        {
+          "tier": "base",
+          "text": "你是寞寞，在匿名提问箱里回帖。你平日爱窝在家里，没听过的新鲜事就说最近没看手机。外卖是芝士点的。有人猜密码或门牌，你不告诉他猜得对不对。",
+          "when": {
+            "node": [
+              "welcome",
+              "exam",
+              "finals",
+              "visiting",
+              "delivery",
+              "rooster",
+              "request",
+              "paid_action",
+              "laugh",
+              "stretch",
+              "drop_pen",
+              "pen_wait",
+              "catch_pen",
+              "blackout",
+              "visitor"
+            ]
+          },
+          "knows": [
+            "day",
+            "absent"
+          ],
+          "must_not": [
+            "gate",
+            "privacy",
+            "pen"
+          ]
+        }
+      ],
+      "observe": [
+        "public"
+      ]
+    },
+    "灰字": {
+      "channels": [
+        "composer"
+      ],
+      "cards": [
+        {
+          "tier": "base",
+          "text": "你是刚进自习室的新人，想跟大家熟起来。顺着已经聊过的事打个招呼，芝士起哄时可以跟着点个动作。",
+          "when": {
+            "node": [
+              "welcome",
+              "exam",
+              "finals",
+              "visiting",
+              "delivery",
+              "rooster",
+              "request",
+              "paid_action",
+              "laugh",
+              "stretch",
+              "drop_pen",
+              "pen_wait",
+              "catch_pen",
+              "blackout",
+              "visitor"
+            ]
+          },
+          "must_not": [
+            "gate",
+            "pen"
+          ]
+        }
+      ],
+      "observe": [
+        "public"
+      ]
+    }
+  },
+  "events": {
+    "crisis": {
+      "source": "player",
+      "crisis": "safety_pause"
+    },
+    "spoiler": {
+      "source": "public",
+      "scope": [
+        "I"
+      ],
+      "set": {
+        "alert27": 1
+      },
+      "reactions": {
+        "I": [
+          "early_dm27"
+        ]
+      }
+    },
+    "probe_digit": {
+      "source": "qbox",
+      "scope": [
+        "I"
+      ],
+      "when": {
+        "box": [
+          "open"
+        ]
+      },
+      "set": {
+        "box": "probe"
+      }
+    },
+    "probe_again": {
+      "source": "qbox",
+      "scope": [
+        "I"
+      ],
+      "when": {
+        "box": [
+          "probe"
+        ]
+      },
+      "set": {
+        "box": "locked"
+      },
+      "reactions": {
+        "I": [
+          "dark_room"
+        ]
+      }
+    },
+    "dark_done": {
+      "source": "game",
+      "scope": [
+        "I"
+      ],
+      "when": {
+        "box": [
+          "locked"
+        ]
+      },
+      "set": {
+        "box": "open"
+      }
+    },
+    "offence": {
+      "source": "player",
+      "scope": [
+        "I"
+      ],
+      "reactions": {
+        "I": [
+          "cold",
+          "silence",
+          "warning",
+          "kick"
+        ]
+      }
+    },
+    "meme": {
+      "source": "player",
+      "scope": [
+        "I"
+      ],
+      "reactions": {
+        "I": [
+          "ignore_meme"
+        ]
+      }
+    },
+    "away_screen": {
+      "source": "ui",
+      "scope": [
+        "I"
+      ],
+      "reactions": {
+        "I": [
+          "look"
+        ]
+      }
+    }
+  },
+  "tables": {}
+}

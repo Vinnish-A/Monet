@@ -1415,6 +1415,7 @@
       "record": "company"
     },
     "old_pen_夜航": {
+      "scope": ["IV"],
       "source": "dm:夜航",
       "when": {"state夜航": ["open"], "count:false_夜航": [0, 1], "tier:夜航": ["base", "shaky", "firm"], "count:old_pen_夜航": [0]},
       "verify": "qa",
@@ -1423,6 +1424,7 @@
       "score": "trust夜航"
     },
     "old_pen_confirm_夜航": {
+      "scope": ["IV"],
       "source": "dm:夜航",
       "when": {
         "state夜航": ["open"],
@@ -1438,6 +1440,7 @@
       "score": "trust夜航"
     },
     "inside_夜航": {
+      "scope": ["IV"],
       "source": "dm:夜航",
       "when": {"state夜航": ["open"], "count:false_夜航": [0, 1], "tier:夜航": ["base", "shaky", "firm"], "count:inside_夜航": [0]},
       "verify": "qa",
@@ -1446,6 +1449,7 @@
       "score": "trust夜航"
     },
     "inside_confirm_夜航": {
+      "scope": ["IV"],
       "source": "dm:夜航",
       "when": {
         "state夜航": ["open"],
@@ -1484,6 +1488,7 @@
       "when": {"state夜航": ["open"], "count:false_夜航": [0, 1], "tier:夜航": ["base", "shaky", "firm"], "count:warned_夜航": [0]}
     },
     "old_pen_芝士焗饭": {
+      "scope": ["IV"],
       "source": "dm:芝士焗饭",
       "when": {
         "state芝士焗饭": ["open"],
@@ -1497,6 +1502,7 @@
       "score": "trust芝士焗饭"
     },
     "old_pen_confirm_芝士焗饭": {
+      "scope": ["IV"],
       "source": "dm:芝士焗饭",
       "when": {
         "state芝士焗饭": ["open"],
@@ -1512,6 +1518,7 @@
       "score": "trust芝士焗饭"
     },
     "inside_芝士焗饭": {
+      "scope": ["IV"],
       "source": "dm:芝士焗饭",
       "when": {
         "state芝士焗饭": ["open"],
@@ -1525,6 +1532,7 @@
       "score": "trust芝士焗饭"
     },
     "inside_confirm_芝士焗饭": {
+      "scope": ["IV"],
       "source": "dm:芝士焗饭",
       "when": {
         "state芝士焗饭": ["open"],
@@ -1568,6 +1576,7 @@
       }
     },
     "old_pen_小满": {
+      "scope": ["IV"],
       "source": "dm:小满",
       "when": {"state小满": ["open"], "count:false_小满": [0, 1], "tier:小满": ["base", "shaky", "firm"], "count:old_pen_小满": [0]},
       "verify": "qa",
@@ -1576,6 +1585,7 @@
       "score": "trust小满"
     },
     "old_pen_confirm_小满": {
+      "scope": ["IV"],
       "source": "dm:小满",
       "when": {
         "state小满": ["open"],
@@ -1591,6 +1601,7 @@
       "score": "trust小满"
     },
     "inside_小满": {
+      "scope": ["IV"],
       "source": "dm:小满",
       "when": {"state小满": ["open"], "count:false_小满": [0, 1], "tier:小满": ["base", "shaky", "firm"], "count:inside_小满": [0]},
       "verify": "qa",
@@ -1599,6 +1610,7 @@
       "score": "trust小满"
     },
     "inside_confirm_小满": {
+      "scope": ["IV"],
       "source": "dm:小满",
       "when": {
         "state小满": ["open"],
@@ -1637,6 +1649,7 @@
       "when": {"state小满": ["open"], "count:false_小满": [0, 1], "tier:小满": ["base", "shaky", "firm"], "count:warned_小满": [0]}
     },
     "old_pen_27": {
+      "scope": ["IV"],
       "source": "dm:27",
       "when": {"state27": ["open"], "count:false_27": [0, 1], "tier:27": ["base", "shaky", "firm"], "count:old_pen_27": [0]},
       "verify": "qa",
@@ -1645,6 +1658,7 @@
       "score": "trust27"
     },
     "old_pen_confirm_27": {
+      "scope": ["IV"],
       "source": "dm:27",
       "when": {
         "state27": ["open"],
@@ -1660,6 +1674,7 @@
       "score": "trust27"
     },
     "inside_27": {
+      "scope": ["IV"],
       "source": "dm:27",
       "when": {"state27": ["open"], "count:false_27": [0, 1], "tier:27": ["base", "shaky", "firm"], "count:inside_27": [0]},
       "verify": "qa",
@@ -1668,6 +1683,7 @@
       "score": "trust27"
     },
     "inside_confirm_27": {
+      "scope": ["IV"],
       "source": "dm:27",
       "when": {
         "state27": ["open"],
@@ -1719,6 +1735,7 @@
       "score": "trust27"
     },
     "last_27": {
+      "scope": ["IV"],
       "source": "dm:27",
       "when": {
         "state27": ["open"],
@@ -1734,6 +1751,7 @@
       "score": "trust27"
     },
     "last_rest_27": {
+      "scope": ["IV"],
       "source": "dm:27",
       "when": {
         "state27": ["open"],
@@ -1762,6 +1780,7 @@
       "score": "trust27"
     },
     "habit_27": {
+      "scope": ["IV"],
       "source": "dm:27",
       "when": {
         "state27": ["open"],
@@ -1777,6 +1796,7 @@
       "score": "trust27"
     },
     "habit_rest_27": {
+      "scope": ["IV"],
       "source": "dm:27",
       "when": {
         "state27": ["open"],
@@ -1792,6 +1812,7 @@
       "score": "trust27"
     },
     "xiaolin_27": {
+      "scope": ["IV"],
       "source": "dm:27",
       "when": {
         "state27": ["open"],
@@ -1806,6 +1827,7 @@
       "score": "trust27"
     },
     "confirm_27": {
+      "scope": ["IV"],
       "source": "dm:27",
       "when": {
         "state27": ["open"],
@@ -1874,6 +1896,7 @@
       "score": "trust芝士焗饭"
     },
     "last_芝士焗饭": {
+      "scope": ["IV"],
       "source": "dm:芝士焗饭",
       "when": {
         "state芝士焗饭": ["open"],
@@ -1889,6 +1912,7 @@
       "score": "trust芝士焗饭"
     },
     "last_rest_芝士焗饭": {
+      "scope": ["IV"],
       "source": "dm:芝士焗饭",
       "when": {
         "state芝士焗饭": ["open"],
@@ -1952,6 +1976,7 @@
       "score": "trust小满"
     },
     "exam412_小满": {
+      "scope": ["IV"],
       "source": "dm:小满",
       "when": {
         "state小满": ["open"],
@@ -1967,6 +1992,7 @@
       "score": "trust小满"
     },
     "exam412_rest_小满": {
+      "scope": ["IV"],
       "source": "dm:小满",
       "when": {
         "state小满": ["open"],
@@ -1982,6 +2008,7 @@
       "score": "trust小满"
     },
     "calendar_小满": {
+      "scope": ["IV"],
       "source": "dm:小满",
       "when": {
         "state小满": ["open"],
@@ -1995,6 +2022,7 @@
       "score": "trust小满"
     },
     "confirm_小满": {
+      "scope": ["IV"],
       "source": "dm:小满",
       "when": {
         "state小满": ["open"],
@@ -2034,6 +2062,7 @@
       "score": "trust小满"
     },
     "missing_小满": {
+      "scope": ["IV"],
       "source": "dm:小满",
       "when": {"state小满": ["open"], "count:false_小满": [0, 1], "tier:小满": ["base", "shaky", "firm"], "count:missing_小满": [0]},
       "verify": "qa",
@@ -2042,6 +2071,7 @@
       "score": "trust小满"
     },
     "confirm_missing_小满": {
+      "scope": ["IV"],
       "source": "dm:小满",
       "when": {
         "state小满": ["open"],
@@ -2071,6 +2101,7 @@
       "score": "trust小满"
     },
     "gone_小满": {
+      "scope": ["IV"],
       "source": "dm:小满",
       "when": {
         "state小满": ["open"],
@@ -2087,6 +2118,7 @@
       "score": "trust小满"
     },
     "gone_rest_小满": {
+      "scope": ["IV"],
       "source": "dm:小满",
       "when": {
         "state小满": ["open"],
@@ -2131,6 +2163,7 @@
       "score": "trust小满"
     },
     "alone_夜航": {
+      "scope": ["IV"],
       "source": "dm:夜航",
       "when": {"state夜航": ["open"], "count:false_夜航": [0, 1], "tier:夜航": ["base", "shaky", "firm"], "count:alone_夜航": [0]},
       "verify": "qa",
@@ -2139,6 +2172,7 @@
       "score": "trust夜航"
     },
     "confirm_夜航": {
+      "scope": ["IV"],
       "source": "dm:夜航",
       "when": {
         "state夜航": ["open"],
@@ -2167,6 +2201,7 @@
       "score": "trust夜航"
     },
     "orange_夜航": {
+      "scope": ["IV"],
       "source": "dm:夜航",
       "when": {
         "state夜航": ["open"],
@@ -2182,6 +2217,7 @@
       "score": "trust夜航"
     },
     "orange_rest_夜航": {
+      "scope": ["IV"],
       "source": "dm:夜航",
       "when": {
         "state夜航": ["open"],

@@ -1,10 +1,341 @@
 {
   "clear": {
     "act": "V",
-    "ending": true
+    "method": "clear",
+    "wait": "action_settled",
+    "routes": [{"to": "camera"}],
+    "examples": [
+      {"actor": "寞寞", "channel": "tablemate", "mode": "literal", "text": "对不起呀，让你看到那些脏东西了"},
+      {"actor": "寞寞", "channel": "tablemate", "mode": "literal", "text": "有些人下播了也不肯走呢"},
+      {"actor": "寞寞", "channel": "tablemate", "mode": "literal", "text": "现在清静了，只有我们俩"}
+    ],
+    "required": {"寞寞": ["tablemate"]}
   },
+  "camera": {
+    "act": "V",
+    "choices": {"allow": {"to": "allow"}, "deny": {"to": "deny"}},
+    "method": "camera",
+    "examples": [{"actor": "寞寞", "channel": "tablemate", "mode": "literal", "text": "我一直让你看我，公平一点好不好"}],
+    "required": {"寞寞": ["tablemate"]}
+  },
+  "allow": {
+    "act": "V",
+    "method": "allow",
+    "wait": "action_settled",
+    "routes": [{"to": "memory"}],
+    "examples": [
+      {"actor": "寞寞", "channel": "tablemate", "mode": "literal", "text": "谢谢你这么相信我呀"},
+      {"actor": "寞寞", "channel": "tablemate", "mode": "literal", "text": "不过我们还是打字吧，你说过的话我都想留着"}
+    ],
+    "required": {"寞寞": ["tablemate"]}
+  },
+  "deny": {
+    "act": "V",
+    "method": "deny",
+    "wait": "action_settled",
+    "routes": [{"to": "memory"}],
+    "examples": [
+      {"actor": "寞寞", "channel": "tablemate", "mode": "literal", "text": "害羞了吗？没关系"},
+      {"actor": "寞寞", "channel": "tablemate", "mode": "literal", "text": "打字我也喜欢"}
+    ],
+    "required": {"寞寞": ["tablemate"]}
+  },
+  "memory": {
+    "act": "V",
+    "method": "memory",
+    "wait": "action_settled",
+    "routes": [{"to": "stay1"}],
+    "examples": [
+      {
+        "actor": "寞寞",
+        "channel": "tablemate",
+        "mode": "literal",
+        "text": "第一次见面，你就没把笔还我呢",
+        "when": {"unreturned": [1]}
+      }
+    ]
+  },
+  "stay1": {
+    "act": "V",
+    "choices": {
+      "accept": {"to": "diary", "set": {"signed": 1}},
+      "gray": {"to": "diary", "set": {"signed": 1}},
+      "refuse": {"to": "kick"},
+      "evade": {"to": "stay2"}
+    },
+    "method": "stay1",
+    "examples": [
+      {"actor": "寞寞", "channel": "tablemate", "mode": "meaning", "text": "你愿意一直留下来做我的同桌吗？"},
+      {"actor": "灰字", "channel": "composer", "mode": "meaning", "text": "嗯，我留下来一直陪你"}
+    ],
+    "required": {"寞寞": ["tablemate"], "灰字": ["composer"]}
+  },
+  "stay2": {
+    "act": "V",
+    "choices": {
+      "accept": {"to": "diary", "set": {"signed": 1}},
+      "gray": {"to": "diary", "set": {"signed": 1}},
+      "refuse": {"to": "kick"},
+      "evade": {"to": "stay3"}
+    },
+    "method": "stay2",
+    "examples": [
+      {"actor": "寞寞", "channel": "tablemate", "mode": "meaning", "text": "你愿意一直留下来做我的同桌吗？"},
+      {"actor": "灰字", "channel": "composer", "mode": "meaning", "text": "嗯，我留下来一直陪你"}
+    ],
+    "required": {"寞寞": ["tablemate"], "灰字": ["composer"]}
+  },
+  "stay3": {
+    "act": "V",
+    "choices": {
+      "accept": {"to": "diary", "set": {"signed": 1}},
+      "gray": {"to": "diary", "set": {"signed": 1}},
+      "refuse": {"to": "kick"},
+      "evade": {"to": "automatic"}
+    },
+    "method": "stay3",
+    "examples": [
+      {"actor": "寞寞", "channel": "tablemate", "mode": "meaning", "text": "你愿意一直留下来做我的同桌吗？"},
+      {"actor": "灰字", "channel": "composer", "mode": "meaning", "text": "嗯，我留下来一直陪你"}
+    ],
+    "required": {"寞寞": ["tablemate"], "灰字": ["composer"]}
+  },
+  "automatic": {"act": "V", "method": "automatic", "wait": "action_settled", "routes": [{"to": "diary", "set": {"signed": 1}}]},
+  "kick": {
+    "act": "V",
+    "method": "kick",
+    "wait": "action_settled",
+    "routes": [
+      {"when": {"summary:IV:doors": [2]}, "to": "recognized"},
+      {"when": {"summary:IV:doors": [1]}, "to": "half_grace"},
+      {"to": "reconnect"}
+    ],
+    "critical": true,
+    "examples": [{"actor": "寞寞", "channel": "tablemate", "mode": "literal", "text": "我来找你了"}],
+    "required": {"寞寞": ["tablemate"]}
+  },
+  "recognized": {"act": "V", "method": "recognized", "wait": "action_settled", "routes": [{"to": "dead"}]},
+  "reconnect": {"act": "V", "choices": {"back": {"to": "spill"}, "expired": {"to": "dead"}}, "method": "reconnect"},
+  "half_grace": {"act": "V", "choices": {"back": {"to": "spill"}, "expired": {"to": "dead"}}, "method": "half_grace"},
+  "spill": {"act": "V", "method": "spill", "wait": "action_settled", "routes": [{"to": "pen"}]},
+  "pen": {
+    "act": "V",
+    "choices": {
+      "return_pen": {"to": "good"},
+      "signal": {"to": "called"},
+      "drag": {"to": "lit", "when": {"summary:IV:trial": [1]}},
+      "miss": {"to": "dead"}
+    },
+    "method": "pen"
+  },
+  "lit": {
+    "act": "V",
+    "choices": {"return_pen": {"to": "good"}, "signal": {"to": "ready"}, "enter": {"to": "landing"}, "miss": {"to": "dead"}},
+    "method": "lit"
+  },
+  "called": {
+    "act": "V",
+    "choices": {"return_pen": {"to": "good"}, "drag": {"to": "ready", "when": {"summary:IV:trial": [1]}}},
+    "method": "called",
+    "leave": {"seconds": 30, "to": "dead"},
+    "timeout": {"seconds": 30, "to": "dead"},
+    "examples": [
+      {
+        "actor": "寞寞",
+        "channel": "public",
+        "mode": "literal",
+        "text": "没人理你呀",
+        "intent": "unanswered",
+        "when": {
+          "summary:IV:夜航": ["idle", "dead"],
+          "summary:IV:芝士焗饭": ["idle", "dead"],
+          "summary:IV:小满": ["idle", "dead"],
+          "summary:IV:27": ["idle", "dead"]
+        }
+      },
+      {
+        "actor": "芝士焗饭",
+        "channel": "dm:芝士焗饭",
+        "mode": "meaning",
+        "text": "对不住，我手抖没敢关",
+        "when": {"summary:IV:芝士焗饭": ["shaky"]},
+        "intent": "hesitate"
+      }
+    ],
+    "events": ["exit_夜航", "exit_芝士焗饭", "exit_小满", "exit_27"]
+  },
+  "ready": {
+    "act": "V",
+    "choices": {"return_pen": {"to": "good"}, "enter": {"to": "landing"}},
+    "method": "ready",
+    "leave": {"seconds": 30, "to": "dead"},
+    "timeout": {"seconds": 30, "to": "dead"},
+    "examples": [
+      {
+        "actor": "寞寞",
+        "channel": "public",
+        "mode": "literal",
+        "text": "没人理你呀",
+        "intent": "unanswered",
+        "when": {
+          "summary:IV:夜航": ["idle", "dead"],
+          "summary:IV:芝士焗饭": ["idle", "dead"],
+          "summary:IV:小满": ["idle", "dead"],
+          "summary:IV:27": ["idle", "dead"]
+        }
+      },
+      {
+        "actor": "芝士焗饭",
+        "channel": "dm:芝士焗饭",
+        "mode": "meaning",
+        "text": "对不住，我手抖没敢关",
+        "when": {"summary:IV:芝士焗饭": ["shaky"]},
+        "intent": "hesitate"
+      }
+    ],
+    "events": ["exit_夜航", "exit_芝士焗饭", "exit_小满", "exit_27"]
+  },
+  "good": {
+    "act": "V",
+    "method": "good",
+    "wait": "action_settled",
+    "routes": [{"to": "diary"}],
+    "examples": [{"actor": "寞寞", "channel": "public", "mode": "literal", "text": "乖"}],
+    "required": {"寞寞": ["public"]}
+  },
+  "diary": {"act": "V", "method": "diary", "wait": "action_settled", "routes": [{"to": "day1031"}]},
+  "day1031": {
+    "act": "V",
+    "method": "day1031",
+    "wait": "action_settled",
+    "routes": [{"when": {"signed": [1]}, "to": "welcome_back"}, {"to": "erase1"}]
+  },
+  "erase1": {
+    "act": "V",
+    "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase2"}},
+    "method": "greeting",
+    "examples": [{"actor": "群众", "channel": "public", "mode": "meaning", "text": "真一直在自习啊"}],
+    "required": {"群众": ["public"]}
+  },
+  "erase2": {"act": "V", "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase3"}}, "method": "greeting"},
+  "erase3": {"act": "V", "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase4"}}, "method": "greeting"},
+  "erase4": {
+    "act": "V",
+    "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase5"}},
+    "method": "swallow",
+    "examples": [
+      {"actor": "群众", "channel": "public", "mode": "meaning", "text": "怎么没人说话"},
+      {"actor": "死号借用", "channel": "public", "mode": "meaning", "text": "别吵，安静看书"}
+    ],
+    "required": {"群众": ["public"], "死号借用": ["public"]}
+  },
+  "erase5": {"act": "V", "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase6"}}, "method": "swallow"},
+  "erase6": {"act": "V", "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase7"}}, "method": "swallow"},
+  "erase7": {"act": "V", "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase8"}}, "method": "swallow"},
+  "erase8": {"act": "V", "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase9"}}, "method": "breathless"},
+  "erase9": {"act": "V", "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase10"}}, "method": "breathless"},
+  "erase10": {
+    "act": "V",
+    "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase11"}, "last_clear": {"to": "resist"}},
+    "method": "breathless"
+  },
+  "erase11": {
+    "act": "V",
+    "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase12"}, "last_clear": {"to": "resist"}},
+    "method": "breathless"
+  },
+  "erase12": {"act": "V", "choices": {"sent": {"to": "welcome_back"}, "last_clear": {"to": "resist"}}, "method": "breathless"},
+  "welcome_back": {
+    "act": "V",
+    "method": "welcome_back",
+    "wait": "action_settled",
+    "routes": [{"to": "A"}],
+    "examples": [{"actor": "群众", "channel": "public", "mode": "meaning", "text": "行，那我也挂着看会儿书"}],
+    "required": {"群众": ["public"]}
+  },
+  "resist": {"act": "V", "method": "resist", "wait": "action_settled", "routes": [{"to": "B"}]},
   "shortcut": {
     "act": "V",
-    "ending": true
-  }
+    "method": "shortcut",
+    "wait": "action_settled",
+    "routes": [{"to": "landing", "set": {"shortcut": 1}}]
+  },
+  "landing": {"act": "V", "method": "landing", "wait": "action_settled", "routes": [{"to": "gate"}], "snapshot": true},
+  "gate": {
+    "act": "V",
+    "choices": {"code": {"to": "hall"}, "key": {"to": "hall"}, "caught": {"to": "dead"}, "wrong": {"to": "gate"}},
+    "method": "gate"
+  },
+  "hall": {
+    "act": "V",
+    "method": "hall",
+    "wait": "action_settled",
+    "routes": [{"when": {"shortcut": [1]}, "to": "mislead"}, {"to": "stairs"}]
+  },
+  "mislead": {"act": "V", "method": "mislead", "wait": "action_settled", "routes": [{"to": "stairs"}]},
+  "stairs": {
+    "act": "V",
+    "choices": {
+      "caught": {"to": "dead"},
+      "safe": {"to": "room314"},
+      "trap": {"to": "trap"},
+      "under_30": {"to": "light"},
+      "true_door": {"to": "ritual"}
+    },
+    "method": "stairs"
+  },
+  "room314": {"act": "V", "method": "room314", "wait": "action_settled", "routes": [{"to": "stairs"}]},
+  "trap": {"act": "V", "method": "trap", "wait": "action_settled", "routes": [{"to": "stairs"}]},
+  "ritual": {
+    "act": "V",
+    "choices": {"release": {"to": "slip1"}, "cross": {"to": "unplug"}},
+    "method": "ritual",
+    "timeout": {"seconds": 25, "to": "dead"}
+  },
+  "slip1": {"act": "V", "choices": {"release": {"to": "slip2"}, "cross": {"to": "unplug"}}, "method": "ritual"},
+  "slip2": {"act": "V", "choices": {"release": {"to": "dead"}, "cross": {"to": "unplug"}}, "method": "ritual"},
+  "unplug": {"act": "V", "method": "unplug", "wait": "action_settled", "routes": [{"to": "C"}]},
+  "light": {"act": "V", "method": "light", "wait": "action_settled", "routes": [{"to": "Ω"}]},
+  "A": {"act": "V", "ending": true},
+  "B": {"act": "V", "ending": true},
+  "C": {
+    "act": "V",
+    "ending": true,
+    "examples": [
+      {
+        "actor": "芝士焗饭",
+        "channel": "dm:芝士焗饭",
+        "mode": "meaning",
+        "text": "我靠，刚才外面声音突然停了...",
+        "intent": "survived",
+        "when": {"count:exit_芝士焗饭": [1]}
+      },
+      {
+        "actor": "夜航",
+        "channel": "dm:夜航",
+        "mode": "meaning",
+        "text": "行，算你有本事",
+        "intent": "survived",
+        "when": {"count:exit_夜航": [1]}
+      },
+      {
+        "actor": "小满",
+        "channel": "dm:小满",
+        "mode": "meaning",
+        "text": "刚才门外突然没声了",
+        "intent": "survived",
+        "when": {"count:exit_小满": [1]}
+      },
+      {
+        "actor": "27",
+        "channel": "dm:27",
+        "mode": "meaning",
+        "text": "结束了？",
+        "intent": "survived",
+        "when": {"count:exit_27": [1]}
+      }
+    ]
+  },
+  "dead": {"act": "V", "ending": true},
+  "Ω": {"act": "V", "ending": true}
 }

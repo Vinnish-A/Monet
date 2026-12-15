@@ -189,3 +189,65 @@ def test_awaken_or_lose(script):
     assert s.state.values["trust27"] == 60
     assert "bind_27" not in s.stage()["choices"]
     assert "cold_27" not in {x["type"] for x in s.stage()["events"]}
+
+
+def to_pen(script):
+    s = play_proof(script, "all_firm")
+    settle(s)
+    choose(s, "deny")
+    settle(s)
+    settle(s)
+    choose(s, "refuse")
+    settle(s)
+    choose(s, "back")
+    settle(s)
+    return s
+
+
+def test_no_evasion_escape(script):
+    s = play_proof(script, "alone")
+    settle(s)
+    choose(s, "allow")
+    settle(s)
+    settle(s)
+    for _ in range(3):
+        choose(s, "evade")
+    for _ in range(4):
+        settle(s)
+    assert s.state.node == "A"
+
+
+def test_crossing_order_and_death(script):
+    s = to_pen(script)
+    choose(s, "drag")
+    choose(s, "signal")
+    report(s, "exit_27")
+    with pytest.raises(ValueError):
+        report(s, "exit_27")
+    choose(s, "enter")
+    assert not s.state.snapshot["27"]
+    settle(s)
+    choose(s, "key")
+    settle(s)
+    choose(s, "safe")
+    settle(s)
+    choose(s, "true_door")
+    for _ in range(3):
+        choose(s, "release")
+    assert s.state.node == "dead"
+    assert replay(script, s.export()).state == s.state
+
+
+def test_every_ending_replays(script):
+    from monet import check, jump
+
+    r = check(script)
+    assert not (r["unreachable"] or r["unreachable_choices"] or r["unproven_nodes"])
+    assert set(r["endings"]) == set(r["proven_endings"]) == {"dead", "A", "B", "C", "Ω"}
+    for name in r["proven_endings"]:
+        s = jump(script, r, name)
+        assert replay(script, s.export()).state.node == name
+    assert {x.mode for b in script.beats.values() for x in b.examples} == {
+        "literal",
+        "meaning",
+    }

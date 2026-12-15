@@ -1,416 +1,122 @@
 {
   "welcome": {
     "act": "I",
-    "choices": {
-      "exam": {
-        "to": "exam"
-      },
-      "finals": {
-        "to": "finals"
-      },
-      "visiting": {
-        "to": "visiting"
-      }
-    },
+    "choices": {"exam": {"to": "exam"}, "finals": {"to": "finals"}, "visiting": {"to": "visiting"}},
     "method": "welcome",
     "examples": [
-      {
-        "actor": "寞寞",
-        "channel": "public",
-        "mode": "meaning",
-        "text": "随便坐呀，我平时基本不开麦，有事打字就好"
-      },
-      {
-        "actor": "寞寞",
-        "channel": "public",
-        "mode": "meaning",
-        "text": "想问什么正经的，旁边有个提问箱，看到了都会回"
-      },
-      {
-        "actor": "芝士焗饭",
-        "channel": "public",
-        "mode": "literal",
-        "text": "新来的？也是考研的吗"
-      },
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "随便坐呀，我平时基本不开麦，有事打字就好"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "想问什么正经的，旁边有个提问箱，看到了都会回"},
+      {"actor": "芝士焗饭", "channel": "public", "mode": "literal", "text": "新来的？也是考研的吗"},
       {
         "actor": "27",
         "channel": "dm:27",
         "mode": "literal",
         "text": "你怎么知道的",
         "intent": "spoiler",
-        "when": {
-          "alert27": [
-            1
-          ]
-        }
+        "when": {"alert27": [1]}
       },
-      {
-        "actor": "提问箱",
-        "channel": "qbox",
-        "mode": "literal",
-        "text": "我平时都不怎么下楼，哪记得那个",
-        "intent": "password"
-      },
-      {
-        "actor": "寞寞",
-        "channel": "public",
-        "mode": "literal",
-        "text": "刚来就要走呀",
-        "intent": "farewell"
-      }
+      {"actor": "提问箱", "channel": "qbox", "mode": "literal", "text": "我平时都不怎么下楼，哪记得那个", "intent": "password"},
+      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "刚来就要走呀", "intent": "farewell"},
+      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "问这个干嘛呀，我又不点外卖", "intent": "password"}
     ],
-    "required": {
-      "寞寞": [
-        "public"
-      ],
-      "芝士焗饭": [
-        "public"
-      ],
-      "提问箱": [
-        "qbox"
-      ]
-    }
+    "required": {"寞寞": ["public"], "芝士焗饭": ["public"], "提问箱": ["qbox"]}
   },
   "exam": {
     "act": "I",
     "method": "exam",
     "wait": "action_settled",
-    "routes": [
-      {
-        "to": "delivery"
-      }
-    ],
+    "routes": [{"to": "delivery"}],
     "examples": [
-      {
-        "actor": "寞寞",
-        "channel": "public",
-        "mode": "literal",
-        "text": "考研啊，那考前一晚可以把要带的东西都收拾好，放在门口"
-      },
-      {
-        "actor": "寞寞",
-        "channel": "public",
-        "mode": "literal",
-        "text": "我以前就是早上才找准考证和笔，翻了半天，差点没赶上"
-      },
-      {
-        "actor": "寞寞",
-        "channel": "public",
-        "mode": "literal",
-        "text": "所以现在出门前都会把要带的过一遍，有备无患嘛"
-      }
+      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "考研啊，那考前一晚可以把要带的东西都收拾好，放在门口"},
+      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "我以前就是早上才找准考证和笔，翻了半天，差点没赶上"},
+      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "所以现在出门前都会把要带的过一遍，有备无患嘛"}
     ],
-    "required": {
-      "寞寞": [
-        "public"
-      ]
-    }
+    "required": {"寞寞": ["public"]}
   },
   "finals": {
     "act": "I",
     "method": "finals",
     "wait": "action_settled",
-    "routes": [
-      {
-        "to": "delivery"
-      }
-    ],
+    "routes": [{"to": "delivery"}],
     "examples": [
-      {
-        "actor": "寞寞",
-        "channel": "public",
-        "mode": "literal",
-        "text": "期末周啊"
-      },
-      {
-        "actor": "寞寞",
-        "channel": "public",
-        "mode": "literal",
-        "text": "那考前一晚可以把要带的东西都收拾好，放在门口"
-      },
-      {
-        "actor": "寞寞",
-        "channel": "public",
-        "mode": "literal",
-        "text": "我以前就是早上才找准考证和笔，翻了半天，差点没赶上"
-      },
-      {
-        "actor": "寞寞",
-        "channel": "public",
-        "mode": "literal",
-        "text": "所以现在出门前都会把要带的过一遍，有备无患嘛"
-      }
+      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "期末周啊"},
+      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "那考前一晚可以把要带的东西都收拾好，放在门口"},
+      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "我以前就是早上才找准考证和笔，翻了半天，差点没赶上"},
+      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "所以现在出门前都会把要带的过一遍，有备无患嘛"}
     ],
-    "required": {
-      "寞寞": [
-        "public"
-      ]
-    }
+    "required": {"寞寞": ["public"]}
   },
   "visiting": {
     "act": "I",
     "method": "visiting",
     "wait": "action_settled",
-    "routes": [
-      {
-        "to": "delivery"
-      }
-    ],
+    "routes": [{"to": "delivery"}],
     "examples": [
-      {
-        "actor": "寞寞",
-        "channel": "public",
-        "mode": "literal",
-        "text": "小满你也快考了吧"
-      },
-      {
-        "actor": "寞寞",
-        "channel": "public",
-        "mode": "literal",
-        "text": "那考前一晚可以把要带的东西都收拾好，放在门口"
-      },
-      {
-        "actor": "寞寞",
-        "channel": "public",
-        "mode": "literal",
-        "text": "我以前就是早上才找准考证和笔，翻了半天，差点没赶上"
-      },
-      {
-        "actor": "寞寞",
-        "channel": "public",
-        "mode": "literal",
-        "text": "所以现在出门前都会把要带的过一遍，有备无患嘛"
-      }
+      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "小满你也快考了吧"},
+      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "那考前一晚可以把要带的东西都收拾好，放在门口"},
+      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "我以前就是早上才找准考证和笔，翻了半天，差点没赶上"},
+      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "所以现在出门前都会把要带的过一遍，有备无患嘛"}
     ],
-    "required": {
-      "寞寞": [
-        "public"
-      ]
-    }
+    "required": {"寞寞": ["public"]}
   },
   "delivery": {
     "act": "I",
     "method": "delivery",
     "wait": "action_settled",
-    "routes": [
-      {
-        "to": "rooster"
-      }
-    ],
+    "routes": [{"to": "rooster"}],
     "examples": [
-      {
-        "actor": "小满",
-        "channel": "public",
-        "mode": "literal",
-        "text": "拿不准就投提问箱问问呗"
-      },
-      {
-        "actor": "提问箱",
-        "channel": "qbox",
-        "mode": "literal",
-        "text": "到了",
-        "intent": "delivery"
-      },
-      {
-        "actor": "芝士焗饭",
-        "channel": "public",
-        "mode": "literal",
-        "text": "等我看完这两页就下去拿w",
-        "facts": [
-          "takeout"
-        ]
-      }
+      {"actor": "小满", "channel": "public", "mode": "literal", "text": "拿不准就投提问箱问问呗"},
+      {"actor": "提问箱", "channel": "qbox", "mode": "literal", "text": "到了", "intent": "delivery"},
+      {"actor": "芝士焗饭", "channel": "public", "mode": "literal", "text": "等我看完这两页就下去拿w", "facts": ["takeout"]}
     ],
-    "required": {
-      "小满": [
-        "public"
-      ],
-      "提问箱": [
-        "qbox"
-      ],
-      "芝士焗饭": [
-        "public"
-      ]
-    }
+    "required": {"小满": ["public"], "提问箱": ["qbox"], "芝士焗饭": ["public"]}
   },
   "rooster": {
     "act": "I",
     "method": "rooster",
     "wait": "action_settled",
-    "routes": [
-      {
-        "to": "request"
-      }
-    ],
-    "examples": [
-      {
-        "actor": "小满",
-        "channel": "public",
-        "mode": "literal",
-        "text": "继续写吧"
-      }
-    ],
-    "required": {
-      "小满": [
-        "public"
-      ]
-    }
+    "routes": [{"to": "request"}],
+    "examples": [{"actor": "小满", "channel": "public", "mode": "literal", "text": "继续写吧"}],
+    "required": {"小满": ["public"]}
   },
   "request": {
     "act": "I",
-    "choices": {
-      "paid_action": {
-        "to": "paid_action",
-        "set": {
-          "spent": 1
-        }
-      },
-      "laugh": {
-        "to": "laugh",
-        "set": {
-          "spent": 1
-        }
-      }
-    },
+    "choices": {"paid_action": {"to": "paid_action", "set": {"spent": 1}}, "laugh": {"to": "laugh", "set": {"spent": 1}}},
     "method": "request",
-    "timeout": {
-      "seconds": 30,
-      "to": "stretch"
-    },
+    "timeout": {"seconds": 30, "to": "stretch"},
     "examples": [
-      {
-        "actor": "芝士焗饭",
-        "channel": "public",
-        "mode": "literal",
-        "text": "新人面子大，点个动作呗，让主播起来活动活动，她真会做的w"
-      },
-      {
-        "actor": "芝士焗饭",
-        "channel": "public",
-        "mode": "literal",
-        "text": "公屏打 /200，后面跟上动作就行"
-      }
+      {"actor": "芝士焗饭", "channel": "public", "mode": "literal", "text": "新人面子大，点个动作呗，让主播起来活动活动，她真会做的w"},
+      {"actor": "芝士焗饭", "channel": "public", "mode": "literal", "text": "公屏打 /200，后面跟上动作就行"}
     ],
-    "required": {
-      "芝士焗饭": [
-        "public"
-      ]
-    }
+    "required": {"芝士焗饭": ["public"]}
   },
-  "paid_action": {
-    "act": "I",
-    "method": "paid_action",
-    "wait": "action_settled",
-    "routes": [
-      {
-        "to": "drop_pen"
-      }
-    ]
-  },
+  "paid_action": {"act": "I", "method": "paid_action", "wait": "action_settled", "routes": [{"to": "drop_pen"}]},
   "laugh": {
     "act": "I",
     "method": "laugh",
     "wait": "action_settled",
-    "routes": [
-      {
-        "to": "drop_pen"
-      }
-    ],
+    "routes": [{"to": "drop_pen"}],
     "examples": [
-      {
-        "actor": "芝士焗饭",
-        "channel": "public",
-        "mode": "meaning",
-        "text": "这小桌板哪施展得开",
-        "intent": "impossible"
-      },
-      {
-        "actor": "芝士焗饭",
-        "channel": "public",
-        "mode": "meaning",
-        "text": "大半夜的，别整这么瘆人的",
-        "intent": "scary"
-      },
-      {
-        "actor": "芝士焗饭",
-        "channel": "public",
-        "mode": "meaning",
-        "text": "哥们，正经自习室，收着点",
-        "intent": "inappropriate"
-      }
+      {"actor": "芝士焗饭", "channel": "public", "mode": "meaning", "text": "这小桌板哪施展得开", "intent": "impossible"},
+      {"actor": "芝士焗饭", "channel": "public", "mode": "meaning", "text": "大半夜的，别整这么瘆人的", "intent": "scary"},
+      {"actor": "芝士焗饭", "channel": "public", "mode": "meaning", "text": "哥们，正经自习室，收着点", "intent": "inappropriate"}
     ],
-    "required": {
-      "芝士焗饭": [
-        "public"
-      ]
-    }
+    "required": {"芝士焗饭": ["public"]}
   },
   "stretch": {
     "act": "I",
     "method": "stretch",
     "wait": "action_settled",
-    "routes": [
-      {
-        "to": "drop_pen"
-      }
-    ],
-    "examples": [
-      {
-        "actor": "芝士焗饭",
-        "channel": "public",
-        "mode": "literal",
-        "text": "行吧，刚来还害羞w"
-      }
-    ],
-    "required": {
-      "芝士焗饭": [
-        "public"
-      ]
-    }
+    "routes": [{"to": "drop_pen"}],
+    "examples": [{"actor": "芝士焗饭", "channel": "public", "mode": "literal", "text": "行吧，刚来还害羞w"}],
+    "required": {"芝士焗饭": ["public"]}
   },
-  "drop_pen": {
-    "act": "I",
-    "method": "drop_pen",
-    "wait": "action_settled",
-    "routes": [
-      {
-        "to": "pen_wait"
-      }
-    ]
-  },
+  "drop_pen": {"act": "I", "method": "drop_pen", "wait": "action_settled", "routes": [{"to": "pen_wait"}]},
   "pen_wait": {
     "act": "I",
-    "choices": {
-      "return_pen": {
-        "to": "catch_pen"
-      },
-      "withhold": {
-        "to": "blackout",
-        "set": {
-          "unreturned": 1
-        }
-      }
-    },
+    "choices": {"return_pen": {"to": "catch_pen"}, "withhold": {"to": "blackout", "set": {"unreturned": 1}}},
     "method": "pen_wait"
   },
-  "catch_pen": {
-    "act": "I",
-    "method": "catch_pen",
-    "wait": "action_settled",
-    "routes": [
-      {
-        "to": "visitor"
-      }
-    ]
-  },
-  "blackout": {
-    "act": "I",
-    "method": "blackout",
-    "wait": "action_settled",
-    "routes": [
-      {
-        "to": "visitor"
-      }
-    ]
-  }
+  "catch_pen": {"act": "I", "method": "catch_pen", "wait": "action_settled", "routes": [{"to": "visitor"}]},
+  "blackout": {"act": "I", "method": "blackout", "wait": "action_settled", "routes": [{"to": "visitor"}]}
 }

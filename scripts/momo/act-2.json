@@ -3,333 +3,97 @@
     "act": "II",
     "method": "visitor",
     "wait": "action_settled",
-    "routes": [
-      {
-        "to": "visitor_return"
-      }
-    ],
-    "events": [
-      "taunt",
-      "urge_leave"
-    ],
+    "routes": [{"to": "visitor_return"}],
+    "events": ["taunt", "urge_leave"],
     "examples": [
-      {
-        "actor": "群众",
-        "channel": "public",
-        "mode": "literal",
-        "text": "这页卷子写半天了还没翻页"
-      },
-      {
-        "actor": "群众",
-        "channel": "public",
-        "mode": "literal",
-        "text": "真就一直坐着啊，脖子不累吗"
-      },
-      {
-        "actor": "小满",
-        "channel": "public",
-        "mode": "literal",
-        "text": "别乱说了，快道个歉"
-      },
-      {
-        "actor": "提问箱",
-        "channel": "qbox",
-        "mode": "meaning",
-        "text": "不算吧",
-        "intent": "real"
-      },
-      {
-        "actor": "夜航",
-        "channel": "dm:夜航",
-        "mode": "literal",
-        "text": "别乱教人关网页",
-        "intent": "urge_leave"
-      }
+      {"actor": "群众", "channel": "public", "mode": "literal", "text": "这页卷子写半天了还没翻页"},
+      {"actor": "群众", "channel": "public", "mode": "literal", "text": "真就一直坐着啊，脖子不累吗"},
+      {"actor": "小满", "channel": "public", "mode": "literal", "text": "别乱说了，快道个歉"},
+      {"actor": "提问箱", "channel": "qbox", "mode": "meaning", "text": "不算吧", "intent": "real"},
+      {"actor": "夜航", "channel": "dm:夜航", "mode": "literal", "text": "别乱教人关网页", "intent": "urge_leave"}
     ],
-    "required": {
-      "群众": [
-        "public"
-      ],
-      "小满": [
-        "public"
-      ],
-      "提问箱": [
-        "qbox"
-      ],
-      "夜航": [
-        "dm:夜航"
-      ]
-    }
+    "required": {"群众": ["public"], "小满": ["public"], "提问箱": ["qbox"], "夜航": ["dm:夜航"]}
   },
   "visitor_return": {
     "act": "II",
     "method": "visitor_return",
     "wait": "action_settled",
-    "routes": [
-      {
-        "to": "desync"
-      }
-    ],
+    "routes": [{"to": "desync"}],
     "examples": [
-      {
-        "actor": "群众",
-        "channel": "public",
-        "mode": "literal",
-        "text": "卧槽她刚才一直在座位上吗"
-      },
-      {
-        "actor": "群众",
-        "channel": "public",
-        "mode": "literal",
-        "text": "那刚才外面敲门的是谁"
-      },
-      {
-        "actor": "提问箱",
-        "channel": "qbox",
-        "mode": "meaning",
-        "text": "没有呀，他留下来了",
-        "intent": "visitor_gone"
-      },
-      {
-        "actor": "夜航",
-        "channel": "dm:夜航",
-        "mode": "literal",
-        "text": "少在公屏问这些"
-      }
+      {"actor": "群众", "channel": "public", "mode": "literal", "text": "卧槽她刚才一直在座位上吗"},
+      {"actor": "群众", "channel": "public", "mode": "literal", "text": "那刚才外面敲门的是谁"},
+      {"actor": "提问箱", "channel": "qbox", "mode": "meaning", "text": "没有呀，他留下来了", "intent": "visitor_gone"},
+      {"actor": "夜航", "channel": "dm:夜航", "mode": "literal", "text": "少在公屏问这些"}
     ],
-    "required": {
-      "群众": [
-        "public"
-      ],
-      "提问箱": [
-        "qbox"
-      ],
-      "夜航": [
-        "dm:夜航"
-      ]
-    }
+    "required": {"群众": ["public"], "提问箱": ["qbox"], "夜航": ["dm:夜航"]}
   },
   "desync": {
     "act": "II",
     "method": "desync",
     "wait": "action_settled",
-    "routes": [
-      {
-        "to": "compare"
-      }
-    ],
+    "routes": [{"to": "compare"}],
     "examples": [
-      {
-        "actor": "芝士焗饭",
-        "channel": "public",
-        "mode": "literal",
-        "text": "外卖在楼下放凉了吧...等会儿再拿，懒得动w"
-      },
-      {
-        "actor": "芝士焗饭",
-        "channel": "public",
-        "mode": "literal",
-        "text": "那杯可可早凉了吧，别喝了w"
-      },
-      {
-        "actor": "小满",
-        "channel": "public",
-        "mode": "literal",
-        "text": "窗帘吹起来了，晚上冷不冷啊"
-      }
+      {"actor": "芝士焗饭", "channel": "public", "mode": "literal", "text": "外卖在楼下放凉了吧...等会儿再拿，懒得动w"},
+      {"actor": "芝士焗饭", "channel": "public", "mode": "literal", "text": "那杯可可早凉了吧，别喝了w"},
+      {"actor": "小满", "channel": "public", "mode": "literal", "text": "窗帘吹起来了，晚上冷不冷啊"}
     ],
-    "required": {
-      "芝士焗饭": [
-        "public"
-      ],
-      "小满": [
-        "public"
-      ]
-    }
+    "required": {"芝士焗饭": ["public"], "小满": ["public"]}
   },
   "compare": {
     "act": "II",
     "method": "compare",
     "wait": "action_settled",
-    "routes": [
-      {
-        "to": "screenshot"
-      }
-    ],
+    "routes": [{"to": "screenshot"}],
     "examples": [
-      {
-        "actor": "27",
-        "channel": "dm:27",
-        "mode": "literal",
-        "text": "别在公屏回"
-      },
-      {
-        "actor": "27",
-        "channel": "dm:27",
-        "mode": "literal",
-        "text": "你那边她刚才喝水了吗"
-      },
-      {
-        "actor": "27",
-        "channel": "dm:27",
-        "mode": "literal",
-        "text": "我这边是这样的"
-      },
-      {
-        "actor": "27",
-        "channel": "dm:27",
-        "mode": "literal",
-        "text": "我不是疯了吧"
-      }
+      {"actor": "27", "channel": "dm:27", "mode": "literal", "text": "别在公屏回"},
+      {"actor": "27", "channel": "dm:27", "mode": "literal", "text": "你那边她刚才喝水了吗"},
+      {"actor": "27", "channel": "dm:27", "mode": "literal", "text": "我这边是这样的"},
+      {"actor": "27", "channel": "dm:27", "mode": "literal", "text": "我不是疯了吧"}
     ],
-    "required": {
-      "27": [
-        "dm:27"
-      ]
-    }
+    "required": {"27": ["dm:27"]}
   },
   "screenshot": {
     "act": "II",
     "choices": {
-      "honest": {
-        "to": "believed",
-        "set": {
-          "truth": 1
-        },
-        "known": [
-          "mismatch"
-        ],
-        "when": {
-          "split": [
-            0
-          ]
-        }
-      },
-      "gray": {
-        "to": "doubt",
-        "when": {
-          "split": [
-            0
-          ]
-        }
-      },
-      "no_answer": {
-        "to": "archive"
-      }
+      "honest": {"to": "believed", "set": {"truth": 1}, "known": ["mismatch"], "when": {"split": [0]}},
+      "gray": {"to": "doubt", "when": {"split": [0]}},
+      "no_answer": {"to": "archive"}
     },
     "method": "compare_reply",
-    "events": [
-      "leak27"
-    ],
-    "examples": [
-      {
-        "actor": "灰字",
-        "channel": "composer",
-        "mode": "literal",
-        "text": "是你那边卡了吧"
-      }
-    ],
-    "required": {
-      "灰字": [
-        "composer"
-      ]
-    }
+    "events": ["leak27"],
+    "examples": [{"actor": "灰字", "channel": "composer", "mode": "literal", "text": "是你那边卡了吧"}],
+    "required": {"灰字": ["composer"]}
   },
   "believed": {
     "act": "II",
     "method": "believed",
     "wait": "action_settled",
-    "routes": [
-      {
-        "to": "archive"
-      }
-    ],
+    "routes": [{"to": "archive"}],
     "examples": [
-      {
-        "actor": "27",
-        "channel": "dm:27",
-        "mode": "literal",
-        "text": "我就知道不是我眼花"
-      },
-      {
-        "actor": "27",
-        "channel": "dm:27",
-        "mode": "literal",
-        "text": "我室友考上研说不来的那天，也是这样"
-      },
-      {
-        "actor": "27",
-        "channel": "dm:27",
-        "mode": "literal",
-        "text": "那天我就看着不对，问了一圈都说没事"
-      },
-      {
-        "actor": "27",
-        "channel": "dm:27",
-        "mode": "literal",
-        "text": "我这边翻不到第868天回放了，你看看你那边还有没有"
-      }
+      {"actor": "27", "channel": "dm:27", "mode": "literal", "text": "我就知道不是我眼花"},
+      {"actor": "27", "channel": "dm:27", "mode": "literal", "text": "我室友考上研说不来的那天，也是这样"},
+      {"actor": "27", "channel": "dm:27", "mode": "literal", "text": "那天我就看着不对，问了一圈都说没事"},
+      {"actor": "27", "channel": "dm:27", "mode": "literal", "text": "我这边翻不到第868天回放了，你看看你那边还有没有"}
     ],
-    "required": {
-      "27": [
-        "dm:27"
-      ]
-    }
+    "required": {"27": ["dm:27"]}
   },
   "doubt": {
     "act": "II",
     "method": "doubt",
     "wait": "action_settled",
-    "routes": [
-      {
-        "to": "archive"
-      }
-    ],
+    "routes": [{"to": "archive"}],
     "examples": [
-      {
-        "actor": "27",
-        "channel": "dm:27",
-        "mode": "literal",
-        "text": "你也这么说"
-      },
-      {
-        "actor": "27",
-        "channel": "dm:27",
-        "mode": "literal",
-        "text": "868那天我室友走的时候，他们也说是我卡了"
-      },
-      {
-        "actor": "27",
-        "channel": "dm:27",
-        "mode": "literal",
-        "text": "你帮我翻下868那天的回放行吗，我这边根本找不到"
-      }
+      {"actor": "27", "channel": "dm:27", "mode": "literal", "text": "你也这么说"},
+      {"actor": "27", "channel": "dm:27", "mode": "literal", "text": "868那天我室友走的时候，他们也说是我卡了"},
+      {"actor": "27", "channel": "dm:27", "mode": "literal", "text": "你帮我翻下868那天的回放行吗，我这边根本找不到"}
     ],
-    "required": {
-      "27": [
-        "dm:27"
-      ]
-    }
+    "required": {"27": ["dm:27"]}
   },
   "archive": {
     "act": "II",
-    "choices": {
-      "pause": {
-        "to": "shadow",
-        "when": {
-          "v868": [
-            1
-          ]
-        }
-      },
-      "continue": {
-        "to": "anonymous"
-      }
-    },
+    "choices": {"pause": {"to": "shadow", "when": {"v868": [1]}}, "continue": {"to": "anonymous"}},
     "method": "missing_recordings",
-    "events": [
-      "leak27"
-    ],
+    "events": ["leak27"],
     "examples": [
       {
         "actor": "27",
@@ -337,122 +101,42 @@
         "mode": "literal",
         "text": "让你别发公屏，以后别找我了",
         "intent": "leak27",
-        "when": {
-          "split": [
-            1
-          ]
-        }
+        "when": {"split": [1]}
       }
     ]
   },
-  "shadow": {
-    "act": "II",
-    "method": "shadow",
-    "wait": "action_settled",
-    "routes": [
-      {
-        "to": "shadow_reply"
-      }
-    ]
-  },
+  "shadow": {"act": "II", "method": "shadow", "wait": "action_settled", "routes": [{"to": "shadow_reply"}]},
   "shadow_reply": {
     "act": "II",
     "choices": {
-      "report_shadow": {
-        "to": "confirmed",
-        "when": {
-          "split": [
-            0
-          ]
-        },
-        "set": {
-          "saw_shadow": 1
-        }
-      },
-      "comfort": {
-        "to": "dismissed",
-        "when": {
-          "split": [
-            0
-          ]
-        }
-      },
-      "silent": {
-        "to": "anonymous"
-      }
+      "report_shadow": {"to": "confirmed", "when": {"split": [0]}, "set": {"saw_shadow": 1}},
+      "comfort": {"to": "dismissed", "when": {"split": [0]}},
+      "silent": {"to": "anonymous"}
     },
-    "events": [
-      "leak27"
-    ]
+    "events": ["leak27"]
   },
   "confirmed": {
     "act": "II",
     "method": "confirmed",
     "wait": "action_settled",
-    "routes": [
-      {
-        "to": "anonymous"
-      }
-    ],
-    "examples": [
-      {
-        "actor": "27",
-        "channel": "dm:27",
-        "mode": "literal",
-        "text": "知道了"
-      }
-    ],
-    "required": {
-      "27": [
-        "dm:27"
-      ]
-    }
+    "routes": [{"to": "anonymous"}],
+    "examples": [{"actor": "27", "channel": "dm:27", "mode": "literal", "text": "知道了"}],
+    "required": {"27": ["dm:27"]}
   },
   "dismissed": {
     "act": "II",
     "method": "dismissed",
     "wait": "action_settled",
-    "routes": [
-      {
-        "to": "anonymous"
-      }
-    ],
-    "examples": [
-      {
-        "actor": "27",
-        "channel": "dm:27",
-        "mode": "literal",
-        "text": "行，谢了"
-      }
-    ],
-    "required": {
-      "27": [
-        "dm:27"
-      ]
-    }
+    "routes": [{"to": "anonymous"}],
+    "examples": [{"actor": "27", "channel": "dm:27", "mode": "literal", "text": "行，谢了"}],
+    "required": {"27": ["dm:27"]}
   },
   "anonymous": {
     "act": "II",
     "method": "anonymous",
     "wait": "action_settled",
-    "routes": [
-      {
-        "to": "pardon"
-      }
-    ],
-    "examples": [
-      {
-        "actor": "提问箱",
-        "channel": "qbox",
-        "mode": "literal",
-        "text": "他早就不生气了",
-        "intent": "forgive"
-      }
-    ],
-    "required": {
-      "提问箱": [
-        "qbox"
-      ]
-    }
+    "routes": [{"to": "pardon"}],
+    "examples": [{"actor": "提问箱", "channel": "qbox", "mode": "literal", "text": "他早就不生气了", "intent": "forgive"}],
+    "required": {"提问箱": ["qbox"]}
   }
 }

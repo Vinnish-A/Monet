@@ -2,86 +2,25 @@
   "credit": {
     "act": "IV",
     "routes": [
-      {
-        "to": "account",
-        "award": {
-          "trust芝士焗饭": 20
-        },
-        "when": {
-          "saved": [
-            1
-          ]
-        }
-      },
-      {
-        "to": "account",
-        "set": {
-          "state芝士焗饭": "dead"
-        }
-      }
+      {"to": "account", "award": {"trust芝士焗饭": 20}, "when": {"saved": [1]}},
+      {"to": "account", "set": {"state芝士焗饭": "dead"}}
     ]
   },
-  "account": {
-    "act": "IV",
-    "routes": [
-      {
-        "to": "empty",
-        "award": {
-          "trust27": 10
-        },
-        "when": {
-          "truth": [
-            1
-          ]
-        }
-      },
-      {
-        "to": "empty"
-      }
-    ]
-  },
+  "account": {"act": "IV", "routes": [{"to": "empty", "award": {"trust27": 10}, "when": {"truth": [1]}}, {"to": "empty"}]},
   "empty": {
     "act": "IV",
-    "choices": {
-      "close_popup": {
-        "to": "back"
-      }
-    },
+    "choices": {"close_popup": {"to": "back"}},
     "method": "empty",
-    "timeout": {
-      "seconds": 180,
-      "to": "back"
-    },
+    "timeout": {"seconds": 180, "to": "back"},
     "examples": [
-      {
-        "actor": "小满",
-        "channel": "dm:小满",
-        "mode": "meaning",
-        "text": "坐着呢，刚翻了一页",
-        "when": {},
-        "intent": "where"
-      },
-      {
-        "actor": "夜航",
-        "channel": "dm:夜航",
-        "mode": "meaning",
-        "text": "看你自己的",
-        "when": {},
-        "intent": "where"
-      },
+      {"actor": "小满", "channel": "dm:小满", "mode": "meaning", "text": "坐着呢，刚翻了一页", "when": {}, "intent": "where"},
+      {"actor": "夜航", "channel": "dm:夜航", "mode": "meaning", "text": "看你自己的", "when": {}, "intent": "where"},
       {
         "actor": "27",
         "channel": "dm:27",
         "mode": "meaning",
         "text": "别切屏，盯住",
-        "when": {
-          "saved": [
-            1
-          ],
-          "split": [
-            0
-          ]
-        },
+        "when": {"saved": [1], "split": [0]},
         "intent": "where"
       },
       {
@@ -89,93 +28,8 @@
         "channel": "dm:芝士焗饭",
         "mode": "meaning",
         "text": "在啊...一直盯着我没动",
-        "when": {
-          "saved": [
-            1
-          ]
-        },
+        "when": {"saved": [1]},
         "intent": "where"
-      }
-    ],
-    "events": [
-      "wake_clip",
-      "wake_reply"
-    ]
-  },
-  "back": {
-    "act": "IV",
-    "method": "back",
-    "wait": "action_settled",
-    "routes": [
-      {
-        "to": "replays"
-      }
-    ],
-    "events": []
-  },
-  "replays": {
-    "act": "IV",
-    "choices": {
-      "done": {
-        "to": "check27"
-      }
-    },
-    "method": "replays",
-    "timeout": {
-      "seconds": 420,
-      "to": "check27"
-    },
-    "examples": [
-      {
-        "actor": "提问箱",
-        "channel": "qbox",
-        "mode": "meaning",
-        "text": "不是我的，早就写不出水了",
-        "qa": "old_pen",
-        "intent": "old_pen",
-        "when": {
-          "box": [
-            "open",
-            "probe"
-          ]
-        },
-        "facts": [
-          "old_pen"
-        ]
-      },
-      {
-        "actor": "提问箱",
-        "channel": "qbox",
-        "mode": "meaning",
-        "text": "就算拿到了，你也找不到她的门",
-        "qa": "inside",
-        "intent": "inside",
-        "when": {
-          "box": [
-            "open",
-            "probe"
-          ]
-        },
-        "facts": [
-          "inside"
-        ]
-      },
-      {
-        "actor": "提问箱",
-        "channel": "qbox",
-        "mode": "meaning",
-        "text": "你一个人试试",
-        "qa": "alone",
-        "intent": "alone",
-        "when": {
-          "box": [
-            "open",
-            "probe"
-          ]
-        },
-        "facts": [
-          "alone"
-        ]
       },
       {
         "actor": "提问箱",
@@ -184,18 +38,60 @@
         "text": "他有伴了呀",
         "qa": "company",
         "intent": "xiaolin",
-        "when": {
-          "box": [
-            "open",
-            "probe"
-          ],
-          "saved": [
-            0
-          ]
-        },
-        "facts": [
-          "xiaolin"
-        ]
+        "when": {"saved": [0], "box": ["open", "probe"]},
+        "facts": ["xiaolin"]
+      },
+      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "你又不出门，打听这个做什么", "intent": "password"}
+    ],
+    "events": ["wake_clip", "wake_reply"],
+    "required": {"寞寞": ["public"]}
+  },
+  "back": {"act": "IV", "method": "back", "wait": "action_settled", "routes": [{"to": "replays"}], "events": []},
+  "replays": {
+    "act": "IV",
+    "choices": {"done": {"to": "check27"}},
+    "method": "replays",
+    "timeout": {"seconds": 420, "to": "check27"},
+    "examples": [
+      {
+        "actor": "提问箱",
+        "channel": "qbox",
+        "mode": "meaning",
+        "text": "不是我的，早就写不出水了",
+        "qa": "old_pen",
+        "intent": "old_pen",
+        "when": {"box": ["open", "probe"]},
+        "facts": ["old_pen"]
+      },
+      {
+        "actor": "提问箱",
+        "channel": "qbox",
+        "mode": "meaning",
+        "text": "就算拿到了，你也找不到她的门",
+        "qa": "inside",
+        "intent": "inside",
+        "when": {"box": ["open", "probe"]},
+        "facts": ["inside"]
+      },
+      {
+        "actor": "提问箱",
+        "channel": "qbox",
+        "mode": "meaning",
+        "text": "你一个人试试",
+        "qa": "alone",
+        "intent": "alone",
+        "when": {"box": ["open", "probe"]},
+        "facts": ["alone"]
+      },
+      {
+        "actor": "提问箱",
+        "channel": "qbox",
+        "mode": "meaning",
+        "text": "他有伴了呀",
+        "qa": "company",
+        "intent": "xiaolin",
+        "when": {"box": ["open", "probe"], "saved": [0]},
+        "facts": ["xiaolin"]
       },
       {
         "actor": "提问箱",
@@ -204,18 +100,8 @@
         "text": "他还在呀，一直在线",
         "qa": "xiaolin",
         "intent": "xiaolin",
-        "when": {
-          "box": [
-            "open",
-            "probe"
-          ],
-          "saved": [
-            1
-          ]
-        },
-        "facts": [
-          "xiaolin"
-        ]
+        "when": {"box": ["open", "probe"], "saved": [1]},
+        "facts": ["xiaolin"]
       },
       {
         "actor": "提问箱",
@@ -224,15 +110,8 @@
         "text": "今年就考呀",
         "qa": "calendar",
         "intent": "calendar",
-        "when": {
-          "box": [
-            "open",
-            "probe"
-          ]
-        },
-        "facts": [
-          "calendar"
-        ]
+        "when": {"box": ["open", "probe"]},
+        "facts": ["calendar"]
       },
       {
         "actor": "提问箱",
@@ -241,131 +120,44 @@
         "text": "他们的号不是都还亮着吗？",
         "qa": "missing",
         "intent": "missing",
-        "when": {
-          "box": [
-            "open",
-            "probe"
-          ]
-        },
-        "facts": [
-          "missing"
-        ]
-      }
+        "when": {"box": ["open", "probe"]},
+        "facts": ["missing"]
+      },
+      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "你又不出门，打听这个做什么", "intent": "password"}
     ],
-    "events": [
-      "wake_clip",
-      "wake_reply"
-    ]
+    "events": ["wake_clip", "wake_reply"],
+    "required": {"寞寞": ["public"]}
   },
   "check27": {
     "act": "IV",
     "routes": [
-      {
-        "to": "walkout",
-        "set": {
-          "state27": "dead"
-        },
-        "when": {
-          "saved": [
-            0
-          ],
-          "awake": [
-            0
-          ]
-        }
-      },
-      {
-        "to": "realize",
-        "award": {
-          "trust27": 30
-        },
-        "when": {
-          "saved": [
-            0
-          ],
-          "awake": [
-            1
-          ]
-        }
-      },
-      {
-        "to": "question",
-        "set": {
-          "state27": "closed"
-        },
-        "when": {
-          "saved": [
-            1
-          ],
-          "split": [
-            1
-          ]
-        }
-      },
-      {
-        "to": "question"
-      }
+      {"to": "walkout", "set": {"state27": "dead"}, "when": {"saved": [0], "awake": [0]}},
+      {"to": "realize", "award": {"trust27": 30}, "when": {"saved": [0], "awake": [1]}},
+      {"to": "question", "set": {"state27": "closed"}, "when": {"saved": [1], "split": [1]}},
+      {"to": "question"}
     ]
   },
   "walkout": {
     "act": "IV",
     "method": "walkout",
     "wait": "action_settled",
-    "routes": [
-      {
-        "to": "question"
-      }
-    ],
+    "routes": [{"to": "question"}],
     "critical": true,
-    "examples": [
-      {
-        "actor": "27",
-        "channel": "dm:27",
-        "mode": "literal",
-        "text": "不等了",
-        "when": {
-          "split": [
-            0
-          ]
-        }
-      }
-    ]
+    "examples": [{"actor": "27", "channel": "dm:27", "mode": "literal", "text": "不等了", "when": {"split": [0]}}]
   },
   "realize": {
     "act": "IV",
     "method": "realize",
     "wait": "action_settled",
-    "routes": [
-      {
-        "to": "question"
-      }
-    ],
-    "examples": [
-      {
-        "actor": "27",
-        "channel": "dm:27",
-        "mode": "meaning",
-        "text": "跟小林一样"
-      }
-    ],
-    "required": {
-      "27": [
-        "dm:27"
-      ]
-    }
+    "routes": [{"to": "question"}],
+    "examples": [{"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "跟小林一样"}],
+    "required": {"27": ["dm:27"]}
   },
   "question": {
     "act": "IV",
-    "choices": {
-      "done": {
-        "to": "negotiate"
-      }
-    },
+    "choices": {"done": {"to": "negotiate"}},
     "method": "question",
-    "timeout": {
-      "seconds": 300,
-      "to": "negotiate"
-    },
+    "timeout": {"seconds": 300, "to": "negotiate"},
     "examples": [
       {
         "actor": "提问箱",
@@ -374,15 +166,8 @@
         "text": "不是我的，早就写不出水了",
         "qa": "old_pen",
         "intent": "old_pen",
-        "when": {
-          "box": [
-            "open",
-            "probe"
-          ]
-        },
-        "facts": [
-          "old_pen"
-        ]
+        "when": {"box": ["open", "probe"]},
+        "facts": ["old_pen"]
       },
       {
         "actor": "提问箱",
@@ -391,15 +176,8 @@
         "text": "就算拿到了，你也找不到她的门",
         "qa": "inside",
         "intent": "inside",
-        "when": {
-          "box": [
-            "open",
-            "probe"
-          ]
-        },
-        "facts": [
-          "inside"
-        ]
+        "when": {"box": ["open", "probe"]},
+        "facts": ["inside"]
       },
       {
         "actor": "提问箱",
@@ -408,15 +186,8 @@
         "text": "你一个人试试",
         "qa": "alone",
         "intent": "alone",
-        "when": {
-          "box": [
-            "open",
-            "probe"
-          ]
-        },
-        "facts": [
-          "alone"
-        ]
+        "when": {"box": ["open", "probe"]},
+        "facts": ["alone"]
       },
       {
         "actor": "提问箱",
@@ -425,18 +196,8 @@
         "text": "他有伴了呀",
         "qa": "company",
         "intent": "xiaolin",
-        "when": {
-          "box": [
-            "open",
-            "probe"
-          ],
-          "saved": [
-            0
-          ]
-        },
-        "facts": [
-          "xiaolin"
-        ]
+        "when": {"box": ["open", "probe"], "saved": [0]},
+        "facts": ["xiaolin"]
       },
       {
         "actor": "提问箱",
@@ -445,18 +206,8 @@
         "text": "他还在呀，一直在线",
         "qa": "xiaolin",
         "intent": "xiaolin",
-        "when": {
-          "box": [
-            "open",
-            "probe"
-          ],
-          "saved": [
-            1
-          ]
-        },
-        "facts": [
-          "xiaolin"
-        ]
+        "when": {"box": ["open", "probe"], "saved": [1]},
+        "facts": ["xiaolin"]
       },
       {
         "actor": "提问箱",
@@ -465,15 +216,8 @@
         "text": "今年就考呀",
         "qa": "calendar",
         "intent": "calendar",
-        "when": {
-          "box": [
-            "open",
-            "probe"
-          ]
-        },
-        "facts": [
-          "calendar"
-        ]
+        "when": {"box": ["open", "probe"]},
+        "facts": ["calendar"]
       },
       {
         "actor": "提问箱",
@@ -482,245 +226,95 @@
         "text": "他们的号不是都还亮着吗？",
         "qa": "missing",
         "intent": "missing",
-        "when": {
-          "box": [
-            "open",
-            "probe"
-          ]
-        },
-        "facts": [
-          "missing"
-        ]
+        "when": {"box": ["open", "probe"]},
+        "facts": ["missing"]
       },
-      {
-        "actor": "寞寞",
-        "channel": "public",
-        "mode": "meaning",
-        "text": "才刚来就要找回去的路呀",
-        "intent": "clingy_plea"
-      },
-      {
-        "actor": "寞寞",
-        "channel": "public",
-        "mode": "meaning",
-        "text": "没送走，怎么算完",
-        "intent": "contract_stillness"
-      },
-      {
-        "actor": "寞寞",
-        "channel": "public",
-        "mode": "meaning",
-        "text": "找得到又怎样，没人陪你推门",
-        "intent": "alien_curiosity"
-      },
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "才刚来就要找回去的路呀", "intent": "clingy_plea"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "没送走，怎么算完", "intent": "contract_stillness"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "找得到又怎样，没人陪你推门", "intent": "alien_curiosity"},
       {
         "actor": "灰字",
         "channel": "composer",
         "mode": "meaning",
         "text": "别再问这个了，她好像不舒服",
         "intent": "shell_rejection"
-      }
+      },
+      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "你又不出门，打听这个做什么", "intent": "password"}
     ],
-    "required": {
-      "寞寞": [
-        "public"
-      ],
-      "灰字": [
-        "composer"
-      ]
-    },
-    "events": [
-      "probe",
-      "anger",
-      "slip",
-      "plan",
-      "plan_x"
-    ]
+    "required": {"寞寞": ["public"], "灰字": ["composer"]},
+    "events": ["probe", "anger", "slip", "plan", "plan_x"]
   },
   "negotiate": {
     "act": "IV",
     "choices": {
-      "done": {
-        "to": "lock0"
-      },
+      "done": {"to": "lock0"},
       "bind_夜航": {
         "to": "negotiate",
         "bind": "夜航",
         "when": {
-          "state夜航": [
-            "open"
-          ],
-          "count:false_夜航": [
-            0,
-            1
-          ],
-          "tier:夜航": [
-            "base",
-            "shaky",
-            "firm"
-          ],
-          "count:old_pen_夜航": [
-            1
-          ],
-          "count:inside_夜航": [
-            1
-          ]
+          "state夜航": ["open"],
+          "count:false_夜航": [0, 1],
+          "tier:夜航": ["base", "shaky", "firm"],
+          "count:old_pen_夜航": [1],
+          "count:inside_夜航": [1]
         }
       },
       "early_夜航": {
         "to": "premature",
-        "when": {
-          "state夜航": [
-            "open"
-          ],
-          "pact:夜航": [
-            1
-          ],
-          "count:false_夜航": [
-            0,
-            1
-          ]
-        },
-        "set": {
-          "state夜航": "dead",
-          "early": 1
-        }
+        "when": {"state夜航": ["open"], "pact:夜航": [1], "count:false_夜航": [0, 1]},
+        "set": {"state夜航": "dead", "early": 1}
       },
       "bind_芝士焗饭": {
         "to": "negotiate",
         "bind": "芝士焗饭",
         "when": {
-          "state芝士焗饭": [
-            "open"
-          ],
-          "count:false_芝士焗饭": [
-            0,
-            1
-          ],
-          "tier:芝士焗饭": [
-            "base",
-            "shaky",
-            "firm"
-          ],
-          "count:old_pen_芝士焗饭": [
-            1
-          ],
-          "count:inside_芝士焗饭": [
-            1
-          ]
+          "state芝士焗饭": ["open"],
+          "count:false_芝士焗饭": [0, 1],
+          "tier:芝士焗饭": ["base", "shaky", "firm"],
+          "count:old_pen_芝士焗饭": [1],
+          "count:inside_芝士焗饭": [1]
         }
       },
       "early_芝士焗饭": {
         "to": "premature",
-        "when": {
-          "state芝士焗饭": [
-            "open"
-          ],
-          "pact:芝士焗饭": [
-            1
-          ],
-          "count:false_芝士焗饭": [
-            0,
-            1
-          ]
-        },
-        "set": {
-          "state芝士焗饭": "dead",
-          "early": 1
-        }
+        "when": {"state芝士焗饭": ["open"], "pact:芝士焗饭": [1], "count:false_芝士焗饭": [0, 1]},
+        "set": {"state芝士焗饭": "dead", "early": 1}
       },
       "bind_小满": {
         "to": "negotiate",
         "bind": "小满",
         "when": {
-          "state小满": [
-            "open"
-          ],
-          "count:false_小满": [
-            0,
-            1
-          ],
-          "tier:小满": [
-            "base",
-            "shaky",
-            "firm"
-          ],
-          "count:old_pen_小满": [
-            1
-          ],
-          "count:inside_小满": [
-            1
-          ]
+          "state小满": ["open"],
+          "count:false_小满": [0, 1],
+          "tier:小满": ["base", "shaky", "firm"],
+          "count:old_pen_小满": [1],
+          "count:inside_小满": [1]
         }
       },
       "early_小满": {
         "to": "premature",
-        "when": {
-          "state小满": [
-            "open"
-          ],
-          "pact:小满": [
-            1
-          ],
-          "count:false_小满": [
-            0,
-            1
-          ]
-        },
-        "set": {
-          "state小满": "dead",
-          "early": 1
-        }
+        "when": {"state小满": ["open"], "pact:小满": [1], "count:false_小满": [0, 1]},
+        "set": {"state小满": "dead", "early": 1}
       },
       "bind_27": {
         "to": "negotiate",
         "bind": "27",
         "when": {
-          "state27": [
-            "open"
-          ],
-          "count:false_27": [
-            0,
-            1
-          ],
-          "tier:27": [
-            "base",
-            "shaky",
-            "firm"
-          ],
-          "count:old_pen_27": [
-            1
-          ],
-          "count:inside_27": [
-            1
-          ]
+          "state27": ["open"],
+          "count:false_27": [0, 1],
+          "tier:27": ["base", "shaky", "firm"],
+          "count:old_pen_27": [1],
+          "count:inside_27": [1]
         }
       },
       "early_27": {
         "to": "premature",
-        "when": {
-          "state27": [
-            "open"
-          ],
-          "pact:27": [
-            1
-          ],
-          "count:false_27": [
-            0,
-            1
-          ]
-        },
-        "set": {
-          "state27": "dead",
-          "early": 1
-        }
+        "when": {"state27": ["open"], "pact:27": [1], "count:false_27": [0, 1]},
+        "set": {"state27": "dead", "early": 1}
       }
     },
     "method": "negotiate",
-    "timeout": {
-      "seconds": 420,
-      "to": "lock0"
-    },
+    "timeout": {"seconds": 420, "to": "lock0"},
     "examples": [
       {
         "actor": "提问箱",
@@ -729,15 +323,8 @@
         "text": "不是我的，早就写不出水了",
         "qa": "old_pen",
         "intent": "old_pen",
-        "when": {
-          "box": [
-            "open",
-            "probe"
-          ]
-        },
-        "facts": [
-          "old_pen"
-        ]
+        "when": {"box": ["open", "probe"]},
+        "facts": ["old_pen"]
       },
       {
         "actor": "提问箱",
@@ -746,15 +333,8 @@
         "text": "就算拿到了，你也找不到她的门",
         "qa": "inside",
         "intent": "inside",
-        "when": {
-          "box": [
-            "open",
-            "probe"
-          ]
-        },
-        "facts": [
-          "inside"
-        ]
+        "when": {"box": ["open", "probe"]},
+        "facts": ["inside"]
       },
       {
         "actor": "提问箱",
@@ -763,15 +343,8 @@
         "text": "你一个人试试",
         "qa": "alone",
         "intent": "alone",
-        "when": {
-          "box": [
-            "open",
-            "probe"
-          ]
-        },
-        "facts": [
-          "alone"
-        ]
+        "when": {"box": ["open", "probe"]},
+        "facts": ["alone"]
       },
       {
         "actor": "提问箱",
@@ -780,18 +353,8 @@
         "text": "他有伴了呀",
         "qa": "company",
         "intent": "xiaolin",
-        "when": {
-          "box": [
-            "open",
-            "probe"
-          ],
-          "saved": [
-            0
-          ]
-        },
-        "facts": [
-          "xiaolin"
-        ]
+        "when": {"box": ["open", "probe"], "saved": [0]},
+        "facts": ["xiaolin"]
       },
       {
         "actor": "提问箱",
@@ -800,18 +363,8 @@
         "text": "他还在呀，一直在线",
         "qa": "xiaolin",
         "intent": "xiaolin",
-        "when": {
-          "box": [
-            "open",
-            "probe"
-          ],
-          "saved": [
-            1
-          ]
-        },
-        "facts": [
-          "xiaolin"
-        ]
+        "when": {"box": ["open", "probe"], "saved": [1]},
+        "facts": ["xiaolin"]
       },
       {
         "actor": "提问箱",
@@ -820,15 +373,8 @@
         "text": "今年就考呀",
         "qa": "calendar",
         "intent": "calendar",
-        "when": {
-          "box": [
-            "open",
-            "probe"
-          ]
-        },
-        "facts": [
-          "calendar"
-        ]
+        "when": {"box": ["open", "probe"]},
+        "facts": ["calendar"]
       },
       {
         "actor": "提问箱",
@@ -837,15 +383,8 @@
         "text": "他们的号不是都还亮着吗？",
         "qa": "missing",
         "intent": "missing",
-        "when": {
-          "box": [
-            "open",
-            "probe"
-          ]
-        },
-        "facts": [
-          "missing"
-        ]
+        "when": {"box": ["open", "probe"]},
+        "facts": ["missing"]
       },
       {
         "actor": "夜航",
@@ -854,21 +393,10 @@
         "text": "你先说清楚你怎么进去",
         "intent": "no_proof",
         "when": {
-          "state夜航": [
-            "open"
-          ],
-          "count:false_夜航": [
-            0,
-            1
-          ],
-          "tier:夜航": [
-            "base",
-            "shaky",
-            "firm"
-          ],
-          "count:old_pen_夜航": [
-            0
-          ]
+          "state夜航": ["open"],
+          "count:false_夜航": [0, 1],
+          "tier:夜航": ["base", "shaky", "firm"],
+          "count:old_pen_夜航": [0]
         }
       },
       {
@@ -878,21 +406,10 @@
         "text": "你先说清楚你怎么进去",
         "intent": "no_proof",
         "when": {
-          "state芝士焗饭": [
-            "open"
-          ],
-          "count:false_芝士焗饭": [
-            0,
-            1
-          ],
-          "tier:芝士焗饭": [
-            "base",
-            "shaky",
-            "firm"
-          ],
-          "count:old_pen_芝士焗饭": [
-            0
-          ]
+          "state芝士焗饭": ["open"],
+          "count:false_芝士焗饭": [0, 1],
+          "tier:芝士焗饭": ["base", "shaky", "firm"],
+          "count:old_pen_芝士焗饭": [0]
         }
       },
       {
@@ -902,21 +419,10 @@
         "text": "你先说清楚你怎么进去",
         "intent": "no_proof",
         "when": {
-          "state小满": [
-            "open"
-          ],
-          "count:false_小满": [
-            0,
-            1
-          ],
-          "tier:小满": [
-            "base",
-            "shaky",
-            "firm"
-          ],
-          "count:old_pen_小满": [
-            0
-          ]
+          "state小满": ["open"],
+          "count:false_小满": [0, 1],
+          "tier:小满": ["base", "shaky", "firm"],
+          "count:old_pen_小满": [0]
         }
       },
       {
@@ -926,21 +432,10 @@
         "text": "你先说清楚你怎么进去",
         "intent": "no_proof",
         "when": {
-          "state27": [
-            "open"
-          ],
-          "count:false_27": [
-            0,
-            1
-          ],
-          "tier:27": [
-            "base",
-            "shaky",
-            "firm"
-          ],
-          "count:old_pen_27": [
-            0
-          ]
+          "state27": ["open"],
+          "count:false_27": [0, 1],
+          "tier:27": ["base", "shaky", "firm"],
+          "count:old_pen_27": [0]
         }
       },
       {
@@ -949,14 +444,7 @@
         "mode": "meaning",
         "text": "待会你在公屏发救我，我第一个断网",
         "intent": "bind",
-        "when": {
-          "state27": [
-            "open"
-          ],
-          "pact:27": [
-            1
-          ]
-        }
+        "when": {"state27": ["open"], "pact:27": [1]}
       },
       {
         "actor": "芝士焗饭",
@@ -964,14 +452,7 @@
         "mode": "meaning",
         "text": "千万别在公屏提我名，你发救我我就退",
         "intent": "bind",
-        "when": {
-          "state芝士焗饭": [
-            "open"
-          ],
-          "pact:芝士焗饭": [
-            1
-          ]
-        }
+        "when": {"state芝士焗饭": ["open"], "pact:芝士焗饭": [1]}
       },
       {
         "actor": "小满",
@@ -979,14 +460,7 @@
         "mode": "meaning",
         "text": "好，看到你在公屏发救我我就立刻关网页",
         "intent": "bind",
-        "when": {
-          "state小满": [
-            "open"
-          ],
-          "pact:小满": [
-            1
-          ]
-        }
+        "when": {"state小满": ["open"], "pact:小满": [1]}
       },
       {
         "actor": "夜航",
@@ -994,131 +468,37 @@
         "mode": "meaning",
         "text": "行，待会在公屏看到你发救我，我直接拔网线",
         "intent": "bind",
-        "when": {
-          "state夜航": [
-            "open"
-          ],
-          "pact:夜航": [
-            1
-          ]
-        }
+        "when": {"state夜航": ["open"], "pact:夜航": [1]}
       },
-      {
-        "actor": "灰字",
-        "channel": "composer",
-        "mode": "meaning",
-        "text": "算了，他好不容易才缓过来",
-        "intent": "warn27"
-      }
+      {"actor": "灰字", "channel": "composer", "mode": "meaning", "text": "算了，他好不容易才缓过来", "intent": "warn27"},
+      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "你又不出门，打听这个做什么", "intent": "password"}
     ],
     "events": [
-      "old_pen_夜航",
-      "old_pen_confirm_夜航",
-      "inside_夜航",
-      "inside_confirm_夜航",
-      "false_夜航",
-      "asked_夜航",
-      "warned_夜航",
-      "old_pen_芝士焗饭",
-      "old_pen_confirm_芝士焗饭",
-      "inside_芝士焗饭",
-      "inside_confirm_芝士焗饭",
-      "false_芝士焗饭",
-      "asked_芝士焗饭",
-      "warned_芝士焗饭",
-      "old_pen_小满",
-      "old_pen_confirm_小满",
-      "inside_小满",
-      "inside_confirm_小满",
-      "false_小满",
-      "asked_小满",
-      "warned_小满",
-      "old_pen_27",
-      "old_pen_confirm_27",
-      "inside_27",
-      "inside_confirm_27",
-      "false_27",
-      "asked_27",
-      "warned_27",
-      "last_vague_27",
-      "last_27",
-      "last_rest_27",
-      "habit_vague_27",
-      "habit_27",
-      "habit_rest_27",
-      "xiaolin_27",
-      "confirm_27",
-      "appeal_27",
-      "warm_27",
-      "cold_27",
-      "last_vague_芝士焗饭",
-      "last_芝士焗饭",
-      "last_rest_芝士焗饭",
-      "remember_芝士焗饭",
-      "lie_芝士焗饭",
-      "threat_芝士焗饭",
-      "exam412_vague_小满",
-      "exam412_小满",
-      "exam412_rest_小满",
-      "calendar_小满",
-      "confirm_小满",
-      "together_小满",
-      "company_小满",
-      "missing_小满",
-      "confirm_missing_小满",
-      "gone_vague_小满",
-      "gone_小满",
-      "gone_rest_小满",
-      "next_小满",
-      "panic",
-      "threatened_小满",
-      "alone_夜航",
-      "confirm_夜航",
-      "orange_vague_夜航",
-      "orange_夜航",
-      "orange_rest_夜航",
-      "next_夜航",
-      "callout_夜航",
-      "thousand_夜航",
-      "block_夜航",
-      "another_夜航",
-      "another_小满",
-      "collude_夜航",
-      "collude_芝士焗饭",
-      "name_夜航",
-      "forward_夜航",
-      "name_芝士焗饭",
-      "forward_芝士焗饭",
-      "name_小满",
-      "forward_小满",
-      "name_27",
-      "probe",
-      "anger",
-      "slip",
-      "plan",
+      "old_pen_夜航", "old_pen_confirm_夜航", "inside_夜航", "inside_confirm_夜航", "false_夜航", "asked_夜航",
+      "warned_夜航", "old_pen_芝士焗饭", "old_pen_confirm_芝士焗饭", "inside_芝士焗饭", "inside_confirm_芝士焗饭", "false_芝士焗饭",
+      "asked_芝士焗饭", "warned_芝士焗饭", "old_pen_小满", "old_pen_confirm_小满", "inside_小满", "inside_confirm_小满",
+      "false_小满", "asked_小满", "warned_小满", "old_pen_27", "old_pen_confirm_27", "inside_27",
+      "inside_confirm_27", "false_27", "asked_27", "warned_27", "last_vague_27", "last_27",
+      "last_rest_27", "habit_vague_27", "habit_27", "habit_rest_27", "xiaolin_27", "confirm_27",
+      "appeal_27", "warm_27", "cold_27", "last_vague_芝士焗饭", "last_芝士焗饭", "last_rest_芝士焗饭",
+      "remember_芝士焗饭", "lie_芝士焗饭", "threat_芝士焗饭", "exam412_vague_小满", "exam412_小满", "exam412_rest_小满",
+      "calendar_小满", "confirm_小满", "together_小满", "company_小满", "missing_小满", "confirm_missing_小满",
+      "gone_vague_小满", "gone_小满", "gone_rest_小满", "next_小满", "panic", "threatened_小满",
+      "alone_夜航", "confirm_夜航", "orange_vague_夜航", "orange_夜航", "orange_rest_夜航", "next_夜航",
+      "callout_夜航", "thousand_夜航", "block_夜航", "another_夜航", "another_小满", "collude_夜航",
+      "collude_芝士焗饭", "name_夜航", "forward_夜航", "name_芝士焗饭", "forward_芝士焗饭", "name_小满",
+      "forward_小满", "name_27", "probe", "anger", "slip", "plan",
       "plan_x"
     ],
-    "required": {
-      "灰字": [
-        "composer"
-      ]
-    },
+    "required": {"灰字": ["composer"], "寞寞": ["public"]},
     "wait": "panic",
-    "routes": [
-      {
-        "to": "panic_exit"
-      }
-    ]
+    "routes": [{"to": "panic_exit"}]
   },
   "premature": {
     "act": "IV",
     "method": "premature",
     "wait": "action_settled",
-    "routes": [
-      {
-        "to": "after_loss"
-      }
-    ],
+    "routes": [{"to": "after_loss"}],
     "critical": true,
     "examples": [
       {
@@ -1126,355 +506,138 @@
         "channel": "public",
         "mode": "literal",
         "text": "没事，刚才网断了",
-        "when": {
-          "state芝士焗饭": [
-            "dead"
-          ],
-          "saved": [
-            1
-          ]
-        }
+        "when": {"state芝士焗饭": ["dead"], "saved": [1]}
       }
     ],
-    "events": [
-      "also_夜航",
-      "also_芝士焗饭",
-      "also_小满",
-      "also_27"
-    ]
+    "events": ["also_夜航", "also_芝士焗饭", "also_小满", "also_27"]
   },
   "after_loss": {
     "act": "IV",
-    "routes": [
-      {
-        "to": "negotiate",
-        "set": {
-          "state夜航": "closed"
-        },
-        "when": {
-          "state夜航": [
-            "open"
-          ]
-        }
-      },
-      {
-        "to": "negotiate"
-      }
-    ]
+    "routes": [{"to": "negotiate", "set": {"state夜航": "closed"}, "when": {"state夜航": ["open"]}}, {"to": "negotiate"}]
   },
-  "panic_exit": {
-    "act": "IV",
-    "method": "panic_exit",
-    "wait": "action_settled",
-    "routes": [
-      {
-        "to": "negotiate"
-      }
-    ],
-    "critical": true
-  },
+  "panic_exit": {"act": "IV", "method": "panic_exit", "wait": "action_settled", "routes": [{"to": "negotiate"}], "critical": true},
   "lock0": {
     "act": "IV",
     "routes": [
+      {"to": "lock1", "set": {"final夜航": "dead"}, "when": {"state夜航": ["dead"]}},
       {
         "to": "lock1",
-        "set": {
-          "final夜航": "dead"
-        },
+        "set": {"final夜航": "firm"},
         "when": {
-          "state夜航": [
-            "dead"
-          ]
+          "state夜航": ["open"],
+          "count:false_夜航": [0, 1],
+          "tier:夜航": ["firm"],
+          "count:old_pen_夜航": [1],
+          "count:inside_夜航": [1],
+          "pact:夜航": [1]
         }
       },
       {
         "to": "lock1",
-        "set": {
-          "final夜航": "firm"
-        },
+        "set": {"final夜航": "shaky"},
         "when": {
-          "state夜航": [
-            "open"
-          ],
-          "count:false_夜航": [
-            0,
-            1
-          ],
-          "tier:夜航": [
-            "firm"
-          ],
-          "count:old_pen_夜航": [
-            1
-          ],
-          "count:inside_夜航": [
-            1
-          ],
-          "pact:夜航": [
-            1
-          ]
+          "state夜航": ["open"],
+          "count:false_夜航": [0, 1],
+          "tier:夜航": ["shaky"],
+          "count:old_pen_夜航": [1],
+          "count:inside_夜航": [1],
+          "pact:夜航": [1]
         }
       },
-      {
-        "to": "lock1",
-        "set": {
-          "final夜航": "shaky"
-        },
-        "when": {
-          "state夜航": [
-            "open"
-          ],
-          "count:false_夜航": [
-            0,
-            1
-          ],
-          "tier:夜航": [
-            "shaky"
-          ],
-          "count:old_pen_夜航": [
-            1
-          ],
-          "count:inside_夜航": [
-            1
-          ],
-          "pact:夜航": [
-            1
-          ]
-        }
-      },
-      {
-        "to": "lock1",
-        "set": {
-          "final夜航": "idle"
-        }
-      }
+      {"to": "lock1", "set": {"final夜航": "idle"}}
     ]
   },
   "lock1": {
     "act": "IV",
     "routes": [
+      {"to": "lock2", "set": {"final芝士焗饭": "dead"}, "when": {"state芝士焗饭": ["dead"]}},
       {
         "to": "lock2",
-        "set": {
-          "final芝士焗饭": "dead"
-        },
+        "set": {"final芝士焗饭": "firm"},
         "when": {
-          "state芝士焗饭": [
-            "dead"
-          ]
+          "state芝士焗饭": ["open"],
+          "count:false_芝士焗饭": [0, 1],
+          "tier:芝士焗饭": ["firm"],
+          "count:old_pen_芝士焗饭": [1],
+          "count:inside_芝士焗饭": [1],
+          "pact:芝士焗饭": [1]
         }
       },
       {
         "to": "lock2",
-        "set": {
-          "final芝士焗饭": "firm"
-        },
+        "set": {"final芝士焗饭": "shaky"},
         "when": {
-          "state芝士焗饭": [
-            "open"
-          ],
-          "count:false_芝士焗饭": [
-            0,
-            1
-          ],
-          "tier:芝士焗饭": [
-            "firm"
-          ],
-          "count:old_pen_芝士焗饭": [
-            1
-          ],
-          "count:inside_芝士焗饭": [
-            1
-          ],
-          "pact:芝士焗饭": [
-            1
-          ]
+          "state芝士焗饭": ["open"],
+          "count:false_芝士焗饭": [0, 1],
+          "tier:芝士焗饭": ["shaky"],
+          "count:old_pen_芝士焗饭": [1],
+          "count:inside_芝士焗饭": [1],
+          "pact:芝士焗饭": [1]
         }
       },
-      {
-        "to": "lock2",
-        "set": {
-          "final芝士焗饭": "shaky"
-        },
-        "when": {
-          "state芝士焗饭": [
-            "open"
-          ],
-          "count:false_芝士焗饭": [
-            0,
-            1
-          ],
-          "tier:芝士焗饭": [
-            "shaky"
-          ],
-          "count:old_pen_芝士焗饭": [
-            1
-          ],
-          "count:inside_芝士焗饭": [
-            1
-          ],
-          "pact:芝士焗饭": [
-            1
-          ]
-        }
-      },
-      {
-        "to": "lock2",
-        "set": {
-          "final芝士焗饭": "idle"
-        }
-      }
+      {"to": "lock2", "set": {"final芝士焗饭": "idle"}}
     ]
   },
   "lock2": {
     "act": "IV",
     "routes": [
+      {"to": "lock3", "set": {"final小满": "dead"}, "when": {"state小满": ["dead"]}},
       {
         "to": "lock3",
-        "set": {
-          "final小满": "dead"
-        },
+        "set": {"final小满": "firm"},
         "when": {
-          "state小满": [
-            "dead"
-          ]
+          "state小满": ["open"],
+          "count:false_小满": [0, 1],
+          "tier:小满": ["firm"],
+          "count:old_pen_小满": [1],
+          "count:inside_小满": [1],
+          "pact:小满": [1]
         }
       },
       {
         "to": "lock3",
-        "set": {
-          "final小满": "firm"
-        },
+        "set": {"final小满": "shaky"},
         "when": {
-          "state小满": [
-            "open"
-          ],
-          "count:false_小满": [
-            0,
-            1
-          ],
-          "tier:小满": [
-            "firm"
-          ],
-          "count:old_pen_小满": [
-            1
-          ],
-          "count:inside_小满": [
-            1
-          ],
-          "pact:小满": [
-            1
-          ]
+          "state小满": ["open"],
+          "count:false_小满": [0, 1],
+          "tier:小满": ["shaky"],
+          "count:old_pen_小满": [1],
+          "count:inside_小满": [1],
+          "pact:小满": [1]
         }
       },
-      {
-        "to": "lock3",
-        "set": {
-          "final小满": "shaky"
-        },
-        "when": {
-          "state小满": [
-            "open"
-          ],
-          "count:false_小满": [
-            0,
-            1
-          ],
-          "tier:小满": [
-            "shaky"
-          ],
-          "count:old_pen_小满": [
-            1
-          ],
-          "count:inside_小满": [
-            1
-          ],
-          "pact:小满": [
-            1
-          ]
-        }
-      },
-      {
-        "to": "lock3",
-        "set": {
-          "final小满": "idle"
-        }
-      }
+      {"to": "lock3", "set": {"final小满": "idle"}}
     ]
   },
   "lock3": {
     "act": "IV",
     "routes": [
+      {"to": "clear", "set": {"final27": "dead"}, "when": {"state27": ["dead"]}},
       {
         "to": "clear",
-        "set": {
-          "final27": "dead"
-        },
+        "set": {"final27": "firm"},
         "when": {
-          "state27": [
-            "dead"
-          ]
+          "state27": ["open"],
+          "count:false_27": [0, 1],
+          "tier:27": ["firm"],
+          "count:old_pen_27": [1],
+          "count:inside_27": [1],
+          "pact:27": [1]
         }
       },
       {
         "to": "clear",
-        "set": {
-          "final27": "firm"
-        },
+        "set": {"final27": "shaky"},
         "when": {
-          "state27": [
-            "open"
-          ],
-          "count:false_27": [
-            0,
-            1
-          ],
-          "tier:27": [
-            "firm"
-          ],
-          "count:old_pen_27": [
-            1
-          ],
-          "count:inside_27": [
-            1
-          ],
-          "pact:27": [
-            1
-          ]
+          "state27": ["open"],
+          "count:false_27": [0, 1],
+          "tier:27": ["shaky"],
+          "count:old_pen_27": [1],
+          "count:inside_27": [1],
+          "pact:27": [1]
         }
       },
-      {
-        "to": "clear",
-        "set": {
-          "final27": "shaky"
-        },
-        "when": {
-          "state27": [
-            "open"
-          ],
-          "count:false_27": [
-            0,
-            1
-          ],
-          "tier:27": [
-            "shaky"
-          ],
-          "count:old_pen_27": [
-            1
-          ],
-          "count:inside_27": [
-            1
-          ],
-          "pact:27": [
-            1
-          ]
-        }
-      },
-      {
-        "to": "clear",
-        "set": {
-          "final27": "idle"
-        }
-      }
+      {"to": "clear", "set": {"final27": "idle"}}
     ]
   }
 }

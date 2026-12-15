@@ -3,366 +3,110 @@
     "act": "III",
     "method": "pardon",
     "wait": "action_settled",
-    "routes": [
-      {
-        "to": "downstairs"
-      }
-    ],
+    "routes": [{"to": "downstairs"}],
     "examples": [
-      {
-        "actor": "死号借用",
-        "channel": "public",
-        "mode": "literal",
-        "text": "早没事了，别老惦记"
-      },
-      {
-        "actor": "死号借用",
-        "channel": "public",
-        "mode": "literal",
-        "text": "早点睡吧"
-      },
-      {
-        "actor": "27",
-        "channel": "public",
-        "mode": "literal",
-        "text": "。",
-        "when": {
-          "split": [
-            0
-          ]
-        }
-      },
-      {
-        "actor": "27",
-        "channel": "dm:27",
-        "mode": "literal",
-        "text": "别查了",
-        "when": {
-          "split": [
-            0
-          ]
-        }
-      },
-      {
-        "actor": "27",
-        "channel": "dm:27",
-        "mode": "literal",
-        "text": "算了",
-        "when": {
-          "split": [
-            0
-          ]
-        }
-      },
-      {
-        "actor": "灰字",
-        "channel": "composer",
-        "mode": "meaning",
-        "text": "他都说没事了，你别太自责"
-      }
+      {"actor": "死号借用", "channel": "public", "mode": "literal", "text": "早没事了，别老惦记"},
+      {"actor": "死号借用", "channel": "public", "mode": "literal", "text": "早点睡吧"},
+      {"actor": "27", "channel": "public", "mode": "literal", "text": "。", "when": {"split": [0]}},
+      {"actor": "27", "channel": "dm:27", "mode": "literal", "text": "别查了", "when": {"split": [0]}},
+      {"actor": "27", "channel": "dm:27", "mode": "literal", "text": "算了", "when": {"split": [0]}},
+      {"actor": "灰字", "channel": "composer", "mode": "meaning", "text": "他都说没事了，你别太自责"}
     ],
-    "required": {
-      "死号借用": [
-        "public"
-      ],
-      "灰字": [
-        "composer"
-      ]
-    }
+    "required": {"死号借用": ["public"], "灰字": ["composer"]}
   },
   "downstairs": {
     "act": "III",
     "method": "downstairs",
     "wait": "action_settled",
-    "routes": [
-      {
-        "to": "borrowed"
-      }
-    ],
-    "examples": [
-      {
-        "actor": "芝士焗饭",
-        "channel": "public",
-        "mode": "literal",
-        "text": "太饿了，下去拿个外卖，很快回来"
-      }
-    ],
-    "required": {
-      "芝士焗饭": [
-        "public"
-      ]
-    }
+    "routes": [{"to": "borrowed"}],
+    "examples": [{"actor": "芝士焗饭", "channel": "public", "mode": "literal", "text": "太饿了，下去拿个外卖，很快回来"}],
+    "required": {"芝士焗饭": ["public"]}
   },
   "borrowed": {
     "act": "III",
     "method": "borrowed",
     "wait": "action_settled",
-    "routes": [
-      {
-        "to": "tapping"
-      }
-    ],
-    "examples": [
-      {
-        "actor": "死号借用",
-        "channel": "public",
-        "mode": "literal",
-        "text": "拿到了，没事了",
-        "facts": [
-          "order"
-        ]
-      }
-    ],
-    "required": {
-      "死号借用": [
-        "public"
-      ]
-    }
+    "routes": [{"to": "tapping"}],
+    "examples": [{"actor": "死号借用", "channel": "public", "mode": "literal", "text": "拿到了，没事了", "facts": ["order"]}],
+    "required": {"死号借用": ["public"]}
   },
   "tapping": {
     "act": "III",
     "method": "tapping",
     "wait": "open_door",
-    "routes": [
-      {
-        "to": "taken"
-      }
-    ],
-    "events": [
-      "open_door",
-      "expose40"
-    ],
+    "routes": [{"to": "taken"}],
+    "events": ["open_door", "expose40"],
     "choices": {
-      "drink": {
-        "to": "drink",
-        "set": {
-          "saved": 1
-        }
-      },
-      "paid_action": {
-        "to": "interrupt",
-        "set": {
-          "saved": 1
-        }
-      },
-      "throw_pen": {
-        "to": "thrown",
-        "when": {
-          "spent": [
-            0
-          ]
-        },
-        "set": {
-          "saved": 1,
-          "throw": 1
-        }
-      }
+      "drink": {"to": "drink", "set": {"saved": 1}},
+      "paid_action": {"to": "interrupt", "set": {"saved": 1}},
+      "throw_pen": {"to": "thrown", "when": {"spent": [0]}, "set": {"saved": 1, "throw": 1}}
     },
-    "timeout": {
-      "seconds": 45,
-      "to": "taken"
-    },
+    "timeout": {"seconds": 45, "to": "taken"},
     "examples": [
-      {
-        "actor": "芝士焗饭",
-        "channel": "dm:芝士焗饭",
-        "mode": "literal",
-        "text": "刚那句不是我发的",
-        "facts": [
-          "denial"
-        ]
-      },
-      {
-        "actor": "芝士焗饭",
-        "channel": "dm:芝士焗饭",
-        "mode": "literal",
-        "text": "电梯没信号掉线了一下...我刚重进来了",
-        "facts": [
-          "denial"
-        ]
-      },
+      {"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "literal", "text": "刚那句不是我发的", "facts": ["denial"]},
+      {"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "literal", "text": "电梯没信号掉线了一下...我刚重进来了", "facts": ["denial"]},
       {
         "actor": "芝士焗饭",
         "channel": "dm:芝士焗饭",
         "mode": "literal",
         "text": "门外有人一直在敲铁门，听着好瘆人...我要不要去开门看一眼?",
-        "facts": [
-          "denial"
-        ]
+        "facts": ["denial"]
       },
-      {
-        "actor": "灰字",
-        "channel": "composer",
-        "mode": "meaning",
-        "text": "说不定真是外卖员，开门看一眼呗"
-      },
-      {
-        "actor": "死号借用",
-        "channel": "public",
-        "mode": "literal",
-        "text": "挺好吃的，别操心了",
-        "intent": "challenge"
-      },
-      {
-        "actor": "芝士焗饭",
-        "channel": "dm:芝士焗饭",
-        "mode": "literal",
-        "text": "...先救我，别说了",
-        "intent": "expose40"
-      },
-      {
-        "actor": "芝士焗饭",
-        "channel": "dm:芝士焗饭",
-        "mode": "literal",
-        "text": "我没开...可是敲得越来越快了",
-        "intent": "warn"
-      }
+      {"actor": "灰字", "channel": "composer", "mode": "meaning", "text": "说不定真是外卖员，开门看一眼呗"},
+      {"actor": "死号借用", "channel": "public", "mode": "literal", "text": "挺好吃的，别操心了", "intent": "challenge"},
+      {"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "literal", "text": "...先救我，别说了", "intent": "expose40"},
+      {"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "literal", "text": "我没开...可是敲得越来越快了", "intent": "warn"}
     ],
-    "required": {
-      "芝士焗饭": [
-        "dm:芝士焗饭"
-      ],
-      "灰字": [
-        "composer"
-      ],
-      "死号借用": [
-        "public"
-      ]
-    }
+    "required": {"芝士焗饭": ["dm:芝士焗饭"], "灰字": ["composer"], "死号借用": ["public"]}
   },
   "drink": {
     "act": "III",
     "method": "drink",
     "wait": "action_settled",
-    "routes": [
-      {
-        "to": "focus"
-      }
-    ],
+    "routes": [{"to": "focus"}],
     "critical": true,
     "examples": [
-      {
-        "actor": "寞寞",
-        "channel": "public",
-        "mode": "literal",
-        "text": "这杯凉水你是替谁点的？"
-      },
-      {
-        "actor": "芝士焗饭",
-        "channel": "dm:芝士焗饭",
-        "mode": "literal",
-        "text": "门外那阵敲门声突然停了，吓死我了..."
-      }
+      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "这杯凉水你是替谁点的？"},
+      {"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "literal", "text": "门外那阵敲门声突然停了，吓死我了..."}
     ],
-    "required": {
-      "寞寞": [
-        "public"
-      ],
-      "芝士焗饭": [
-        "dm:芝士焗饭"
-      ]
-    }
+    "required": {"寞寞": ["public"], "芝士焗饭": ["dm:芝士焗饭"]}
   },
   "interrupt": {
     "act": "III",
     "method": "interrupt",
     "wait": "action_settled",
-    "routes": [
-      {
-        "to": "focus"
-      }
-    ],
+    "routes": [{"to": "focus"}],
     "critical": true,
-    "examples": [
-      {
-        "actor": "芝士焗饭",
-        "channel": "dm:芝士焗饭",
-        "mode": "literal",
-        "text": "门外那阵敲门声突然停了，吓死我了..."
-      }
-    ],
-    "required": {
-      "芝士焗饭": [
-        "dm:芝士焗饭"
-      ]
-    }
+    "examples": [{"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "literal", "text": "门外那阵敲门声突然停了，吓死我了..."}],
+    "required": {"芝士焗饭": ["dm:芝士焗饭"]}
   },
   "thrown": {
     "act": "III",
     "method": "thrown",
     "wait": "action_settled",
-    "routes": [
-      {
-        "to": "window"
-      }
-    ],
+    "routes": [{"to": "window"}],
     "critical": true,
-    "examples": [
-      {
-        "actor": "芝士焗饭",
-        "channel": "dm:芝士焗饭",
-        "mode": "literal",
-        "text": "门外那阵敲门声突然停了，吓死我了..."
-      }
-    ],
-    "required": {
-      "芝士焗饭": [
-        "dm:芝士焗饭"
-      ]
-    }
+    "examples": [{"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "literal", "text": "门外那阵敲门声突然停了，吓死我了..."}],
+    "required": {"芝士焗饭": ["dm:芝士焗饭"]}
   },
   "taken": {
     "act": "III",
     "method": "taken",
     "wait": "action_settled",
-    "routes": [
-      {
-        "to": "focus"
-      }
-    ],
+    "routes": [{"to": "focus"}],
     "critical": true,
-    "examples": [
-      {
-        "actor": "死号借用",
-        "channel": "public",
-        "mode": "literal",
-        "text": "没事了，吃两口"
-      }
-    ],
-    "required": {
-      "死号借用": [
-        "public"
-      ]
-    }
+    "examples": [{"actor": "死号借用", "channel": "public", "mode": "literal", "text": "没事了，吃两口"}],
+    "required": {"死号借用": ["public"]}
   },
   "window": {
     "act": "III",
-    "choices": {
-      "drag": {
-        "to": "shortcut",
-        "when": {
-          "count:ask_hidden": [
-            1
-          ]
-        }
-      },
-      "miss": {
-        "to": "focus"
-      }
-    },
+    "choices": {"drag": {"to": "shortcut", "when": {"count:ask_hidden": [1]}}, "miss": {"to": "focus"}},
     "method": "pen_window"
   },
   "focus": {
     "act": "III",
     "method": "focus",
     "wait": "action_settled",
-    "routes": [
-      {
-        "to": "credit",
-        "set": {
-          "box": "locked"
-        }
-      }
-    ]
+    "routes": [{"to": "credit", "set": {"box": "locked"}}]
   }
 }

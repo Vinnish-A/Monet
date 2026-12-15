@@ -170,7 +170,7 @@
         "actor": "芝士焗饭",
         "channel": "dm:芝士焗饭",
         "mode": "meaning",
-        "text": "对不住，我手抖没敢关",
+        "text": "对不住，我手一直在抖，没敢关",
         "when": {"summary:IV:芝士焗饭": ["shaky"]},
         "intent": "hesitate"
       }
@@ -201,7 +201,7 @@
         "actor": "芝士焗饭",
         "channel": "dm:芝士焗饭",
         "mode": "meaning",
-        "text": "对不住，我手抖没敢关",
+        "text": "对不住，我手一直在抖，没敢关",
         "when": {"summary:IV:芝士焗饭": ["shaky"]},
         "intent": "hesitate"
       }
@@ -227,7 +227,7 @@
     "act": "V",
     "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase2"}},
     "method": "greeting",
-    "examples": [{"actor": "群众", "channel": "public", "mode": "meaning", "text": "真一直在自习啊"}],
+    "examples": [{"actor": "群众", "channel": "public", "mode": "meaning", "text": "真一直在自习啊？"}],
     "required": {"群众": ["public"]},
     "timeout": {"seconds": 12, "to": "welcome_back"}
   },
@@ -248,7 +248,7 @@
     "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase5"}},
     "method": "swallow",
     "examples": [
-      {"actor": "群众", "channel": "public", "mode": "meaning", "text": "怎么没人说话"},
+      {"actor": "群众", "channel": "public", "mode": "meaning", "text": "怎么没人说话？"},
       {"actor": "死号借用", "channel": "public", "mode": "meaning", "text": "别吵，安静看书"}
     ],
     "required": {"群众": ["public"], "死号借用": ["public"]},
@@ -389,7 +389,7 @@
         "actor": "芝士焗饭",
         "channel": "dm:芝士焗饭",
         "mode": "meaning",
-        "text": "我靠，刚才外面声音突然停了...",
+        "text": "我靠，刚才门外一下就没声了",
         "intent": "survived",
         "when": {"count:exit_芝士焗饭": [1], "count:found_芝士焗饭": [0]}
       },

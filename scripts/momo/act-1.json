@@ -5,7 +5,7 @@
     "method": "welcome",
     "examples": [
       {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "随便坐呀，我平时基本不开麦，有事打字就好"},
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "想问什么正经的，旁边有个提问箱，看到了都会回"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "要是有正经事想问，就投到旁边的提问箱里吧，我看见了都会回"},
       {"actor": "芝士焗饭", "channel": "public", "mode": "literal", "text": "新来的？也是考研的吗"},
       {
         "actor": "27",
@@ -98,9 +98,9 @@
     "wait": "action_settled",
     "routes": [{"to": "drop_pen"}],
     "examples": [
-      {"actor": "芝士焗饭", "channel": "public", "mode": "meaning", "text": "这小桌板哪施展得开", "intent": "impossible"},
+      {"actor": "芝士焗饭", "channel": "public", "mode": "meaning", "text": "桌子就这么大，她哪儿施展得开啊？", "intent": "impossible"},
       {"actor": "芝士焗饭", "channel": "public", "mode": "meaning", "text": "大半夜的，别整这么瘆人的", "intent": "scary"},
-      {"actor": "芝士焗饭", "channel": "public", "mode": "meaning", "text": "哥们，正经自习室，收着点", "intent": "inappropriate"}
+      {"actor": "芝士焗饭", "channel": "public", "mode": "meaning", "text": "哥们，这是自习室，收着点", "intent": "inappropriate"}
     ],
     "required": {"芝士焗饭": ["public"]}
   },

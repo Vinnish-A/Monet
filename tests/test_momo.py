@@ -503,3 +503,13 @@ def test_unavailable_people_are_not_penalized(script):
     assert s.state.values["trust芝士焗饭"] == before["trust芝士焗饭"]
     assert s.state.values["trust夜航"] == before["trust夜航"] - 15
     assert s.state.values["trust小满"] == before["trust小满"] - 15
+
+
+def test_forwarded_subjects_cover_all_sources(script):
+    questions = {
+        example.qa
+        for beat in script.beats.values()
+        for example in beat.examples
+        if example.qa
+    }
+    assert set(script.tables["subjects"]) == questions | set(script.tables["vod"])

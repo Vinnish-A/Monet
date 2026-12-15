@@ -14,12 +14,12 @@
     "timeout": {"seconds": 180, "to": "back"},
     "examples": [
       {"actor": "小满", "channel": "dm:小满", "mode": "meaning", "text": "坐着呢，刚翻了一页", "intent": "where"},
-      {"actor": "夜航", "channel": "dm:夜航", "mode": "meaning", "text": "看你自己的", "intent": "where"},
+      {"actor": "夜航", "channel": "dm:夜航", "mode": "meaning", "text": "看你自己的屏幕", "intent": "where"},
       {
         "actor": "27",
         "channel": "dm:27",
         "mode": "meaning",
-        "text": "别切屏，盯住",
+        "text": "别切出去，盯着屏幕",
         "when": {"saved": [1], "split": [0]},
         "intent": "where"
       },
@@ -27,7 +27,7 @@
         "actor": "芝士焗饭",
         "channel": "dm:芝士焗饭",
         "mode": "meaning",
-        "text": "在啊...一直盯着我没动",
+        "text": "在啊，她一直盯着我，动都没动",
         "when": {"saved": [1]},
         "intent": "where"
       },
@@ -150,7 +150,7 @@
     "method": "realize",
     "wait": "action_settled",
     "routes": [{"to": "question"}],
-    "examples": [{"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "跟小林一样"}],
+    "examples": [{"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "跟小林那时候一样"}],
     "required": {"27": ["dm:27"]}
   },
   "question": {
@@ -229,9 +229,9 @@
         "when": {"box": ["open", "probe"]},
         "facts": ["missing"]
       },
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "才刚来就要找回去的路呀", "intent": "clingy_plea"},
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "没送走，怎么算完", "intent": "contract_stillness"},
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "找得到又怎样，没人陪你推门", "intent": "alien_curiosity"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "才刚来就要找回去的路呀？", "intent": "clingy_plea"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "还没送走，怎么算完？", "intent": "contract_stillness"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "找得到又怎样？又没人陪你推门", "intent": "alien_curiosity"},
       {
         "actor": "灰字",
         "channel": "composer",
@@ -442,7 +442,7 @@
         "actor": "27",
         "channel": "dm:27",
         "mode": "meaning",
-        "text": "待会你在公屏发救我，我第一个断网",
+        "text": "待会儿你在公屏发“救我”，我第一个断网",
         "intent": "bind",
         "when": {"state27": ["open"], "pact:27": [1], "saved": [1], "count:false_27": [0, 1]}
       },
@@ -450,7 +450,7 @@
         "actor": "芝士焗饭",
         "channel": "dm:芝士焗饭",
         "mode": "meaning",
-        "text": "千万别在公屏提我名，你发救我我就退",
+        "text": "千万别在公屏提我的名字。你发“救我”，我就退",
         "intent": "bind",
         "when": {"state芝士焗饭": ["open"], "pact:芝士焗饭": [1], "count:false_芝士焗饭": [0, 1]}
       },
@@ -458,7 +458,7 @@
         "actor": "小满",
         "channel": "dm:小满",
         "mode": "meaning",
-        "text": "好，看到你在公屏发救我我就立刻关网页",
+        "text": "好，你在公屏一发“救我”，我就关掉网页",
         "intent": "bind",
         "when": {"state小满": ["open"], "pact:小满": [1], "count:false_小满": [0, 1]}
       },
@@ -466,7 +466,7 @@
         "actor": "夜航",
         "channel": "dm:夜航",
         "mode": "meaning",
-        "text": "行，待会在公屏看到你发救我，我直接拔网线",
+        "text": "行，待会儿在公屏看见你发“救我”，我就拔网线",
         "intent": "bind",
         "when": {"state夜航": ["open"], "pact:夜航": [1], "count:false_夜航": [0, 1]}
       },
@@ -477,7 +477,7 @@
         "channel": "dm:27",
         "mode": "meaning",
         "intent": "bind",
-        "text": "你发救我，我就断网",
+        "text": "你发“救我”，我就断网",
         "when": {"pact:27": [1], "saved": [0], "state27": ["open"], "count:false_27": [0, 1]}
       }
     ],

@@ -1,9 +1,9 @@
 # Monet 开发约定
 
-Monet 是可执行剧情和人物设定的权威来源。与 Momo 一起开发时，查阅主仓的 `docs/development.md` 和 `docs/storyline/README.md`，对照相关分幕、底卡与决定这些规则的提交。
+Monet 是剧情引擎：它读入一份 JSON 剧本，检查剧本本身有没有漏洞，并在游戏进行时推进剧情、给出人物此刻能用的信息、记录和重放存档。接入方式写在 [docs/engine.md](docs/engine.md)。和 Momo 一起开发时，剧情以主仓的 `docs/storyline/` 为准，先读 `docs/development.md` 和 `docs/storyline/README.md`，再对照相关的分幕文档和人物底卡。
 
-- 剧情节点、玩家选择、前置条件、秘密、状态变更和结局规则放在 `monet/catalog/momo/` 与 `monet/runtime.py`。改动同时覆盖合法、禁止、沉默或中断等相关路径。
-- `cast.py` 登记人物底卡，`actors.py` 按幕给出人物可用信息，`cards/` 保存场景和共享文本。共享前缀不提前透露后幕事实。通过 `monet/agent_protocol.py` 向 Mogents 提供合约。
-- 引用 Motions 已登记的动作 ID。动作实现归 Motions，界面与播放归 Momo，模型调用和语言识别归 Mogents。
-- 直接替换旧定义，删除失效分支和重复文本。不维护兼容别名，不手改或提交生成的剧情包。
-- 在本仓运行 `python3 -m monet check`、`python3 -m pytest -q`。合约变化还要在 Mogents 和 Momo 验证实际消费结果。
+- 剧本是一个目录，由 `script.json` 和各幕的 `act-*.json` 组成，格式由 `monet/schema.py` 严格校验。真实剧情还没有登记进来，现在仓库里只有 `tests/` 下的合成夹具。登记剧情时，要把每个节点的各条路径都覆盖到，包括合法的、被禁止的、沉默的和中断的。
+- 引擎代码按职责分在 `monet/` 下：`runtime.py` 负责推进，`session.py` 负责会话和存档，`context.py` 给出人物当时能用的信息，`checker.py` 和 `summary.py` 负责穷举检查和幕间结果单，`validate.py` 做静态校验，`export.py` 导出设计图，`cli.py` 是命令行入口。人物卡里可以提示的内容和不能说的内容分开写，不能提前透露后面几幕的事实。
+- 动作只引用 Motions 已经登记的动作 ID。动作的实现归 Motions，界面和播放归 Momo，模型调用和语言识别归 Mogents。
+- 改定义时直接替换旧定义，同时删除失效的分支和重复的文本，不维护兼容别名。生成出来的剧情包既不要手改，也不要提交。
+- 在本仓库运行 `python3 -m monet check`、`python3 -m monet check tests/summary` 和 `python3 -m pytest -q`。接入合约有变化时，还要到 Mogents 和 Momo 里验证它们实际用到的结果。

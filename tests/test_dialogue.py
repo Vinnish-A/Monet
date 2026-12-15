@@ -70,3 +70,13 @@ def test_shared_text_does_not_override_stage_specific_information():
     for plan in bundle["choice_execution_templates"].values():
         if plan["input_channel"] == "qbox":
             assert "pencil_inscribe" not in [fx["effector_id"] for fx in plan["embodied_action"]["effectors"]]
+
+
+def test_cheese_scene_separates_departure_from_private_request():
+    scene = dialogue.compile_dialogue()["room_text"]["SCENE"]
+    departure = scene["芝士焗饭:leave"]
+    assert "拿个外卖" in departure
+    assert "拿到了" not in departure and "求助" not in departure
+    after = scene["芝士焗饭:last"]
+    assert "他的账号在公屏发了「拿到了，没事了」" in after
+    assert "本人只在私聊" in after and "不知道私聊内容" in after

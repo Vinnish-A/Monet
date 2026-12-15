@@ -57,7 +57,8 @@
       {"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "literal", "text": "...先救我，别说了", "intent": "expose40"},
       {"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "literal", "text": "我没开...可是敲得越来越快了", "intent": "warn"}
     ],
-    "required": {"芝士焗饭": ["dm:芝士焗饭"], "灰字": ["composer"], "死号借用": ["public"]}
+    "required": {"芝士焗饭": ["dm:芝士焗饭"], "灰字": ["composer"], "死号借用": ["public"]},
+    "critical": true
   },
   "drink": {
     "act": "III",

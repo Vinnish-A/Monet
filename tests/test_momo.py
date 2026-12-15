@@ -251,3 +251,131 @@ def test_every_ending_replays(script):
         "literal",
         "meaning",
     }
+
+
+def test_slot_time_and_shortcut(script, tmp_path):
+    from monet import Store
+    from scripts.momo.rules import push_door, world, replay_message
+
+    store = Store(tmp_path, "test")
+    s = second_act(script)
+    for k in ("ask_412", "ask_868", "ask_655", "ask_hidden", "dm_655"):
+        report(s, k)
+    assert replay_message(s, 655) == world(s.seed)[0][:2]
+    settle(s)
+    s.apply(dict(op="finish", name="reply_655"))
+    for _ in range(3):
+        settle(s)
+    choose(s, "honest")
+    settle(s)
+    choose(s, "continue")
+    for _ in range(4):
+        settle(s)
+    choose(s, "throw_pen")
+    settle(s)
+    choose(s, "drag")
+    settle(s)
+    settle(s)
+    choose(s, "code")
+    settle(s)
+    assert s.state.node == "mislead"
+    settle(s)
+    store.save(1, s)
+    room = int(world(s.seed)[1])
+    push_door(s, store, room, now_ns=store.started + 1799 * 10**9)
+    settle(s)
+    assert s.state.node == "Ω" and "empty" not in s.path
+    restored = store.load(1, script)
+    push_door(restored, store, room, now_ns=store.started + 1801 * 10**9)
+    assert restored.state.node == "ritual"
+
+
+def test_seed_and_survivors(script):
+    from scripts.momo.rules import (
+        world,
+        departures,
+        outcome,
+        advance_visits,
+        visits,
+        wait_seconds,
+    )
+
+    for i in range(1024):
+        password, room = world(i)
+        assert len(set(password)) == 4 and "0" not in password
+        assert 3 <= int(room[1]) <= 6 and 3 <= int(room[2:]) <= 14 and room != "0314"
+    s = to_pen(script)
+    choose(s, "signal")
+    batch = departures(s, ["小满", "夜航", "芝士焗饭", "27"])
+    assert batch[0] == "27"
+    assert wait_seconds(s, "27", True) == 0
+    assert 10 <= wait_seconds(s, "夜航", True) <= 20
+    for a in batch:
+        report(s, "exit_" + a)
+    choose(s, "drag")
+    choose(s, "enter")
+    settle(s)
+    first, who = next(visits(s))
+    assert 60 <= first <= 110
+    assert advance_visits(s, first - 1) == []
+    assert advance_visits(s, first) == [who]
+    assert advance_visits(s, first) == []
+    choose(s, "code")
+    settle(s)
+    choose(s, "true_door")
+    choose(s, "cross")
+    assert not advance_visits(s, 999)
+    settle(s)
+    assert outcome(s)["dead"] == [who]
+    assert outcome(s)["titles"] == ["葫芦娃"]
+    assert outcome(replay(script, s.export())) == outcome(s)
+
+
+def test_tapping_defers_interruptions(script):
+    s = second_act(script)
+    tap(s)
+    for _ in range(4):
+        report(s, "offence")
+    assert s.state.active is None and s.stage()["timeout"] == 45
+    report(s, "crisis")
+    assert s.state.active == ("crisis", "safety_pause")
+    s.apply(dict(op="finish", name="safety_pause"))
+    choose(s, "drink")
+    assert s.state.active == ("action", "drink")
+    settle(s)
+    assert s.state.active == ("insert", "kick")
+    s.apply(dict(op="finish", name="kick"))
+    assert s.state.active == ("action", "focus")
+
+
+def test_recognition_is_scoped(script):
+    from scripts.momo.rules import language
+
+    s = Session(script)
+    assert "逐位试探" in language(s, "qbox")
+    assert "逐位试探" not in language(s, "public")
+    assert "核对证据" not in language(s, "dm:27")
+    report(s, "probe_digit")
+    report(s, "probe_again")
+    assert s.state.values["box"] == "locked"
+    assert "逐位试探" not in language(s, "qbox")
+    report(s, "dark_done")
+    assert "逐位试探" in language(s, "qbox")
+    assert all(v.count("“") >= 2 for v in script.tables["intent"].values())
+
+
+def test_early_signal_and_signal_timeout(script):
+    s = play_proof(script, "all_firm", lambda s: len(s.state.bound) == 4)
+    choose(s, "early_27")
+    report(s, "also_小满")
+    settle(s)
+    choose(s, "done")
+    fields = s.state.summaries["IV"]["fields"]
+    assert fields["27"] == fields["小满"] == "dead"
+    assert fields["夜航"] == "idle"
+    s = to_pen(script)
+    choose(s, "signal")
+    report(s, "exit_27")
+    s.apply(dict(op="leave"))
+    s.apply(dict(op="return", elapsed=31))
+    assert s.state.node == "dead"

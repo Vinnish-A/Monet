@@ -177,7 +177,8 @@ def pump(s, w):
     if w.active:
         return
     if n.critical:
-        w.active = ("action", n.method)
+        if n.wait == "action_settled":
+            w.active = ("action", n.method)
         return
     while w.pending:
         kind = w.pending.pop(0)

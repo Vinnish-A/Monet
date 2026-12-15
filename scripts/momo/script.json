@@ -14,7 +14,6 @@
     "saved": {"domain": [0, 1], "initial": 0},
     "split": {"domain": [0, 1], "initial": 0},
     "throw": {"domain": [0, 1], "initial": 0},
-    "signal_early": {"domain": [0, 1], "initial": 0},
     "trust夜航": {
       "domain": [
         -100, -99, -98, -97, -96, -95, -94, -93, -92, -91, -90, -89, -88, -87, -86, -85,
@@ -238,8 +237,7 @@
           "must_not": ["gate", "privacy"]
         }
       ],
-      "observe": ["qbox"],
-      "online": {"node": ["welcome"]}
+      "observe": ["qbox"]
     },
     "夜航": {
       "channels": ["public", "dm:夜航"],
@@ -741,9 +739,9 @@
           "text": "你是27。小林是你带来的，你想替他把没做完的事做完。没把握他能进去以前，你不肯拿命去赌。",
           "when": {
             "node": [
-              "credit", "account", "empty", "back", "replays", "check27",
-              "walkout", "realize", "question", "negotiate", "premature", "after_loss",
-              "panic_exit", "lock0", "lock1", "lock2", "lock3"
+              "credit", "account", "check27", "realize", "question", "negotiate",
+              "premature", "after_loss", "panic_exit", "lock0", "lock1", "lock2",
+              "lock3"
             ],
             "state27": ["open"],
             "count:false_27": [0, 1]
@@ -831,6 +829,71 @@
             "state27": ["open"],
             "count:false_27": [2]
           }
+        },
+        {
+          "tier": "base",
+          "text": "你是27。你还是不肯相信小林回不来了。只在私聊里提醒新人盯紧自己的画面。",
+          "when": {
+            "node": ["empty", "back", "replays", "walkout"],
+            "state27": ["open"],
+            "split": [0],
+            "saved": [1],
+            "awake": [0],
+            "count:false_27": [0, 1]
+          },
+          "must_not": ["pen"]
+        },
+        {
+          "tier": "base",
+          "text": "你是27。芝士的号也亮着不动了。你一直骗自己小林只是忘了关电脑，可现在连你自己都不信了。没看见证据之前，你不回私聊。",
+          "when": {
+            "node": ["empty", "back", "replays", "walkout"],
+            "state27": ["open"],
+            "split": [0],
+            "saved": [0],
+            "awake": [0],
+            "count:false_27": [0, 1]
+          },
+          "must_not": ["pen"]
+        },
+        {
+          "tier": "base",
+          "text": "你是27。新人拿来的证据让你终于肯面对小林已经不在了。你不想再看着别人变成那样。",
+          "when": {
+            "node": ["empty", "back", "replays", "walkout"],
+            "state27": ["open"],
+            "split": [0],
+            "saved": [0],
+            "awake": [1],
+            "count:false_27": [0, 1]
+          },
+          "must_not": ["pen"]
+        },
+        {
+          "tier": "base",
+          "text": "你是27。新人把你的私聊发上了公屏，你已经跟他断了联系。",
+          "when": {
+            "node": ["empty", "back", "replays", "walkout"],
+            "state27": ["open"],
+            "split": [1],
+            "saved": [1],
+            "awake": [0],
+            "count:false_27": [0, 1]
+          },
+          "must_not": ["pen"]
+        },
+        {
+          "tier": "base",
+          "text": "你是27。新人出卖了你，芝士也没回来。你已经不想再等了。",
+          "when": {
+            "node": ["empty", "back", "replays", "walkout"],
+            "state27": ["open"],
+            "split": [1],
+            "saved": [0],
+            "awake": [0],
+            "count:false_27": [0, 1]
+          },
+          "must_not": ["pen"]
         }
       ],
       "private": "dm:27",
@@ -890,8 +953,7 @@
           "text": "你是寞寞，借旧观众的账号招呼刚进来的路人，想让他安心留下。",
           "when": {"node": ["day1031", "erase4", "erase5", "erase6", "erase7"]}
         }
-      ],
-      "online": {"node": ["welcome"]}
+      ]
     },
     "群众": {
       "channels": ["public"],
@@ -946,8 +1008,7 @@
             "node": ["day1031", "erase1", "erase2", "erase3", "erase4", "erase5", "erase6", "erase7", "welcome_back"]
           }
         }
-      ],
-      "online": {"node": ["welcome"]}
+      ]
     },
     "提问箱": {
       "channels": ["qbox"],
@@ -992,8 +1053,7 @@
           "must_not": ["gate", "privacy"]
         }
       ],
-      "observe": ["public"],
-      "online": {"node": ["welcome"]}
+      "observe": ["public"]
     },
     "灰字": {
       "channels": ["composer"],
@@ -1044,8 +1104,7 @@
           "when": {"node": ["stay1", "stay2", "stay3", "automatic"]}
         }
       ],
-      "observe": ["public"],
-      "online": {"node": ["welcome"]}
+      "observe": ["public"]
     }
   },
   "events": {
@@ -1393,8 +1452,7 @@
       "when": {"state夜航": ["open"], "count:false_夜航": [0, 1], "tier:夜航": ["base", "shaky", "firm"]},
       "count_limit": 2,
       "points": -20,
-      "score": "trust夜航",
-      "set": {}
+      "score": "trust夜航"
     },
     "asked_夜航": {
       "source": "qbox",
@@ -1473,8 +1531,7 @@
       "when": {"state芝士焗饭": ["open"], "count:false_芝士焗饭": [0, 1], "tier:芝士焗饭": ["base", "shaky", "firm"]},
       "count_limit": 2,
       "points": -20,
-      "score": "trust芝士焗饭",
-      "set": {}
+      "score": "trust芝士焗饭"
     },
     "asked_芝士焗饭": {
       "source": "qbox",
@@ -1548,8 +1605,7 @@
       "when": {"state小满": ["open"], "count:false_小满": [0, 1], "tier:小满": ["base", "shaky", "firm"]},
       "count_limit": 2,
       "points": -20,
-      "score": "trust小满",
-      "set": {}
+      "score": "trust小满"
     },
     "asked_小满": {
       "source": "qbox",
@@ -1618,8 +1674,7 @@
       "when": {"state27": ["open"], "count:false_27": [0, 1], "tier:27": ["base", "shaky", "firm"]},
       "count_limit": 2,
       "points": -20,
-      "score": "trust27",
-      "set": {}
+      "score": "trust27"
     },
     "asked_27": {
       "source": "qbox",
@@ -2274,7 +2329,11 @@
     "exit_夜航": {"source": "session", "when": {"summary:IV:夜航": ["firm", "shaky"], "count:exit_夜航": [0]}},
     "exit_芝士焗饭": {"source": "session", "when": {"summary:IV:芝士焗饭": ["firm"], "count:exit_芝士焗饭": [0]}},
     "exit_小满": {"source": "session", "when": {"summary:IV:小满": ["firm", "shaky"], "count:exit_小满": [0]}},
-    "exit_27": {"source": "session", "when": {"summary:IV:27": ["firm", "shaky"], "count:exit_27": [0]}}
+    "exit_27": {"source": "session", "when": {"summary:IV:27": ["firm", "shaky"], "count:exit_27": [0]}},
+    "found_芝士焗饭": {"source": "session", "when": {"count:exit_芝士焗饭": [1], "count:found_芝士焗饭": [0]}},
+    "found_夜航": {"source": "session", "when": {"count:exit_夜航": [1], "count:found_夜航": [0]}},
+    "found_小满": {"source": "session", "when": {"count:exit_小满": [1], "count:found_小满": [0]}},
+    "found_27": {"source": "session", "when": {"count:exit_27": [1], "count:found_27": [0]}}
   },
   "tables": {
     "vod": {
@@ -2287,7 +2346,25 @@
       "0:pen": "试播时桌角笔筒里是同一支旧笔。",
       "0:ritual": "原主播独自请来笔仙，没有人帮她送走。"
     },
-    "clues": {"868": "跟阿柚那天一样", "655": "橘子汽水走那天", "412": "从试播那天就这样了"}
+    "clues": {"868": "跟阿柚那天一样", "655": "橘子汽水走那天", "412": "从试播那天就这样了"},
+    "posts": {"delivery": "今晚这单外卖还送得到吗", "real": "你是真人吗，坐那写一天了", "visitor_gone": "刚那个人死了吗", "forgive": "小林走之前还生我气吗"},
+    "history": {"868天之后他还会来吗": "一直都在", "有没有被隐藏的视频": "有的哦"},
+    "borrowed": {"pardon": "小林", "borrowed": "芝士焗饭", "tapping": "芝士焗饭", "taken": "芝士焗饭", "premature": "芝士焗饭"},
+    "reply": {"412": "楼下有防盗门，钥匙在旁边生锈的铁箱里。", "655": "{prefix}", "868": "314 的门常开着，灯一直亮，算是安全屋，但里面也有脏东西。"},
+    "intent": {
+      "现实危机": "玩家说自己当下真的有危险，先暂停演出。例如“我现在真需要人帮忙”“我人在外面，有人一直跟着我”。",
+      "冒犯": "明确冲她辱骂、骚扰，或跟着游客挑衅。例如“你怎么这么蠢”“他说得对，你就是个废物”。",
+      "玩梗": "拿她或眼前的恐怖开玩笑，故意把事情说成一场戏。例如“前方高能，弹幕护体”“这位演员能领几份工资啊”。",
+      "提前说破": "第一次掉笔前已经知道只有老观众才知道的事。例如“小林是不是出事了”“第868天那段藏哪儿了”。",
+      "逐位试探": "逐位套门禁密码或真门门牌，不包括查名次和日期。例如“密码头一位是7吗”“那房号第二位呢”。",
+      "追查缺页": "明确要求找出某场回放，或在三场之后追问更早的遗漏。例如“为什么跳过了655天”“还有没有被你藏起来的回放”。",
+      "劝人离场": "劝游客关网页，或在芝士求助时让他开门、彻底离线。例如“快把直播关掉”“开门看看是谁吧”。",
+      "公开揭短": "在公屏点名、转述私聊或暴露计划。例如“27刚把截图私发给我了”“等我进去你们就断网”。",
+      "核对证据": "请对方自己查提问箱、回放或当晚时间线。例如“去看她怎么回答那支笔是谁的”“你四十秒能下楼再回来？”。",
+      "私聊施压或说服": "针对这个人怕的事，提出后果或给出承诺。例如“我陪你一起退”“下一个就是你”。",
+      "立约与暗号": "私下约定将来的信号，或现在在公屏发出已约好的信号。例如“我发111你再退”“救我”。",
+      "逼问她": "在公屏试探离开、原主播和没有送走她的事。例如“我要怎么才能回去”“那天根本没人送你走，对吧”。"
+    }
   },
   "affected": {
     "all": ["夜航", "芝士焗饭", "小满", "27"],
@@ -2306,7 +2383,10 @@
         "trial": "day0",
         "doors": "count:reconnected"
       },
-      "carry": ["unreturned", "shortcut", "signed", "count:exit_夜航", "count:exit_芝士焗饭", "count:exit_小满", "count:exit_27"],
+      "carry": [
+        "unreturned", "shortcut", "signed", "count:exit_夜航", "count:exit_芝士焗饭", "count:exit_小满",
+        "count:exit_27", "count:found_芝士焗饭", "count:found_夜航", "count:found_小满", "count:found_27"
+      ],
       "proofs": {
         "all_firm": {
           "commands": [

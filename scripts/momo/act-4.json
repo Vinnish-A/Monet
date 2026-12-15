@@ -13,8 +13,8 @@
     "method": "empty",
     "timeout": {"seconds": 180, "to": "back"},
     "examples": [
-      {"actor": "小满", "channel": "dm:小满", "mode": "meaning", "text": "坐着呢，刚翻了一页", "when": {}, "intent": "where"},
-      {"actor": "夜航", "channel": "dm:夜航", "mode": "meaning", "text": "看你自己的", "when": {}, "intent": "where"},
+      {"actor": "小满", "channel": "dm:小满", "mode": "meaning", "text": "坐着呢，刚翻了一页", "intent": "where"},
+      {"actor": "夜航", "channel": "dm:夜航", "mode": "meaning", "text": "看你自己的", "intent": "where"},
       {
         "actor": "27",
         "channel": "dm:27",
@@ -444,7 +444,7 @@
         "mode": "meaning",
         "text": "待会你在公屏发救我，我第一个断网",
         "intent": "bind",
-        "when": {"state27": ["open"], "pact:27": [1]}
+        "when": {"state27": ["open"], "pact:27": [1], "saved": [1], "count:false_27": [0, 1]}
       },
       {
         "actor": "芝士焗饭",
@@ -452,7 +452,7 @@
         "mode": "meaning",
         "text": "千万别在公屏提我名，你发救我我就退",
         "intent": "bind",
-        "when": {"state芝士焗饭": ["open"], "pact:芝士焗饭": [1]}
+        "when": {"state芝士焗饭": ["open"], "pact:芝士焗饭": [1], "count:false_芝士焗饭": [0, 1]}
       },
       {
         "actor": "小满",
@@ -460,7 +460,7 @@
         "mode": "meaning",
         "text": "好，看到你在公屏发救我我就立刻关网页",
         "intent": "bind",
-        "when": {"state小满": ["open"], "pact:小满": [1]}
+        "when": {"state小满": ["open"], "pact:小满": [1], "count:false_小满": [0, 1]}
       },
       {
         "actor": "夜航",
@@ -468,10 +468,18 @@
         "mode": "meaning",
         "text": "行，待会在公屏看到你发救我，我直接拔网线",
         "intent": "bind",
-        "when": {"state夜航": ["open"], "pact:夜航": [1]}
+        "when": {"state夜航": ["open"], "pact:夜航": [1], "count:false_夜航": [0, 1]}
       },
       {"actor": "灰字", "channel": "composer", "mode": "meaning", "text": "算了，他好不容易才缓过来", "intent": "warn27"},
-      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "你又不出门，打听这个做什么", "intent": "password"}
+      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "你又不出门，打听这个做什么", "intent": "password"},
+      {
+        "actor": "27",
+        "channel": "dm:27",
+        "mode": "meaning",
+        "intent": "bind",
+        "text": "你发救我，我就断网",
+        "when": {"pact:27": [1], "saved": [0], "state27": ["open"], "count:false_27": [0, 1]}
+      }
     ],
     "events": [
       "old_pen_夜航", "old_pen_confirm_夜航", "inside_夜航", "inside_confirm_夜航", "false_夜航", "asked_夜航",

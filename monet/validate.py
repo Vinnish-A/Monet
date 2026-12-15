@@ -199,7 +199,10 @@ def validate(s):
             require(n.choices or n.routes or n.timeout, f"no exit {key}")
         require(not n.goals or n.routes, "goals need continuation")
         require(not n.wait or n.routes, "wait needs continuation")
-        require(not n.critical or n.wait == "action_settled", "critical needs action")
+        require(
+            not n.critical or n.wait == "action_settled" or n.timeout,
+            "critical needs action or timed wait",
+        )
         if n.wait == "action_settled":
             require(
                 n.method and not n.choices and not n.timeout,

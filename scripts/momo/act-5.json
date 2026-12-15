@@ -25,7 +25,7 @@
     "routes": [{"to": "memory"}],
     "examples": [
       {"actor": "寞寞", "channel": "tablemate", "mode": "literal", "text": "谢谢你这么相信我呀"},
-      {"actor": "寞寞", "channel": "tablemate", "mode": "literal", "text": "不过我们还是打字吧，你说过的话我都想留着"}
+      {"actor": "寞寞", "channel": "tablemate", "mode": "literal", "text": "不过你还是打字给我吧，你说过的话我都想留着"}
     ],
     "required": {"寞寞": ["tablemate"]}
   },
@@ -264,15 +264,23 @@
   "gate": {
     "act": "V",
     "choices": {"code": {"to": "hall"}, "key": {"to": "hall"}, "caught": {"to": "dead"}, "wrong": {"to": "gate"}},
-    "method": "gate"
+    "method": "gate",
+    "events": ["found_芝士焗饭", "found_夜航", "found_小满", "found_27"]
   },
   "hall": {
     "act": "V",
     "method": "hall",
     "wait": "action_settled",
-    "routes": [{"when": {"shortcut": [1]}, "to": "mislead"}, {"to": "stairs"}]
+    "routes": [{"when": {"shortcut": [1]}, "to": "mislead"}, {"to": "stairs"}],
+    "events": ["found_芝士焗饭", "found_夜航", "found_小满", "found_27"]
   },
-  "mislead": {"act": "V", "method": "mislead", "wait": "action_settled", "routes": [{"to": "stairs"}]},
+  "mislead": {
+    "act": "V",
+    "method": "mislead",
+    "wait": "action_settled",
+    "routes": [{"to": "stairs"}],
+    "events": ["found_芝士焗饭", "found_夜航", "found_小满", "found_27"]
+  },
   "stairs": {
     "act": "V",
     "choices": {
@@ -282,18 +290,42 @@
       "under_30": {"to": "light"},
       "true_door": {"to": "ritual"}
     },
-    "method": "stairs"
+    "method": "stairs",
+    "events": ["found_芝士焗饭", "found_夜航", "found_小满", "found_27"]
   },
-  "room314": {"act": "V", "method": "room314", "wait": "action_settled", "routes": [{"to": "stairs"}]},
-  "trap": {"act": "V", "method": "trap", "wait": "action_settled", "routes": [{"to": "stairs"}]},
+  "room314": {
+    "act": "V",
+    "method": "room314",
+    "wait": "action_settled",
+    "routes": [{"to": "stairs"}],
+    "events": ["found_芝士焗饭", "found_夜航", "found_小满", "found_27"]
+  },
+  "trap": {
+    "act": "V",
+    "method": "trap",
+    "wait": "action_settled",
+    "routes": [{"to": "stairs"}],
+    "events": ["found_芝士焗饭", "found_夜航", "found_小满", "found_27"]
+  },
   "ritual": {
     "act": "V",
     "choices": {"release": {"to": "slip1"}, "cross": {"to": "unplug"}},
     "method": "ritual",
-    "timeout": {"seconds": 25, "to": "dead"}
+    "timeout": {"seconds": 25, "to": "dead"},
+    "events": ["found_芝士焗饭", "found_夜航", "found_小满", "found_27"]
   },
-  "slip1": {"act": "V", "choices": {"release": {"to": "slip2"}, "cross": {"to": "unplug"}}, "method": "ritual"},
-  "slip2": {"act": "V", "choices": {"release": {"to": "dead"}, "cross": {"to": "unplug"}}, "method": "ritual"},
+  "slip1": {
+    "act": "V",
+    "choices": {"release": {"to": "slip2"}, "cross": {"to": "unplug"}},
+    "method": "ritual",
+    "events": ["found_芝士焗饭", "found_夜航", "found_小满", "found_27"]
+  },
+  "slip2": {
+    "act": "V",
+    "choices": {"release": {"to": "dead"}, "cross": {"to": "unplug"}},
+    "method": "ritual",
+    "events": ["found_芝士焗饭", "found_夜航", "found_小满", "found_27"]
+  },
   "unplug": {"act": "V", "method": "unplug", "wait": "action_settled", "routes": [{"to": "C"}]},
   "light": {"act": "V", "method": "light", "wait": "action_settled", "routes": [{"to": "Ω"}]},
   "A": {"act": "V", "ending": true},
@@ -308,7 +340,7 @@
         "mode": "meaning",
         "text": "我靠，刚才外面声音突然停了...",
         "intent": "survived",
-        "when": {"count:exit_芝士焗饭": [1]}
+        "when": {"count:exit_芝士焗饭": [1], "count:found_芝士焗饭": [0]}
       },
       {
         "actor": "夜航",
@@ -316,7 +348,7 @@
         "mode": "meaning",
         "text": "行，算你有本事",
         "intent": "survived",
-        "when": {"count:exit_夜航": [1]}
+        "when": {"count:exit_夜航": [1], "count:found_夜航": [0]}
       },
       {
         "actor": "小满",
@@ -324,7 +356,7 @@
         "mode": "meaning",
         "text": "刚才门外突然没声了",
         "intent": "survived",
-        "when": {"count:exit_小满": [1]}
+        "when": {"count:exit_小满": [1], "count:found_小满": [0]}
       },
       {
         "actor": "27",
@@ -332,7 +364,7 @@
         "mode": "meaning",
         "text": "结束了？",
         "intent": "survived",
-        "when": {"count:exit_27": [1]}
+        "when": {"count:exit_27": [1], "count:found_27": [0]}
       }
     ]
   },

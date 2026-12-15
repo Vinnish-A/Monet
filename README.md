@@ -1,12 +1,13 @@
 # Monet
 
-确定性剧本图引擎。当前仓库只含合成测试数据，未登记正式剧本。
+确定性剧本图引擎。自习室五幕剧本在 [scripts/momo](scripts/momo)，详见[接入说明](docs/momo.md)。
 
 需要 Python 3.11+ 和 Pydantic 2。开发环境可用 `python3 -m pip install -e '.[dev]'` 安装。
 
 ```sh
 python3 -m pytest -q
 python3 -m monet check
+python3 -m monet check scripts/momo
 python3 -m monet jump --node ok | python3 -m monet replay
 ```
 

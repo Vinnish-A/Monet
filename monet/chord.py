@@ -7,7 +7,7 @@ from typing import Literal
 InputChannel = Literal[
     "public",          # 公屏弹幕 / @角色 / 点动作 / 发暗号
     "dm",              # 私聊常驻观众 (27 / 芝士焗饭 / 小满 / 夜航)
-    "qbox",            # 主界面常驻匿名提问箱 / 笔仙板
+    "qbox",            # 主界面常驻匿名提问箱
     "composer",        # 采纳或删改输入框 Composer 灰字 / 第1031天抢退格
     "physical_ui",     # 跨屏拖拽旧圆珠笔 / 弹窗遮挡 / 切标签页 / 暂停回放 / 摄像头权限 / 筒子楼交互
     "vod_dm",          # 历史回放聊天窗私聊死人暗渠 (412 / 655 / 868)

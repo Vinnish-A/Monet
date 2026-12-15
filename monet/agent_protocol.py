@@ -18,8 +18,10 @@ from .chord import DiegeticAttribution, PlayerChoiceBranch, SupernodeSpec
 from .errors import GraphVerificationError, UnregisteredReferenceError
 from .personas import PersonaSpec, TopicDispositionRule
 from .registry import MonetRegistry
-from .runtime import MonetSession, WorldTruth
+from .runtime import MonetSession
 from .stage_cards import export_stage_cards_payload
+from .dialogue import compile_dialogue
+from .delivery import BOUNDARY_LINES
 
 import re as _re
 
@@ -48,7 +50,6 @@ ACTION_OVERRIDE_CHOICES: frozenset[str] = frozenset({
     "act3.ui.hover_close_or_request_dance_s3",
     "act3.tap.public_hand_action_rescue",
     "act3.tap.e09_rescue_and_expose_40s_lie",
-    "act3.tap.e08_panic_absurd_cmd_nailoong_save",
 })
 
 DAILY_HOMOTOPIC_CLUSTER: tuple[str, ...] = (
@@ -94,8 +95,7 @@ class VoiceLinterSpec:
 class TruthPayloadSpec:
     """Bounded truth envelope handed to an Agent speech executor when a secret disposition fires.
 
-    Structural anti-leak guarantee: `exact_code_unlocked` is `None` unless explicitly unlocked,
-    and designer meta-rationales are never exposed to actor prompts.
+    Secrets and designer notes stay outside actor dialogue.
     """
 
     secret_id: str
@@ -105,8 +105,6 @@ class TruthPayloadSpec:
     sensory_cues: tuple[str, ...]
     strict_ban: str
     response_pattern: str
-    exact_code_unlocked: str | None = None
-    trigger_immediate_chase: bool = False
 
 
 @dataclass(frozen=True)
@@ -365,8 +363,6 @@ class AgentProtocolCompiler:
         reg: MonetRegistry,
         persona: PersonaSpec,
         secret_id: str | None,
-        world_truth: WorldTruth | None,
-        state: dict[str, str] | None,
         *,
         act: int = 2,
     ) -> TruthPayloadSpec | None:
@@ -385,62 +381,25 @@ class AgentProtocolCompiler:
         stance = disp.stance if disp else "EVADE_CASUAL"
         pattern = disp.response_pattern if disp else ""
 
-        wt = world_truth
-        st = state or {}
-        visited_1f = st.get("door_1f_entry", "UNOPENED") != "UNOPENED"
-
-        if secret_id == "secret_1f_cipher":
-            if persona.role_kind != "entity_host":
-                return TruthPayloadSpec(
-                    secret_id=secret_id,
-                    stance=stance,
-                    topic=sec.zh,
-                    allowed_clue=pattern,
-                    sensory_cues=(),
-                    strict_ban="不知道具体四位密码，只按日常视角顺嘴抱怨掉漆按键",
-                    response_pattern=pattern,
-                )
-            if visited_1f:
-                return TruthPayloadSpec(
-                    secret_id=secret_id,
-                    stance="FORCED_TRUTH_LETHAL",
-                    topic=sec.zh,
-                    allowed_clue="你都走到那扇铁门前了 纸上没有的数字我写不出来",
-                    sensory_cues=(),
-                    strict_ban="严禁输出任何四位阿拉伯数字密码，以结界反咬回应并立刻触发断电追杀",
-                    response_pattern=pattern,
-                    exact_code_unlocked=None,
-                    trigger_immediate_chase=True,
-                )
-            clue = wt.cipher_rule_metaphor if wt is not None else "房东刚换过锁 我平时不出门哪记那个"
+        if secret_id in {"secret_1f_cipher", "secret_true_room_0f_rr"}:
+            if persona.role_kind == "dead_remnant":
+                return None  # Historical replay messages are resolved by the replay script.
+            clue = pattern
+            if persona.role_kind == "entity_host":
+                clue = BOUNDARY_LINES["early" if act <= 2 else "late"]
             return TruthPayloadSpec(
                 secret_id=secret_id,
                 stance=stance,
                 topic=sec.zh,
                 allowed_clue=clue,
                 sensory_cues=(),
-                strict_ban="严禁输出任何四位阿拉伯数字密码，只能顺宅女人设推脱或按 allowed_clue 口语描述顺序规律",
-                response_pattern=pattern,
-                exact_code_unlocked=None,
-                trigger_immediate_chase=False,
-            )
-
-        if secret_id == "secret_true_room_0f_rr" and persona.role_kind == "entity_host":
-            floor_hint = f"在{wt.target_floor}楼水房那边" if wt is not None else "在楼上中段水房那边"
-            cues = wt.target_room_cues[:2] if wt is not None else ("门口水表老滴水", "声控灯一闪一闪的")
-            return TruthPayloadSpec(
-                secret_id=secret_id,
-                stance=stance,
-                topic=sec.zh,
-                allowed_clue=floor_hint,
-                sensory_cues=tuple(cues),
-                strict_ban="只允许提楼层范围与门口水表/灯光感官细节，严禁报具体三位门牌号数字",
-                response_pattern=pattern,
+                strict_ban="不报门禁密码、楼层、房号，不确认猜测，不漏任何一位或解法。",
+                response_pattern=clue,
             )
 
         if secret_id == "topic_out_of_world_meta":
-            early = act <= 2
-            clue = "外面的事我哪知道 写题呢" if early else "纸上没有的写不出来"
+            early = act <= 1
+            clue = "外面的事我哪知道呀" if early else "纸上没有的，我写不出来"
             return TruthPayloadSpec(
                 secret_id=secret_id,
                 stance="OUT_OF_PAPER_BOUNCE",
@@ -514,8 +473,6 @@ class AgentProtocolCompiler:
         ending_code: str,
         next_cursor_node_id: str,
         applied_mutations: dict[str, str],
-        world_truth: WorldTruth | None,
-        state: dict[str, str] | None,
     ) -> AgentNodeExecutionPlan:
         node = reg.supernodes[node_id]
         vis = reg.visages[ch.momo.visage_id]
@@ -563,16 +520,10 @@ class AgentProtocolCompiler:
             reg,
             momo_persona,
             ch.player_input.touched_secret,
-            world_truth,
-            state,
             act=node.act,
         )
-        if ch.momo.sample_line.strip() or ch.player_input.channel == "qbox":
-            seed_line = (
-                momo_truth.allowed_clue
-                if (momo_truth and momo_truth.exact_code_unlocked)
-                else ch.momo.sample_line
-            )
+        if ch.momo.sample_line.strip():
+            seed_line = ch.momo.sample_line
             actor_actions.append(
                 ActorSpeechAction(
                     action_id=f"{ch.choice_id}:momo",
@@ -608,8 +559,6 @@ class AgentProtocolCompiler:
                 reg,
                 p,
                 ch.player_input.touched_secret,
-                world_truth,
-                state,
                 act=node.act,
             )
             out_channel: Literal["public", "dm", "qbox"] = "dm" if ar.channel == "dm" else "public"
@@ -670,8 +619,6 @@ class AgentProtocolCompiler:
             ending_code=committed.ending_code,
             next_cursor_node_id=committed.next_cursor_node_id,
             applied_mutations=committed.applied_mutations,
-            world_truth=session.world_truth,
-            state=session.state,
         )
 
     @staticmethod
@@ -679,6 +626,8 @@ class AgentProtocolCompiler:
         """Exports a zero-lore-duplication JSON bundle for `Mogents`'s decoupled `MonetAgentExecutor`."""
         if not reg.is_frozen:
             raise GraphVerificationError(f"Registry '{reg.project_id}' must be frozen before exporting agent bundle.")
+
+        from .catalog.momo.actors import actor_cards
 
         report = reg.freeze()
         personas_bundle: dict[str, Any] = {}
@@ -729,8 +678,6 @@ class AgentProtocolCompiler:
                     ending_code=node.ending_code,
                     next_cursor_node_id=nid,
                     applied_mutations=static_mutations,
-                    world_truth=None,
-                    state=None,
                 )
                 choice_plans_bundle[ch.choice_id] = asdict(plan_template)
 
@@ -753,6 +700,8 @@ class AgentProtocolCompiler:
         return {
             "schema_version": "monet.agent_protocol.v1",
             "stage_cards": export_stage_cards_payload(),
+            **compile_dialogue(),
+            "actor_cards": actor_cards(reg.personas),
             "protocol_capabilities": ["proprioceptive_envelope_v1"],
             "engine_target": "Vinnish-A/Mogents",
             "project_id": reg.project_id,

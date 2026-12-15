@@ -12,17 +12,17 @@ from monet import (
     project_omega_bright_space,
     render_omega_bright_space_html,
 )
-from monet.catalog.momo_v5 import build_momo_v5_registry
+from monet.catalog.momo import build_momo_registry
 
 
 def test_export_requires_frozen_verified_registry() -> None:
-    unfrozen = build_momo_v5_registry(freeze=False)
+    unfrozen = build_momo_registry(freeze=False)
     with pytest.raises(GraphVerificationError, match="must call .freeze"):
         export_mogents_contracts(unfrozen)
 
 
 def test_mogents_and_motions_exports_contain_full_contracts() -> None:
-    reg = build_momo_v5_registry(freeze=True)
+    reg = build_momo_registry(freeze=True)
     mogents_bundle = export_mogents_contracts(reg)
     motions_bundle = export_motions_manifest(reg)
     viz_bundle = export_visualizer_payload(reg)
@@ -43,7 +43,7 @@ def test_mogents_and_motions_exports_contain_full_contracts() -> None:
 
 
 def test_omega_bright_space_projection_and_html_renderer() -> None:
-    reg = build_momo_v5_registry(freeze=True)
+    reg = build_momo_registry(freeze=True)
     omega_trace = list(reg.preset_traces["trace_omega"].chosen_branch_ids)
 
     projected = project_omega_bright_space(

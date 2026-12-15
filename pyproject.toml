@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "monet"
 version = "0.2.0"
-description = "Authoritative player-input-centric narrative & persona orchestration registry, deterministic finite-state runtime, decoupled AgentProtocol compiler, and dual-mode visualizer for Momo v5, Mogents, and Motions"
+description = "Authoritative player-input-centric narrative & persona orchestration registry, deterministic finite-state runtime, decoupled AgentProtocol compiler, and dual-mode visualizer for Momo, Mogents, and Motions"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
@@ -23,3 +23,6 @@ include = ["monet*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
+
+[tool.setuptools.package-data]
+"monet.catalog.momo" = ["cards/*/*.md", "cards/*/*.json"]

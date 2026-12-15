@@ -18,6 +18,7 @@ from dataclasses import dataclass
 import math
 
 from .agent_protocol import AgentProtocolCompiler
+from .dialogue import check_dialogue
 from .errors import GraphVerificationError
 from .registry import MonetRegistry
 
@@ -51,6 +52,8 @@ class MonetVerifier:
             raise GraphVerificationError("Registry contains zero Supernodes.")
         if not reg.personas:
             raise GraphVerificationError("Registry contains zero PersonaSpecs.")
+        if reg.project_id == "momo":
+            check_dialogue(reg.personas)
 
         adj_all: dict[str, list[str]] = {nid: [] for nid in reg.supernodes}
         adj_advance: dict[str, list[str]] = {nid: [] for nid in reg.supernodes}

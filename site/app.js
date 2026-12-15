@@ -1,4 +1,4 @@
-import { MONET_DATA } from './generated/monet_bundle.js';
+import { MONET_DATA } from './generated/story.js';
 
 const svgNS = 'http://www.w3.org/2000/svg';
 function svgEl(tag, attrs = {}) {
@@ -969,7 +969,8 @@ function wireDebuggerOnce() {
     const channel = document.getElementById('dbg-channel').value;
     const window_tag = document.getElementById('dbg-window').value.trim() || null;
     const text = document.getElementById('dbg-text').value;
-    showStep(await dbgApi('/api/debug/step', { channel, text, window_tag }));
+    const paid = document.getElementById('dbg-paid').checked;
+    showStep(await dbgApi('/api/debug/step', { channel, text, window_tag, paid }));
   });
   document.getElementById('dbg-btn-resume').addEventListener('click', async () => showStep(await dbgApi('/api/debug/resume', {})));
   document.getElementById('dbg-btn-abort').addEventListener('click', async () => showStep(await dbgApi('/api/debug/abort', {})));

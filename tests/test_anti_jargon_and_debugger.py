@@ -6,7 +6,7 @@ import sys as _sys
 from pathlib import Path as _Path
 
 from monet import MonetDebugger, export_agent_executor_bundle, export_visualizer_payload
-from monet.catalog.momo_v5 import build_momo_v5_registry
+from monet.catalog.momo import build_momo_registry
 
 _MOG = _Path(__file__).resolve().parents[2] / "Mogents"
 if _MOG.is_dir() and str(_MOG) not in _sys.path:
@@ -30,7 +30,7 @@ FAKE_SPACE_COMMA_RE = re.compile(r"([\u4e00-\u9fff]\s+[\u4e00-\u9fff]|[wW?？。
 
 
 def test_exported_bundles_preserve_design_notes_with_zero_jargon_stutter_or_fake_spaces() -> None:
-    reg = build_momo_v5_registry(freeze=True)
+    reg = build_momo_registry(freeze=True)
     bundle = export_agent_executor_bundle(reg)
     viz = export_visualizer_payload(reg)
 
@@ -42,12 +42,12 @@ def test_exported_bundles_preserve_design_notes_with_zero_jargon_stutter_or_fake
         "act4_5_possessive_entity",
     }
 
-    # 1. Verify cast.py 1F cipher 3-state disposition & clean tuple blindspots
+    # 1. Verify cast.py 1F cipher non-disclosure & clean tuple blindspots
     momo_persona = reg.personas["寞寞"]
     cipher_disp = next(d for d in momo_persona.dispositions if d.secret_id == "secret_1f_cipher")
-    assert "拿外卖当借口则回：我没点外卖呀" in cipher_disp.response_pattern
+    assert "我没点外卖呀" in cipher_disp.response_pattern
     assert "你又不出去，问这个干嘛" in cipher_disp.response_pattern
-    assert "阴间退回：你去过那里了，是 XXXX" in cipher_disp.response_pattern
+    assert "XXXX" not in cipher_disp.response_pattern
     assert "磨掉漆" not in cipher_disp.response_pattern
 
     for aid, p in reg.personas.items():
@@ -129,7 +129,7 @@ def test_exported_bundles_preserve_design_notes_with_zero_jargon_stutter_or_fake
 
 
 def test_monet_debugger_stage_scene_jump_breakpoints_and_rewind() -> None:
-    reg = build_momo_v5_registry(freeze=True)
+    reg = build_momo_registry(freeze=True)
     # Offline deterministic V6 engine for instant unit test; live LLM tested in integration
     dbg = MonetDebugger(reg, seed=20261213, v6_engine=V6SessionEngine(llm_client=None))
 
@@ -170,11 +170,13 @@ def test_monet_debugger_stage_scene_jump_breakpoints_and_rewind() -> None:
     dbg.jump_to_scene("act1_action_catalog")
     dbg.add_breakpoint("primitive", "M65")
 
-    r_dance = dbg.step_input(channel="public", text="跳个科目三")
+    unpaid = dbg.step_input(channel="public", text="跳个科目三")
+    assert unpaid["phases"]["phase3_embodied_and_effectors"]["motion_code"] != "M05"
+    r_dance = dbg.step_input(channel="public", text="跳个科目三", paid=True)
     assert r_dance["status"] == "COMMITTED"
     assert r_dance["phases"]["phase3_embodied_and_effectors"]["motion_code"] == "M05"
 
-    r_acro = dbg.step_input(channel="public", text="来个倒立托马斯全旋接劈叉")
+    r_acro = dbg.step_input(channel="public", text="来个倒立托马斯全旋接劈叉", paid=True)
     assert r_acro["status"] == "PAUSED_BEFORE_COMMIT"
     assert r_acro["phases"]["phase3_embodied_and_effectors"]["motion_code"] == "M65"
     dbg.resume_pending()
@@ -188,3 +190,21 @@ def test_dev_code_leak_filter_handles_chinese_neighbours():
     assert _clean_llm_text("状态SOLID了") == "状态了"
     assert _clean_llm_text("我在写第17题") == "我在写第17题"
     assert _clean_llm_text("B站") == "B站"
+
+
+def test_qbox_breakpoint_preserves_digit_probe_and_rewind():
+    dbg = MonetDebugger(build_momo_registry(freeze=True), v6_engine=V6SessionEngine(llm_client=None))
+    dbg.jump_to_stage(2)
+    dbg.add_breakpoint("state_lock", "qbox_lock_mode")
+    assert dbg.step_input(channel="qbox", text="一楼门禁密码第一位是几")["status"] == "PAUSED_BEFORE_COMMIT"
+    assert not dbg.v6.mem.qbox_positions
+    dbg.resume_pending()
+    assert dbg.session.get_state("qbox_lock_mode") == "PROBING"
+    assert dbg.v6.mem.qbox_positions
+    dbg.clear_breakpoints()
+    dbg.step_input(channel="qbox", text="第二位呢")
+    assert dbg.v6.mem.qbox_closed
+    assert dbg.session.get_state("qbox_lock_mode") == "MINIGAME_GATED"
+    dbg.step_back()
+    assert not dbg.v6.mem.qbox_closed
+    assert dbg.session.get_state("qbox_lock_mode") == "PROBING"

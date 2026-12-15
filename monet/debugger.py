@@ -37,6 +37,7 @@ class PendingTurnCommit:
     pre_omega_shadow_audit: dict[str, str]
     pre_cursor: str
     pre_v6_snap: dict[str, Any]
+    post_v6_snap: dict[str, Any]
     proposed_mutations: dict[str, str]
     trace: dict[str, Any]
     hit_breakpoints: list[dict[str, str]]
@@ -118,14 +119,6 @@ class MonetDebugger:
         if bound:
             self.v6.mem.pact_bound_actors = bound
 
-    def _apply_monet_mutation_safe(self, key: str, val: str) -> None:
-        if key in self.registry.state_vars:
-            sv = self.registry.state_vars[key]
-            if val in sv.domain:
-                self.session.state[key] = val
-                if sv.scope == "omega_audit" and val != sv.initial:
-                    self.session._omega_shadow_audit[key] = val
-
     def _capture_snapshot(self) -> dict[str, Any]:
         return {
             "cursor_node_id": self.session.cursor_node_id,
@@ -163,6 +156,9 @@ class MonetDebugger:
         for pk, allowed_vals in node.precondition.items():
             self.session.set_state(pk, allowed_vals[0])
 
+        self.v6.reopen_qbox()
+        if node.act >= 2 and "qbox_lock_mode" not in node.precondition:
+            self.session.set_state("qbox_lock_mode", "SHORT_ANSWER")
         if overrides:
             for ok, ov in overrides.items():
                 self.session.set_state(ok, ov)
@@ -211,6 +207,7 @@ class MonetDebugger:
         window_tag: str | None = None,
         player_name: str | None = None,
         day0_seen: bool | None = None,
+        paid: bool = False,
     ) -> dict[str, Any]:
         if self.pending is not None:
             raise StateDomainError("Debugger is currently PAUSED_BEFORE_COMMIT; call resume_pending() or abort_pending() first.")
@@ -228,8 +225,15 @@ class MonetDebugger:
             window_tag=eff_window,
             player_name=player_name,
             day0_seen=day0_seen,
-            commit=False,
+            paid=paid,
+            commit=True,
         )
+
+        if channel == "qbox":
+            if self.v6.mem.qbox_closed:
+                wb.state_mutations["qbox_lock_mode"] = "MINIGAME_GATED"
+            elif self.v6.mem.qbox_positions:
+                wb.state_mutations["qbox_lock_mode"] = "PROBING"
 
         # Evaluate breakpoints across all 4 white-box phases
         hits: list[dict[str, str]] = []
@@ -304,12 +308,14 @@ class MonetDebugger:
         }
 
         if hits:
-            # PAUSE BEFORE COMMITTING STATE!
+            post_v6_snap = self.v6.snapshot()
+            self.v6.restore(pre_snap["v6_snap"])
             self.pending = PendingTurnCommit(
                 pre_monet_state=dict(self.session.state),
                 pre_omega_shadow_audit=dict(self.session._omega_shadow_audit),
                 pre_cursor=self.session.cursor_node_id,
                 pre_v6_snap=pre_snap["v6_snap"],
+                post_v6_snap=post_v6_snap,
                 proposed_mutations=dict(wb.state_mutations),
                 trace=phases_view,
                 hit_breakpoints=hits,
@@ -323,7 +329,7 @@ class MonetDebugger:
 
         # Commit immediately without double LLM call
         self.history_stack.append(pre_snap)
-        self._commit_whitebox_result(wb, input_text=text, channel=channel, act=node.act)
+        self._commit_mutations(wb.state_mutations)
         self.trace_log.append(phases_view)
         return {
             "status": "COMMITTED",
@@ -332,27 +338,11 @@ class MonetDebugger:
             "debugger": self.status(),
         }
 
-    def _commit_whitebox_result(self, wb: Any, *, input_text: str, channel: str, act: int) -> None:
+    def _commit_mutations(self, mutations: dict[str, str]) -> None:
         self.session.turn_id += 1
-        for mk, mv in wb.state_mutations.items():
-            self._apply_monet_mutation_safe(mk, mv)
-        if wb.bubbles:
-            joined = " / ".join(wb.bubbles)
-            self.v6.mem.own_recent_lines.setdefault(wb.speaker, []).append(joined)
-            if wb.output_channel == "qbox" and act >= 2:
-                self.v6.mem.qbox_history.append({"q": input_text, "a": wb.bubbles[0]})
-                self.v6.mem.qbox_history = self.v6.mem.qbox_history[-16:]
-            elif wb.output_channel != "qbox":
-                self.v6.mem.channel_windows.setdefault(wb.output_channel, []).append(f"{input_text}->{joined}")
-        if act <= 2 and channel == "public" and wb.stage_card_key == "act1_daily_study":
-            import re
-
-            if re.search(r"(高数要挂|数一|头秃|补考|考不上)", input_text):
-                self.v6.mem.tier1_player_facts.append({"text": input_text, "used": False, "act": act})
-        if wb.route_tier == "tier2_memory_recall:late_qbox_personal_fact_callback":
-            unused = next((f for f in self.v6.mem.tier1_player_facts if not f["used"]), None)
-            if unused:
-                unused["used"] = True
+        for key, value in mutations.items():
+            if key in self.registry.state_vars:
+                self.session.set_state(key, value)
         self._sync_v6_from_monet()
 
     def resume_pending(self) -> dict[str, Any]:
@@ -368,10 +358,8 @@ class MonetDebugger:
                 "v6_snap": deepcopy(p.pre_v6_snap),
             }
         )
-        self.session.turn_id += 1
-        for mk, mv in p.proposed_mutations.items():
-            self._apply_monet_mutation_safe(mk, mv)
-        self._sync_v6_from_monet()
+        self.v6.restore(p.post_v6_snap)
+        self._commit_mutations(p.proposed_mutations)
         self.trace_log.append(p.trace)
         self.pending = None
         return {"status": "RESUMED_AND_COMMITTED", "trace": p.trace, "debugger": self.status()}

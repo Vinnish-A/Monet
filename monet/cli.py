@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import sys
 
-from .catalog.momo_v5 import build_momo_v5_registry
+from .catalog.momo import build_momo_registry
 from .exporters import (
     export_agent_executor_bundle,
     export_mogents_contracts,
@@ -23,7 +23,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    sub.add_parser("check", help="冻结并校验 Momo v5 全部 40 个剧情节点与状态域")
+    sub.add_parser("check", help="冻结并校验 Momo 全部 40 个剧情节点与状态域")
 
     exp_p = sub.add_parser("export", help="导出 Mogents、Motions 与可视化工作台 JSON 数据包")
     exp_p.add_argument("--out-dir", type=Path, default=Path("dist/contracts"), help="输出目录")
@@ -42,7 +42,7 @@ def main(argv: list[str] | None = None) -> int:
         srv.serve_forever()
         return 0
 
-    reg = build_momo_v5_registry()
+    reg = build_momo_registry()
     report = reg.freeze()
 
     if args.cmd == "check":
@@ -70,12 +70,6 @@ def main(argv: list[str] | None = None) -> int:
             json.dumps(viz_payload, ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
-        site_gen = Path(__file__).resolve().parent.parent / "site" / "generated"
-        if site_gen.is_dir():
-            (site_gen / "monet_bundle.js").write_text(
-                f"export const MONET_DATA = {json.dumps(viz_payload, ensure_ascii=False)};\n",
-                encoding="utf-8",
-            )
         print(f"Exported verified bundles to {out_dir.resolve()}")
         return 0
 

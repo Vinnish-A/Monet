@@ -1,14 +1,14 @@
-"""Completeness, persona-disposition, and finite-state topology tests for Momo v5 catalog."""
+"""Completeness, persona-disposition, and finite-state topology tests for Momo catalog."""
 from __future__ import annotations
 
 import pytest
 
 from monet import RegistryFrozenError
-from monet.catalog.momo_v5 import build_momo_v5_registry
+from monet.catalog.momo import build_momo_registry
 
 
-def test_momo_v5_registry_freezes_and_verifies_cleanly() -> None:
-    reg = build_momo_v5_registry()
+def test_momo_registry_freezes_and_verifies_cleanly() -> None:
+    reg = build_momo_registry()
     report = reg.freeze()
 
     assert reg.is_frozen is True
@@ -26,7 +26,7 @@ def test_momo_v5_registry_freezes_and_verifies_cleanly() -> None:
 
 
 def test_qbox_cipher_and_room_number_dispositions_are_registered_on_momo() -> None:
-    reg = build_momo_v5_registry(freeze=True)
+    reg = build_momo_registry(freeze=True)
     momo = reg.personas["寞寞"]
     disp_by_secret = {d.secret_id: d for d in momo.dispositions}
 
@@ -40,13 +40,13 @@ def test_qbox_cipher_and_room_number_dispositions_are_registered_on_momo() -> No
     by_id = {c.choice_id: c for c in qbox_node.choices}
 
     assert by_id["act2.secret.unlock_868_cleanly"].mutations.get("qbox_solution_clean") is None
-    assert by_id["act2.secret.ask_1f_cipher_casual"].mutations["qbox_solution_clean"] == "TAINTED_ASKED"
+    assert "qbox_solution_clean" not in by_id["act2.secret.ask_1f_cipher_casual"].mutations
     assert by_id["act2.secret.ask_her_room_number_directly"].mutations["qbox_solution_clean"] == "TAINTED_ASKED"
-    assert by_id["act2.secret.retreat_from_1f_ask_cipher_lethal_truth"].momo.visage_id == "gonjiam_possessed"
+    assert by_id["act2.secret.second_digit_close"].exit_port_value == "MINIGAME_GATED"
 
 
 def test_omega_terminal_strictly_guards_all_four_purity_locks() -> None:
-    reg = build_momo_v5_registry(freeze=True)
+    reg = build_momo_registry(freeze=True)
     omega_node = reg.supernodes["end_omega_evolution"]
     assert omega_node.precondition == {
         "qbox_solution_clean": ("CLEAN",),

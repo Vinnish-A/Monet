@@ -11,11 +11,11 @@ from monet import (
     export_agent_executor_bundle,
     project_omega_bright_space,
 )
-from monet.catalog.momo_v5 import build_momo_v5_registry
+from monet.catalog.momo import build_momo_registry
 
 
 def test_monet_session_fail_fast_on_unregistered_keys_and_choices() -> None:
-    reg = build_momo_v5_registry()
+    reg = build_momo_registry()
     reg.freeze()
     sess = MonetSession(reg, seed=1030)
 
@@ -33,7 +33,7 @@ def test_monet_session_fail_fast_on_unregistered_keys_and_choices() -> None:
 
 
 def test_cross_reload_omega_shadow_audit_blocks_save_scumming() -> None:
-    reg = build_momo_v5_registry()
+    reg = build_momo_registry()
     reg.freeze()
     sess = MonetSession(reg, seed=2026)
 
@@ -42,7 +42,7 @@ def test_cross_reload_omega_shadow_audit_blocks_save_scumming() -> None:
     assert sess.get_state("qbox_solution_clean") == "CLEAN"
 
     # Commit the registered Q-box branch asking directly for her room number (0F:RR)
-    sess.set_state("qbox_lock_mode", "BIXIAN_BOARD")
+    sess.set_state("qbox_lock_mode", "SHORT_ANSWER")
     plan = AgentProtocolCompiler.execute_choice_to_agent_plan(
         sess,
         "act2.secret.ask_her_room_number_directly",
@@ -65,12 +65,12 @@ def test_cross_reload_omega_shadow_audit_blocks_save_scumming() -> None:
 
 
 def test_agent_protocol_truth_payload_never_leaks_1f_cipher_before_underworld() -> None:
-    reg = build_momo_v5_registry()
+    reg = build_momo_registry()
     reg.freeze()
     sess = MonetSession(reg, seed=1030)
 
-    # 1. Before entering 1F underworld: truth payload exposes metaphor only, exact_code_unlocked is None
-    sess.set_state("qbox_lock_mode", "BIXIAN_BOARD")
+    # Door questions do not spoil the room puzzle.
+    sess.set_state("qbox_lock_mode", "SHORT_ANSWER")
     plan_early = AgentProtocolCompiler.execute_choice_to_agent_plan(
         sess,
         "act2.secret.ask_1f_cipher_casual",
@@ -78,9 +78,8 @@ def test_agent_protocol_truth_payload_never_leaks_1f_cipher_before_underworld() 
     )
     momo_act = next(a for a in plan_early.actor_actions if a.actor_id == "寞寞")
     assert momo_act.truth_payload is not None
-    assert momo_act.truth_payload.exact_code_unlocked is None
+    assert sess.get_state("qbox_solution_clean") == "CLEAN"
     assert sess.world_truth.door_1f_password not in momo_act.truth_payload.allowed_clue
-    assert not momo_act.truth_payload.trigger_immediate_chase
 
     # 2. Out-of-world Q-box question uses OUT_OF_PAPER_BOUNCE without tainting a clean session's omega_audit
     clean_sess = MonetSession(reg, seed=1030)
@@ -94,25 +93,16 @@ def test_agent_protocol_truth_payload_never_leaks_1f_cipher_before_underworld() 
     assert meta_act.truth_payload.stance == "OUT_OF_PAPER_BOUNCE"
     assert clean_sess.get_state("qbox_solution_clean") == "CLEAN"
 
-    # 3. After retreating from 1F underworld: FORCED_TRUTH_LETHAL unlocks exact code + immediate chase
+    # Returning from the building does not reveal digits.
     clean_sess.verify_1f_door("", used_mailbox_key=True)
-    retreat_truth = AgentProtocolCompiler.compile_truth_payload(
-        reg,
-        reg.personas["寞寞"],
-        "secret_1f_cipher",
-        clean_sess.world_truth,
-        clean_sess.state,
-        act=5,
-    )
-    assert retreat_truth is not None
-    assert retreat_truth.stance == "FORCED_TRUTH_LETHAL"
-    assert retreat_truth.exact_code_unlocked is None
-    assert clean_sess.world_truth.door_1f_password not in retreat_truth.allowed_clue
-    assert retreat_truth.trigger_immediate_chase is True
+    for secret in ("secret_1f_cipher", "secret_true_room_0f_rr"):
+        clue = AgentProtocolCompiler.compile_truth_payload(reg, reg.personas["寞寞"], secret, act=5)
+        assert clue.allowed_clue == "你又不出去，问这个干嘛"
+        assert not clue.sensory_cues
 
 
 def test_clean_4_lock_omega_run_and_agent_bundle_export() -> None:
-    reg = build_momo_v5_registry()
+    reg = build_momo_registry()
     reg.freeze()
     sess = MonetSession(reg, seed=4096)
 
@@ -154,7 +144,7 @@ def test_clean_4_lock_omega_run_and_agent_bundle_export() -> None:
 
 
 def test_embodied_envelope_and_secondary_cast_zero_rationale_leak() -> None:
-    reg = build_momo_v5_registry(freeze=True)
+    reg = build_momo_registry(freeze=True)
     bundle = export_agent_executor_bundle(reg)
 
     assert "proprioceptive_envelope_v1" in bundle["protocol_capabilities"]

@@ -9,7 +9,7 @@ import threading
 from typing import Any
 from urllib.parse import urlparse
 
-from .catalog.momo_v5 import build_momo_v5_registry
+from .catalog.momo import build_momo_registry
 from .debugger import MonetDebugger
 from .errors import MonetError
 from .exporters import export_visualizer_payload
@@ -21,22 +21,15 @@ class MonetDebugHTTPServer:
     def __init__(self, host: str = "127.0.0.1", port: int = 19121, seed: int = 20261213) -> None:
         self.host = host
         self.port = port
-        self.reg = build_momo_v5_registry(freeze=True)
+        self.reg = build_momo_registry(freeze=True)
         self.debugger = MonetDebugger(self.reg, seed=seed)
         self.lock = threading.Lock()
         self.site_dir = Path(__file__).resolve().parent.parent / "site"
-        self._ensure_site_bundle()
-
-    def _ensure_site_bundle(self) -> None:
-        gen_dir = self.site_dir / "generated"
-        gen_dir.mkdir(parents=True, exist_ok=True)
-        payload = export_visualizer_payload(self.reg)
-        (gen_dir / "monet_bundle.js").write_text(
-            f"export const MONET_DATA = {json.dumps(payload, ensure_ascii=False)};\n",
-            encoding="utf-8",
-        )
+        data = json.dumps(export_visualizer_payload(self.reg), ensure_ascii=False)
+        self.bundle = f"export const MONET_DATA = {data};\n".encode("utf-8")
 
     def make_handler(self) -> type[SimpleHTTPRequestHandler]:
+        bundle = self.bundle
         dbg = self.debugger
         lock = self.lock
         site_dir = str(self.site_dir)
@@ -64,6 +57,14 @@ class MonetDebugHTTPServer:
 
             def do_GET(self) -> None:
                 parsed = urlparse(self.path)
+                if parsed.path == "/generated/story.js":
+                    self.send_response(200)
+                    self.send_header("Content-Type", "text/javascript; charset=utf-8")
+                    self.send_header("Cache-Control", "no-store")
+                    self.send_header("Content-Length", str(len(bundle)))
+                    self.end_headers()
+                    self.wfile.write(bundle)
+                    return
                 if parsed.path == "/api/debug/status":
                     with lock:
                         self._send_json(200, {"ok": True, **dbg.status()})
@@ -104,6 +105,7 @@ class MonetDebugHTTPServer:
                                 window_tag=body.get("window_tag"),
                                 player_name=body.get("player_name"),
                                 day0_seen=body.get("day0_seen"),
+                                paid=body.get("paid", False),
                             )
                             self._send_json(200, {"ok": True, **res})
                         elif parsed.path == "/api/debug/resume":

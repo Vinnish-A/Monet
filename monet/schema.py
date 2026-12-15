@@ -47,6 +47,7 @@ class Band(Model):
 class Actor(Model):
     online: Guard = {}
     channels: list[ID]
+    observe: list[ID] = []
     cards: list[Card]
     score: ID | None = None
     bands: list[Band] = []
@@ -66,6 +67,9 @@ class Example(Model):
 
 
 class Event(Model):
+    scope: Literal["local", "global"] | Annotated[list[ID], Field(min_length=1)] = (
+        "local"
+    )
     source: ID
     when: Guard = {}
     set: dict[ID, Value] = {}

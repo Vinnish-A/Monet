@@ -168,7 +168,12 @@ def test_schema_duplicate(tmp_path):
 def test_context(game):
     with bad(ValueError):
         context(game, "a", "other")
-    assert "locked" not in json.dumps(context(game, "a", "open"))
+    ctx = context(game, "a", "open")
+    assert (
+        ctx["must_not"] == ["locked"]
+        and "locked" not in ctx["facts"]
+        and '"L"' not in json.dumps(ctx)
+    )
     hub(game)
     public = context(game, "a", "open")
     dm = context(game, "a", "dm")
@@ -216,8 +221,11 @@ def test_event_authority(game):
             report(game, "clip", key=key, content=val)
     assert before == game.export()
     assert clip(game, "m") and not clip(game, "m")
+    assert report(game, "minus", "m")
     assert not report(game, "minus", "m")
-    assert clip(game, "m2") and game.state.values["points"] == 2
+    restored = replay(game.script, game.export())
+    assert not clip(restored, "m") and not report(restored, "minus", "m")
+    assert clip(game, "m2") and game.state.values["points"] == 1
     assert game.state.counts["clip"] == 2
 
 
@@ -518,3 +526,111 @@ def test_auto_nodes(s):
     s.beats["auto"].routes[0].to = "auto"
     with bad(ValueError, match="automatic cycle"):
         check(s)
+
+
+def test_scope_stage_and_check(s):
+    from monet.schema import Event
+
+    s.events["answer"].scope = "global"
+    s.beats["start"].events = []
+    s.beats["ask"].events = []
+    s.events["accept"].scope = ["II"]
+    s.beats["gate"].events = []
+    s.events["unlock"] = Event(
+        scope="global", source="ui", when={"flag": [1]}, set={"local": 1}
+    )
+    s.beats["start"].choices["never"].when = {"local": [1]}
+    g = Session(s)
+
+    def types():
+        return {e["type"]: e for e in g.stage()["events"]}
+
+    assert set(types()) == {"answer", "help"}
+    with bad(ValueError):
+        report(g, "unlock")
+    with bad(ValueError):
+        report(g, "accept")
+    report(g, "answer")
+    assert types()["unlock"] == dict(type="unlock", source="ui", verify=False)
+    choose(g, "fast")
+    assert "accept" in types() and "answer" in types()
+    assert types()["clip"] == dict(type="clip", source="dm", verify=True)
+    assert "quote" not in types()
+    g.apply(dict(op="display", index=0))
+    assert types()["quote"]["verify"]
+    report(g, "help")
+    assert set(types()) == {"help"}
+    with bad(ValueError):
+        report(g, "unlock")
+    r = check(s)
+    assert not r["unreachable_choices"]
+    assert jump(s, r, "unused").state.node == "unused"
+    assert jump(s, r, "ok").state.node == "ok"
+
+
+@pytest.mark.parametrize("scope", ["global", ["I"]])
+def test_scope_leak(s, scope):
+    from monet.schema import Event
+
+    s.events["early"] = Event(source="open", scope=scope, set={"local": 1})
+    c = deepcopy(s.actors["a"].cards[0])
+    c.when = {"node": ["start"], "local": [1]}
+    c.knows = ["extra"]
+    s.actors["a"].cards[0].when = {"local": [0]}
+    s.actors["a"].cards.append(c)
+    with bad(ValueError, match="card leak start"):
+        check(s)
+
+
+def test_scope_validation(s):
+    from monet.schema import Event
+
+    s.events["bad"] = Event(source="open", scope=["III"])
+    with bad(ValueError, match="unknown references"):
+        check(s)
+    with bad(ValueError):
+        Event(source="open", scope="wrong")
+    with bad(ValueError):
+        Event(source="open", scope=[])
+
+
+def test_history_visibility_restore_and_card_change(s, tmp_path):
+    from monet.schema import Actor
+
+    s.actors["a"].observe = ["box"]
+    s.actors["b"] = Actor(channels=["open", "box", "dm-b"], private="dm-b", cards=[])
+    g = Session(s)
+    hub(g)
+    g.apply(None, dict(channel="open", text="p", facts=["locked"]))
+    g.apply(None, dict(channel="dm", text="only a"))
+    g.apply(None, dict(channel="dm-b", actor="b", text="only b"))
+    g.apply(None, dict(channel="box", actor="b", text="reply"))
+    g.apply(None, dict(channel="dm", actor="a", text="own"))
+    a = context(g, "a", "open")
+    assert [x["text"] for x in a["history"]] == ["p", "only a", "reply", "own"]
+    assert "facts" not in a["history"][0]
+    assert [x["text"] for x in context(g, "b", "open")["history"]] == [
+        "p",
+        "only b",
+        "reply",
+    ]
+    assert context(g, "a", "dm", 2)["history"] == a["history"][-2:]
+    assert context(g, "a", "open", 0)["history"] == []
+    with bad(ValueError):
+        context(g, "a", "open", -1)
+    with bad(ValueError):
+        context(g, "a", "box")
+    with bad(ValueError):
+        g.apply(None, dict(channel="box", actor="a", text="forbidden"))
+    clip(g)
+    high = context(g, "a", "dm")
+    assert high["history"] == a["history"] and high["tier"] == "high"
+    store = Store(tmp_path, "h")
+    store.save(1, g)
+    at = g.checkpoints[-1]["at"]
+    g.apply(None, dict(channel="open", text="later"))
+    assert context(store.load(1, s), "a", "dm") == high
+    assert context(g.restore_checkpoint(at), "a", "dm") == high
+    s.actors["a"].observe.append("dm-b")
+    with bad(ValueError, match="foreign private"):
+        Session(s)

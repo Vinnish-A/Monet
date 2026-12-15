@@ -2,22 +2,20 @@
 
 from collections import deque, defaultdict
 from .context import build
+from . import factors
 from .runtime import allowed, available, initial, matches, read, step
-from .validate import require, targets, validate
+from .validate import require, targets, validate, in_scope
 
 
 def live_keys(s):
     shared = set()
-    for actor in s.actors.values():
-        if actor.score:
-            shared.add(actor.score)
+    for name, actor in s.actors.items():
+        shared.add("tier:" + name)
         for card in actor.cards:
             shared.update(card.when)
     for f in s.facts.values():
         shared.update(f.when)
-    for k, e in s.events.items():
-        if e.once:
-            shared.add("count:" + k)
+    direct = {}
     live = {}
     for key, n in s.beats.items():
         keys = shared.copy()
@@ -28,8 +26,20 @@ def live_keys(s):
             keys.update(r.when or {})
         for x in n.examples:
             keys.update(x.when)
-        for k in n.events:
-            keys.update(s.events[k].when)
+        direct[key] = keys.copy()
+        if not n.routes or n.goals or n.wait:
+            for k, e in s.events.items():
+                if not in_scope(n, k, e):
+                    continue
+                direct[key].update(e.when)
+                keys.update(e.when)
+                if e.points:
+                    if e.once:
+                        keys.add("count:" + k)
+                    if e.score:
+                        keys.add(e.score)
+                    else:
+                        keys.update(s.actors[a].score for a in s.affected[e.affected])
         live[key] = keys
     # Backward fixed point also handles cycles and shortcuts across acts.
     changed = True
@@ -46,10 +56,27 @@ def live_keys(s):
                     or not s.variables[k].reset
                 )
             changed |= len(live[key]) != before
-    return {k: sorted(v) for k, v in live.items()}
+    plans = {}
+    for key, n in s.beats.items():
+        reads = direct[key]
+        for dest in targets(n):
+            if dest != key:
+                reads.update(live[dest])
+        plans[key] = factors.plan(s, key, reads)
+    return {k: sorted(v) for k, v in live.items()}, plans
 
 
-def inputs(s, w, serial):
+def event_input(s, key, serial):
+    return dict(
+        type=key,
+        source=s.events[key].source,
+        origin=str(serial),
+        message_id=str(serial),
+        confidence=1,
+    )
+
+
+def inputs(s, w, serial, exits_only=False):
     n = s.beats[w.node]
     if w.away:
         for t in (0, n.leave.seconds + 1):
@@ -60,6 +87,8 @@ def inputs(s, w, serial):
             yield dict(op="choice", name=key)
     if n.timeout:
         yield dict(op="timeout", elapsed=n.timeout.seconds)
+    if exits_only:
+        return
     if n.leave:
         yield dict(op="leave")
     if n.wait == "action_settled":
@@ -67,17 +96,10 @@ def inputs(s, w, serial):
     for i, x in enumerate(n.examples):
         if x.qa and matches(s, w, x.when):
             yield dict(op="display", index=i)
-    for key in n.events:
-        e = s.events[key]
+    for key, e in s.events.items():
         if e.crisis or not allowed(s, w, key):
             continue
-        event = dict(
-            type=key,
-            source=e.source,
-            origin=str(serial),
-            message_id=str(serial),
-            confidence=1,
-        )
+        event = event_input(s, key, serial)
         if e.verify:
             table = w.qa if e.verify == "qa" else s.tables[e.verify]
             record = e.record or next(iter(table), None)
@@ -87,9 +109,29 @@ def inputs(s, w, serial):
         yield dict(op="report", event=event)
 
 
+def representatives(s, w, history, groups, stats):
+    if not groups:
+        yield w, history
+        return
+    for actions in factors.combinations(s, w, groups, stats):
+        dest = w
+        trail = history.copy()
+        for op, key in actions:
+            cmd = (
+                dict(op=op, name=key)
+                if op == "choice"
+                else dict(op=op, event=event_input(s, key, len(trail)))
+            )
+            dest, _, _ = step(s, dest, cmd)
+            trail.append(cmd)
+        yield dest, trail
+
+
 def check(s):
     validate(s)
-    live = live_keys(s)
+    live, plans = live_keys(s)
+    stats = dict(local_states=0, products=0)
+    transitions = 0
     unlocks = {f.at for f in s.facts.values() if f.at}
 
     def signature(w):
@@ -119,31 +161,40 @@ def check(s):
         if w.node not in stable:
             witnesses[w.node] = history
             stable.add(w.node)
-        for a, actor in s.actors.items():
-            for ch in actor.channels:
-                build(s, w, a, ch)
-        if n.ending:
-            endings.add(w.node)
-            viable.add(source)
-            continue
-        moves = list(inputs(s, w, len(history)))
-        require(moves, f"dead end {w.node}")
-        for cmd in moves:
-            if cmd["op"] == "choice":
-                choices.add((w.node, cmd["name"]))
-            dest, passed, _ = step(s, w, cmd)
-            trail = history + [cmd]
-            for k in passed:
-                witnesses.setdefault(k, trail)
-            while dest.active and dest.active[0] in ("insert", "draining"):
-                finish = dict(op="finish", name=dest.active[1])
-                dest, _, _ = step(s, dest, finish)
-                trail = trail + [finish]
-            key = signature(dest)
-            parents[key].add(source)
-            if key not in seen:
-                seen.add(key)
-                todo.append((dest, trail))
+        groups = plans[w.node]
+        for w, history in representatives(s, w, history, groups, stats):
+            for a, actor in s.actors.items():
+                for ch in actor.channels:
+                    build(s, w, a, ch)
+            if n.ending:
+                endings.add(w.node)
+                viable.add(source)
+                continue
+            moves = list(inputs(s, w, len(history), bool(groups)))
+            require(moves, f"dead end {w.node}")
+            for cmd in moves:
+                if cmd["op"] == "choice":
+                    choices.add((w.node, cmd["name"]))
+                    if groups and n.choices[cmd["name"]].to == w.node:
+                        continue  # included in the local closure
+                transitions += 1
+                require(
+                    transitions <= 200000 and len(seen) <= 50000,
+                    "超出抽象能力：联合穷举预算耗尽",
+                )
+                dest, passed, _ = step(s, w, cmd)
+                trail = history + [cmd]
+                for k in passed:
+                    witnesses.setdefault(k, trail)
+                while dest.active and dest.active[0] in ("insert", "draining"):
+                    finish = dict(op="finish", name=dest.active[1])
+                    dest, _, _ = step(s, dest, finish)
+                    trail = trail + [finish]
+                key = signature(dest)
+                parents[key].add(source)
+                if key not in seen:
+                    seen.add(key)
+                    todo.append((dest, trail))
     # A self-loop, a repeatable display or a report alone is not a way out.
     frontier = list(viable)
     while frontier:
@@ -155,7 +206,9 @@ def check(s):
             f"no path to ending from {sorted({k[0] for k in seen - viable})}"
         )
     return dict(
-        states=len(seen),
+        states=len(seen) + sum(stats.values()),
+        graph_states=len(seen),
+        **stats,
         unreachable=sorted(s.beats.keys() - witnesses.keys()),
         unreachable_choices=sorted(
             [k, c]

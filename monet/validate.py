@@ -41,6 +41,16 @@ def disjoint(a, b):
     return any(set(a[k]).isdisjoint(b[k]) for k in a.keys() & b.keys())
 
 
+def in_scope(n, key, event):
+    if event.crisis:
+        return True
+    if n.ending:
+        return False
+    if event.scope == "local":
+        return key in n.events
+    return event.scope == "global" or n.act in event.scope
+
+
 def validate(s):
     require(s.entry in s.beats, "missing entry")
     require("action_settled" not in s.events, "reserved event")
@@ -91,7 +101,13 @@ def validate(s):
     for f in s.facts.values():
         require(f.at is None or f.at in s.beats, "unknown unlock")
         guard(f.when)
+    private = [a.private for a in s.actors.values() if a.private]
+    require(len(private) == len(set(private)), "duplicate private channel")
     for key, a in s.actors.items():
+        require(
+            not (set(a.channels + a.observe) & (set(private) - {a.private})),
+            "foreign private channel",
+        )
         guard(a.online)
         require(
             a.channels and len(set(a.channels)) == len(a.channels), "invalid channels"
@@ -117,6 +133,8 @@ def validate(s):
         require(all(s.actors[a].score for a in group), "unscored actor")
     for name, e in s.events.items():
         effects(e)
+        if isinstance(e.scope, list):
+            refs(e.scope, {n.act for n in s.beats.values()})
         require(not e.record or e.verify, "record needs verification")
         require(
             (bool(e.score) + bool(e.affected)) == int(bool(e.points)),
@@ -167,7 +185,12 @@ def validate(s):
                 "action needs exclusive completion",
             )
         elif n.wait:
-            require(n.wait in n.events and not s.events[n.wait].crisis, "unknown wait")
+            require(
+                n.wait in s.events
+                and in_scope(n, n.wait, s.events[n.wait])
+                and not s.events[n.wait].crisis,
+                "unknown wait",
+            )
         for edge in n.choices.values():
             effects(edge)
             guard(edge.requires)

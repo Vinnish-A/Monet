@@ -9,7 +9,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 from .context import context, validate_line
-from .runtime import initial, step, available
+from .runtime import initial, step, available, vocabulary
 from .schema import ID, Model, Text, canonical, digest, unique
 from .validate import require, validate
 
@@ -55,6 +55,7 @@ class Session:
             node=w.node,
             act=n.act,
             ending=n.ending,
+            events=vocabulary(self.script, w),
             active=w.active,
             away=w.away,
             critical=n.critical,
@@ -84,7 +85,7 @@ class Session:
             item = Line.model_validate(line)
             require(set(item.facts) <= self.script.facts.keys(), "unknown facts")
             if item.actor:
-                ctx = context(self, item.actor, item.channel)
+                ctx = context(self, item.actor, item.channel, history_limit=0)
                 require(set(item.facts) <= ctx["facts"].keys(), "line leak")
                 if item.example is not None:
                     validate_line(ctx, item.example, item.text, item.facts)
@@ -113,7 +114,7 @@ class Session:
                     (text.get("actor"), text["channel"]) == (x.actor, x.channel),
                     "wrong QA",
                 )
-                ctx = context(self, x.actor, x.channel)
+                ctx = context(self, x.actor, x.channel, history_limit=0)
                 index = ctx["examples"].index(x.model_dump(exclude={"when"}))
                 validate_line(ctx, index, text["text"], text["facts"])
                 new.qa[x.qa] = text["text"]

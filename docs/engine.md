@@ -39,11 +39,15 @@ ctx = context(session, "a", "open")
 - 每拍登记 `act`。默认手段为 `method`，目的为 `goals` 事实数组。进入时目的全部成立就记为已知并直接走 `routes`。普通等待中上报也会检查目的。可指定 `wait` 为该拍允许的事件名，或用 `action_settled` 等待整段演出。动作已开始就必须等执行回执。纯路由节点自动通过。结局用 `ending:true`。
 - `choices` 按本拍 ID 查找。每项直接指定 `to`，可用 `when` 控制可见性，`set` 写普通变量，`known` 标记事实，`bind` 立约。越级尝试用 `requires` 和 `failure` 成对登记，未满足时只走失败去向。超时 `timeout` 与离场 `leave` 各用 `{"seconds":8,"to":"fail"}`，未配置就拒绝该命令。
 - 有序分流写作 `[{"when":{"x":[1]},"to":"a"},{"to":"b"}]`。最后一项省略 when 表示 else。每两组条件至少在一个共同维度上不相交，各组笛卡尔积大小相加后剩下的域由 else 接管。拒绝重叠、缺少 else 和空余集。只按声明域判定，不依赖登记顺序或当前可达性。
-- 卡片按 `tier` 和 `when` 匹配。用 `when.node` 限定具体拍。每人每档最多一张同时有效的卡，`knows / may_hint / must_not` 互斥。没有卡时不下发任何事实。禁止项不下发。每拍 `required` 为人物到必须有示例的渠道列表，逐可达状态检查。事实引用要显式标注，静态检查不会从自然语言猜测遗漏的引用。
+- 卡片按 `tier` 和 `when` 匹配。用 `when.node` 限定具体拍。每人每档最多一张同时有效的卡，`knows / may_hint / must_not` 互斥。没有卡时不下发任何事实。禁止项只下发编号。每拍 `required` 为人物到必须有示例的渠道列表，逐可达状态检查。事实引用要显式标注，静态检查不会从自然语言猜测遗漏的引用。
 
 ## Mogents
 
-识别端只接入 `session.report(event, line=None)`。可信服务端关联原始消息和渠道，保留稳定的消息编号。不要把任意命令透传给模型。一个消息编号只采纳一次，重试或弃答返回 False，识别失败用 None。可附带玩家原话，弃答附原话时也会保存聊天。类型、来源、必填字段、当前拍白名单、条件和证据不符时抛 ValueError，状态不变。
+识别前从 `session.stage()["events"]` 取当前可上报类型。每项形如 `{"type":"clip","source":"dm","verify":true}`，verify 为是否需要核对。服务端只转交此列表给识别端。列表已应用作用域、when、离场与危机暂停和问答记录可用性。上报会重新检查，过时或无效的事件按异常处理。
+
+事件的 scope 默认是 `"local"`，由当前拍 events 列表开放。设为 `"global"` 在所有未结局的拍开放，设为幕 ID 数组如 `["I","II"]` 则限定在这些幕，无需逐拍重复。全局和分幕事件也能作为 wait 条件。独立危机事件始终可报。
+
+识别端只接入 `session.report(event, line=None)`。可信服务端关联原始消息和渠道，保留稳定的消息编号。不要把任意命令透传给模型。按 (message_id, type) 去重。同一消息的不同类型按上报顺序各自生效，同一对键重试返回 False。一次消息只需附带一次原话。识别弃答用 None，无附带原话时返回 False。可附带玩家原话，弃答附原话时也会保存聊天。类型、来源、必填字段、当前拍白名单、条件和证据不符时抛 ValueError，状态不变。
 
 ```json
 {"type":"clip","message_id":"m2","source":"dm","origin":"dm/2","confidence":0.8,"key":"10","content":"X"}
@@ -51,18 +55,19 @@ ctx = context(session, "a", "open")
 
 `type` 引用事件词表，`source` 为登记的来源类型，`origin` 为原文出处引用，`confidence` 范围 (0,1]。只有 `verify` 事件接受 key 和 content。普通表按键精确核对，指定 `record` 可限制证据项只能取其中一条。时间区间由数据作者展开成键或由可信服务归一到片段键。`verify:"qa"` 只查本路径已显示的回答，问答键指向最近一次同键回答。每条独立问答应使用不同键。消息认证、来源引用解析、必要的语义判别归服务适配层。
 
-`context(session, actor, channel)` 拒绝不可见渠道。渠道 ID 由数据定义，私聊需按会话双方区分。下例为上面示例代码的返回结构。
+`context(session, actor, channel, history_limit=None)` 只接受可发言渠道。人物 channels 为能说话也能看到的渠道，observe 追加只读渠道。用独立渠道 ID 标记每个私聊，在对应人物上声明 private，其他人物不能将它加入 channels 或 observe。下例为上面示例代码的返回结构。
 
 ```json
 {
   "node":"hub","actor":"a","channel":"open","tier":"base","card":"C",
-  "facts":{"public":"P"},"knows":["public"],"may_hint":[],"known":[],
+  "facts":{"public":"P"},"knows":["public"],"may_hint":[],"must_not":["locked"],"known":[],
+  "history":[{"channel":"open","text":"R"}],
   "examples":[{"actor":"a","channel":"open","mode":"literal","text":"P","facts":["public"],"intent":"ask","qa":"q1"}],
   "intents":["ask"]
 }
 ```
 
-`known` 只含当前可用事实中玩家已知的部分。Mogents 只拼接该人物 channels 可见的历史。意图与对应示例通过 intent 关联。没有匹配时可沉默。调用 `validate_line(ctx, index, text, facts)`，index 为当前上下文示例下标。literal 校验原文与事实集，meaning 校验事实集完全相等，reference 只限制可用事实。语义校验依赖识别方如实给出事实 ID，无法检测未标注的编造。
+`known` 只含当前可用事实中玩家已知的部分。must_not 仅含禁说的事实编号。history 按原顺序提供可见原话、渠道和可选说话人，隐藏识别标签和示例下标。先过滤再取最近 history_limit 条，默认全部，0 关闭。换档后沿用历史，读档后从重放恢复的对话前缀重建。意图与对应示例通过 intent 关联。没有匹配时可沉默。调用 `validate_line(ctx, index, text, facts)`，index 为当前上下文示例下标。literal 校验原文与事实集，meaning 校验事实集完全相等，reference 只限制可用事实。语义校验依赖识别方如实给出事实 ID，无法检测未标注的编造。
 
 实际显示后用 `session.apply(None, {"actor":"a","channel":"dm","text":"P?","facts":["public"],"example":0})` 留档。玩家原话省略 actor。自由聊天可省 example，受约束台词必须由调用端带上 example。可核对问答使用 `session.apply({"op":"display","index":0}, line)`，此处 index 是本拍原始 examples 下标，由服务端按 qa 键对应。必须是有 qa 键的 literal 或 meaning。省略 line 表示按示例原文显示，传入实际台词时校验并记录原文。聊天不会进入演出队列。
 
@@ -74,7 +79,7 @@ ctx = context(session, "a", "open")
 
 ## Momo 与执行顺序
 
-每次提交后读取 `session.stage()`。包含 node、act、ending、active、away、critical、fallback、method、choices、timeout、grace。所有时间为整数秒，由可信服务端计时和发命令。服务端串行处理同一会话，核对回调所对应的本次演出，避免重用动作名时误收旧回调。
+每次提交后读取 `session.stage()`。包含 node、act、ending、active、away、critical、fallback、method、choices、events、timeout、grace。所有时间为整数秒，由可信服务端计时和发命令。服务端串行处理同一会话，核对回调所对应的本次演出，避免重用动作名时误收旧回调。
 
 | 命令 op | 其他字段 | 处理 |
 |---|---|---|
@@ -101,6 +106,13 @@ active 为空或 [类别, 演出 ID]。一次渲染一个完整单位。登记 `
 
 ## 穷举范围与取舍
 
-`checker.py` 复用运行时 step。反向传播后续会读的变量，跨幕截断重置变量。保留解锁节点访问标记、立约、毁约、核对记录和会影响分支的饱和计数。每个有效事件取一个新消息编号，重复消息与弃答不会产生新路径。同一证据项所有通过核对的内容有相同效果，取一个有效代表。时间只枚举阈值两侧。普通演出可排空，危机可恢复，聊天和故障本身不写图状态，故不枚举这些呈现顺序。队列的具体时序另有运行时测试。
+`checker.py` 复用运行时 step。反向传播后续会读的变量，跨幕截断重置变量。保留解锁节点访问标记、立约、毁约、核对记录和会影响分支的饱和计数。每个有效事件取一个新消息编号，重复的 (message_id, type) 与弃答不会产生新路径。同一证据项所有通过核对的内容有相同效果，取一个有效代表。时间只枚举阈值两侧。普通演出可排空，危机可恢复，聊天和故障本身不写图状态，故不枚举这些呈现顺序。队列的具体时序另有运行时测试。
+
+计分等待拍可能同时有多个人物，各自能上报很多一次性证据。`factors.py` 仅在满足以下条件时分解。
+
+1. 有无条件出口，拍内循环仅有独立的单人加扣分与纯立约。人物不共用分数，内部动作互不读取对方的结果。没有额外的等待、抢先、离场和问答写入。无副作用且计数不可见的演出可忽略。
+2. 对每人穷举全部顺序，保留精确分数、已用证据位集、立约、毁约和跨线解锁。计分和立约资格复用运行时函数。不同人的动作可以任意交错，故每个人的可达前缀组合都有一条实际执行路径。
+3. 反向检查本拍和出口以后的读写。后续不再读取或使用的 once 计数才可丢弃。只有精确分数不会再被读取或修改时才按档位合并。每个保留组合都用 step 执行真实代表路径，再检查卡片、示例、选择和所有出口。无条件出口保证每个组合都有后继，所有可达后继仍须通过通往结局的反向检查。
+4. 无法证明独立时回到普通联合穷举。单人物超过 25 万状态、累计组合超过 2 万、普通图超过 5 万状态或 20 万次转移时，检查报“超出抽象能力”，不输出部分结论。`states` 是 `graph_states`（图搜索）、`local_states`（人物内部搜索）、`products`（出口组合检查）三者的工作量之和，不能直接与未分解的全局状态数量比较。
 
 这种抽象针对当前封闭条件语言。若日后允许路由读取排队顺序、原话或精确时间，需同时扩展状态键与输入生成。大量长期同时有效的独立变量仍可能造成组合爆炸。规模测试用 6 幕、300 拍、50 个按幕重置变量，交替写入和条件读取，包含 CLI 启动与完整 JSON 输出，不能外推为任意剧本的耗时保证。

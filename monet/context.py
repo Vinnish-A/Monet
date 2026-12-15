@@ -35,6 +35,7 @@ def build(s, w, actor, channel):
         card=card.text if card else None,
         facts=facts,
         knows=list(knows),
+        must_not=list(card.must_not) if card else [],
         may_hint=list(hints),
         known=sorted(w.known & facts.keys()),
         examples=[x.model_dump(exclude={"when"}) for x in examples],
@@ -42,8 +43,26 @@ def build(s, w, actor, channel):
     )
 
 
-def context(session, actor, channel):
-    return build(session.script, session.state, actor, channel)
+def context(session, actor, channel, history_limit=None):
+    require(
+        history_limit is None or (type(history_limit) is int and history_limit >= 0),
+        "invalid history limit",
+    )
+    ctx = build(session.script, session.state, actor, channel)
+    a = session.script.actors[actor]
+    visible = set(a.channels + a.observe)
+    history = []
+    for row in reversed(session.dialogue):
+        if len(history) == history_limit:
+            break
+        line = row["line"]
+        if line["channel"] in visible:
+            # Only the displayed text is visible, not the recognizer's annotations.
+            history.append(
+                {k: line[k] for k in ("channel", "actor", "text") if k in line}
+            )
+    ctx["history"] = history[::-1]
+    return ctx
 
 
 def validate_line(ctx, index, text, facts):

@@ -7,7 +7,7 @@ from typing import Literal
 from pydantic import Field
 
 from .schema import ID, Model, Text
-from .validate import cap, require
+from .validate import cap, require, in_scope
 
 
 class Report(Model):
@@ -198,11 +198,13 @@ def ensure_exit(s, w):
     n = s.beats[w.node]
     require(
         n.ending
+        or w.away
+        or any(x.qa and matches(s, w, x.when) for x in n.examples)
         or n.timeout
         or n.leave
         or n.wait == "action_settled"
         or any(available(s, w, e) for e in n.choices.values())
-        or any(not s.events[k].crisis and allowed(s, w, k) for k in n.events),
+        or any(not s.events[k].crisis and allowed(s, w, k) for k in s.events),
         f"dead end {w.node}",
     )
 
@@ -214,7 +216,21 @@ def initial(s):
 
 def allowed(s, w, key):
     e = s.events[key]
-    return bool(e.crisis) or (key in s.beats[w.node].events and matches(s, w, e.when))
+    if e.crisis:
+        return True
+    if w.away or (w.active and w.active[0] == "crisis"):
+        return False
+    if e.verify == "qa" and (not w.qa or (e.record and e.record not in w.qa)):
+        return False
+    return in_scope(s.beats[w.node], key, e) and matches(s, w, e.when)
+
+
+def vocabulary(s, w):
+    return [
+        dict(type=k, source=e.source, verify=bool(e.verify))
+        for k, e in s.events.items()
+        if allowed(s, w, k)
+    ]
 
 
 def verify(s, w, r, e):
@@ -244,7 +260,8 @@ def step(s, state, command):
         require(r.type in s.events, "unknown event")
         e = s.events[r.type]
         require(e.source == r.source, "source mismatch")
-        if r.message_id in w.seen:
+        identity = (r.message_id, r.type)
+        if identity in w.seen:
             return state, [], []
         require(allowed(s, w, r.type), "event unavailable")
         verify(s, w, r, e)
@@ -252,7 +269,7 @@ def step(s, state, command):
             if not crisis:
                 w.suspended = w.active
                 w.active = ("crisis", e.crisis)
-            w.seen.add(r.message_id)
+            w.seen.add(identity)
             return w, [], []
     require(not crisis or op in ("finish", "fault"), "safety pause")
     require(
@@ -274,7 +291,7 @@ def step(s, state, command):
         target = n.timeout.to
     elif op == "report":
         key = r.type
-        w.seen.add(r.message_id)
+        w.seen.add(identity)
         w.counts[key] = w.counts.get(key, 0) + 1
         w.values.update(e.set)
         w.known.update(e.known)

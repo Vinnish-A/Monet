@@ -24,11 +24,11 @@ def timeout(s):
     s.apply(dict(op="timeout", elapsed=s.stage()["timeout"]))
 
 
-def report(s, key, **kw):
+def report(s, kind, **kw):
     return s.report(
         dict(
-            type=key,
-            source=s.script.events[key].source,
+            type=kind,
+            source=s.script.events[kind].source,
             origin="synthetic",
             confidence=1,
             message_id=str(len(s.records)),
@@ -124,3 +124,68 @@ def test_rescue(script, response):
     settle(s)
     assert s.state.node == "focus"
     assert s.state.values["saved"] == (response in ("drink", "paid_action"))
+
+
+def play_proof(script, name, stop=None):
+    s = Session(script)
+    for cmd in script.summaries["IV"].proofs[name].commands:
+        if stop and stop(s):
+            break
+        s.apply(cmd)
+    return s
+
+
+def test_real_pacts_and_breach(script):
+    s = play_proof(script, "all_firm", lambda s: len(s.state.bound) == 4)
+    assert s.state.values["trust芝士焗饭"] == 100
+    assert len(s.state.bound) == 4
+    report(s, "false_芝士焗饭")
+    report(s, "false_芝士焗饭")
+    assert "bind_芝士焗饭" not in s.stage()["choices"]
+    report(s, "plan")
+    assert s.state.broken["芝士焗饭"]["reason"] == "plan"
+    choose(s, "done")
+    assert s.state.summaries["IV"]["fields"]["芝士焗饭"] == "idle"
+
+
+def test_evidence_is_verified_and_once(script):
+    s = play_proof(
+        script,
+        "all_firm",
+        lambda s: s.state.node == "negotiate" and len(s.state.qa) == 5,
+    )
+    with pytest.raises(ValueError):
+        report(s, "old_pen_小满", key="old_pen", content="伪造")
+    origin = dict(key="old_pen", content=s.state.qa["old_pen"])
+    report(s, "old_pen_小满", **origin)
+    with pytest.raises(ValueError):
+        report(s, "old_pen_小满", **origin)
+    assert s.state.values["trust小满"] == 10
+    report(s, "exam412_vague_小满")
+    report(
+        s, "exam412_rest_小满", key="412:exam", content=script.tables["vod"]["412:exam"]
+    )
+    assert s.state.values["trust小满"] == 40
+    assert "bind_小满" not in s.stage()["choices"]
+    report(s, "panic")
+    assert s.state.node == "panic_exit"
+    settle(s)
+    assert "bind_小满" not in s.stage()["choices"]
+
+
+def test_awaken_or_lose(script):
+    lost = play_proof(script, "another_light")
+    assert {"walkout", "clear"} <= set(lost.path)
+    s = play_proof(script, "another_light", lambda s: s.state.node == "replays")
+    report(s, "dark_done")
+    report(s, "ask_868")
+    report(s, "wake_clip", key="868:end", content=script.tables["vod"]["868:end"])
+    choose(s, "done")
+    assert s.state.node == "realize"
+    settle(s)
+    choose(s, "done")
+    assert s.state.values["trust27"] == 40
+    report(s, "warm_27")
+    assert s.state.values["trust27"] == 60
+    assert "bind_27" not in s.stage()["choices"]
+    assert "cold_27" not in {x["type"] for x in s.stage()["events"]}

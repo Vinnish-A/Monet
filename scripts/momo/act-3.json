@@ -358,16 +358,11 @@
     "wait": "action_settled",
     "routes": [
       {
-        "to": "empty"
+        "to": "credit",
+        "set": {
+          "box": "locked"
+        }
       }
     ]
-  },
-  "empty": {
-    "act": "III",
-    "ending": true
-  },
-  "shortcut": {
-    "act": "III",
-    "ending": true
   }
 }

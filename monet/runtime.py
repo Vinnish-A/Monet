@@ -125,9 +125,12 @@ def unlocked(s, w, key):
     return (not f.at or f.at in w.visited) and matches(s, w, f.when)
 
 
-def route(s, w):
+def route(s, w, crossings):
     for r in s.beats[w.node].routes:
         if r.when is None or matches(s, w, r.when):
+            w.values.update(r.set)
+            for key, points in r.award.items():
+                adjust(s, w, key, points, w.node, crossings)
             return r.to
     raise ValueError(f"no route at {w.node}")
 
@@ -148,21 +151,25 @@ def score(s, w, key, e, crossings):
         {e.score} if e.score else {s.actors[a].score for a in s.affected[e.affected]}
     )
     for score_id in sorted(scores):
-        domain = s.variables[score_id].domain
-        old = w.values[score_id]
-        new = max(domain[0], min(domain[-1], old + e.points))
-        w.values[score_id] = new
-        for name, a in sorted(s.actors.items()):
-            if a.score != score_id:
-                continue
-            for b in a.bands:
-                if min(old, new) < b.minimum <= max(old, new):
-                    crossings.append([name, b.tier, "up" if new > old else "down"])
-                    if new > old:
-                        w.known.update(b.unlock)
-            if name in w.bound and new < a.pact:
-                w.bound.remove(name)
-                w.broken[name] = {"reason": key, "from": old, "to": new}
+        adjust(s, w, score_id, e.points, key, crossings)
+
+
+def adjust(s, w, score_id, points, key, crossings):
+    domain = s.variables[score_id].domain
+    old = w.values[score_id]
+    new = max(domain[0], min(domain[-1], old + points))
+    w.values[score_id] = new
+    for name, a in sorted(s.actors.items()):
+        if a.score != score_id:
+            continue
+        for b in a.bands:
+            if min(old, new) < b.minimum <= max(old, new):
+                crossings.append([name, b.tier, "up" if new > old else "down"])
+                if new > old:
+                    w.known.update(b.unlock)
+        if name in w.bound and new < a.pact:
+            w.bound.remove(name)
+            w.broken[name] = {"reason": key, "from": old, "to": new}
 
 
 def pump(s, w):
@@ -182,7 +189,9 @@ def pump(s, w):
         w.active = ("action", n.method)
 
 
-def enter(s, w, target, *, checking=False):
+def enter(s, w, target, *, checking=False, crossings=None):
+    if crossings is None:
+        crossings = []
     path = []
     while True:
         require(target not in path, f"automatic cycle {target}")
@@ -207,7 +216,7 @@ def enter(s, w, target, *, checking=False):
             w.known.update(n.goals)
         elif n.wait or n.goals or not n.routes:
             break
-        target = route(s, w)
+        target = route(s, w, crossings)
     pump(s, w)
     ensure_exit(s, w)
     return path
@@ -324,11 +333,11 @@ def step(s, state, command, *, checking=False):
         ):
             if all(unlocked(s, w, f) for f in n.goals):
                 w.known.update(n.goals)
-            target = route(s, w)
+            target = route(s, w, crossings)
     elif op == "action_settled":
         require(w.active == ("action", c.name), "wrong action")
         w.active = None
-        target = route(s, w)
+        target = route(s, w, crossings)
     elif op == "finish":
         require(
             w.active and w.active[0] != "action" and w.active[1] == c.name,
@@ -362,9 +371,9 @@ def step(s, state, command, *, checking=False):
         and all(unlocked(s, w, f) for f in n.goals)
     ):
         w.known.update(n.goals)
-        target = route(s, w)
+        target = route(s, w, crossings)
     if target is not None:
-        path = enter(s, w, target, checking=checking)
+        path = enter(s, w, target, checking=checking, crossings=crossings)
     else:
         if n.act in s.summaries:
             capture(s, w, n.act)

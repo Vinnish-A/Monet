@@ -86,7 +86,10 @@ def validate(s):
     def effects(e):
         guard(e.when)
         refs(e.known, s.facts)
-        for key, value in e.set.items():
+        writes(e.set)
+
+    def writes(values):
+        for key, value in values.items():
             require(
                 key in s.variables and key not in scores and value in d[key],
                 f"bad write {key}",
@@ -126,7 +129,7 @@ def validate(s):
         )
         require(a.private is None or a.private in a.channels, "hidden private channel")
         tiers = d["tier:" + key]
-        require(len(set(tiers)) == len(tiers), "duplicate tier")
+        require("*" not in tiers and len(set(tiers)) == len(tiers), "duplicate tier")
         levels = [b.minimum for b in a.bands]
         require(levels == sorted(set(levels)) and (not levels or a.score), "bad bands")
         if a.pact is not None:
@@ -137,9 +140,15 @@ def validate(s):
             guard(c.when)
             names = c.knows + c.may_hint + c.must_not
             refs(names, s.facts)
-            require(len(set(names)) == len(names) and c.tier in tiers, "bad card")
+            require(
+                len(set(names)) == len(names) and c.tier in [*tiers, "*"], "bad card"
+            )
         for x, y in combinations(a.cards, 2):
-            require(x.tier != y.tier or disjoint(x.when, y.when), "overlapping cards")
+            require(
+                (x.tier != y.tier and "*" not in (x.tier, y.tier))
+                or disjoint(x.when, y.when),
+                "overlapping cards",
+            )
     for group in s.affected.values():
         refs(group, s.actors)
         require(all(s.actors[a].score for a in group), "unscored actor")
@@ -212,6 +221,9 @@ def validate(s):
                     edge.bind in s.actors and s.actors[edge.bind].pact is not None,
                     "invalid pact",
                 )
+        for r in n.routes:
+            writes(r.set)
+            refs(r.award, scores)
         if n.routes:
             require(
                 n.wait
@@ -324,6 +336,9 @@ def validate_summaries(s, d, scores):
                 changed.update("known:" + f for f in edge.known)
                 if edge.bind:
                     changed.add("pact:" + edge.bind)
+            for r in n.routes:
+                changed.update(r.set)
+                changed.update(r.award)
             changed.update("known:" + f for f in n.goals)
             if n.leave:
                 changed.add("returned")
@@ -380,7 +395,7 @@ def validate_summaries(s, d, scores):
                 require(name in allowed, f"internal read after {act}: {k}/{name}")
             for actor, a in s.actors.items():
                 if a.score in changed and any(
-                    k in c.when.get("node", [k]) for c in a.cards
+                    c.tier != "*" and k in c.when.get("node", [k]) for c in a.cards
                 ):
                     require(
                         "tier:" + actor in spec.fields.values(),

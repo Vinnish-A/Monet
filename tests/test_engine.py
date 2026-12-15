@@ -634,3 +634,29 @@ def test_history_visibility_restore_and_card_change(s, tmp_path):
     s.actors["a"].observe.append("dm-b")
     with bad(ValueError, match="foreign private"):
         Session(s)
+
+
+def test_route_effects_and_shared_card(s):
+    from monet.schema import Card
+
+    rule = s.beats["work"].routes[0]
+    rule.set = {"local": 0}
+    rule.award = {"points": 2}
+    s.actors["a"].cards = [
+        Card(tier="*", text="all", knows=["public", "locked"], when={"node": ["hub"]})
+    ]
+    g = Session(s)
+    choose(g, "next")
+    report(g, "answer")
+    g.apply(dict(op="action_settled", name="A"))
+    assert g.state.values == dict(flag=1, local=0, points=2)
+    assert context(g, "a", "open")["card"] == "all"
+    assert g.records[-1]["crossings"] == [["a", "high", "up"]]
+    assert replay(s, g.export()).state == g.state
+    s.actors["a"].cards.append(Card(tier="high", text="conflict"))
+    with bad(ValueError, match="overlapping cards"):
+        check(s)
+    s.actors["a"].cards.pop()
+    rule.set = {"points": 0}
+    with bad(ValueError, match="bad write"):
+        check(s)

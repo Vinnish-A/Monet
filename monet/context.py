@@ -6,7 +6,9 @@ def build(s, w, actor, channel, *, summary_tier=None):
     a = s.actors[actor]
     require(channel in a.channels, "invisible channel")
     level = summary_tier or tier(s, w, actor)
-    card = next((c for c in a.cards if c.tier == level and matches(s, w, c.when)), None)
+    card = next(
+        (c for c in a.cards if c.tier in (level, "*") and matches(s, w, c.when)), None
+    )
     n = s.beats[w.node]
     examples = [
         x

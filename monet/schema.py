@@ -96,6 +96,8 @@ class Edge(Model):
 
 
 class Route(Model):
+    set: dict[ID, Value] = {}
+    award: dict[ID, int] = {}
     when: Guard | None = None  # omitted for final else
     to: ID
 

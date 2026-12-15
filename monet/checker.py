@@ -12,8 +12,7 @@ def live_keys(s):
     shared = set()
     for name, actor in s.actors.items():
         shared.add("tier:" + name)
-        for card in actor.cards:
-            shared.update(card.when)
+
     for act, spec in s.summaries.items():
         for field, src in spec.fields.items():
             if src.startswith("tier:"):
@@ -22,16 +21,23 @@ def live_keys(s):
         shared.update(f.when)
     live = {}
     for key, n in s.beats.items():
+        if n.act in s.summaries:
+            # Internal choices are exercised by proofs, not enumerated from this boundary.
+            live[key] = set(s.summaries[n.act].carry)
+            continue
         keys = shared.copy()
+        for a in s.actors.values():
+            for card in a.cards:
+                if key in card.when.get("node", [key]):
+                    keys.update(card.when)
         for edge in n.choices.values():
             keys.update(edge.when)
             keys.update(edge.requires)
         for r in n.routes:
             keys.update(r.when or {})
+            keys.update(r.award)
         for x in n.examples:
             keys.update(x.when)
-        if n.act in s.summaries:
-            keys.update(s.summaries[n.act].carry)
         if not n.routes or n.goals or n.wait:
             for k, e in s.events.items():
                 if not in_scope(n, k, e):
@@ -50,6 +56,8 @@ def live_keys(s):
     while changed:
         changed = False
         for key, n in reversed(list(s.beats.items())):
+            if n.act in s.summaries:
+                continue
             before = len(live[key])
             for dest in targets(n):
                 live[key].update(

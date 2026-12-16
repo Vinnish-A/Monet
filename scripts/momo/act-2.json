@@ -96,7 +96,7 @@
   },
   "archive": {
     "act": "II",
-    "choices": {"pause": {"to": "shadow", "when": {"v868": [1]}}, "continue": {"to": "anonymous"}},
+    "choices": {"pause": {"to": "shadow", "when": {"v868": [1], "paused": [0]}, "set": {"paused": 1}}, "continue": {"to": "anonymous"}},
     "method": "missing_recordings",
     "events": ["leak27"],
     "examples": [
@@ -116,16 +116,16 @@
     "choices": {
       "report_shadow": {"to": "confirmed", "when": {"split": [0]}, "set": {"saw_shadow": 1}},
       "comfort": {"to": "dismissed", "when": {"split": [0]}},
-      "silent": {"to": "anonymous"}
+      "silent": {"to": "archive"}
     },
     "events": ["leak27"],
-    "timeout": {"seconds": 60, "to": "anonymous"}
+    "timeout": {"seconds": 60, "to": "archive"}
   },
   "confirmed": {
     "act": "II",
     "method": "confirmed",
     "wait": "action_settled",
-    "routes": [{"to": "anonymous"}],
+    "routes": [{"to": "archive"}],
     "examples": [{"actor": "27", "channel": "dm:27", "mode": "literal", "text": "知道了"}],
     "required": {"27": ["dm:27"]}
   },
@@ -133,7 +133,7 @@
     "act": "II",
     "method": "dismissed",
     "wait": "action_settled",
-    "routes": [{"to": "anonymous"}],
+    "routes": [{"to": "archive"}],
     "examples": [{"actor": "27", "channel": "dm:27", "mode": "literal", "text": "行，谢了"}],
     "required": {"27": ["dm:27"]}
   },

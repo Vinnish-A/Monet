@@ -104,7 +104,7 @@ def test_vod_and_double(script):
     assert "shortcut" in s.path and s.state.values["saved"]
     s = second_act(script, True)
     tap(s)
-    assert "throw_pen" not in s.stage()["choices"]
+    assert "throw_pen" in s.stage()["choices"]
 
 
 @pytest.mark.parametrize("response", ["drink", "paid_action", "timeout", "open_door"])

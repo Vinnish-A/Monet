@@ -10,6 +10,7 @@
     "v412": {"domain": [0, 1], "initial": 0},
     "day0": {"domain": [0, 1], "initial": 0},
     "truth": {"domain": [0, 1], "initial": 0},
+    "paused": {"domain": [0, 1], "initial": 0},
     "saw_shadow": {"domain": [0, 1], "initial": 0},
     "saved": {"domain": [0, 1], "initial": 0},
     "split": {"domain": [0, 1], "initial": 0},
@@ -1390,9 +1391,8 @@
         "day0": [0],
         "box": ["open", "probe"],
         "node": [
-          "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
-          "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
-          "anonymous", "empty", "back", "negotiate"
+          "pardon", "downstairs", "borrowed", "tapping", "drink", "interrupt",
+          "thrown", "taken", "window", "focus", "empty", "back", "negotiate"
         ]
       },
       "set": {"day0": 1}

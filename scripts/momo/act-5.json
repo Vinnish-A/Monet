@@ -133,6 +133,7 @@
   "spill": {"act": "V", "method": "spill", "wait": "action_settled", "routes": [{"to": "pen"}]},
   "pen": {
     "act": "V",
+    "timeout": {"seconds": 30, "to": "dead"},
     "choices": {
       "return_pen": {"to": "good"},
       "signal": {"to": "called"},
@@ -143,6 +144,7 @@
   },
   "lit": {
     "act": "V",
+    "timeout": {"seconds": 30, "to": "dead"},
     "choices": {"return_pen": {"to": "good"}, "signal": {"to": "ready"}, "enter": {"to": "landing"}, "miss": {"to": "dead"}},
     "method": "lit"
   },
@@ -367,12 +369,14 @@
   },
   "slip1": {
     "act": "V",
+    "timeout": {"seconds": 25, "to": "dead"},
     "choices": {"release": {"to": "slip2"}, "cross": {"to": "unplug"}},
     "method": "ritual",
     "events": ["found_芝士焗饭", "found_夜航", "found_小满", "found_27"]
   },
   "slip2": {
     "act": "V",
+    "timeout": {"seconds": 25, "to": "dead"},
     "choices": {"release": {"to": "dead"}, "cross": {"to": "unplug"}},
     "method": "ritual",
     "events": ["found_芝士焗饭", "found_夜航", "found_小满", "found_27"]

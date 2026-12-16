@@ -39,7 +39,7 @@
     "choices": {
       "drink": {"to": "drink", "set": {"saved": 1}},
       "paid_action": {"to": "interrupt", "set": {"saved": 1}},
-      "throw_pen": {"to": "thrown", "when": {"spent": [0]}, "set": {"saved": 1, "throw": 1}}
+      "throw_pen": {"to": "thrown", "set": {"saved": 1, "throw": 1}}
     },
     "timeout": {"seconds": 45, "to": "taken"},
     "examples": [

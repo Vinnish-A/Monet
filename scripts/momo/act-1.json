@@ -4,8 +4,8 @@
     "choices": {"exam": {"to": "exam"}, "finals": {"to": "finals"}, "visiting": {"to": "visiting"}},
     "method": "welcome",
     "examples": [
-      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "随便坐呀，我平时基本不开麦，有事打字就好"},
-      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "要是有正经事想问，就投到旁边的提问箱里吧，我看见了都会回"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "对方问起开麦时解释平时用打字交流。"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "被问到怎么提问时介绍提问箱。"},
       {"actor": "芝士焗饭", "channel": "public", "mode": "literal", "text": "新来的？也是考研的吗"},
       {
         "actor": "27",
@@ -66,7 +66,7 @@
     "wait": "action_settled",
     "routes": [{"to": "rooster"}],
     "examples": [
-      {"actor": "小满", "channel": "public", "mode": "literal", "text": "拿不准就投提问箱问问呗"},
+      {"actor": "小满", "channel": "public", "mode": "meaning", "text": "被问到时再建议去提问箱。"},
       {"actor": "提问箱", "channel": "qbox", "mode": "meaning", "text": "到了", "intent": "delivery"},
       {"actor": "芝士焗饭", "channel": "public", "mode": "literal", "text": "等我看完这两页就下去拿w", "facts": ["takeout"]}
     ],

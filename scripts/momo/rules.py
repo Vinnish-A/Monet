@@ -270,3 +270,33 @@ def language(session, channel):
     ):
         keep.add("立约与暗号")
     return {k: v for k, v in session.script.tables["intent"].items() if k in keep}
+
+
+def speech_context(session, actor, channel):
+    w, tables = session.state, session.script.tables
+    node = w.node
+    facts = tables["speech_facts"]
+    data = {}
+    if role := tables["speech_roles"].get(actor):
+        data["身份"] = role
+    if actor == "寞寞":
+        if scene := tables["speech_scene"].get(node) or tables["moments"].get(node):
+            data["眼前"] = scene
+        if channel == "tablemate":
+            data["第一幕"] = facts["unreturned" if w.values["unreturned"] else "returned"]
+        if node in ("drop_pen", "pen_wait") and "laugh" in w.visited:
+            data["刚才"] = facts["laugh"]
+    elif actor in RESIDENTS:
+        data["视角"] = facts["viewer"]
+        if actor not in w.bound:
+            data["约束"] = facts["unbound"]
+        if node == "empty" and actor in tables["views"]:
+            data["你的画面"] = tables["views"][actor]
+        if actor == "27" and node == "compare":
+            data["眼前"] = tables["moments"]["screenshot"]
+        if actor == "芝士焗饭":
+            if node in ("delivery", "downstairs"):
+                data["眼前"] = tables["moments"][node]
+            if node == "tapping" or w.values["saved"]:
+                data["门外"] = facts["tapping" if node == "tapping" else "saved"]
+    return data

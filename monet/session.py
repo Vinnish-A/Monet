@@ -233,10 +233,12 @@ def replay(script, data, debug=False):
         raise ValueError("invalid save") from exc
 
 
-def jump(script, report, node):
+def jump(script, report, node, *, seed=0, before=None):
     require(node in report["witnesses"], "no proven witness")
-    session = Session(script)
+    session = Session(script, seed)
     for cmd in report["witnesses"][node]:
+        if before:
+            before(session, cmd)
         session.apply(cmd)
     require(node in session.path, "bad witness")
     return session

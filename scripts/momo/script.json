@@ -1421,6 +1421,8 @@
     "leak27": {"source": "public", "set": {"split": 1}, "when": {"split": [0]}, "reactions": {"II": ["cut27"]}},
     "expose40": {"source": "dm:芝士焗饭"},
     "open_door": {"source": "dm:芝士焗饭"},
+    "replay_open": {"source": "session", "scope": ["IV"]},
+    "game_start": {"source": "session", "scope": ["IV"]},
     "walkout": {
       "source": "clock",
       "when": {"saved": [0], "awake": [0], "state27": ["open"]},

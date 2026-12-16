@@ -101,24 +101,43 @@ def verified(session, actor, table, key):
     return None
 
 
-def deadline(session):
+GRACE = 120
+STALL = 180
+
+
+def progress(session):
+    """Only observable progress, never dialogue length, impressions or typing."""
+    w = session.state
+    scores = tuple(w.values[a.score] for a in session.script.actors.values() if a.score)
+    receipts = tuple(w.counts.get(k, 0) for k in (
+        "replay_open", "game_start", "dark_done", "dark_lost", "box_spent", "box_cooldown"
+    ))
+    evidence = frozenset(k for k in w.counts if session.script.events[k].verify)
+    clips = tuple(w.values[k] for k in ("v868", "v655", "v412", "day0"))
+    return scores, receipts, evidence, clips, frozenset(w.qa), frozenset(w.known), frozenset(w.bound)
+
+
+def deadline(session, stall_at=None):
     """Absolute seconds since room entry, independent of score and performance receipts."""
     w = session.state
     if w.node in ("archive", "shadow_reply"):
         return session.script.beats["archive"].timeout.seconds
     if w.node != "negotiate":
         return None
-    t = session.script.beats[w.node].timeout.seconds
+    end = session.script.beats[w.node].timeout.seconds
+    if stall_at is not None:
+        end = min(end, stall_at)
     if (
         not w.values["saved"]
         and not w.values["awake"]
         and w.values["state27"] == "open"
     ):
-        return int(session.script.tables["temporary"]["walkout_at"])
-    return t
+        walkout = int(session.script.tables["temporary"]["walkout_at"])
+        return min(walkout, end)
+    return end
 
 
-def tick(session, elapsed):
+def tick(session, elapsed, stall_at=None):
     w = session.state
     if w.away or (w.active and w.active[0] == "crisis"):
         return
@@ -147,11 +166,16 @@ def tick(session, elapsed):
                 confidence=1,
             )
         )
-    if elapsed >= session.script.beats["negotiate"].timeout.seconds:
+    end = session.script.beats["negotiate"].timeout.seconds
+    stalled = stall_at is not None and elapsed >= stall_at
+    if stalled or elapsed >= end:
         # Do not carry a late insertion into the tablemate performance.
         while session.state.active and session.state.active[0] == "insert":
             session.apply(dict(op="finish", name=session.state.active[1]))
-        session.apply(dict(op="timeout", elapsed=int(elapsed)))
+        if stalled and stall_at < end:
+            session.apply(dict(op="choice", name="stall"))
+        else:
+            session.apply(dict(op="timeout", elapsed=int(elapsed)))
 
 
 def private_open(session, actor):

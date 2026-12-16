@@ -57,6 +57,7 @@
   "negotiate": {
     "act": "IV",
     "choices": {
+      "stall": {"to": "lock0"},
       "done": {
         "to": "lock0",
         "each": [

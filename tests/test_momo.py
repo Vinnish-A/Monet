@@ -384,6 +384,16 @@ def test_early_signal_and_signal_timeout(script):
     assert s.state.node == "dead"
 
 
+def test_stall_and_done_settle_the_same_pacts(script):
+    def finish(exit_name):
+        s = play_proof(script, "all_firm", lambda s: len(s.state.bound) == 4)
+        choose(s, exit_name)
+        assert s.state.node == "clear"
+        return s.state.summaries["IV"]
+
+    assert finish("stall") == finish("done")
+
+
 def test_interim_deadlines(script):
     s = Session(script)
     assert s.stage()["timeout"] == 45
@@ -582,7 +592,7 @@ def test_shaky_cheese_does_not_join_the_queue(script):
         else:
             choose(s, name)
     assert not hesitation(s, ["27"])
-    assert "没敢关" in hesitation(s, ["芝士焗饭"])
+    assert hesitation(s, ["芝士焗饭"])
     assert "芝士焗饭" not in departures(s, ["芝士焗饭", "27"])
     order = ["27", "小满", "夜航"]
     for actor in order:

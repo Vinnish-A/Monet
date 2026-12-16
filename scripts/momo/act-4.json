@@ -41,7 +41,8 @@
         "when": {"saved": [0], "box": ["open", "probe"]},
         "facts": ["xiaolin"]
       },
-      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "你又不出门，打听这个做什么", "intent": "password"}
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "你又不出门，打听这个做什么", "intent": "password"},
+      {"actor":"小满","channel":"dm:小满","mode":"literal","text":"你那边椅子空了？趁她没回来，快翻翻回放。找不到的那天，去提问箱问。","when":{"state小满":["open"]}}
     ],
     "events": ["wake_clip", "wake_reply"],
     "required": {"寞寞": ["public"]}
@@ -288,7 +289,7 @@
         "when": {"state夜航": ["open"], "pact:夜航": [1], "count:false_夜航": [0, 1]}
       },
       {"actor": "灰字", "channel": "composer", "mode": "meaning", "text": "算了，他好不容易才缓过来", "intent": "warn27"},
-      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "你又不出门，打听这个做什么", "intent": "password"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "你又不出门，打听这个做什么", "intent": "password"},
       {
         "actor": "27",
         "channel": "dm:27",
@@ -296,7 +297,9 @@
         "intent": "bind",
         "text": "你发“救我”，我就断网",
         "when": {"pact:27": [1], "saved": [0], "state27": ["open"], "count:false_27": [0, 1]}
-      }
+      },
+      {"actor":"小满","channel":"dm:小满","mode":"literal","text":"她回来了。提问箱要是锁着，就先进暗室。你问问她那支旧笔是谁的，再把她的回答转给我。","when":{"state小满":["open"],"count:old_pen_小满":[0]}},
+      {"actor":"夜航","channel":"dm:夜航","mode":"literal","text":"有证据就私聊发给我们 要退网就先约个暗号","when":{"state夜航":["open"],"pact:夜航":[0]}}
     ],
     "events": [
       "wake_clip", "wake_reply", "walkout", "premature", "also_夜航", "also_芝士焗饭", "also_小满", "also_27",

@@ -4,20 +4,20 @@
     "choices": {"exam": {"to": "exam"}, "finals": {"to": "finals"}, "visiting": {"to": "visiting"}},
     "method": "welcome",
     "examples": [
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "随便坐呀，我平时基本不开麦，有事打字就好"},
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "要是有正经事想问，就投到旁边的提问箱里吧，我看见了都会回"},
+      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "随便坐呀，我平时基本不开麦，有事打字就好"},
+      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "要是有正经事想问，就投到旁边的提问箱里吧，我看见了都会回"},
       {"actor": "芝士焗饭", "channel": "public", "mode": "literal", "text": "新来的？也是考研的吗"},
       {
         "actor": "27",
         "channel": "dm:27",
-        "mode": "literal",
+        "mode": "meaning",
         "text": "你怎么知道的",
         "intent": "spoiler",
         "when": {"alert27": [1]}
       },
-      {"actor": "提问箱", "channel": "qbox", "mode": "literal", "text": "我平时都不怎么下楼，哪记得那个", "intent": "password"},
-      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "刚来就要走呀", "intent": "farewell"},
-      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "问这个干嘛呀，我又不点外卖", "intent": "password"}
+      {"actor": "提问箱", "channel": "qbox", "mode": "meaning", "text": "我平时都不怎么下楼，哪记得那个", "intent": "password"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "刚来就要走呀", "intent": "farewell"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "问这个干嘛呀，我又不点外卖", "intent": "password"}
     ],
     "required": {"寞寞": ["public"], "芝士焗饭": ["public"], "提问箱": ["qbox"]},
     "timeout": {"seconds": 45, "to": "visiting"}
@@ -28,9 +28,9 @@
     "wait": "action_settled",
     "routes": [{"to": "delivery"}],
     "examples": [
-      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "考研啊，那考前一晚可以把要带的东西都收拾好，放在门口"},
-      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "我以前就是早上才找准考证和笔，翻了半天，差点没赶上"},
-      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "所以现在出门前都会把要带的过一遍，有备无患嘛"}
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "考研啊，那考前一晚可以把要带的东西都收拾好，放在门口"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "我以前就是早上才找准考证和笔，翻了半天，差点没赶上"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "所以现在出门前都会把要带的过一遍，有备无患嘛"}
     ],
     "required": {"寞寞": ["public"]}
   },
@@ -40,10 +40,10 @@
     "wait": "action_settled",
     "routes": [{"to": "delivery"}],
     "examples": [
-      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "期末周啊"},
-      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "那考前一晚可以把要带的东西都收拾好，放在门口"},
-      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "我以前就是早上才找准考证和笔，翻了半天，差点没赶上"},
-      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "所以现在出门前都会把要带的过一遍，有备无患嘛"}
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "期末周啊"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "那考前一晚可以把要带的东西都收拾好，放在门口"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "我以前就是早上才找准考证和笔，翻了半天，差点没赶上"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "所以现在出门前都会把要带的过一遍，有备无患嘛"}
     ],
     "required": {"寞寞": ["public"]}
   },
@@ -53,10 +53,10 @@
     "wait": "action_settled",
     "routes": [{"to": "delivery"}],
     "examples": [
-      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "小满你也快考了吧"},
-      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "那考前一晚可以把要带的东西都收拾好，放在门口"},
-      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "我以前就是早上才找准考证和笔，翻了半天，差点没赶上"},
-      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "所以现在出门前都会把要带的过一遍，有备无患嘛"}
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "小满你也快考了吧"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "那考前一晚可以把要带的东西都收拾好，放在门口"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "我以前就是早上才找准考证和笔，翻了半天，差点没赶上"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "所以现在出门前都会把要带的过一遍，有备无患嘛"}
     ],
     "required": {"寞寞": ["public"]}
   },
@@ -67,7 +67,7 @@
     "routes": [{"to": "rooster"}],
     "examples": [
       {"actor": "小满", "channel": "public", "mode": "literal", "text": "拿不准就投提问箱问问呗"},
-      {"actor": "提问箱", "channel": "qbox", "mode": "literal", "text": "到了", "intent": "delivery"},
+      {"actor": "提问箱", "channel": "qbox", "mode": "meaning", "text": "到了", "intent": "delivery"},
       {"actor": "芝士焗饭", "channel": "public", "mode": "literal", "text": "等我看完这两页就下去拿w", "facts": ["takeout"]}
     ],
     "required": {"小满": ["public"], "提问箱": ["qbox"], "芝士焗饭": ["public"]}
@@ -91,7 +91,7 @@
     ],
     "required": {"芝士焗饭": ["public"]}
   },
-  "paid_action": {"act": "I", "method": "paid_action", "wait": "action_settled", "routes": [{"to": "drop_pen"}]},
+  "paid_action": {"act": "I", "method": "paid_action", "examples":[{"actor":"芝士焗饭","channel":"public","mode":"meaning","text":"认出玩家刚刚点的动作，表示看见她照做了。"}], "wait": "action_settled", "routes": [{"to": "drop_pen"}]},
   "laugh": {
     "act": "I",
     "method": "laugh",
@@ -119,7 +119,7 @@
     "method": "pen_wait",
     "timeout": {"seconds": 20, "to": "blackout"}
   },
-  "catch_pen": {"act": "I", "method": "catch_pen", "wait": "action_settled", "routes": [{"to": "visitor"}]},
+  "catch_pen": {"act": "I", "method": "catch_pen", "examples": [{"actor":"寞寞","channel":"public","mode":"meaning","text":"确认接住他递回的笔，向他道谢。"}], "wait": "action_settled", "routes": [{"to": "visitor"}]},
   "blackout": {
     "act": "I",
     "method": "blackout",

@@ -24,8 +24,8 @@
     "wait": "action_settled",
     "routes": [{"to": "memory"}],
     "examples": [
-      {"actor": "寞寞", "channel": "tablemate", "mode": "literal", "text": "谢谢你这么相信我呀"},
-      {"actor": "寞寞", "channel": "tablemate", "mode": "literal", "text": "不过你还是打字给我吧，你说过的话我都想留着"}
+      {"actor": "寞寞", "channel": "tablemate", "mode": "meaning", "text": "谢谢你这么相信我呀"},
+      {"actor": "寞寞", "channel": "tablemate", "mode": "meaning", "text": "不过你还是打字给我吧，你说过的话我都想留着"}
     ],
     "required": {"寞寞": ["tablemate"]}
   },
@@ -35,8 +35,8 @@
     "wait": "action_settled",
     "routes": [{"to": "memory"}],
     "examples": [
-      {"actor": "寞寞", "channel": "tablemate", "mode": "literal", "text": "害羞了吗？没关系"},
-      {"actor": "寞寞", "channel": "tablemate", "mode": "literal", "text": "打字我也喜欢"}
+      {"actor": "寞寞", "channel": "tablemate", "mode": "meaning", "text": "害羞了吗？没关系"},
+      {"actor": "寞寞", "channel": "tablemate", "mode": "meaning", "text": "打字我也喜欢"}
     ],
     "required": {"寞寞": ["tablemate"]}
   },
@@ -65,7 +65,7 @@
     },
     "method": "stay1",
     "examples": [
-      {"actor": "寞寞", "channel": "tablemate", "mode": "meaning", "text": "你愿意一直留下来做我的同桌吗？"},
+      {"actor": "寞寞", "channel": "tablemate", "mode": "literal", "text": "你愿意一直留下来做我的同桌吗？"},
       {"actor": "灰字", "channel": "composer", "mode": "meaning", "text": "嗯，我留下来一直陪你"}
     ],
     "required": {"寞寞": ["tablemate"], "灰字": ["composer"]},
@@ -81,7 +81,7 @@
     },
     "method": "stay2",
     "examples": [
-      {"actor": "寞寞", "channel": "tablemate", "mode": "meaning", "text": "你还没告诉我呢，愿不愿意留下来陪我？"},
+      {"actor": "寞寞", "channel": "tablemate", "mode": "literal", "text": "你还没告诉我呢，愿不愿意留下来陪我？"},
       {"actor": "灰字", "channel": "composer", "mode": "meaning", "text": "我愿意，就坐在你旁边"}
     ],
     "required": {"寞寞": ["tablemate"], "灰字": ["composer"]},
@@ -97,7 +97,7 @@
     },
     "method": "stay3",
     "examples": [
-      {"actor": "寞寞", "channel": "tablemate", "mode": "meaning", "text": "我就再问这一次。你愿意一直做我的同桌吗？"},
+      {"actor": "寞寞", "channel": "tablemate", "mode": "literal", "text": "我就再问这一次。你愿意一直做我的同桌吗？"},
       {"actor": "灰字", "channel": "composer", "mode": "meaning", "text": "好，我答应你，以后都不走了"}
     ],
     "required": {"寞寞": ["tablemate"], "灰字": ["composer"]},
@@ -114,7 +114,7 @@
       {"to": "reconnect"}
     ],
     "critical": true,
-    "examples": [{"actor": "寞寞", "channel": "tablemate", "mode": "literal", "text": "我来找你了"}],
+    "examples": [{"actor": "寞寞", "channel": "tablemate", "mode": "meaning", "text": "我来找你了"}],
     "required": {"寞寞": ["tablemate"]}
   },
   "recognized": {"act": "V", "method": "recognized", "wait": "action_settled", "routes": [{"to": "dead"}]},
@@ -158,7 +158,7 @@
       {
         "actor": "寞寞",
         "channel": "public",
-        "mode": "literal",
+        "mode": "meaning",
         "text": "没人理你呀",
         "intent": "unanswered",
         "when": {
@@ -189,7 +189,7 @@
       {
         "actor": "寞寞",
         "channel": "public",
-        "mode": "literal",
+        "mode": "meaning",
         "text": "没人理你呀",
         "intent": "unanswered",
         "when": {
@@ -215,7 +215,7 @@
     "method": "good",
     "wait": "action_settled",
     "routes": [{"to": "diary"}],
-    "examples": [{"actor": "寞寞", "channel": "public", "mode": "literal", "text": "乖"}],
+    "examples": [{"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "乖"}],
     "required": {"寞寞": ["public"]}
   },
   "diary": {"act": "V", "method": "diary", "wait": "action_settled", "routes": [{"to": "day1031"}]},
@@ -229,7 +229,7 @@
     "act": "V",
     "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase2"}},
     "method": "greeting",
-    "examples": [{"actor": "群众", "channel": "public", "mode": "meaning", "text": "真一直在自习啊？"}],
+    "examples": [{"actor": "群众", "channel": "public", "mode": "literal", "text": "真一直在自习啊？"}],
     "required": {"群众": ["public"]},
     "timeout": {"seconds": 12, "to": "welcome_back"}
   },
@@ -250,8 +250,8 @@
     "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase5"}},
     "method": "swallow",
     "examples": [
-      {"actor": "群众", "channel": "public", "mode": "meaning", "text": "怎么没人说话？"},
-      {"actor": "死号借用", "channel": "public", "mode": "meaning", "text": "别吵，安静看书"}
+      {"actor": "群众", "channel": "public", "mode": "literal", "text": "怎么没人说话？"},
+      {"actor": "死号借用", "channel": "public", "mode": "literal", "text": "别吵，安静看书"}
     ],
     "required": {"群众": ["public"], "死号借用": ["public"]},
     "timeout": {"seconds": 12, "to": "welcome_back"}
@@ -303,7 +303,7 @@
     "method": "welcome_back",
     "wait": "action_settled",
     "routes": [{"to": "A"}],
-    "examples": [{"actor": "群众", "channel": "public", "mode": "meaning", "text": "行，那我也挂着看会儿书"}],
+    "examples": [{"actor": "群众", "channel": "public", "mode": "literal", "text": "行，那我也挂着看会儿书"}],
     "required": {"群众": ["public"]}
   },
   "resist": {"act": "V", "method": "resist", "wait": "action_settled", "routes": [{"to": "B"}]},

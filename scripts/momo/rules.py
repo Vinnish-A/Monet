@@ -141,23 +141,16 @@ def visits(session):
 
 def hesitation(session, addressed):
     status = session.state.summaries.get("IV", {}).get("fields", {})
-    if "芝士焗饭" in addressed and status.get("芝士焗饭") == "shaky":
-        return next(
-            x.text
-            for x in session.script.beats["called"].examples
-            if x.intent == "hesitate"
-        )
+    return "芝士焗饭" in addressed and status.get("芝士焗饭") == "shaky"
 
 
 def outcome(session, addressed=()):
-    """Read from the replayable event log. Freeze visits when the pen crosses the edge."""
+    """Monet determines the result. The speaker supplies any last words."""
     w = session.state
     left = exited(session)
     result = settlement(session)
-    for actor, reason in result["broken"].items():
-        reason["message"] = session.script.tables["broken_messages"][actor]
-    if message := hesitation(session, addressed):
-        result["broken"]["芝士焗饭"] = dict(reason="hesitate", message=message)
+    if hesitation(session, addressed):
+        result["broken"]["芝士焗饭"] = dict(reason="hesitate")
     statuses = w.summaries.get("IV", {}).get("fields", {})
     dead = {
         a for a in RESIDENTS if statuses.get(a) == "dead" or w.counts.get("found_" + a)
@@ -169,7 +162,7 @@ def outcome(session, addressed=()):
         for actor in RESIDENTS:
             if actor in w.bound and actor not in left and actor not in dead:
                 result["broken"].setdefault(actor, dict(
-                    reason="still_online", message=session.script.tables["broken_messages"][actor]
+                    reason="still_online" if actor in addressed else "not_called"
                 ))
     titles = []
     if len(left) == 4:

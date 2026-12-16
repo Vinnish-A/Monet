@@ -53,10 +53,10 @@
         "facts": ["denial"]
       },
       {"actor": "灰字", "channel": "composer", "mode": "meaning", "text": "说不定真是外卖员，开门看一眼呗"},
-      {"actor": "死号借用", "channel": "public", "mode": "literal", "text": "挺好吃的，别操心了", "intent": "challenge"},
-      {"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "literal", "text": "...先救我，别说了", "intent": "expose40"},
+      {"actor": "死号借用", "channel": "public", "mode": "meaning", "text": "挺好吃的，别操心了", "intent": "challenge"},
+      {"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "meaning", "text": "...先救我，别说了", "intent": "expose40"},
       {"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "meaning", "text": "还在敲，我不敢开，怎么办？", "intent": "help"},
-      {"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "literal", "text": "我没开...可是敲得越来越快了", "intent": "warn"}
+      {"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "meaning", "text": "我没开...可是敲得越来越快了", "intent": "warn"}
     ],
     "required": {"芝士焗饭": ["dm:芝士焗饭"], "灰字": ["composer"], "死号借用": ["public"]},
     "critical": true
@@ -68,8 +68,8 @@
     "routes": [{"to": "focus"}],
     "critical": true,
     "examples": [
-      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "这杯凉水你是替谁点的？"},
-      {"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "literal", "text": "门外那阵敲门声突然停了，吓死我了..."}
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "这杯凉水你是替谁点的？"},
+      {"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "meaning", "text": "门外那阵敲门声突然停了，吓死我了..."}
     ],
     "required": {"寞寞": ["public"], "芝士焗饭": ["dm:芝士焗饭"]}
   },
@@ -79,7 +79,7 @@
     "wait": "action_settled",
     "routes": [{"to": "focus"}],
     "critical": true,
-    "examples": [{"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "literal", "text": "门外那阵敲门声突然停了，吓死我了..."}],
+    "examples": [{"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "meaning", "text": "门外那阵敲门声突然停了，吓死我了..."}],
     "required": {"芝士焗饭": ["dm:芝士焗饭"]}
   },
   "thrown": {
@@ -88,7 +88,7 @@
     "wait": "action_settled",
     "routes": [{"to": "window"}],
     "critical": true,
-    "examples": [{"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "literal", "text": "门外那阵敲门声突然停了，吓死我了..."}],
+    "examples": [{"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "meaning", "text": "门外那阵敲门声突然停了，吓死我了..."}],
     "required": {"芝士焗饭": ["dm:芝士焗饭"]}
   },
   "taken": {

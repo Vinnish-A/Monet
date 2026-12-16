@@ -10,7 +10,7 @@
       {"actor": "群众", "channel": "public", "mode": "literal", "text": "真就一直坐着啊，脖子不累吗"},
       {"actor": "小满", "channel": "public", "mode": "literal", "text": "别乱说了，快道个歉"},
       {"actor": "提问箱", "channel": "qbox", "mode": "meaning", "text": "不算吧", "intent": "real"},
-      {"actor": "夜航", "channel": "dm:夜航", "mode": "literal", "text": "别乱教人关网页", "intent": "urge_leave"}
+      {"actor": "夜航", "channel": "dm:夜航", "mode": "meaning", "text": "别乱教人关网页", "intent": "urge_leave"}
     ],
     "required": {"群众": ["public"], "小满": ["public"], "提问箱": ["qbox"], "夜航": ["dm:夜航"]}
   },
@@ -75,10 +75,10 @@
     "wait": "action_settled",
     "routes": [{"to": "archive"}],
     "examples": [
-      {"actor": "27", "channel": "dm:27", "mode": "literal", "text": "我就知道不是我眼花"},
-      {"actor": "27", "channel": "dm:27", "mode": "literal", "text": "我室友考上研说不来的那天，也是这样"},
-      {"actor": "27", "channel": "dm:27", "mode": "literal", "text": "那天我就看着不对，问了一圈都说没事"},
-      {"actor": "27", "channel": "dm:27", "mode": "literal", "text": "我这边翻不到第868天回放了，你看看你那边还有没有"}
+      {"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "我就知道不是我眼花"},
+      {"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "我室友考上研说不来的那天，也是这样"},
+      {"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "那天我就看着不对，问了一圈都说没事"},
+      {"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "我这边翻不到第868天回放了，你看看你那边还有没有"}
     ],
     "required": {"27": ["dm:27"]}
   },
@@ -88,9 +88,9 @@
     "wait": "action_settled",
     "routes": [{"to": "archive"}],
     "examples": [
-      {"actor": "27", "channel": "dm:27", "mode": "literal", "text": "你也这么说"},
-      {"actor": "27", "channel": "dm:27", "mode": "literal", "text": "868那天我室友走的时候，他们也说是我卡了"},
-      {"actor": "27", "channel": "dm:27", "mode": "literal", "text": "你帮我翻下868那天的回放行吗，我这边根本找不到"}
+      {"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "你也这么说"},
+      {"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "868那天我室友走的时候，他们也说是我卡了"},
+      {"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "你帮我翻下868那天的回放行吗，我这边根本找不到"}
     ],
     "required": {"27": ["dm:27"]}
   },
@@ -104,7 +104,7 @@
       {
         "actor": "27",
         "channel": "dm:27",
-        "mode": "literal",
+        "mode": "meaning",
         "text": "让你别发公屏，以后别找我了",
         "intent": "leak27",
         "when": {"split": [1]}
@@ -127,7 +127,7 @@
     "method": "confirmed",
     "wait": "action_settled",
     "routes": [{"to": "archive"}],
-    "examples": [{"actor": "27", "channel": "dm:27", "mode": "literal", "text": "知道了"}],
+    "examples": [{"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "知道了"}],
     "required": {"27": ["dm:27"]}
   },
   "dismissed": {
@@ -135,7 +135,7 @@
     "method": "dismissed",
     "wait": "action_settled",
     "routes": [{"to": "archive"}],
-    "examples": [{"actor": "27", "channel": "dm:27", "mode": "literal", "text": "行，谢了"}],
+    "examples": [{"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "行，谢了"}],
     "required": {"27": ["dm:27"]}
   },
   "anonymous": {
@@ -143,7 +143,7 @@
     "method": "anonymous",
     "wait": "action_settled",
     "routes": [{"to": "pardon"}],
-    "examples": [{"actor": "提问箱", "channel": "qbox", "mode": "literal", "text": "他早就不生气了", "intent": "forgive"}],
+    "examples": [{"actor": "提问箱", "channel": "qbox", "mode": "meaning", "text": "他早就不生气了", "intent": "forgive"}],
     "required": {"提问箱": ["qbox"]}
   }
 }

@@ -618,3 +618,24 @@ def test_every_paid_tap_choice_rescues_before_settlement(script, spent):
         settle(restored)
         assert restored.state.node == ("window" if choice == "throw_pen" else "focus")
         assert restored.state.values["saved"] == 1
+
+
+def test_look_merges_in_flight_but_next_tier_still_plays(script):
+    s = Session(script)
+    report(s, "away_screen")
+    report(s, "away_screen")
+    assert s.state.counts["away_screen"] == 2
+    timeout(s)
+    assert s.state.node == "visiting" and s.state.active == ("insert", "look")
+    s.apply(dict(op="finish", name="look"))
+    assert s.state.active == ("action", "visiting")
+    assert replay(script, s.export()).state == s.state
+
+    s = second_act(script)
+    while s.state.active:
+        settle(s)
+    report(s, "away_screen")
+    report(s, "away_screen")
+    assert s.state.active == ("insert", "closer")
+    s.apply(dict(op="finish", name="closer"))
+    assert s.state.active == ("insert", "shadow")

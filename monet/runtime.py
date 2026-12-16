@@ -180,6 +180,12 @@ def adjust(s, w, score_id, points, key, crossings):
             w.broken[name] = {"reason": key, "from": old, "to": new}
 
 
+def reaction(s, w, kind):
+    row = s.events[kind].reactions.get(s.beats[w.node].act)
+    if row:
+        return ("insert", row[min(w.counts[kind], len(row)) - 1])
+
+
 def pump(s, w):
     n = s.beats[w.node]
     if w.active:
@@ -190,9 +196,8 @@ def pump(s, w):
         return
     while w.pending:
         kind = w.pending.pop(0)
-        row = s.events[kind].reactions.get(n.act)
-        if row:
-            w.active = ("insert", row[min(w.counts[kind], len(row)) - 1])
+        w.active = reaction(s, w, kind)
+        if w.active:
             return
     if n.wait == "action_settled":
         w.active = ("action", n.method)
@@ -352,8 +357,10 @@ def step(s, state, command, *, checking=False):
                 w.values.update(m.empty)
         w.known.update(e.known)
         score(s, w, key, e, crossings)
-        if n.act in e.reactions and key not in w.pending:
-            w.pending.append(key)
+        # Keep counting while an insert plays. Only a different reaction needs a slot.
+        if key not in w.pending and (next_insert := reaction(s, w, key)):
+            if next_insert != w.active:
+                w.pending.append(key)
         if n.wait == key or (
             n.goals
             and n.wait != "action_settled"

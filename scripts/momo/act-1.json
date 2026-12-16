@@ -16,7 +16,7 @@
         "when": {"alert27": [1]}
       },
       {"actor": "提问箱", "channel": "qbox", "mode": "meaning", "text": "我平时都不怎么下楼，哪记得那个", "intent": "password"},
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "刚来就要走呀", "intent": "farewell"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "跟玩家道别。如果他提到原因，只顺着他的原因接一句。你只看得见公屏消息，不知道他在哪儿、做了什么。", "intent": "farewell"},
       {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "问这个干嘛呀，我又不点外卖", "intent": "password"}
     ],
     "required": {"寞寞": ["public"], "芝士焗饭": ["public"], "提问箱": ["qbox"]},

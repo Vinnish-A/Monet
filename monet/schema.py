@@ -124,6 +124,7 @@ class Disconnect(Deadline):
 
 class Beat(Model):
     act: ID
+    title: Text | None = None
     method: ID | None = None
     goals: list[ID] = []
     wait: ID | None = None

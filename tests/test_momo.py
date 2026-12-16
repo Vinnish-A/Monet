@@ -239,6 +239,17 @@ def test_crossing_order_and_death(script):
     assert replay(script, s.export()).state == s.state
 
 
+def test_ring_names_every_node_for_the_player(script):
+    from monet import ring
+
+    nodes = ring(Session(script))["nodes"]
+    assert len(nodes) == len(script.beats)
+    for node in nodes:
+        assert node["title"] and node["title"] != node["id"]
+        assert not any(word in node["title"] for word in ("Agent", "状态机", "节点"))
+    assert {n["id"] for n in nodes if n["ending"]} == {"dead", "A", "B", "C", "Ω"}
+
+
 def test_every_ending_replays(script):
     from monet import check, jump
 

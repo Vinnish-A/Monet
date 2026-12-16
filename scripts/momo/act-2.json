@@ -1,6 +1,7 @@
 {
   "visitor": {
     "act": "II",
+    "title": "新游客挑衅",
     "method": "visitor",
     "wait": "action_settled",
     "routes": [{"to": "visitor_return"}],
@@ -16,6 +17,7 @@
   },
   "visitor_return": {
     "act": "II",
+    "title": "游客又上线",
     "method": "visitor_return",
     "wait": "action_settled",
     "routes": [{"to": "desync"}],
@@ -29,6 +31,7 @@
   },
   "desync": {
     "act": "II",
+    "title": "画面对不上",
     "method": "desync",
     "wait": "action_settled",
     "routes": [{"to": "compare"}],
@@ -41,6 +44,7 @@
   },
   "compare": {
     "act": "II",
+    "title": "27 发来截图",
     "method": "compare",
     "wait": "action_settled",
     "routes": [{"to": "screenshot"}],
@@ -54,6 +58,7 @@
   },
   "screenshot": {
     "act": "II",
+    "title": "截图对账",
     "choices": {
       "honest": {"to": "believed", "set": {"truth": 1}, "known": ["mismatch"], "when": {"split": [0]}},
       "gray": {"to": "doubt", "when": {"split": [0]}},
@@ -71,6 +76,7 @@
   },
   "believed": {
     "act": "II",
+    "title": "27 信了你",
     "method": "believed",
     "wait": "action_settled",
     "routes": [{"to": "archive"}],
@@ -84,6 +90,7 @@
   },
   "doubt": {
     "act": "II",
+    "title": "27 又起了疑",
     "method": "doubt",
     "wait": "action_settled",
     "routes": [{"to": "archive"}],
@@ -96,6 +103,7 @@
   },
   "archive": {
     "act": "II",
+    "title": "回放少了几天",
     "choices": {"pause": {"to": "shadow", "when": {"v868": [1], "paused": [0]}, "set": {"paused": 1}}, "continue": {"to": "anonymous"}},
     "method": "missing_recordings",
     "timeout": {"seconds": 900, "to": "anonymous"},
@@ -111,9 +119,10 @@
       }
     ]
   },
-  "shadow": {"act": "II", "method": "shadow", "wait": "action_settled", "routes": [{"to": "shadow_reply"}]},
+  "shadow": {"act": "II", "title": "暂停后的人影", "method": "shadow", "wait": "action_settled", "routes": [{"to": "shadow_reply"}]},
   "shadow_reply": {
     "act": "II",
+    "title": "告不告诉 27",
     "choices": {
       "report_shadow": {"to": "confirmed", "when": {"split": [0]}, "set": {"saw_shadow": 1}},
       "comfort": {"to": "dismissed", "when": {"split": [0]}},
@@ -124,6 +133,7 @@
   },
   "confirmed": {
     "act": "II",
+    "title": "告诉了 27",
     "method": "confirmed",
     "wait": "action_settled",
     "routes": [{"to": "archive"}],
@@ -132,6 +142,7 @@
   },
   "dismissed": {
     "act": "II",
+    "title": "27 不再追问",
     "method": "dismissed",
     "wait": "action_settled",
     "routes": [{"to": "archive"}],
@@ -140,6 +151,7 @@
   },
   "anonymous": {
     "act": "II",
+    "title": "匿名帖",
     "method": "anonymous",
     "wait": "action_settled",
     "routes": [{"to": "pardon"}],

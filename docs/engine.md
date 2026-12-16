@@ -113,7 +113,7 @@ ctx = context(session, "a", "open")
 - `dialogue` 的每一条形如 `{"at":1,"line":{"channel":"open","text":"R","facts":["ready"]}}`，`at` 从 1 开始，指向对应的命令。消息正文和实际显示过的台词不会重新生成。结构化的证据事件会保留用于核对的 `content`。纯聊天只记一条占位命令和摘要。
 - `replay(script, session.export())` 从入口重新跑一遍，每一步都比较摘要和路径。剧本哈希不同时，整个槽失效。调试时用 `debug=True` 或 `monet replay --debug` 允许版本不同，这时返回第一个不一致之前的会话，`stopped` 是出问题那一步的编号，起点就不一致时为 0。摘要只用来发现损坏，不提供防伪签名。只接受服务端自己保存的记录。
 - `session.restore_checkpoint(at)` 校验断点，并返回一个重放到该前缀的新会话。0 表示起点；聊天和技术故障不单独留断点。调试跳转 `jump(script, report, node)` 会重放见证路径。`transient` 表示只能自动通过的节点，路径里会包含它，但游标会停在它后面那一个稳定的拍上。
-- 设计导出 `design(script, report)` 包含完整的 `script`、统计 `stats`、节点数 `nodes` 和边数 `edges`，只在开发侧使用。星环 `ring(session)` 返回 `{"nodes":[{"id":"a","act":"I","to":[]}],"path":["a"],"checkpoints":[{"node":"a","at":0}]}`。同一个节点可以有多个断点。前端只能使用本局已经解锁的 `at`，不能把设计图和任意的见证跳转暴露给玩家。
+- 设计导出 `design(script, report)` 包含完整的 `script`、统计 `stats`、节点数 `nodes` 和边数 `edges`，只在开发侧使用。星环 `ring(session)` 返回 `{"nodes":[{"id":"a","act":"I","title":"开场","ending":false,"to":[]}],"path":["a"],"checkpoints":[{"node":"a","at":0}]}`。`title` 是节点给玩家看的短标题，没有登记时为 `null`。同一个节点可以有多个断点。前端只能使用本局已经解锁的 `at`，不能把设计图和任意的见证跳转暴露给玩家。
 - 需要冻结在线列表的节点，登记 `snapshot:true`，每个人物的 `online` 条件决定他当时是否在线。`settlement(session)` 返回在线快照，以及按人物索引的 `broken`；其中每一项包含 `reason`、`from`、`to`，还有 `last`，也就是这个人物在本人 private 渠道里实际说的最后一句台词。没有记录时，对应的值为 null。
 
 ## 穷举范围与取舍

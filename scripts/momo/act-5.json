@@ -1,6 +1,7 @@
 {
   "clear": {
     "act": "V",
+    "title": "清场",
     "method": "clear",
     "wait": "action_settled",
     "routes": [{"to": "camera"}],
@@ -13,6 +14,7 @@
   },
   "camera": {
     "act": "V",
+    "title": "她也想看看你",
     "choices": {"allow": {"to": "allow"}, "deny": {"to": "deny"}},
     "method": "camera",
     "examples": [{"actor": "寞寞", "channel": "tablemate", "mode": "literal", "text": "我一直让你看我，公平一点好不好"}],
@@ -20,6 +22,7 @@
   },
   "allow": {
     "act": "V",
+    "title": "打开摄像头",
     "method": "allow",
     "wait": "action_settled",
     "routes": [{"to": "memory"}],
@@ -31,6 +34,7 @@
   },
   "deny": {
     "act": "V",
+    "title": "没开摄像头",
     "method": "deny",
     "wait": "action_settled",
     "routes": [{"to": "memory"}],
@@ -42,6 +46,7 @@
   },
   "memory": {
     "act": "V",
+    "title": "她翻旧账",
     "method": "memory",
     "wait": "action_settled",
     "routes": [{"to": "stay1"}],
@@ -57,6 +62,7 @@
   },
   "stay1": {
     "act": "V",
+    "title": "留不留下",
     "choices": {
       "accept": {"to": "diary", "set": {"signed": 1}},
       "gray": {"to": "diary", "set": {"signed": 1}},
@@ -73,6 +79,7 @@
   },
   "stay2": {
     "act": "V",
+    "title": "她又问了一次",
     "choices": {
       "accept": {"to": "diary", "set": {"signed": 1}},
       "gray": {"to": "diary", "set": {"signed": 1}},
@@ -89,6 +96,7 @@
   },
   "stay3": {
     "act": "V",
+    "title": "最后一次问",
     "choices": {
       "accept": {"to": "diary", "set": {"signed": 1}},
       "gray": {"to": "diary", "set": {"signed": 1}},
@@ -103,9 +111,10 @@
     "required": {"寞寞": ["tablemate"], "灰字": ["composer"]},
     "timeout": {"seconds": 30, "to": "automatic"}
   },
-  "automatic": {"act": "V", "method": "automatic", "wait": "action_settled", "routes": [{"to": "diary", "set": {"signed": 1}}]},
+  "automatic": {"act": "V", "title": "灰字替你答应", "method": "automatic", "wait": "action_settled", "routes": [{"to": "diary", "set": {"signed": 1}}]},
   "kick": {
     "act": "V",
+    "title": "被踢出直播间",
     "method": "kick",
     "wait": "action_settled",
     "routes": [
@@ -117,22 +126,25 @@
     "examples": [{"actor": "寞寞", "channel": "tablemate", "mode": "meaning", "text": "听清他的拒绝，结合他说的具体内容作出冷淡的回应。"}],
     "required": {"寞寞": ["tablemate"]}
   },
-  "recognized": {"act": "V", "method": "recognized", "wait": "action_settled", "routes": [{"to": "dead"}]},
+  "recognized": {"act": "V", "title": "门外的声音贴近", "method": "recognized", "wait": "action_settled", "routes": [{"to": "dead"}]},
   "reconnect": {
     "act": "V",
+    "title": "重连回来",
     "choices": {"back": {"to": "spill"}, "expired": {"to": "dead"}},
     "method": "reconnect",
     "timeout": {"seconds": 60, "to": "dead"}
   },
   "half_grace": {
     "act": "V",
+    "title": "时间更少了",
     "choices": {"back": {"to": "spill"}, "expired": {"to": "dead"}},
     "method": "half_grace",
     "timeout": {"seconds": 30, "to": "dead"}
   },
-  "spill": {"act": "V", "method": "spill", "wait": "action_settled", "routes": [{"to": "pen"}]},
+  "spill": {"act": "V", "title": "她碰倒笔筒", "method": "spill", "wait": "action_settled", "routes": [{"to": "pen"}]},
   "pen": {
     "act": "V",
+    "title": "笔又掉了出来",
     "timeout": {"seconds": 30, "to": "dead"},
     "choices": {
       "return_pen": {"to": "good"},
@@ -144,12 +156,14 @@
   },
   "lit": {
     "act": "V",
+    "title": "试播窗口亮了",
     "timeout": {"seconds": 30, "to": "dead"},
     "choices": {"return_pen": {"to": "good"}, "signal": {"to": "ready"}, "enter": {"to": "landing"}, "miss": {"to": "dead"}},
     "method": "lit"
   },
   "called": {
     "act": "V",
+    "title": "喊出暗号",
     "choices": {"return_pen": {"to": "good"}, "drag": {"to": "ready", "when": {"summary:IV:trial": [1]}}},
     "method": "called",
     "leave": {"seconds": 30, "to": "dead"},
@@ -181,6 +195,7 @@
   },
   "ready": {
     "act": "V",
+    "title": "窗口还亮着",
     "choices": {"return_pen": {"to": "good"}, "enter": {"to": "landing"}},
     "method": "ready",
     "leave": {"seconds": 30, "to": "dead"},
@@ -212,21 +227,24 @@
   },
   "good": {
     "act": "V",
+    "title": "把笔还给她",
     "method": "good",
     "wait": "action_settled",
     "routes": [{"to": "diary"}],
     "examples": [{"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "乖"}],
     "required": {"寞寞": ["public"]}
   },
-  "diary": {"act": "V", "method": "diary", "wait": "action_settled", "routes": [{"to": "day1031"}]},
+  "diary": {"act": "V", "title": "她的本子", "method": "diary", "wait": "action_settled", "routes": [{"to": "day1031"}]},
   "day1031": {
     "act": "V",
+    "title": "第 1031 天",
     "method": "day1031",
     "wait": "action_settled",
     "routes": [{"when": {"signed": [1]}, "to": "welcome_back"}, {"to": "erase1"}]
   },
   "erase1": {
     "act": "V",
+    "title": "抢退格·第 1 轮",
     "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase2"}},
     "method": "greeting",
     "examples": [{"actor": "群众", "channel": "public", "mode": "literal", "text": "真一直在自习啊？"}],
@@ -235,18 +253,21 @@
   },
   "erase2": {
     "act": "V",
+    "title": "抢退格·第 2 轮",
     "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase3"}},
     "method": "greeting",
     "timeout": {"seconds": 12, "to": "welcome_back"}
   },
   "erase3": {
     "act": "V",
+    "title": "抢退格·第 3 轮",
     "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase4"}},
     "method": "greeting",
     "timeout": {"seconds": 12, "to": "welcome_back"}
   },
   "erase4": {
     "act": "V",
+    "title": "抢退格·第 4 轮",
     "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase5"}},
     "method": "swallow",
     "examples": [
@@ -258,70 +279,81 @@
   },
   "erase5": {
     "act": "V",
+    "title": "抢退格·第 5 轮",
     "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase6"}},
     "method": "swallow",
     "timeout": {"seconds": 12, "to": "welcome_back"}
   },
   "erase6": {
     "act": "V",
+    "title": "抢退格·第 6 轮",
     "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase7"}},
     "method": "swallow",
     "timeout": {"seconds": 12, "to": "welcome_back"}
   },
   "erase7": {
     "act": "V",
+    "title": "抢退格·第 7 轮",
     "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase8"}},
     "method": "swallow",
     "timeout": {"seconds": 12, "to": "welcome_back"}
   },
   "erase8": {
     "act": "V",
+    "title": "抢退格·第 8 轮",
     "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase9"}},
     "method": "breathless",
     "timeout": {"seconds": 12, "to": "welcome_back"}
   },
   "erase9": {
     "act": "V",
+    "title": "抢退格·第 9 轮",
     "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase10"}},
     "method": "breathless",
     "timeout": {"seconds": 12, "to": "welcome_back"}
   },
   "erase10": {
     "act": "V",
+    "title": "抢退格·第 10 轮",
     "choices": {"sent": {"to": "welcome_back"}, "cleared": {"to": "erase11"}},
     "method": "breathless",
     "timeout": {"seconds": 12, "to": "welcome_back"}
   },
   "erase11": {
     "act": "V",
+    "title": "抢退格·第 11 轮",
     "choices": {"sent": {"to": "welcome_back"}, "last_clear": {"to": "resist"}},
     "method": "breathless",
     "timeout": {"seconds": 12, "to": "welcome_back"}
   },
   "welcome_back": {
     "act": "V",
+    "title": "替你说了欢迎",
     "method": "welcome_back",
     "wait": "action_settled",
     "routes": [{"to": "A"}],
     "examples": [{"actor": "群众", "channel": "public", "mode": "literal", "text": "行，那我也挂着看会儿书"}],
     "required": {"群众": ["public"]}
   },
-  "resist": {"act": "V", "method": "resist", "wait": "action_settled", "routes": [{"to": "B"}]},
+  "resist": {"act": "V", "title": "输入框空了", "method": "resist", "wait": "action_settled", "routes": [{"to": "B"}]},
   "shortcut": {
     "act": "V",
+    "title": "从试播画面落进楼里",
     "method": "shortcut",
     "wait": "action_settled",
     "routes": [{"to": "landing", "set": {"shortcut": 1}}]
   },
-  "landing": {"act": "V", "method": "landing", "wait": "action_settled", "routes": [{"to": "gate"}], "snapshot": true},
+  "landing": {"act": "V", "title": "落在一楼门外", "method": "landing", "wait": "action_settled", "routes": [{"to": "gate"}], "snapshot": true},
   "gate": {
     "act": "V",
+    "title": "一楼铁门",
     "choices": {"code": {"to": "hall"}, "key": {"to": "hall"}, "caught": {"to": "dead"}, "wrong": {"to": "gate"}},
     "method": "gate",
     "events": ["found_芝士焗饭", "found_夜航", "found_小满", "found_27"]
   },
   "hall": {
     "act": "V",
+    "title": "一楼门厅",
     "method": "hall",
     "wait": "action_settled",
     "routes": [{"when": {"shortcut": [1]}, "to": "mislead"}, {"to": "stairs"}],
@@ -329,6 +361,7 @@
   },
   "mislead": {
     "act": "V",
+    "title": "楼上的笔尖亮了",
     "method": "mislead",
     "wait": "action_settled",
     "routes": [{"to": "stairs"}],
@@ -336,6 +369,7 @@
   },
   "stairs": {
     "act": "V",
+    "title": "在楼里找真门",
     "choices": {
       "caught": {"to": "dead"},
       "safe": {"to": "room314"},
@@ -348,6 +382,7 @@
   },
   "room314": {
     "act": "V",
+    "title": "314 的灯",
     "method": "room314",
     "wait": "action_settled",
     "routes": [{"to": "stairs"}],
@@ -355,6 +390,7 @@
   },
   "trap": {
     "act": "V",
+    "title": "门后扑来的人",
     "method": "trap",
     "wait": "action_settled",
     "routes": [{"to": "stairs"}],
@@ -362,6 +398,7 @@
   },
   "ritual": {
     "act": "V",
+    "title": "送她走",
     "choices": {"release": {"to": "slip1"}, "cross": {"to": "unplug"}},
     "method": "ritual",
     "timeout": {"seconds": 25, "to": "dead"},
@@ -369,6 +406,7 @@
   },
   "slip1": {
     "act": "V",
+    "title": "笔弹回纸心",
     "timeout": {"seconds": 25, "to": "dead"},
     "choices": {"release": {"to": "slip2"}, "cross": {"to": "unplug"}},
     "method": "ritual",
@@ -376,17 +414,19 @@
   },
   "slip2": {
     "act": "V",
+    "title": "门锁又松了",
     "timeout": {"seconds": 25, "to": "dead"},
     "choices": {"release": {"to": "dead"}, "cross": {"to": "unplug"}},
     "method": "ritual",
     "events": ["found_芝士焗饭", "found_夜航", "found_小满", "found_27"]
   },
-  "unplug": {"act": "V", "method": "unplug", "wait": "action_settled", "routes": [{"to": "C"}]},
-  "light": {"act": "V", "method": "light", "wait": "action_settled", "routes": [{"to": "Ω"}]},
-  "A": {"act": "V", "ending": true},
-  "B": {"act": "V", "ending": true},
+  "unplug": {"act": "V", "title": "红灯熄灭", "method": "unplug", "wait": "action_settled", "routes": [{"to": "C"}]},
+  "light": {"act": "V", "title": "推开真门", "method": "light", "wait": "action_settled", "routes": [{"to": "Ω"}]},
+  "A": {"act": "V", "title": "一直都在", "ending": true},
+  "B": {"act": "V", "title": "正在输入", "ending": true},
   "C": {
     "act": "V",
+    "title": "意义的荒原",
     "ending": true,
     "examples": [
       {
@@ -423,6 +463,6 @@
       }
     ]
   },
-  "dead": {"act": "V", "ending": true},
-  "Ω": {"act": "V", "ending": true}
+  "dead": {"act": "V", "title": "死亡", "ending": true},
+  "Ω": {"act": "V", "title": "光荣的进化", "ending": true}
 }

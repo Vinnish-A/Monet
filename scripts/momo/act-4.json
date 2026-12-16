@@ -1,14 +1,16 @@
 {
   "credit": {
     "act": "IV",
+    "title": "芝士记下的事",
     "routes": [
       {"to": "account", "award": {"trust芝士焗饭": 20}, "when": {"saved": [1]}},
       {"to": "account", "set": {"state芝士焗饭": "dead"}}
     ]
   },
-  "account": {"act": "IV", "routes": [{"to": "empty", "award": {"trust27": 10}, "when": {"truth": [1]}}, {"to": "empty"}]},
+  "account": {"act": "IV", "title": "27 记下的事", "routes": [{"to": "empty", "award": {"trust27": 10}, "when": {"truth": [1]}}, {"to": "empty"}]},
   "empty": {
     "act": "IV",
+    "title": "椅子空了",
     "choices": {"close_popup": {"to": "back"}},
     "method": "empty",
     "timeout": {"seconds": 180, "to": "back"},
@@ -48,7 +50,7 @@
     "required": {"寞寞": ["public"]}
   },
   "back": {
-    "act": "IV", "method": "back", "wait": "action_settled",
+    "act": "IV", "title": "她坐回来了", "method": "back", "wait": "action_settled",
     "routes": [
       {"to": "negotiate", "set": {"state27": "closed"}, "when": {"saved": [1], "split": [1]}},
       {"to": "negotiate"}
@@ -56,6 +58,7 @@
   },
   "negotiate": {
     "act": "IV",
+    "title": "取证和说服",
     "choices": {
       "stall": {"to": "lock0"},
       "done": {
@@ -326,10 +329,12 @@
   },
   "after_loss": {
     "act": "IV",
+    "title": "回到立约",
     "routes": [{"to": "negotiate", "set": {"state夜航": "closed"}, "when": {"state夜航": ["open"]}}, {"to": "negotiate"}]
   },
   "lock0": {
     "act": "IV",
+    "title": "夜航的去留",
     "routes": [
       {"to": "lock1", "set": {"final夜航": "dead"}, "when": {"state夜航": ["dead"]}},
       {
@@ -361,6 +366,7 @@
   },
   "lock1": {
     "act": "IV",
+    "title": "芝士的去留",
     "routes": [
       {"to": "lock2", "set": {"final芝士焗饭": "dead"}, "when": {"state芝士焗饭": ["dead"]}},
       {
@@ -392,6 +398,7 @@
   },
   "lock2": {
     "act": "IV",
+    "title": "小满的去留",
     "routes": [
       {"to": "lock3", "set": {"final小满": "dead"}, "when": {"state小满": ["dead"]}},
       {
@@ -423,6 +430,7 @@
   },
   "lock3": {
     "act": "IV",
+    "title": "27 的去留",
     "routes": [
       {"to": "clear", "set": {"final27": "dead"}, "when": {"state27": ["dead"]}},
       {
@@ -454,18 +462,22 @@
   },
   "loss0": {
     "act": "IV",
+    "title": "暗号喊早了·芝士",
     "routes": [{"when": {"state芝士焗饭": ["open", "closed"]}, "award": {"trust芝士焗饭": -20}, "to": "loss1"}, {"to": "loss1"}]
   },
   "loss1": {
     "act": "IV",
+    "title": "暗号喊早了·27",
     "routes": [{"when": {"state27": ["open", "closed"]}, "award": {"trust27": -20}, "to": "loss2"}, {"to": "loss2"}]
   },
   "loss2": {
     "act": "IV",
+    "title": "暗号喊早了·小满",
     "routes": [{"when": {"state小满": ["open", "closed"]}, "award": {"trust小满": -20}, "to": "loss3"}, {"to": "loss3"}]
   },
   "loss3": {
     "act": "IV",
+    "title": "暗号喊早了·夜航",
     "routes": [{"when": {"state夜航": ["open", "closed"]}, "award": {"trust夜航": -20}, "to": "after_loss"}, {"to": "after_loss"}]
   }
 }

@@ -13,7 +13,13 @@ def design(s, report):
 def ring(session):
     return dict(
         nodes=[
-            dict(id=k, act=n.act, to=sorted(set(targets(n))))
+            dict(
+                id=k,
+                act=n.act,
+                title=n.title,
+                ending=n.ending,
+                to=sorted(set(targets(n))),
+            )
             for k, n in session.script.beats.items()
         ],
         path=list(session.path),

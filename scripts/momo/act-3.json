@@ -1,6 +1,7 @@
 {
   "pardon": {
     "act": "III",
+    "title": "小林的号说了话",
     "method": "pardon",
     "wait": "action_settled",
     "routes": [{"to": "downstairs"}],
@@ -16,6 +17,7 @@
   },
   "downstairs": {
     "act": "III",
+    "title": "芝士下楼拿外卖",
     "method": "downstairs",
     "wait": "action_settled",
     "routes": [{"to": "borrowed"}],
@@ -24,6 +26,7 @@
   },
   "borrowed": {
     "act": "III",
+    "title": "假号报平安",
     "method": "borrowed",
     "wait": "action_settled",
     "routes": [{"to": "tapping"}],
@@ -32,6 +35,7 @@
   },
   "tapping": {
     "act": "III",
+    "title": "敲桌和敲门",
     "method": "tapping",
     "wait": "open_door",
     "routes": [{"to": "taken"}],
@@ -63,6 +67,7 @@
   },
   "drink": {
     "act": "III",
+    "title": "她端起杯子",
     "method": "drink",
     "wait": "action_settled",
     "routes": [{"to": "focus"}],
@@ -75,6 +80,7 @@
   },
   "interrupt": {
     "act": "III",
+    "title": "打断敲桌",
     "method": "interrupt",
     "wait": "action_settled",
     "routes": [{"to": "focus"}],
@@ -84,6 +90,7 @@
   },
   "thrown": {
     "act": "III",
+    "title": "笔被扔了出来",
     "method": "thrown",
     "wait": "action_settled",
     "routes": [{"to": "window"}],
@@ -93,6 +100,7 @@
   },
   "taken": {
     "act": "III",
+    "title": "门外安静了",
     "method": "taken",
     "wait": "action_settled",
     "routes": [{"to": "focus", "set": {"state芝士焗饭": "dead"}}],
@@ -102,12 +110,14 @@
   },
   "window": {
     "act": "III",
+    "title": "旧笔就在手边",
     "choices": {"drag": {"to": "shortcut", "when": {"count:ask_hidden": [1]}}, "miss": {"to": "focus"}},
     "method": "pen_window",
     "timeout": {"seconds": 30, "to": "focus"}
   },
   "focus": {
     "act": "III",
+    "title": "专注力测试",
     "method": "focus",
     "wait": "action_settled",
     "routes": [{"to": "credit", "set": {"box": "locked"}}]

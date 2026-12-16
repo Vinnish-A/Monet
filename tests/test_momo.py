@@ -597,3 +597,24 @@ def test_shaky_cheese_does_not_join_the_queue(script):
     assert [a for _, a in visits(s)] == order
     assert all(a in line for a, line in zip(order, result["pursuit"][1:4], strict=True))
     assert set(result["dead"]) == set(order)
+
+
+@pytest.mark.parametrize("spent", [False, True])
+def test_every_paid_tap_choice_rescues_before_settlement(script, spent):
+    initial = second_act(script, spent)
+    tap(initial)
+    choices = initial.stage()["choices"]
+    assert {"paid_action", "drink"} <= set(choices)
+    if not spent:
+        assert "throw_pen" in choices
+    for choice in choices:
+        s = replay(script, initial.export())
+        choose(s, choice)
+        assert s.state.values["saved"] == 1
+        assert bool(s.state.values["throw"]) == (choice == "throw_pen")
+        assert s.state.active == ("action", s.state.node)
+        assert s.state.node == {"drink": "drink", "throw_pen": "thrown"}.get(choice, "interrupt")
+        restored = replay(script, s.export())
+        settle(restored)
+        assert restored.state.node == ("window" if choice == "throw_pen" else "focus")
+        assert restored.state.values["saved"] == 1

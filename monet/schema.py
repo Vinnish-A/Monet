@@ -94,6 +94,8 @@ class Event(Model):
 
 
 class Edge(Model):
+    # Every group needs at least one matching alternative.
+    each: list[Annotated[list[Guard], Field(min_length=1)]] = []
     to: ID
     when: Guard = {}
     set: dict[ID, Value] = {}

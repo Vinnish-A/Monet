@@ -64,6 +64,9 @@ def live_keys(s):
         for edge in n.choices.values():
             keys.update(edge.when)
             keys.update(edge.requires)
+            for group in edge.each:
+                for option in group:
+                    keys.update(option)
         for r in n.routes:
             keys.update(r.when or {})
             keys.update(r.award)
@@ -193,7 +196,11 @@ def summary_classes(s):
             for o in [*b.choices.values(), *b.routes, *b.examples]
         ),
     ]:
-        for guard in [model.when or {}, getattr(model, "requires", {})]:
+        for guard in [
+            model.when or {},
+            getattr(model, "requires", {}),
+            *(g for group in getattr(model, "each", []) for g in group),
+        ]:
             for k, vs in guard.items():
                 guards[k].append(vs)
     for a in s.actors.values():

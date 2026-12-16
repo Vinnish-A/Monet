@@ -168,22 +168,23 @@ def test_evidence_is_verified_and_once(script):
     assert s.state.values["trust小满"] == 40
     assert "bind_小满" not in s.stage()["choices"]
     report(s, "panic")
-    assert s.state.node == "panic_exit"
-    settle(s)
+    assert s.state.active == ("insert", "panic_exit")
+    assert s.state.node == "negotiate"
+    s.apply(dict(op="finish", name="panic_exit"))
     assert "bind_小满" not in s.stage()["choices"]
 
 
 def test_awaken_or_lose(script):
     lost = play_proof(script, "another_light")
-    assert {"walkout", "clear"} <= set(lost.path)
-    s = play_proof(script, "another_light", lambda s: s.state.node == "replays")
+    assert lost.state.counts["walkout"] == 1 and "clear" in lost.path
+    s = play_proof(script, "another_light", lambda s: s.state.node == "negotiate")
     report(s, "dark_done")
     report(s, "ask_868")
     report(s, "wake_clip", key="868:end", content=script.tables["vod"]["868:end"])
-    choose(s, "done")
-    assert s.state.node == "realize"
-    settle(s)
-    choose(s, "done")
+    assert s.state.node == "negotiate"
+    assert s.state.active == ("insert", "realize")
+    s.apply(dict(op="finish", name="realize"))
+    assert "done" not in s.stage()["choices"]
     assert s.state.values["trust27"] == 40
     report(s, "warm_27")
     assert s.state.values["trust27"] == 60
@@ -368,7 +369,9 @@ def test_early_signal_and_signal_timeout(script):
     s = play_proof(script, "all_firm", lambda s: len(s.state.bound) == 4)
     choose(s, "early_27")
     report(s, "also_小满")
-    settle(s)
+    report(s, "premature")
+    assert s.state.active == ("insert", "premature")
+    s.apply(dict(op="finish", name="premature"))
     choose(s, "done")
     fields = s.state.summaries["IV"]["fields"]
     assert fields["27"] == fields["小满"] == "dead"
@@ -476,7 +479,9 @@ def test_penalties_and_order(script):
     before = s.state.values.copy()
     choose(s, "early_27")
     report(s, "also_小满")
-    settle(s)
+    report(s, "premature")
+    assert s.state.active == ("insert", "premature")
+    s.apply(dict(op="finish", name="premature"))
     for name in ("夜航", "27", "小满", "芝士焗饭"):
         k = "trust" + name
         assert s.state.values[k] == before[k] - (
@@ -496,7 +501,7 @@ def test_penalties_and_order(script):
 
 
 def test_unavailable_people_are_not_penalized(script):
-    s = play_proof(script, "another_light", lambda s: s.state.node == "question")
+    s = play_proof(script, "another_light", lambda s: s.state.counts.get("walkout"))
     before = s.state.values.copy()
     report(s, "mock_cheese")
     assert s.state.values["trust27"] == before["trust27"]

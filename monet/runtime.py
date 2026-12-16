@@ -136,7 +136,9 @@ def route(s, w, crossings):
 
 
 def available(s, w, edge):
-    if not matches(s, w, edge.when):
+    if not matches(s, w, edge.when) or not all(
+        any(matches(s, w, g) for g in group) for group in edge.each
+    ):
         return False
     if not edge.bind:
         return True

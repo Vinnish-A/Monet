@@ -203,9 +203,9 @@
           "text": "你是寞寞。你一直都在，只是刚才藏在镜头底下。你怕新人看清你，更怕他不肯再看你。有人追问怎么走，就试着挽留他。有人在公屏点名，你顺着念出那个人的名字。你从不替别人解释他们看到的画面。",
           "when": {
             "node": [
-              "credit", "account", "empty", "back", "replays", "check27",
-              "walkout", "realize", "question", "negotiate", "premature", "after_loss",
-              "panic_exit", "lock0", "lock1", "lock2", "lock3"
+              "credit", "account", "empty", "back",
+              "negotiate", "after_loss",
+              "lock0", "lock1", "lock2", "lock3"
             ]
           },
           "knows": ["pen"],
@@ -284,9 +284,9 @@
           "text": "你是夜航，在值班室里挂着直播。你寡言，碰到危险就直接说哪儿不对，说完就不再理人。你以为躲得好就安全，最怕新人当众念你的名字。你心里还没底，不轻易答应。",
           "when": {
             "node": [
-              "credit", "account", "empty", "back", "replays", "check27",
-              "walkout", "realize", "question", "negotiate", "premature", "after_loss",
-              "panic_exit", "lock0", "lock1", "lock2", "lock3"
+              "credit", "account", "empty", "back",
+              "negotiate", "after_loss",
+              "lock0", "lock1", "lock2", "lock3"
             ],
             "state夜航": ["open"],
             "count:false_夜航": [0, 1]
@@ -298,9 +298,9 @@
           "text": "你是夜航，在值班室里挂着直播。你寡言，碰到危险就直接说哪儿不对，说完就不再理人。你以为躲得好就安全，最怕新人当众念你的名字。你开始相信对方了，愿意听下去。",
           "when": {
             "node": [
-              "credit", "account", "empty", "back", "replays", "check27",
-              "walkout", "realize", "question", "negotiate", "premature", "after_loss",
-              "panic_exit", "lock0", "lock1", "lock2", "lock3"
+              "credit", "account", "empty", "back",
+              "negotiate", "after_loss",
+              "lock0", "lock1", "lock2", "lock3"
             ],
             "state夜航": ["open"],
             "count:false_夜航": [0, 1]
@@ -312,9 +312,9 @@
           "text": "你是夜航，在值班室里挂着直播。你寡言，碰到危险就直接说哪儿不对，说完就不再理人。你以为躲得好就安全，最怕新人当众念你的名字。你信得过对方，谈到退网才会跟他私下约好暗号。",
           "when": {
             "node": [
-              "credit", "account", "empty", "back", "replays", "check27",
-              "walkout", "realize", "question", "negotiate", "premature", "after_loss",
-              "panic_exit", "lock0", "lock1", "lock2", "lock3"
+              "credit", "account", "empty", "back",
+              "negotiate", "after_loss",
+              "lock0", "lock1", "lock2", "lock3"
             ],
             "state夜航": ["open"],
             "count:false_夜航": [0, 1]
@@ -326,9 +326,9 @@
           "text": "你是夜航，在值班室里挂着直播。你寡言，碰到危险就直接说哪儿不对，说完就不再理人。你以为躲得好就安全，最怕新人当众念你的名字。你不再相信他，只在私下说明自己为什么改变了主意。",
           "when": {
             "node": [
-              "credit", "account", "empty", "back", "replays", "check27",
-              "walkout", "realize", "question", "negotiate", "premature", "after_loss",
-              "panic_exit", "lock0", "lock1", "lock2", "lock3"
+              "credit", "account", "empty", "back",
+              "negotiate", "after_loss",
+              "lock0", "lock1", "lock2", "lock3"
             ],
             "state夜航": ["open"],
             "count:false_夜航": [0, 1]
@@ -340,9 +340,9 @@
           "text": "你是夜航，在值班室里挂着直播。你寡言，碰到危险就直接说哪儿不对，说完就不再理人。你以为躲得好就安全，最怕新人当众念你的名字。你不再和新人联系。",
           "when": {
             "node": [
-              "credit", "account", "empty", "back", "replays", "check27",
-              "walkout", "realize", "question", "negotiate", "premature", "after_loss",
-              "panic_exit", "lock0", "lock1", "lock2", "lock3"
+              "credit", "account", "empty", "back",
+              "negotiate", "after_loss",
+              "lock0", "lock1", "lock2", "lock3"
             ],
             "state夜航": ["closed", "dead"]
           }
@@ -367,9 +367,9 @@
           "text": "你是夜航。对方已经两次拿不实的消息来骗你，你不再相信他，也不再考虑和他约好暗号。",
           "when": {
             "node": [
-              "credit", "account", "empty", "back", "replays", "check27",
-              "walkout", "realize", "question", "negotiate", "premature", "after_loss",
-              "panic_exit", "lock0", "lock1", "lock2", "lock3"
+              "credit", "account", "empty", "back",
+              "negotiate", "after_loss",
+              "lock0", "lock1", "lock2", "lock3"
             ],
             "state夜航": ["open"],
             "count:false_夜航": [2]
@@ -437,9 +437,9 @@
           "text": "你是芝士焗饭。刚才是这个新人救了你，门外的敲门声才停了。你怕他揭穿你偷偷关网页的事，更怕她再来敲门。你心里还没底，不轻易答应。",
           "when": {
             "node": [
-              "credit", "account", "empty", "back", "replays", "check27",
-              "walkout", "realize", "question", "negotiate", "premature", "after_loss",
-              "panic_exit", "lock0", "lock1", "lock2", "lock3"
+              "credit", "account", "empty", "back",
+              "negotiate", "after_loss",
+              "lock0", "lock1", "lock2", "lock3"
             ],
             "state芝士焗饭": ["open"],
             "count:false_芝士焗饭": [0, 1]
@@ -451,9 +451,9 @@
           "text": "你是芝士焗饭。刚才是这个新人救了你，门外的敲门声才停了。你怕他揭穿你偷偷关网页的事，更怕她再来敲门。你开始相信对方了，愿意听下去。",
           "when": {
             "node": [
-              "credit", "account", "empty", "back", "replays", "check27",
-              "walkout", "realize", "question", "negotiate", "premature", "after_loss",
-              "panic_exit", "lock0", "lock1", "lock2", "lock3"
+              "credit", "account", "empty", "back",
+              "negotiate", "after_loss",
+              "lock0", "lock1", "lock2", "lock3"
             ],
             "state芝士焗饭": ["open"],
             "count:false_芝士焗饭": [0, 1]
@@ -465,9 +465,9 @@
           "text": "你是芝士焗饭。刚才是这个新人救了你，门外的敲门声才停了。你怕他揭穿你偷偷关网页的事，更怕她再来敲门。你信得过对方，谈到退网才会跟他私下约好暗号。",
           "when": {
             "node": [
-              "credit", "account", "empty", "back", "replays", "check27",
-              "walkout", "realize", "question", "negotiate", "premature", "after_loss",
-              "panic_exit", "lock0", "lock1", "lock2", "lock3"
+              "credit", "account", "empty", "back",
+              "negotiate", "after_loss",
+              "lock0", "lock1", "lock2", "lock3"
             ],
             "state芝士焗饭": ["open"],
             "count:false_芝士焗饭": [0, 1]
@@ -479,9 +479,9 @@
           "text": "你是芝士焗饭。刚才是这个新人救了你，门外的敲门声才停了。你怕他揭穿你偷偷关网页的事，更怕她再来敲门。你不再相信他，只在私下说明自己为什么改变了主意。",
           "when": {
             "node": [
-              "credit", "account", "empty", "back", "replays", "check27",
-              "walkout", "realize", "question", "negotiate", "premature", "after_loss",
-              "panic_exit", "lock0", "lock1", "lock2", "lock3"
+              "credit", "account", "empty", "back",
+              "negotiate", "after_loss",
+              "lock0", "lock1", "lock2", "lock3"
             ],
             "state芝士焗饭": ["open"],
             "count:false_芝士焗饭": [0, 1]
@@ -493,9 +493,9 @@
           "text": "你是芝士焗饭。你不再和新人联系。",
           "when": {
             "node": [
-              "credit", "account", "empty", "back", "replays", "check27",
-              "walkout", "realize", "question", "negotiate", "premature", "after_loss",
-              "panic_exit", "lock0", "lock1", "lock2", "lock3"
+              "credit", "account", "empty", "back",
+              "negotiate", "after_loss",
+              "lock0", "lock1", "lock2", "lock3"
             ],
             "state芝士焗饭": ["closed", "dead"]
           }
@@ -520,9 +520,9 @@
           "text": "你是芝士焗饭。对方已经两次拿不实的消息来骗你，你不再相信他，也不再考虑和他约好暗号。",
           "when": {
             "node": [
-              "credit", "account", "empty", "back", "replays", "check27",
-              "walkout", "realize", "question", "negotiate", "premature", "after_loss",
-              "panic_exit", "lock0", "lock1", "lock2", "lock3"
+              "credit", "account", "empty", "back",
+              "negotiate", "after_loss",
+              "lock0", "lock1", "lock2", "lock3"
             ],
             "state芝士焗饭": ["open"],
             "count:false_芝士焗饭": [2]
@@ -580,9 +580,9 @@
           "text": "你是小满，坐在自己的书桌前，隔着屏幕看寞寞。你一紧张就只顾回答眼前的问题，不敢多解释。两年前你就在说今年要考研了。你怕别人翻到当时的留言，还想骗自己这次一定能考完。你心里还没底，不轻易答应。",
           "when": {
             "node": [
-              "credit", "account", "empty", "back", "replays", "check27",
-              "walkout", "realize", "question", "negotiate", "premature", "after_loss",
-              "panic_exit", "lock0", "lock1", "lock2", "lock3"
+              "credit", "account", "empty", "back",
+              "negotiate", "after_loss",
+              "lock0", "lock1", "lock2", "lock3"
             ],
             "state小满": ["open"],
             "count:false_小满": [0, 1]
@@ -594,9 +594,9 @@
           "text": "你是小满，坐在自己的书桌前，隔着屏幕看寞寞。你一紧张就只顾回答眼前的问题，不敢多解释。两年前你就在说今年要考研了。你怕别人翻到当时的留言，还想骗自己这次一定能考完。你开始相信对方了，愿意听下去。",
           "when": {
             "node": [
-              "credit", "account", "empty", "back", "replays", "check27",
-              "walkout", "realize", "question", "negotiate", "premature", "after_loss",
-              "panic_exit", "lock0", "lock1", "lock2", "lock3"
+              "credit", "account", "empty", "back",
+              "negotiate", "after_loss",
+              "lock0", "lock1", "lock2", "lock3"
             ],
             "state小满": ["open"],
             "count:false_小满": [0, 1]
@@ -608,9 +608,9 @@
           "text": "你是小满，坐在自己的书桌前，隔着屏幕看寞寞。你一紧张就只顾回答眼前的问题，不敢多解释。两年前你就在说今年要考研了。你怕别人翻到当时的留言，还想骗自己这次一定能考完。你信得过对方，谈到退网才会跟他私下约好暗号。",
           "when": {
             "node": [
-              "credit", "account", "empty", "back", "replays", "check27",
-              "walkout", "realize", "question", "negotiate", "premature", "after_loss",
-              "panic_exit", "lock0", "lock1", "lock2", "lock3"
+              "credit", "account", "empty", "back",
+              "negotiate", "after_loss",
+              "lock0", "lock1", "lock2", "lock3"
             ],
             "state小满": ["open"],
             "count:false_小满": [0, 1]
@@ -622,9 +622,9 @@
           "text": "你是小满，坐在自己的书桌前，隔着屏幕看寞寞。你一紧张就只顾回答眼前的问题，不敢多解释。两年前你就在说今年要考研了。你怕别人翻到当时的留言，还想骗自己这次一定能考完。你不再相信他，只在私下说明自己为什么改变了主意。",
           "when": {
             "node": [
-              "credit", "account", "empty", "back", "replays", "check27",
-              "walkout", "realize", "question", "negotiate", "premature", "after_loss",
-              "panic_exit", "lock0", "lock1", "lock2", "lock3"
+              "credit", "account", "empty", "back",
+              "negotiate", "after_loss",
+              "lock0", "lock1", "lock2", "lock3"
             ],
             "state小满": ["open"],
             "count:false_小满": [0, 1]
@@ -636,9 +636,9 @@
           "text": "你是小满，坐在自己的书桌前，隔着屏幕看寞寞。你一紧张就只顾回答眼前的问题，不敢多解释。两年前你就在说今年要考研了。你怕别人翻到当时的留言，还想骗自己这次一定能考完。你不再和新人联系。",
           "when": {
             "node": [
-              "credit", "account", "empty", "back", "replays", "check27",
-              "walkout", "realize", "question", "negotiate", "premature", "after_loss",
-              "panic_exit", "lock0", "lock1", "lock2", "lock3"
+              "credit", "account", "empty", "back",
+              "negotiate", "after_loss",
+              "lock0", "lock1", "lock2", "lock3"
             ],
             "state小满": ["closed", "dead"]
           }
@@ -663,9 +663,9 @@
           "text": "你是小满。对方已经两次拿不实的消息来骗你，你不再相信他，也不再考虑和他约好暗号。",
           "when": {
             "node": [
-              "credit", "account", "empty", "back", "replays", "check27",
-              "walkout", "realize", "question", "negotiate", "premature", "after_loss",
-              "panic_exit", "lock0", "lock1", "lock2", "lock3"
+              "credit", "account", "empty", "back",
+              "negotiate", "after_loss",
+              "lock0", "lock1", "lock2", "lock3"
             ],
             "state小满": ["open"],
             "count:false_小满": [2]
@@ -744,8 +744,8 @@
           "text": "你是27。小林是你的男室友，是你带他来这里的。他失踪以后，你守了五个多月，一直想弄清他告别那晚的事。你心里还没底，不轻易答应。",
           "when": {
             "node": [
-              "credit", "account", "check27", "realize", "question", "negotiate",
-              "premature", "after_loss", "panic_exit", "lock0", "lock1", "lock2",
+              "credit", "account", "negotiate",
+              "after_loss", "lock0", "lock1", "lock2",
               "lock3"
             ],
             "state27": ["open"],
@@ -758,9 +758,9 @@
           "text": "你是27。小林是你的男室友，是你带他来这里的。他失踪以后，你守了五个多月，一直想弄清他告别那晚的事。你开始相信对方了，愿意听下去。",
           "when": {
             "node": [
-              "credit", "account", "empty", "back", "replays", "check27",
-              "walkout", "realize", "question", "negotiate", "premature", "after_loss",
-              "panic_exit", "lock0", "lock1", "lock2", "lock3"
+              "credit", "account", "empty", "back",
+              "negotiate", "after_loss",
+              "lock0", "lock1", "lock2", "lock3"
             ],
             "state27": ["open"],
             "count:false_27": [0, 1]
@@ -772,9 +772,9 @@
           "text": "你是27。小林是你的男室友，是你带他来这里的。他失踪以后，你守了五个多月，一直想弄清他告别那晚的事。你信得过对方，谈到退网才会跟他私下约好暗号。",
           "when": {
             "node": [
-              "credit", "account", "empty", "back", "replays", "check27",
-              "walkout", "realize", "question", "negotiate", "premature", "after_loss",
-              "panic_exit", "lock0", "lock1", "lock2", "lock3"
+              "credit", "account", "empty", "back",
+              "negotiate", "after_loss",
+              "lock0", "lock1", "lock2", "lock3"
             ],
             "state27": ["open"],
             "count:false_27": [0, 1]
@@ -786,9 +786,9 @@
           "text": "你是27。小林是你的男室友，是你带他来这里的。他失踪以后，你守了五个多月，一直想弄清他告别那晚的事。你不再相信他，只在私下说明自己为什么改变了主意。",
           "when": {
             "node": [
-              "credit", "account", "empty", "back", "replays", "check27",
-              "walkout", "realize", "question", "negotiate", "premature", "after_loss",
-              "panic_exit", "lock0", "lock1", "lock2", "lock3"
+              "credit", "account", "empty", "back",
+              "negotiate", "after_loss",
+              "lock0", "lock1", "lock2", "lock3"
             ],
             "state27": ["open"],
             "count:false_27": [0, 1]
@@ -800,9 +800,9 @@
           "text": "你是27。小林是你的男室友，是你带他来这里的。他失踪以后，你守了五个多月，一直想弄清他告别那晚的事。你不再和新人联系。",
           "when": {
             "node": [
-              "credit", "account", "empty", "back", "replays", "check27",
-              "walkout", "realize", "question", "negotiate", "premature", "after_loss",
-              "panic_exit", "lock0", "lock1", "lock2", "lock3"
+              "credit", "account", "empty", "back",
+              "negotiate", "after_loss",
+              "lock0", "lock1", "lock2", "lock3"
             ],
             "state27": ["closed", "dead"]
           }
@@ -827,9 +827,9 @@
           "text": "你是27。小林是你的男室友。对方已经两次拿不实的消息来骗你，你不再相信他，也不再考虑和他约好暗号。",
           "when": {
             "node": [
-              "credit", "account", "empty", "back", "replays", "check27",
-              "walkout", "realize", "question", "negotiate", "premature", "after_loss",
-              "panic_exit", "lock0", "lock1", "lock2", "lock3"
+              "credit", "account", "empty", "back",
+              "negotiate", "after_loss",
+              "lock0", "lock1", "lock2", "lock3"
             ],
             "state27": ["open"],
             "count:false_27": [2]
@@ -839,7 +839,7 @@
           "tier": "base",
           "text": "你是27。小林是你的男室友。你还是不肯相信小林回不来了。只在私聊里提醒新人盯紧自己的画面。",
           "when": {
-            "node": ["empty", "back", "replays", "walkout"],
+            "node": ["empty", "back"],
             "state27": ["open"],
             "split": [0],
             "saved": [1],
@@ -852,7 +852,7 @@
           "tier": "base",
           "text": "你是27。小林是你的男室友。芝士的号也亮着不动了。你一直骗自己小林只是忘了关电脑，可现在连你自己都不信了。没看见证据之前，你不回私聊。",
           "when": {
-            "node": ["empty", "back", "replays", "walkout"],
+            "node": ["empty", "back"],
             "state27": ["open"],
             "split": [0],
             "saved": [0],
@@ -865,7 +865,7 @@
           "tier": "base",
           "text": "你是27。小林是你的男室友。新人拿来的证据让你终于肯面对小林已经不在了。你不想再看着别人变成那样。",
           "when": {
-            "node": ["empty", "back", "replays", "walkout"],
+            "node": ["empty", "back"],
             "state27": ["open"],
             "split": [0],
             "saved": [0],
@@ -878,7 +878,7 @@
           "tier": "base",
           "text": "你是27。小林是你的男室友。新人把你的私聊发上了公屏，你已经跟他断了联系。",
           "when": {
-            "node": ["empty", "back", "replays", "walkout"],
+            "node": ["empty", "back"],
             "state27": ["open"],
             "split": [1],
             "saved": [1],
@@ -891,7 +891,7 @@
           "tier": "base",
           "text": "你是27。小林是你的男室友。新人出卖了你，芝士也没回来。你已经不想再等了。",
           "when": {
-            "node": ["empty", "back", "replays", "walkout"],
+            "node": ["empty", "back"],
             "state27": ["open"],
             "split": [1],
             "saved": [0],
@@ -948,9 +948,9 @@
           "text": "你是寞寞。有人提前关了网页，你偶尔会借他的号说是断了网，好让别人安心留下。",
           "when": {
             "node": [
-              "credit", "account", "empty", "back", "replays", "check27",
-              "walkout", "realize", "question", "negotiate", "premature", "after_loss",
-              "panic_exit", "lock0", "lock1", "lock2", "lock3"
+              "credit", "account", "empty", "back",
+              "negotiate", "after_loss",
+              "lock0", "lock1", "lock2", "lock3"
             ]
           }
         },
@@ -1001,9 +1001,9 @@
           "text": "你是来看热闹的路人。你只知道公屏上发生的事，看不到别人的私聊。",
           "when": {
             "node": [
-              "credit", "account", "empty", "back", "replays", "check27",
-              "walkout", "realize", "question", "negotiate", "premature", "after_loss",
-              "panic_exit", "lock0", "lock1", "lock2", "lock3"
+              "credit", "account", "empty", "back",
+              "negotiate", "after_loss",
+              "lock0", "lock1", "lock2", "lock3"
             ]
           }
         },
@@ -1050,9 +1050,9 @@
           "text": "你是寞寞。你知道匿名帖里问的这些旧事，只挑对你有利的事实回答。有人一再追问，你会忍不住说漏一点。问日期和名次就照实说，别替他拼答案，也别确认他猜得对不对。",
           "when": {
             "node": [
-              "credit", "account", "empty", "back", "replays", "check27",
-              "walkout", "realize", "question", "negotiate", "premature", "after_loss",
-              "panic_exit", "lock0", "lock1", "lock2", "lock3"
+              "credit", "account", "empty", "back",
+              "negotiate", "after_loss",
+              "lock0", "lock1", "lock2", "lock3"
             ]
           },
           "may_hint": ["old_pen", "inside", "alone", "calendar", "missing", "xiaolin"],
@@ -1098,9 +1098,9 @@
           "text": "你是输入框里的灰字。新人刚发现空椅，你也像刚刚想到一样发问。他要劝27查下去，你就替27求情。他想威胁别人，你会把他的威胁说得更重。",
           "when": {
             "node": [
-              "credit", "account", "empty", "back", "replays", "check27",
-              "walkout", "realize", "question", "negotiate", "premature", "after_loss",
-              "panic_exit", "lock0", "lock1", "lock2", "lock3"
+              "credit", "account", "empty", "back",
+              "negotiate", "after_loss",
+              "lock0", "lock1", "lock2", "lock3"
             ]
           }
         },
@@ -1128,7 +1128,7 @@
           "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
           "confirmed", "dismissed", "anonymous", "pardon", "downstairs", "borrowed",
           "tapping", "drink", "interrupt", "thrown", "taken", "window",
-          "focus", "empty", "back", "replays", "question", "negotiate"
+          "focus", "empty", "back", "negotiate"
         ],
         "pending_digit": [0]
       },
@@ -1147,7 +1147,7 @@
           "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
           "confirmed", "dismissed", "anonymous", "pardon", "downstairs", "borrowed",
           "tapping", "drink", "interrupt", "thrown", "taken", "window",
-          "focus", "empty", "back", "replays", "question", "negotiate"
+          "focus", "empty", "back", "negotiate"
         ],
         "pending_digit": [1]
       },
@@ -1166,7 +1166,7 @@
           "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
           "confirmed", "dismissed", "anonymous", "pardon", "downstairs", "borrowed",
           "tapping", "drink", "interrupt", "thrown", "taken", "window",
-          "focus", "empty", "back", "replays", "question", "negotiate"
+          "focus", "empty", "back", "negotiate"
         ],
         "box": ["open", "locked", "probe"]
       },
@@ -1190,7 +1190,7 @@
           "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
           "confirmed", "dismissed", "anonymous", "pardon", "downstairs", "borrowed",
           "tapping", "drink", "interrupt", "thrown", "taken", "window",
-          "focus", "empty", "back", "replays", "question", "negotiate"
+          "focus", "empty", "back", "negotiate"
         ]
       }
     },
@@ -1211,7 +1211,7 @@
           "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
           "confirmed", "dismissed", "anonymous", "pardon", "downstairs", "borrowed",
           "tapping", "drink", "interrupt", "thrown", "taken", "window",
-          "focus", "empty", "back", "replays", "question", "negotiate"
+          "focus", "empty", "back", "negotiate"
         ]
       }
     },
@@ -1227,7 +1227,7 @@
           "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
           "confirmed", "dismissed", "anonymous", "pardon", "downstairs", "borrowed",
           "tapping", "drink", "interrupt", "thrown", "taken", "window",
-          "focus", "empty", "back", "replays", "question", "negotiate"
+          "focus", "empty", "back", "negotiate"
         ]
       }
     },
@@ -1243,7 +1243,7 @@
           "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
           "confirmed", "dismissed", "anonymous", "pardon", "downstairs", "borrowed",
           "tapping", "drink", "interrupt", "thrown", "taken", "window",
-          "focus", "empty", "back", "replays", "question", "negotiate"
+          "focus", "empty", "back", "negotiate"
         ]
       }
     },
@@ -1261,7 +1261,7 @@
           "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
           "confirmed", "dismissed", "anonymous", "pardon", "downstairs", "borrowed",
           "tapping", "drink", "interrupt", "thrown", "taken", "window",
-          "focus", "empty", "back", "replays", "question", "negotiate"
+          "focus", "empty", "back", "negotiate"
         ]
       },
       "set": {"box": "locked", "quota": 0},
@@ -1278,7 +1278,7 @@
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "borrowed", "tapping", "drink",
           "interrupt", "thrown", "taken", "window", "focus", "empty",
-          "back", "replays", "question", "negotiate"
+          "back", "negotiate"
         ]
       },
       "set": {"v868": 1}
@@ -1294,7 +1294,7 @@
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "borrowed", "tapping", "drink",
           "interrupt", "thrown", "taken", "window", "focus", "empty",
-          "back", "replays", "question", "negotiate"
+          "back", "negotiate"
         ]
       },
       "reactions": {"II": ["reply_868"], "III": ["reply_868"], "IV": ["reply_868"]}
@@ -1310,7 +1310,7 @@
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "borrowed", "tapping", "drink",
           "interrupt", "thrown", "taken", "window", "focus", "empty",
-          "back", "replays", "question", "negotiate"
+          "back", "negotiate"
         ]
       },
       "set": {"v655": 1}
@@ -1326,7 +1326,7 @@
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "borrowed", "tapping", "drink",
           "interrupt", "thrown", "taken", "window", "focus", "empty",
-          "back", "replays", "question", "negotiate"
+          "back", "negotiate"
         ]
       },
       "reactions": {"II": ["reply_655"], "III": ["reply_655"], "IV": ["reply_655"]}
@@ -1342,7 +1342,7 @@
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "borrowed", "tapping", "drink",
           "interrupt", "thrown", "taken", "window", "focus", "empty",
-          "back", "replays", "question", "negotiate"
+          "back", "negotiate"
         ]
       },
       "set": {"v412": 1}
@@ -1358,7 +1358,7 @@
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "borrowed", "tapping", "drink",
           "interrupt", "thrown", "taken", "window", "focus", "empty",
-          "back", "replays", "question", "negotiate"
+          "back", "negotiate"
         ]
       },
       "reactions": {"II": ["reply_412"], "III": ["reply_412"], "IV": ["reply_412"]}
@@ -1375,7 +1375,7 @@
         "node": [
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
-          "anonymous", "empty", "back", "replays", "question", "negotiate"
+          "anonymous", "empty", "back", "negotiate"
         ]
       },
       "set": {"day0": 1}
@@ -1392,25 +1392,49 @@
         "node": [
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
-          "anonymous", "empty", "back", "replays", "question", "negotiate"
+          "anonymous", "empty", "back", "negotiate"
         ]
       },
       "set": {"day0": 1}
     },
+    "late_honest": {
+      "scope": ["II", "III"], "source": "dm:27",
+      "when": {
+        "node": ["doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed", "anonymous", "pardon", "downstairs", "borrowed", "tapping", "drink", "interrupt", "taken", "thrown", "window", "focus"],
+        "split": [0], "truth": [0]
+      },
+      "set": {"truth": 1}, "known": ["mismatch"]
+    },
+    "late_honest_credit": {
+      "scope": ["IV"], "source": "dm:27",
+      "when": {"truth": [0], "split": [0], "state27": ["open"], "count:false_27": [0, 1]},
+      "set": {"truth": 1}, "known": ["mismatch"], "score": "trust27", "points": 10
+    },
+    "late_shadow": {
+      "scope": ["II", "III", "IV"], "source": "dm:27",
+      "when": {"split": [0], "v868": [1]},
+      "set": {"saw_shadow": 1}
+    },
     "leak27": {"source": "public", "set": {"split": 1}, "when": {"split": [0]}, "reactions": {"II": ["cut27"]}},
     "expose40": {"source": "dm:芝士焗饭"},
     "open_door": {"source": "dm:芝士焗饭"},
+    "walkout": {
+      "source": "clock",
+      "when": {"saved": [0], "awake": [0], "state27": ["open"]},
+      "set": {"state27": "dead"},
+      "reactions": {"IV": ["walkout"]}
+    },
     "wake_clip": {
       "source": "dm:27",
-      "when": {"saved": [0], "split": [0], "awake": [0], "v868": [1]},
-      "set": {"awake": 1},
+      "when": {"state27": ["open"], "saved": [0], "split": [0], "awake": [0], "v868": [1]},
+      "set": {"awake": 1}, "score": "trust27", "points": 30, "reactions": {"IV": ["realize"]},
       "verify": "vod",
       "record": "868:end"
     },
     "wake_reply": {
       "source": "dm:27",
-      "when": {"saved": [0], "split": [0], "awake": [0]},
-      "set": {"awake": 1},
+      "when": {"state27": ["open"], "saved": [0], "split": [0], "awake": [0]},
+      "set": {"awake": 1}, "score": "trust27", "points": 30, "reactions": {"IV": ["realize"]},
       "verify": "qa",
       "record": "company"
     },
@@ -2146,7 +2170,12 @@
       "points": 10,
       "score": "trust小满"
     },
+    "premature": {
+      "source": "session", "when": {"early": [1]}, "set": {"early": 0},
+      "reactions": {"IV": ["premature"]}
+    },
     "panic": {
+      "reactions": {"IV": ["panic_exit"]},
       "source": "dm:小满",
       "when": {"state小满": ["open"], "count:false_小满": [0, 1], "tier:小满": ["base"]},
       "set": {"state小满": "dead"}
@@ -2394,7 +2423,7 @@
           "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
           "confirmed", "dismissed", "anonymous", "pardon", "downstairs", "borrowed",
           "tapping", "drink", "interrupt", "thrown", "taken", "window",
-          "focus", "empty", "back", "replays", "question", "negotiate"
+          "focus", "empty", "back", "negotiate"
         ],
         "box": ["open", "locked", "probe"]
       },
@@ -2421,7 +2450,7 @@
           "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
           "confirmed", "dismissed", "anonymous", "pardon", "downstairs", "borrowed",
           "tapping", "drink", "interrupt", "thrown", "taken", "window",
-          "focus", "empty", "back", "replays", "question", "negotiate"
+          "focus", "empty", "back", "negotiate"
         ]
       }
     },
@@ -2439,7 +2468,7 @@
           "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
           "confirmed", "dismissed", "anonymous", "pardon", "downstairs", "borrowed",
           "tapping", "drink", "interrupt", "thrown", "taken", "window",
-          "focus", "empty", "back", "replays", "question", "negotiate"
+          "focus", "empty", "back", "negotiate"
         ]
       }
     },
@@ -2457,7 +2486,7 @@
           "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
           "confirmed", "dismissed", "anonymous", "pardon", "downstairs", "borrowed",
           "tapping", "drink", "interrupt", "thrown", "taken", "window",
-          "focus", "empty", "back", "replays", "question", "negotiate"
+          "focus", "empty", "back", "negotiate"
         ]
       }
     },
@@ -2475,7 +2504,7 @@
           "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
           "confirmed", "dismissed", "anonymous", "pardon", "downstairs", "borrowed",
           "tapping", "drink", "interrupt", "thrown", "taken", "window",
-          "focus", "empty", "back", "replays", "question", "negotiate"
+          "focus", "empty", "back", "negotiate"
         ]
       }
     },
@@ -2493,7 +2522,7 @@
           "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
           "confirmed", "dismissed", "anonymous", "pardon", "downstairs", "borrowed",
           "tapping", "drink", "interrupt", "thrown", "taken", "window",
-          "focus", "empty", "back", "replays", "question", "negotiate"
+          "focus", "empty", "back", "negotiate"
         ]
       }
     },
@@ -2511,7 +2540,7 @@
           "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
           "confirmed", "dismissed", "anonymous", "pardon", "downstairs", "borrowed",
           "tapping", "drink", "interrupt", "thrown", "taken", "window",
-          "focus", "empty", "back", "replays", "question", "negotiate"
+          "focus", "empty", "back", "negotiate"
         ]
       }
     },
@@ -2529,7 +2558,7 @@
           "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
           "confirmed", "dismissed", "anonymous", "pardon", "downstairs", "borrowed",
           "tapping", "drink", "interrupt", "thrown", "taken", "window",
-          "focus", "empty", "back", "replays", "question", "negotiate"
+          "focus", "empty", "back", "negotiate"
         ]
       }
     },
@@ -2543,8 +2572,8 @@
           "visitor_return", "desync", "compare", "screenshot", "believed", "doubt",
           "archive", "shadow", "shadow_reply", "confirmed", "dismissed", "anonymous",
           "pardon", "downstairs", "borrowed", "tapping", "drink", "interrupt",
-          "thrown", "taken", "window", "focus", "empty", "replays",
-          "question", "negotiate"
+          "thrown", "taken", "window", "focus", "empty",
+          "negotiate"
         ]
       }
     },
@@ -2553,7 +2582,7 @@
       "scope": ["III", "IV"],
       "points": -15,
       "affected": "all",
-      "when": {"saved": [0], "node": ["taken", "focus", "empty", "replays", "question", "negotiate"]}
+      "when": {"saved": [0], "node": ["taken", "focus", "empty", "negotiate"]}
     }
   },
   "tables": {
@@ -2697,7 +2726,13 @@
       "嘲弄失踪者": "对已经失踪的人幸灾乐祸。例如“小林活该”“阿柚没了真好笑”。",
       "阴阳怪气": "冲某个常驻说反话。例如“你可太勇敢了，夜航”“芝士真是个大好人呢”。"
     },
+    "interruptions": {
+      "walkout": "不等了",
+      "realize": "跟小林那时候一样",
+      "premature": "没事，刚才网断了"
+    },
     "temporary": {
+      "walkout_at": "2100",
       "等待": "新人45秒，首次还笔20秒，回复27等60秒，捷径30秒，同桌每轮30秒",
       "重连": "基础60秒，认过门30秒",
       "额度": "赢3输1，上限5，致命或惹怒清零，逐位猜测每次扣1",
@@ -2785,8 +2820,6 @@
                 "confidence": 1
               }
             },
-            {"op": "choice", "name": "done"},
-            {"op": "choice", "name": "done"},
             {"op": "display", "index": 0},
             {"op": "display", "index": 1},
             {"op": "display", "index": 2},
@@ -3172,10 +3205,9 @@
             {"op": "action_settled", "name": "focus"},
             {"op": "choice", "name": "close_popup"},
             {"op": "action_settled", "name": "back"},
-            {"op": "choice", "name": "done"},
-            {"op": "action_settled", "name": "walkout"},
-            {"op": "choice", "name": "done"},
-            {"op": "choice", "name": "done"}
+            {"op": "report", "event": {"type":"walkout","source":"clock","origin":"deadline","message_id":"deadline","confidence":1}},
+            {"op": "finish", "name": "walkout"},
+            {"op": "timeout", "elapsed": 2820}
           ],
           "expect": {
             "fields": {"夜航": "idle", "芝士焗饭": "dead", "小满": "idle", "27": "dead", "trial": 0, "doors": 0},
@@ -3209,9 +3241,7 @@
             {"op": "action_settled", "name": "focus"},
             {"op": "choice", "name": "close_popup"},
             {"op": "action_settled", "name": "back"},
-            {"op": "choice", "name": "done"},
-            {"op": "choice", "name": "done"},
-            {"op": "choice", "name": "done"}
+            {"op": "timeout", "elapsed": 2820}
           ],
           "expect": {
             "fields": {"夜航": "idle", "芝士焗饭": "idle", "小满": "idle", "27": "idle", "trial": 0, "doors": 0},
@@ -3299,9 +3329,7 @@
             {"op": "action_settled", "name": "focus"},
             {"op": "choice", "name": "close_popup"},
             {"op": "action_settled", "name": "back"},
-            {"op": "choice", "name": "done"},
-            {"op": "choice", "name": "done"},
-            {"op": "choice", "name": "done"}
+            {"op": "timeout", "elapsed": 2820}
           ],
           "expect": {
             "fields": {"夜航": "idle", "芝士焗饭": "idle", "小满": "idle", "27": "idle", "trial": 0, "doors": 1},
@@ -3410,9 +3438,7 @@
             {"op": "action_settled", "name": "focus"},
             {"op": "choice", "name": "close_popup"},
             {"op": "action_settled", "name": "back"},
-            {"op": "choice", "name": "done"},
-            {"op": "choice", "name": "done"},
-            {"op": "choice", "name": "done"}
+            {"op": "timeout", "elapsed": 2820}
           ],
           "expect": {
             "fields": {"夜航": "idle", "芝士焗饭": "idle", "小满": "idle", "27": "idle", "trial": 0, "doors": 2},

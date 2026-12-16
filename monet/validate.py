@@ -235,6 +235,9 @@ def validate(s):
         for edge in n.choices.values():
             effects(edge)
             guard(edge.requires)
+            for group in edge.each:
+                for option in group:
+                    guard(option)
             require(bool(edge.requires) == bool(edge.failure), "shortcut needs failure")
             if edge.bind:
                 require(
@@ -289,6 +292,9 @@ def downstream_reads(s, key):
     for edge in n.choices.values():
         yield from edge.when
         yield from edge.requires
+        for group in edge.each:
+            for option in group:
+                yield from option
         if edge.bind:
             yield s.actors[edge.bind].score
     for r in n.routes:

@@ -46,208 +46,25 @@
     "events": ["wake_clip", "wake_reply"],
     "required": {"寞寞": ["public"]}
   },
-  "back": {"act": "IV", "method": "back", "wait": "action_settled", "routes": [{"to": "replays"}], "events": []},
-  "replays": {
-    "act": "IV",
-    "choices": {"done": {"to": "check27"}},
-    "method": "replays",
-    "timeout": {"seconds": 420, "to": "check27"},
-    "examples": [
-      {
-        "actor": "提问箱",
-        "channel": "qbox",
-        "mode": "meaning",
-        "text": "不是我的，早就写不出水了",
-        "qa": "old_pen",
-        "intent": "old_pen",
-        "when": {"box": ["open", "probe"]},
-        "facts": ["old_pen"]
-      },
-      {
-        "actor": "提问箱",
-        "channel": "qbox",
-        "mode": "meaning",
-        "text": "就算拿到了，你也找不到她的门",
-        "qa": "inside",
-        "intent": "inside",
-        "when": {"box": ["open", "probe"]},
-        "facts": ["inside"]
-      },
-      {
-        "actor": "提问箱",
-        "channel": "qbox",
-        "mode": "meaning",
-        "text": "你一个人试试",
-        "qa": "alone",
-        "intent": "alone",
-        "when": {"box": ["open", "probe"]},
-        "facts": ["alone"]
-      },
-      {
-        "actor": "提问箱",
-        "channel": "qbox",
-        "mode": "meaning",
-        "text": "他有伴了呀",
-        "qa": "company",
-        "intent": "xiaolin",
-        "when": {"box": ["open", "probe"], "saved": [0]},
-        "facts": ["xiaolin"]
-      },
-      {
-        "actor": "提问箱",
-        "channel": "qbox",
-        "mode": "meaning",
-        "text": "他还在呀，一直在线",
-        "qa": "xiaolin",
-        "intent": "xiaolin",
-        "when": {"box": ["open", "probe"], "saved": [1]},
-        "facts": ["xiaolin"]
-      },
-      {
-        "actor": "提问箱",
-        "channel": "qbox",
-        "mode": "meaning",
-        "text": "今年就考呀",
-        "qa": "calendar",
-        "intent": "calendar",
-        "when": {"box": ["open", "probe"]},
-        "facts": ["calendar"]
-      },
-      {
-        "actor": "提问箱",
-        "channel": "qbox",
-        "mode": "meaning",
-        "text": "他们的号不是都还亮着吗？",
-        "qa": "missing",
-        "intent": "missing",
-        "when": {"box": ["open", "probe"]},
-        "facts": ["missing"]
-      },
-      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "你又不出门，打听这个做什么", "intent": "password"}
-    ],
-    "events": ["wake_clip", "wake_reply"],
-    "required": {"寞寞": ["public"]}
-  },
-  "check27": {
-    "act": "IV",
+  "back": {
+    "act": "IV", "method": "back", "wait": "action_settled",
     "routes": [
-      {"to": "walkout", "set": {"state27": "dead"}, "when": {"saved": [0], "awake": [0]}},
-      {"to": "realize", "award": {"trust27": 30}, "when": {"saved": [0], "awake": [1]}},
-      {"to": "question", "set": {"state27": "closed"}, "when": {"saved": [1], "split": [1]}},
-      {"to": "question"}
+      {"to": "negotiate", "set": {"state27": "closed"}, "when": {"saved": [1], "split": [1]}},
+      {"to": "negotiate"}
     ]
-  },
-  "walkout": {
-    "act": "IV",
-    "method": "walkout",
-    "wait": "action_settled",
-    "routes": [{"to": "question"}],
-    "critical": true,
-    "examples": [{"actor": "27", "channel": "dm:27", "mode": "literal", "text": "不等了", "when": {"split": [0]}}]
-  },
-  "realize": {
-    "act": "IV",
-    "method": "realize",
-    "wait": "action_settled",
-    "routes": [{"to": "question"}],
-    "examples": [{"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "跟小林那时候一样"}],
-    "required": {"27": ["dm:27"]}
-  },
-  "question": {
-    "act": "IV",
-    "choices": {"done": {"to": "negotiate"}},
-    "method": "question",
-    "timeout": {"seconds": 300, "to": "negotiate"},
-    "examples": [
-      {
-        "actor": "提问箱",
-        "channel": "qbox",
-        "mode": "meaning",
-        "text": "不是我的，早就写不出水了",
-        "qa": "old_pen",
-        "intent": "old_pen",
-        "when": {"box": ["open", "probe"]},
-        "facts": ["old_pen"]
-      },
-      {
-        "actor": "提问箱",
-        "channel": "qbox",
-        "mode": "meaning",
-        "text": "就算拿到了，你也找不到她的门",
-        "qa": "inside",
-        "intent": "inside",
-        "when": {"box": ["open", "probe"]},
-        "facts": ["inside"]
-      },
-      {
-        "actor": "提问箱",
-        "channel": "qbox",
-        "mode": "meaning",
-        "text": "你一个人试试",
-        "qa": "alone",
-        "intent": "alone",
-        "when": {"box": ["open", "probe"]},
-        "facts": ["alone"]
-      },
-      {
-        "actor": "提问箱",
-        "channel": "qbox",
-        "mode": "meaning",
-        "text": "他有伴了呀",
-        "qa": "company",
-        "intent": "xiaolin",
-        "when": {"box": ["open", "probe"], "saved": [0]},
-        "facts": ["xiaolin"]
-      },
-      {
-        "actor": "提问箱",
-        "channel": "qbox",
-        "mode": "meaning",
-        "text": "他还在呀，一直在线",
-        "qa": "xiaolin",
-        "intent": "xiaolin",
-        "when": {"box": ["open", "probe"], "saved": [1]},
-        "facts": ["xiaolin"]
-      },
-      {
-        "actor": "提问箱",
-        "channel": "qbox",
-        "mode": "meaning",
-        "text": "今年就考呀",
-        "qa": "calendar",
-        "intent": "calendar",
-        "when": {"box": ["open", "probe"]},
-        "facts": ["calendar"]
-      },
-      {
-        "actor": "提问箱",
-        "channel": "qbox",
-        "mode": "meaning",
-        "text": "他们的号不是都还亮着吗？",
-        "qa": "missing",
-        "intent": "missing",
-        "when": {"box": ["open", "probe"]},
-        "facts": ["missing"]
-      },
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "才刚来就要找回去的路呀？", "intent": "clingy_plea"},
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "还没送走，怎么算完？", "intent": "contract_stillness"},
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "找得到又怎样？又没人陪你推门", "intent": "alien_curiosity"},
-      {
-        "actor": "灰字",
-        "channel": "composer",
-        "mode": "meaning",
-        "text": "别再问这个了，她好像不舒服",
-        "intent": "shell_rejection"
-      },
-      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "你又不出门，打听这个做什么", "intent": "password"}
-    ],
-    "required": {"寞寞": ["public"], "灰字": ["composer"]},
-    "events": ["probe", "anger", "slip", "plan", "plan_x"]
   },
   "negotiate": {
     "act": "IV",
     "choices": {
-      "done": {"to": "lock0"},
+      "done": {
+        "to": "lock0",
+        "each": [
+          [{"pact:27": [1]}, {"state27": ["dead", "closed"]}, {"tier:27": ["broken"]}, {"count:false_27": [2]}],
+          [{"pact:小满": [1]}, {"state小满": ["dead", "closed"]}, {"tier:小满": ["broken"]}, {"count:false_小满": [2]}],
+          [{"pact:夜航": [1]}, {"state夜航": ["dead", "closed"]}, {"tier:夜航": ["broken"]}, {"count:false_夜航": [2]}],
+          [{"pact:芝士焗饭": [1]}, {"state芝士焗饭": ["dead", "closed"]}, {"tier:芝士焗饭": ["broken"]}, {"count:false_芝士焗饭": [2]}]
+        ]
+      },
       "bind_夜航": {
         "to": "negotiate",
         "bind": "夜航",
@@ -260,7 +77,7 @@
         }
       },
       "early_夜航": {
-        "to": "premature",
+        "to": "negotiate",
         "when": {"state夜航": ["open"], "pact:夜航": [1], "count:false_夜航": [0, 1]},
         "set": {"state夜航": "dead", "early": 1}
       },
@@ -276,7 +93,7 @@
         }
       },
       "early_芝士焗饭": {
-        "to": "premature",
+        "to": "negotiate",
         "when": {"state芝士焗饭": ["open"], "pact:芝士焗饭": [1], "count:false_芝士焗饭": [0, 1]},
         "set": {"state芝士焗饭": "dead", "early": 1}
       },
@@ -292,7 +109,7 @@
         }
       },
       "early_小满": {
-        "to": "premature",
+        "to": "negotiate",
         "when": {"state小满": ["open"], "pact:小满": [1], "count:false_小满": [0, 1]},
         "set": {"state小满": "dead", "early": 1}
       },
@@ -308,13 +125,13 @@
         }
       },
       "early_27": {
-        "to": "premature",
+        "to": "negotiate",
         "when": {"state27": ["open"], "pact:27": [1], "count:false_27": [0, 1]},
         "set": {"state27": "dead", "early": 1}
       }
     },
     "method": "negotiate",
-    "timeout": {"seconds": 420, "to": "lock0"},
+    "timeout": {"seconds": 2820, "to": "lock0"},
     "examples": [
       {
         "actor": "提问箱",
@@ -482,6 +299,7 @@
       }
     ],
     "events": [
+      "wake_clip", "wake_reply", "walkout", "premature", "also_夜航", "also_芝士焗饭", "also_小满", "also_27",
       "old_pen_夜航", "old_pen_confirm_夜航", "inside_夜航", "inside_confirm_夜航", "false_夜航", "asked_夜航",
       "warned_夜航", "old_pen_芝士焗饭", "old_pen_confirm_芝士焗饭", "inside_芝士焗饭", "inside_confirm_芝士焗饭", "false_芝士焗饭",
       "asked_芝士焗饭", "warned_芝士焗饭", "old_pen_小满", "old_pen_confirm_小满", "inside_小满", "inside_confirm_小满",
@@ -499,31 +317,13 @@
       "plan_x"
     ],
     "required": {"灰字": ["composer"], "寞寞": ["public"]},
-    "wait": "panic",
-    "routes": [{"to": "panic_exit"}]
-  },
-  "premature": {
-    "act": "IV",
-    "method": "premature",
-    "wait": "action_settled",
-    "routes": [{"to": "loss0"}],
-    "critical": true,
-    "examples": [
-      {
-        "actor": "死号借用",
-        "channel": "public",
-        "mode": "literal",
-        "text": "没事，刚才网断了",
-        "when": {"state芝士焗饭": ["dead"], "saved": [1]}
-      }
-    ],
-    "events": ["also_夜航", "also_芝士焗饭", "also_小满", "also_27"]
+    "wait": "premature",
+    "routes": [{"to": "loss0"}]
   },
   "after_loss": {
     "act": "IV",
     "routes": [{"to": "negotiate", "set": {"state夜航": "closed"}, "when": {"state夜航": ["open"]}}, {"to": "negotiate"}]
   },
-  "panic_exit": {"act": "IV", "method": "panic_exit", "wait": "action_settled", "routes": [{"to": "negotiate"}], "critical": true},
   "lock0": {
     "act": "IV",
     "routes": [

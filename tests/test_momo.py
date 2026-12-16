@@ -46,7 +46,7 @@ def test_first_drop(script, intro, order, returned):
     assert s.report(None, dict(channel="public", text="我看看外面的雨"))
     assert s.state.node == "welcome"
     choose(s, intro)
-    assert "准考证" in context(s, "寞寞", "public")["examples"][-2]["text"]
+    assert not context(s, "寞寞", "public")["examples"]
     for _ in range(3):
         settle(s)
     choose(s, order) if order else timeout(s)

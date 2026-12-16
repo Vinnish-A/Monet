@@ -28,41 +28,21 @@
     "title": "说自己在考研",
     "method": "exam",
     "wait": "action_settled",
-    "routes": [{"to": "delivery"}],
-    "examples": [
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "考研啊，那考前一晚可以把要带的东西都收拾好，放在门口"},
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "我以前就是早上才找准考证和笔，翻了半天，差点没赶上"},
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "所以现在出门前都会把要带的过一遍，有备无患嘛"}
-    ],
-    "required": {"寞寞": ["public"]}
+    "routes": [{"to": "delivery"}]
   },
   "finals": {
     "act": "I",
     "title": "说自己赶期末",
     "method": "finals",
     "wait": "action_settled",
-    "routes": [{"to": "delivery"}],
-    "examples": [
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "期末周啊"},
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "那考前一晚可以把要带的东西都收拾好，放在门口"},
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "我以前就是早上才找准考证和笔，翻了半天，差点没赶上"},
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "所以现在出门前都会把要带的过一遍，有备无患嘛"}
-    ],
-    "required": {"寞寞": ["public"]}
+    "routes": [{"to": "delivery"}]
   },
   "visiting": {
     "act": "I",
     "title": "说只是来看看",
     "method": "visiting",
     "wait": "action_settled",
-    "routes": [{"to": "delivery"}],
-    "examples": [
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "小满你也快考了吧"},
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "那考前一晚可以把要带的东西都收拾好，放在门口"},
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "我以前就是早上才找准考证和笔，翻了半天，差点没赶上"},
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "所以现在出门前都会把要带的过一遍，有备无患嘛"}
-    ],
-    "required": {"寞寞": ["public"]}
+    "routes": [{"to": "delivery"}]
   },
   "delivery": {
     "act": "I",

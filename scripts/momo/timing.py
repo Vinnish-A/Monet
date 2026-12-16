@@ -104,6 +104,8 @@ def verified(session, actor, table, key):
 def deadline(session):
     """Absolute seconds since room entry, independent of score and performance receipts."""
     w = session.state
+    if w.node in ("archive", "shadow_reply"):
+        return session.script.beats["archive"].timeout.seconds
     if w.node != "negotiate":
         return None
     t = session.script.beats[w.node].timeout.seconds
@@ -118,7 +120,20 @@ def deadline(session):
 
 def tick(session, elapsed):
     w = session.state
-    if w.node != "negotiate" or w.away or (w.active and w.active[0] == "crisis"):
+    if w.away or (w.active and w.active[0] == "crisis"):
+        return
+    if w.node in ("archive", "shadow_reply"):
+        if elapsed >= deadline(session):
+            if w.node == "shadow_reply":
+                session.apply(
+                    dict(
+                        op="timeout",
+                        elapsed=session.script.beats["shadow_reply"].timeout.seconds,
+                    )
+                )
+            session.apply(dict(op="timeout", elapsed=int(elapsed)))
+        return
+    if w.node != "negotiate":
         return
     if elapsed >= int(session.script.tables["temporary"]["walkout_at"]) and any(
         e["type"] == "walkout" for e in session.stage()["events"]

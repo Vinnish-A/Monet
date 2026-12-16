@@ -98,6 +98,7 @@
     "act": "II",
     "choices": {"pause": {"to": "shadow", "when": {"v868": [1], "paused": [0]}, "set": {"paused": 1}}, "continue": {"to": "anonymous"}},
     "method": "missing_recordings",
+    "timeout": {"seconds": 900, "to": "anonymous"},
     "events": ["leak27"],
     "examples": [
       {

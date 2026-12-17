@@ -460,8 +460,8 @@ def test_disconnect_and_grace(script):
 def test_dark_room(script):
     s = play_proof(script, "alone", lambda s: s.state.node == "empty")
     for key, expected in [
-        ("dark_lost", 1),
-        ("dark_done", 4),
+        ("dark_lost", 0),
+        ("dark_done", 3),
         ("dark_done", 5),
         ("box_spent", 4),
         ("probe_digit", 3),
@@ -470,16 +470,16 @@ def test_dark_room(script):
         report(s, key)
         assert s.state.values["quota"] == expected
     assert s.state.values["box"] == "locked"
-    s.apply(dict(op="finish", name="dark_room"))
+    assert s.stage()["active"] is None or s.stage()["active"][0] != "insert"
     report(s, "dark_done")
     report(s, "box_cooldown")
     assert s.state.values["quota"] == 0 and s.state.values["box"] == "locked"
-    report(s, "dark_lost")
-    report(s, "probe_digit")
+    report(s, "dark_lost")  # 输了不给额度，箱子还锁着，要再玩一局
     assert s.state.values["quota"] == 0 and s.state.values["box"] == "locked"
     report(s, "dark_done")
+    report(s, "probe_digit")
     report(s, "probe_again")
-    assert s.state.values["quota"] == 2 and s.state.values["box"] == "locked"
+    assert s.state.values["quota"] == 1 and s.state.values["box"] == "locked"
     assert replay(script, s.export()).state == s.state
 
 

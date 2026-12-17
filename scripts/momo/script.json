@@ -1170,7 +1170,6 @@
         "pending_digit": [1]
       },
       "set": {"box": "locked", "pending_digit": 0},
-      "reactions": {"I": ["dark_room"], "II": ["dark_room"], "III": ["dark_room"], "IV": ["dark_room"]},
       "meter": {"key": "quota", "delta": -1, "empty": {"box": "locked"}}
     },
     "dark_done": {
@@ -1282,8 +1281,7 @@
           "focus", "empty", "back", "negotiate"
         ]
       },
-      "set": {"box": "locked", "quota": 0},
-      "reactions": {"II": ["dark_room"], "III": ["dark_room"], "IV": ["dark_room"], "I": ["dark_room"]}
+      "set": {"box": "locked", "quota": 0}
     },
     "ask_868": {
       "source": "qbox",
@@ -2445,9 +2443,7 @@
           "focus", "empty", "back", "negotiate"
         ],
         "box": ["open", "locked", "probe"]
-      },
-      "set": {"box": "open"},
-      "meter": {"key": "quota", "delta": 1}
+      }
     },
     "box_spent": {
       "source": "game",
@@ -2776,7 +2772,7 @@
       "walkout_at": "2100",
       "等待": "新人45秒，首次还笔20秒，回复27等60秒，捷径30秒，同桌每轮30秒",
       "重连": "基础60秒，认过门30秒",
-      "额度": "赢3输1，上限5，致命或惹怒清零，逐位猜测每次扣1",
+      "额度": "赢3，输了不给、要再玩一局，上限5，致命或惹怒清零，逐位猜测每次扣1",
       "浮动": "E04、嘲弄、阴阳每次扣15，E11其余活人扣20",
       "抢退格": "11轮，每轮12秒",
       "omega_seconds": "1800",

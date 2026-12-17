@@ -216,6 +216,20 @@ def advance_visits(session, elapsed):
     return found
 
 
+def qbox_reveal(session):
+    """提问箱小游戏开场按玩家揭开了多少定级（1–4）；第 5 级和「同一级不重复」由网页按已用过的级数往上推。"""
+    w = session.state
+    v, c = w.values, w.counts
+    if v.get("day0") or c.get("probe") or c.get("anger"):
+        return 4  # 问过第 0 天，或者逼问过她的来历
+    seen = sum(1 for k in ("v412", "v655", "v868") if v.get(k))
+    # 小林的事：868 回放里椅后的人影、私聊过小林的号、拿提问箱的话跟 27 对过小林
+    xiaolin = v.get("saw_shadow") or c.get("dm_868") or c.get("xiaolin_27")
+    if seen >= 2 or xiaolin:
+        return 3  # 两场以上隐藏回放，或者知道了小林的事
+    return 2 if seen else 1
+
+
 def replay_message(session, day):
     """Only the trusted replay renderer receives this reply, never a character card."""
     code = str(day)

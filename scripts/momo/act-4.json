@@ -303,7 +303,8 @@
         "when": {"pact:27": [1], "saved": [0], "state27": ["open"], "count:false_27": [0, 1]}
       },
       {"actor":"小满","channel":"dm:小满","mode":"literal","text":"她回来了。提问箱要是锁着，就先进暗室。你问问她那支旧笔是谁的，再把她的回答转给我。","when":{"state小满":["open"],"count:old_pen_小满":[0]}},
-      {"actor":"夜航","channel":"dm:夜航","mode":"literal","text":"有证据就私聊发给我们 要退网就先约个暗号","when":{"state夜航":["open"],"pact:夜航":[0]}}
+      {"actor":"夜航","channel":"dm:夜航","mode":"literal","text":"手里有东西就私聊发我","when":{"state夜航":["open"],"pact:夜航":[0]}},
+      {"actor":"夜航","channel":"dm:夜航","mode":"literal","text":"要我拔网线得先说好暗号","when":{"state夜航":["open"],"pact:夜航":[0]}}
     ],
     "events": [
       "wake_clip", "wake_reply", "walkout", "premature", "also_夜航", "also_芝士焗饭", "also_小满", "also_27",

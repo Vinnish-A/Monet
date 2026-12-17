@@ -73,7 +73,7 @@
     "routes": [{"to": "focus"}],
     "critical": true,
     "examples": [
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "这杯凉水你是替谁点的？"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "你点这杯凉水给我，是替谁点的？"},
       {"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "meaning", "text": "门外那阵敲门声突然停了，吓死我了..."}
     ],
     "required": {"寞寞": ["public"], "芝士焗饭": ["dm:芝士焗饭"]}

@@ -105,8 +105,28 @@ GRACE = 120
 STALL = 180
 
 
+def advanced(command):
+    """One step the player took toward the plot: a question, a game, a replay, private
+    evidence or persuasion, public probing, a pact. Clocks, reconnects, exits and the
+    player's own outbursts are not steps."""
+    if command["op"] == "choice":
+        return command["name"].startswith("bind_")
+    if command["op"] != "report":
+        return False
+    source, kind = command["event"]["source"], command["event"]["type"]
+    if source == "session":
+        return kind in ("replay_open", "game_start")
+    if source == "game":
+        return kind != "box_cooldown"
+    return source in ("qbox", "replay", "public") or source.startswith("dm:")
+
+
+# Writing to a resident, the question box or an old account counts even when nobody answers.
+PURSUIT = ("dm:", "qbox", "replay:")
+
+
 def progress(session):
-    """Only observable progress, never dialogue length, impressions or typing."""
+    """Only what the player did or uncovered, never her performance or idle public chatter."""
     w = session.state
     scores = tuple(w.values[a.score] for a in session.script.actors.values() if a.score)
     receipts = tuple(w.counts.get(k, 0) for k in (
@@ -114,7 +134,14 @@ def progress(session):
     ))
     evidence = frozenset(k for k in w.counts if session.script.events[k].verify)
     clips = tuple(w.values[k] for k in ("v868", "v655", "v412", "day0"))
-    return scores, receipts, evidence, clips, frozenset(w.qa), frozenset(w.known), frozenset(w.bound)
+    steps = sum(advanced(r["command"]) for r in session.records)
+    pursuit = sum(
+        1
+        for d in session.dialogue
+        if "actor" not in d["line"] and d["line"]["channel"].startswith(PURSUIT)
+    )
+    return (scores, receipts, evidence, clips, frozenset(w.qa), frozenset(w.known),
+            frozenset(w.bound), steps, pursuit)
 
 
 def deadline(session, stall_at=None):

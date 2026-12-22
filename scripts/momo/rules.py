@@ -158,8 +158,8 @@ def outcome(session, addressed=()):
     }
     if ("diary" in w.visited or w.node == "dead") and "landing" not in w.visited:
         dead.update(left)
-    if w.node == "dead":
-        # A promise can still be open when the player dies before the last light goes out.
+    if w.node in ("dead", "C"):
+        # A promise can still be open when the night ends before the last light goes out.
         for actor in RESIDENTS:
             if actor in w.bound and actor not in left and actor not in dead:
                 result["broken"].setdefault(actor, dict(

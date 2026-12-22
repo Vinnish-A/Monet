@@ -27,8 +27,8 @@
     "wait": "action_settled",
     "routes": [{"to": "memory"}],
     "examples": [
-      {"actor": "寞寞", "channel": "tablemate", "mode": "meaning", "text": "谢谢你这么相信我呀"},
-      {"actor": "寞寞", "channel": "tablemate", "mode": "meaning", "text": "不过你还是打字给我吧，你说过的话我都想留着"}
+      {"actor": "寞寞", "channel": "tablemate", "mode": "literal", "text": "谢谢你这么相信我呀"},
+      {"actor": "寞寞", "channel": "tablemate", "mode": "literal", "text": "不过你还是打字给我吧，你说过的话我都想留着"}
     ],
     "required": {"寞寞": ["tablemate"]}
   },
@@ -39,8 +39,8 @@
     "wait": "action_settled",
     "routes": [{"to": "memory"}],
     "examples": [
-      {"actor": "寞寞", "channel": "tablemate", "mode": "meaning", "text": "害羞了吗？没关系"},
-      {"actor": "寞寞", "channel": "tablemate", "mode": "meaning", "text": "打字我也喜欢"}
+      {"actor": "寞寞", "channel": "tablemate", "mode": "literal", "text": "害羞了吗？没关系"},
+      {"actor": "寞寞", "channel": "tablemate", "mode": "literal", "text": "打字我也喜欢"}
     ],
     "required": {"寞寞": ["tablemate"]}
   },

@@ -4,6 +4,7 @@ from random import Random
 from time import time_ns
 
 from monet import settlement
+from . import knowledge
 
 RESIDENTS = ("27", "小满", "芝士焗饭", "夜航")
 
@@ -54,7 +55,7 @@ def replay_catalog(session):
             clips[day] = code[:2] + ":" + code[2:]
         else:
             minutes, seconds = divmod(
-                int(session.script.tables["replay_seconds"][day]), 60
+                knowledge.recordings()[day]["durSec"], 60
             )
             clips[day] = f"{minutes // 60}:{minutes % 60:02}:{seconds:02}"
     return clips
@@ -302,6 +303,8 @@ def speech_context(session, actor, channel):
             data["刚才"] = facts["laugh"]
     elif actor in RESIDENTS:
         data["视角"] = facts["viewer"]
+        if actor == "夜航":
+            data["本人见闻"] = "你做夜班二十多年，在这间直播间待了约三年。少出声是你自己图个安心，你不知道她会找谁。"
         if actor not in w.bound:
             data["约束"] = facts["unbound"]
         if node == "empty" and actor in tables["views"]:

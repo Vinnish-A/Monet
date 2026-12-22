@@ -109,12 +109,12 @@
     "method": "pen_wait",
     "timeout": {"seconds": 20, "to": "blackout"}
   },
-  "catch_pen": {"act": "I", "title": "把笔还了回去", "method": "catch_pen", "examples": [{"actor":"寞寞","channel":"public","mode":"meaning","text":"确认接住他递回的笔，向他道谢。"}], "wait": "action_settled", "routes": [{"to": "visitor"}]},
+  "catch_pen": {"act": "I", "title": "把笔还了回去", "method": "catch_pen", "examples": [{"actor":"寞寞","channel":"public","mode":"meaning","text":"确认接住他递回的笔，向他道谢。"}], "wait": "action_settled", "routes": [{"to": "visitor", "set": {"quota": 3}}]},
   "blackout": {
     "act": "I",
     "title": "屏幕一黑",
     "method": "blackout",
     "wait": "action_settled",
-    "routes": [{"to": "visitor", "set": {"unreturned": 1}}]
+    "routes": [{"to": "visitor", "set": {"unreturned": 1, "quota": 3}}]
   }
 }

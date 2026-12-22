@@ -1,0 +1,200 @@
+"""Read-only speech plans. Only the shared recordings are cached, never a player's state."""
+
+import json
+from functools import cache
+from pathlib import Path
+
+
+@cache
+def recordings():
+    data = json.loads((Path(__file__).parents[2] / "assets/vods.json").read_text())
+    # Day zero has a per-run duration. Its public evidence comes from the script,
+    # never from the static placeholder or the duration (which encodes a door).
+    return {str(v["day"]): v for v in data["vods"] if v["day"] in (412, 655, 868)}
+
+
+def seconds(clock):
+    value = 0
+    for part in clock.split(":"):
+        value = value * 60 + int(part)
+    return value
+
+
+def excerpt(day, at):
+    """Comments are annotations on the recording, not chat sent during the stream."""
+    vod = recordings()[day]
+    rows = [(x["t"], "弹幕", x) for x in (*vod["replay"], *vod.get("later", []))]
+    for moment in vod["moments"]:
+        rows.extend((moment["at"] + x["dt"], "弹幕", x) for x in moment["lines"])
+    rows.extend((seconds(x["at"]), "评论", x) for x in vod["comments"])
+    lines = []
+    for t, source, row in sorted(rows, key=lambda r: abs(r[0] - at)):
+        if abs(t - at) > 15 or row.get("deleted") or not row.get("user"):
+            continue
+        lines.append(
+            [
+                f"{t // 3600}:{t // 60 % 60:02}:{t % 60:02}",
+                source,
+                row["user"],
+                row["text"],
+            ]
+        )
+    return sorted(lines[:10])
+
+
+def clip_matches(key, at):
+    """An explicit playhead outside the final scene cannot prove the farewell."""
+    if at is None or key not in ("868:end", "868:chat"):
+        return True
+    vod = recordings()["868"]
+    scene = next(m for m in vod["moments"] if m["id"] == "xiaolin")
+    return scene["at"] + min(x["dt"] for x in scene["lines"]) <= at <= vod["durSec"]
+
+
+def own_line(actor, lines, text, kind):
+    # Only quote an identifiable utterance. Never guess between several messages.
+    own = [x for x in lines if x[2] == actor and x[3] != "。"]
+    exact = [x for x in own if x[3] in text]
+    candidates = exact or [x for x in own if x[1] == kind]
+    if len(candidates) == 1:
+        return candidates[0]
+
+
+def checked(session, channel):
+    """Rebuild this recipient's evidence from accepted events on the active branch."""
+    facts = {}
+    for row in session.records:
+        event = row["command"].get("event")
+        if event and event["source"] == channel and event.get("key"):
+            facts[event["key"]] = event["content"]
+    return facts
+
+
+def recollections(session, actor, channel, text):
+    """Offer only the speaker’s own memories in ordinary conversation."""
+    if session.state.away or session.state.active or not text.strip():
+        return {}
+    stage = session.stage()
+    if stage["act"] not in ("I", "II") and stage["node"] != "negotiate":
+        return {}
+    if (actor, channel) in (("寞寞", "public"), ("提问箱", "qbox")):
+        tables = session.script.tables
+        notes = tables["往事_寞寞"]
+        if stage["act"] == "I":
+            return notes
+        if stage["act"] == "II":
+            return notes | tables["往事_放学后"]
+        return notes | tables["往事_笔仙_" + channel]
+    if channel != "dm:" + actor:
+        return {}
+    notes = session.script.tables.get("往事_" + actor, {})
+    # Only name past companions if the player has brought them up.
+    names = {"小满": ("橘子汽水", "阿柚"), "27": ("小林",)}
+    if "familiar" in notes and not (
+        stage["node"] == "negotiate" and any(n in text for n in names[actor])
+    ):
+        return {k: v for k, v in notes.items() if k != "familiar"}
+    return notes
+
+
+def plan(
+    session,
+    actor,
+    channel,
+    *,
+    day="",
+    at=None,
+    key="",
+    public=False,
+    attendance=False,
+    pen=False,
+    pact=False,
+    deleted=False,
+    text="",
+    kind="",
+):
+    """Return only facts this speaker can use now. A lookup never awards evidence."""
+    from .rules import replay_catalog
+
+    w = session.state
+    result = {}
+    if pen and actor in ("提问箱", "寞寞") and "empty" in w.visited:
+        result["旧笔"] = (
+            "只可承认笔不是自己的。隐去原主身份，不可确认或排除玩家猜的人选。"
+        )
+    if channel == "tablemate":
+        result["还笔"] = (
+            "第一幕玩家没还笔。" if w.values["unreturned"] else "第一幕玩家已经还过笔。"
+        )
+    if channel != "dm:" + actor:
+        return result
+    if actor == "27" and session.stage()["act"] == "IV":
+        result["截图"] = "只能用文字说明自己看到的东西。不要说这次要发图或刚发了图。"
+    if pact or actor in w.bound:
+        result["分工"] = (
+            "玩家留在直播间发信号。你是收到信号后考虑退网的人，担心的是你自己退网的后果。"
+        )
+    if pact or key or actor in w.bound:
+        result["约定"] = (
+            "已经约好见信号退网" if actor in w.bound else "尚未约好退网，不得承诺"
+        )
+    known = checked(session, channel)
+    if known:
+        result["你已核实"] = known
+    if public:
+        # The browser's rolling feed is not authoritative. Use the server's own lines.
+        said = []
+        for row in reversed(session.dialogue):
+            line = row["line"]
+            if line["channel"] == "public" and line.get("actor") == "寞寞":
+                said.append(line["text"])
+                if len(said) == 6:
+                    break
+        result["主播公屏原话"] = said[::-1]
+    if deleted:
+        result["私信"] = (
+            "别人已消失的私信你无法核实。不能用它作证，也不能确认里面提到的地点。"
+        )
+    if not day or session.stage()["act"] not in ("II", "III", "IV"):
+        return result
+    if actor == "小满" and day != "0":
+        result["经历"] = (
+            f"第{day}天你早就在这里了。橘子汽水和阿柚先后失联，此后你没再和她们一起自习。"
+        )
+    available = day in replay_catalog(session)
+    if attendance and "经历" in result and not pact and not key:
+        # Membership and access to the recording are separate questions.
+        answer = "那时候我早就在这儿自习了。"
+        if available:
+            answer += "这场回放我现在也能看。"
+        else:
+            answer += "可我这边还没这场回放。"
+        result["确定答复"] = answer
+    if not available:
+        result["回放"] = "这场还未公开，不能声称已查过。"
+        return result
+    result["回放"] = (
+        f"第{day}天已经公开。现在能查，即使当时不在场。只按给出的记录说话，区分直播弹幕与事后评论。"
+    )
+    if day == "0":
+        if key in ("0:pen", "0:ritual"):
+            result["试播"] = session.script.tables["vod"][key]
+    else:
+        if at is None and day == "868" and key == "868:end":
+            at = next(
+                m["at"] for m in recordings()[day]["moments"] if m["id"] == "xiaolin"
+            )
+        if at is not None:
+            lines = excerpt(day, at)
+            result["回放原文"] = lines
+            if row := own_line(actor, lines, text, kind):
+                clock, source, _, words = row
+                result["本人原话"] = row
+                if not pact:
+                    answer = f"{clock} 那句“{words}”是我发的。"
+                    if source == "评论":
+                        answer = f"那条评论是我留的。我写的是“{words}”。"
+                    if deleted:
+                        answer += "\n他私下回你的话，我这边看不到。"
+                    result["确定答复"] = answer
+    return result

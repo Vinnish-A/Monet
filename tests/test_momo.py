@@ -57,6 +57,7 @@ def test_first_drop(script, intro, order, returned):
     choose(s, "return_pen" if returned else "withhold")
     settle(s)
     assert s.state.node == "visitor"
+    assert s.state.values["quota"] == 3
     assert s.state.values["spent"] == bool(order)
     assert s.state.values["unreturned"] == (not returned)
     assert replay(script, s.export()).state == s.state
@@ -457,6 +458,19 @@ def test_disconnect_and_grace(script):
         assert s.state.node == "dead"
 
 
+def test_early_box_lock_and_retry(script):
+    s = second_act(script)
+    for remaining in (2, 1, 0):
+        report(s, "box_spent")
+        assert s.state.values["quota"] == remaining
+        assert s.state.values["box"] == ("open" if remaining else "locked")
+    report(s, "dark_lost")
+    assert s.state.values["box"] == "locked" and s.state.values["quota"] == 0
+    report(s, "dark_done")
+    assert s.state.values["box"] == "open" and s.state.values["quota"] == 3
+    assert replay(script, s.export()).state == s.state
+
+
 def test_dark_room(script):
     s = play_proof(script, "alone", lambda s: s.state.node == "empty")
     for key, expected in [
@@ -660,3 +674,20 @@ def test_look_merges_in_flight_but_next_tier_still_plays(script):
     assert s.state.active == ("insert", "closer")
     s.apply(dict(op="finish", name="closer"))
     assert s.state.active == ("insert", "shadow")
+
+
+def test_recording_quotes_are_timed_and_attributed():
+    from scripts.momo import knowledge
+
+    rows = knowledge.excerpt("868", knowledge.seconds("3:47:25"))
+    assert knowledge.own_line("27", rows, "小林别关页面", "") == [
+        "3:47:21", "弹幕", "27", "小林别关页面"
+    ]
+    assert knowledge.own_line("小满", rows, "", "评论") == [
+        "3:47:25", "评论", "小满", "小林后来真没来过"
+    ]
+    assert not knowledge.own_line("27", rows, "", "评论")
+    assert knowledge.clip_matches("868:end", knowledge.seconds("3:47:25"))
+    assert not knowledge.clip_matches("868:end", knowledge.seconds("0:00:25"))
+    assert not knowledge.clip_matches("868:end", knowledge.seconds("3:47:41"))
+    assert "0" not in knowledge.recordings()

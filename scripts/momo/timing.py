@@ -15,7 +15,7 @@ REPLAYS = ("ask_412", "ask_655", "ask_868")
 RECEIVED = {
     "honest": "记下他描述的画面，稍后核对。",
     "report_shadow": "记下他指出的位置，准备去看。",
-    "pact": "已记下提议，尚未同意。先接住他刚才的话，不重问他答过的。",
+    "pact": "已记下提议，尚未同意。明确告诉他现在还不能答应，不承诺退网，不复述暗号，不重问他答过的。",
     "vod": "准备去看他指出的回放。",
     "appeal": "还在考虑他的理由。",
     "question": "已收到问题，稍后回答。",
@@ -24,7 +24,7 @@ RECEIVED = {
 }
 FOLLOWUP = {
     "honest": "承认刚对过画面，确实与他早先说的不一样。",
-    "report_shadow": "确认看见他之前指出的人影。",
+    "report_shadow": "记下他看到的人影。那是他那边的画面，不说自己也看到了。",
     "pact": "明确接受他早先提出的约定，收到约定信号后退网。",
     "vod": "承认看过他早先指出的回放。",
     "forward": "已读他先前转来的回答，结合内容说感受。",
@@ -105,6 +105,15 @@ GRACE = 120
 STALL = 180
 
 
+def stall_deadline(previous, now, *, grace, progressed, playing):
+    """Only inactivity stops counting during a game. Story deadlines still run."""
+    if playing:
+        return None
+    if previous is None:
+        return now + (GRACE if grace else 0) + STALL
+    return max(previous, now + STALL) if progressed else previous
+
+
 def advanced(command):
     """One step the player took toward the plot: a question, a game, a replay, private
     evidence or persuasion, public probing, a pact. Clocks, reconnects, exits and the
@@ -115,7 +124,7 @@ def advanced(command):
         return False
     source, kind = command["event"]["source"], command["event"]["type"]
     if source == "session":
-        return kind in ("replay_open", "game_start")
+        return kind in ("replay_open", "replay_control", "game_start", "game_end")
     if source == "game":
         return kind != "box_cooldown"
     return source in ("qbox", "replay", "public") or source.startswith("dm:")
@@ -130,7 +139,7 @@ def progress(session):
     w = session.state
     scores = tuple(w.values[a.score] for a in session.script.actors.values() if a.score)
     receipts = tuple(w.counts.get(k, 0) for k in (
-        "replay_open", "game_start", "dark_done", "dark_lost", "box_spent", "box_cooldown"
+        "replay_open", "replay_control", "game_start", "game_end", "dark_done", "dark_lost", "box_spent", "box_cooldown"
     ))
     evidence = frozenset(k for k in w.counts if session.script.events[k].verify)
     clips = tuple(w.values[k] for k in ("v868", "v655", "v412", "day0"))

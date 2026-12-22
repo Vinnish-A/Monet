@@ -8,3 +8,6 @@ dist/
 venv/
 .DS_Store
 .ruff_cache/
+
+# Monet 导出的前端包是生成物，不入库
+site/generated/

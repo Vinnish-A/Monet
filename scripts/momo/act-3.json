@@ -120,6 +120,6 @@
     "title": "专注力测试",
     "method": "focus",
     "wait": "action_settled",
-    "routes": [{"to": "credit", "set": {"box": "locked"}}]
+    "routes": [{"to": "credit", "set": {"box": "locked", "quota": 0}}]
   }
 }

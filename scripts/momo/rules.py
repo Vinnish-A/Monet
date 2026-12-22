@@ -241,51 +241,6 @@ def replay_message(session, day):
     )
 
 
-def language(session, channel):
-    """Project only relevant intent categories, without IDs for scoring or UI events."""
-    stage = session.stage()
-    types = {e["type"] for e in stage["events"] if e["source"] in (channel, "player")}
-    cases = {
-        "冒犯": {"offence", "taunt", "block_夜航"},
-        "玩梗": {"meme"},
-        "嘲弄失踪者": {k for k in types if k.startswith("mock_")},
-        "阴阳怪气": {k for k in types if k.startswith("sarcasm_")},
-        "提前说破": {"spoiler"},
-        "逐位试探": {"probe_digit", "probe_again"},
-        "追查缺页": {k for k in types if k.startswith("ask_")},
-        "劝人离场": {"urge_leave", "open_door"},
-        "公开揭短": {"leak27", "plan"} | {"name_" + a for a in RESIDENTS},
-        "核对证据": {"expose40", "lie_芝士焗饭"}
-        | {
-            k
-            for k in types
-            if session.script.events[k].verify or k.startswith("false_")
-        },
-        "私聊施压或说服": {
-            "appeal_27",
-            "warm_27",
-            "cold_27",
-            "thousand_夜航",
-            "callout_夜航",
-            "threat_芝士焗饭",
-            "remember_芝士焗饭",
-            "panic",
-            "together_小满",
-            "next_小满",
-            "next_夜航",
-        },
-        "逼问她": {"probe", "anger"},
-    }
-    keep = {k for k, tags in cases.items() if tags & types}
-    if channel.startswith("dm:") and "bind_" + channel[3:] in stage["choices"]:
-        keep.add("立约与暗号")
-    if channel == "public" and any(
-        c == "signal" or c.startswith("early_") for c in stage["choices"]
-    ):
-        keep.add("立约与暗号")
-    return {k: v for k, v in session.script.tables["intent"].items() if k in keep}
-
-
 def speech_context(session, actor, channel):
     w, tables = session.state, session.script.tables
     node = w.node
@@ -297,7 +252,7 @@ def speech_context(session, actor, channel):
         if scene := tables["speech_scene"].get(node) or tables["moments"].get(node):
             data["眼前"] = scene
         if channel == "tablemate":
-            data["第一幕"] = facts["unreturned" if w.values["unreturned"] else "returned"]
+            data["掉笔那会儿"] = facts["unreturned" if w.values["unreturned"] else "returned"]
         if node in ("drop_pen", "pen_wait") and "laugh" in w.visited:
             data["刚才"] = facts["laugh"]
     elif actor in RESIDENTS:

@@ -358,22 +358,6 @@ def test_tapping_defers_interruptions(script):
     assert s.state.active == ("action", "focus")
 
 
-def test_recognition_is_scoped(script):
-    from scripts.momo.rules import language
-
-    s = Session(script)
-    assert "逐位试探" in language(s, "qbox")
-    assert "逐位试探" not in language(s, "public")
-    assert "核对证据" not in language(s, "dm:27")
-    report(s, "probe_digit")
-    report(s, "probe_again")
-    assert s.state.values["box"] == "locked"
-    assert "逐位试探" not in language(s, "qbox")
-    report(s, "dark_done")
-    assert "逐位试探" in language(s, "qbox")
-    assert all(v.count("“") >= 2 for v in script.tables["intent"].values())
-
-
 def test_early_signal_and_signal_timeout(script):
     s = play_proof(script, "all_firm", lambda s: len(s.state.bound) == 4)
     choose(s, "early_27")

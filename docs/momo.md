@@ -39,7 +39,7 @@ spill 演完才可碰笔。pen、lit、called、ready 分别表示未操作、�
 - Mogents 为每位立约人记住约好的原话。暗号生效后，在 called 或 ready 用 `departures(session, addressed)` 传本次暗号叫到的人，得到按分数排好的候选名单。同分按进房顺序，同批按昵称拼音。实际关页前用 `wait_seconds(session, actor, sees_dark)` 查询是否需要观望，sees_dark 取认知延迟后当事人能看到的列表。真正灭灯才按发生顺序报 exit_昵称。分批喊人可以重复查询，已经灭灯的人不会重复加入。
 - `visits(session)` 按实际灭灯顺序给出进楼后每次上门的累计秒数和人物。服务端在处理同一时刻的玩家操作前调用 `advance_visits(session, elapsed)`，按返回名单逐一播放远处的惨叫。名单耗尽后才播一次尖啸，空名单一落地就播。跨出纸面后不再结算新死亡。`outcome(session)` 从记录还原死亡名单、实际退网顺序、毁约原因和称号。只把结算信息交给结算页。
 
-[玩家原话与剧本事件](momo-events.md)按意图列了例子。识别前可调用 `scripts.momo.rules.language(session, channel)` 取得本轮需要的类别。分数、演出回执和其他角色的证据不放进这份提示。选定事实后再按 `stage()["events"]` 的白名单核对，未知内容走普通聊天。
+[玩家原话与剧本事件](momo-events.md)按意图列了例子。Mogents 识别出事实以后，按 `stage()["events"]` 的白名单核对，未知内容走普通聊天。
 
 [待确认清单](momo-open-questions.md)列出了分幕正文中说法不一致的地方、缺失的数值和执行方还要提供的回执。
 

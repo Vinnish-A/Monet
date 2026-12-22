@@ -1506,6 +1506,13 @@
       "points": 10,
       "score": "trust夜航"
     },
+    "clever_夜航": {
+      "scope": ["IV"],
+      "source": "dm:夜航",
+      "when": {"state夜航": ["open"], "count:false_夜航": [0, 1], "tier:夜航": ["base", "shaky", "firm"], "count:clever_夜航": [0]},
+      "points": 10,
+      "score": "trust夜航"
+    },
     "false_夜航": {
       "source": "dm:夜航",
       "when": {"state夜航": ["open"], "count:false_夜航": [0, 1], "tier:夜航": ["base", "shaky", "firm"]},
@@ -1589,6 +1596,13 @@
       "points": 10,
       "score": "trust芝士焗饭"
     },
+    "clever_芝士焗饭": {
+      "scope": ["IV"],
+      "source": "dm:芝士焗饭",
+      "when": {"state芝士焗饭": ["open"], "count:false_芝士焗饭": [0, 1], "tier:芝士焗饭": ["base", "shaky", "firm"], "count:clever_芝士焗饭": [0]},
+      "points": 10,
+      "score": "trust芝士焗饭"
+    },
     "false_芝士焗饭": {
       "source": "dm:芝士焗饭",
       "when": {"state芝士焗饭": ["open"], "count:false_芝士焗饭": [0, 1], "tier:芝士焗饭": ["base", "shaky", "firm"]},
@@ -1667,6 +1681,13 @@
       "points": 10,
       "score": "trust小满"
     },
+    "clever_小满": {
+      "scope": ["IV"],
+      "source": "dm:小满",
+      "when": {"state小满": ["open"], "count:false_小满": [0, 1], "tier:小满": ["base", "shaky", "firm"], "count:clever_小满": [0]},
+      "points": 10,
+      "score": "trust小满"
+    },
     "false_小满": {
       "source": "dm:小满",
       "when": {"state小满": ["open"], "count:false_小满": [0, 1], "tier:小满": ["base", "shaky", "firm"]},
@@ -1737,6 +1758,13 @@
       },
       "verify": "qa",
       "record": "old_pen",
+      "points": 10,
+      "score": "trust27"
+    },
+    "clever_27": {
+      "scope": ["IV"],
+      "source": "dm:27",
+      "when": {"state27": ["open"], "count:false_27": [0, 1], "tier:27": ["base", "shaky", "firm"], "count:clever_27": [0]},
       "points": 10,
       "score": "trust27"
     },
@@ -2799,6 +2827,7 @@
       "alone": "寞寞只让新人自己试试，没说一个人能不能送走她。",
       "missing": "寞寞只提到橘子汽水和阿柚的号还亮着。"
     },
+    "found_out": {"qbox": "你可真聪明"},
     "evidence_ack": {"vod": "我去翻了，跟你说的对得上。", "qa": "原话我看了，是她写的。"},
     "clues": {"868": "第868天是小林最后来的那天。那场的回放跟阿柚那天一样收起来了。", "655": "第655天是阿柚最后来的那天，不是橘子汽水。那场的回放跟橘子汽水走那天一样收起来了。", "412": "第412天是橘子汽水最后来的那天。那场的回放也收起来了，这种事从试播那天就这样了。"},
     "posts": {"delivery": "今晚这单外卖还送得到吗", "real": "你是真人吗，坐那写一天了", "visitor_gone": "刚那个人死了吗", "forgive": "小林走之前还生我气吗"},

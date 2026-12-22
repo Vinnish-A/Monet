@@ -175,7 +175,7 @@ def deadline(session, stall_at=None):
 
 def tick(session, elapsed, stall_at=None):
     w = session.state
-    if w.away or (w.active and w.active[0] == "crisis"):
+    if w.away:
         return
     if w.node in ("archive", "shadow_reply"):
         if elapsed >= deadline(session):

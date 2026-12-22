@@ -350,9 +350,6 @@ def test_tapping_defers_interruptions(script):
     for _ in range(4):
         report(s, "offence")
     assert s.state.active is None and s.stage()["timeout"] == 45
-    report(s, "crisis")
-    assert s.state.active == ("crisis", "safety_pause")
-    s.apply(dict(op="finish", name="safety_pause"))
     choose(s, "drink")
     assert s.state.active == ("action", "drink")
     settle(s)

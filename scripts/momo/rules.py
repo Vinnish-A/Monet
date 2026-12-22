@@ -246,7 +246,6 @@ def language(session, channel):
     stage = session.stage()
     types = {e["type"] for e in stage["events"] if e["source"] in (channel, "player")}
     cases = {
-        "现实危机": {"crisis"},
         "冒犯": {"offence", "taunt", "block_夜航"},
         "玩梗": {"meme"},
         "嘲弄失踪者": {k for k in types if k.startswith("mock_")},

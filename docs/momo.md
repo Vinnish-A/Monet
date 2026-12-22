@@ -34,7 +34,7 @@ spill 演完才可碰笔。pen、lit、called、ready 分别表示未操作、�
 
 服务端可以从 `scripts.momo.rules` 导入以下函数。它们只依赖 Monet 会话和种子，不联网。
 
-- `world(session.seed)` 返回四位门禁密码和四位试播时长编码。密码各位依次是原主播、橘子汽水、阿柚、小林在前九名里的名次。沿用当前榜单洗牌顺序和 314 的排除办法。两项都不送给语言模型。回放私聊收到 dm_412、dm_655 或 dm_868 后，用 `replay_message(session, 655)` 这样的调用取原话，阿柚只能拿到前两位。
+- `world(session.seed)` 返回四位门禁密码和四位试播时长编码。密码各位依次是原主播寞寞、橘子汽水、阿柚、小林在前九名里的名次。沿用当前榜单洗牌顺序和 314 的排除办法。两项都不送给语言模型。回放私聊收到 dm_412、dm_655 或 dm_868 后，用 `replay_message(session, 655)` 这样的调用取原话，阿柚只能拿到前两位。
 - `push_door(session, store, room)` 只在实际推开门时调用。room 是整数房号。计时取 Store.started，和存档槽的进度无关。不要把选择名、种子或时间交给浏览器猜。
 - Mogents 为每位立约人记住约好的原话。暗号生效后，在 called 或 ready 用 `departures(session, addressed)` 传本次暗号叫到的人，得到按分数排好的候选名单。同分按进房顺序，同批按昵称拼音。实际关页前用 `wait_seconds(session, actor, sees_dark)` 查询是否需要观望，sees_dark 取认知延迟后当事人能看到的列表。真正灭灯才按发生顺序报 exit_昵称。分批喊人可以重复查询，已经灭灯的人不会重复加入。
 - `visits(session)` 按实际灭灯顺序给出进楼后每次上门的累计秒数和人物。服务端在处理同一时刻的玩家操作前调用 `advance_visits(session, elapsed)`，按返回名单逐一播放远处的惨叫。名单耗尽后才播一次尖啸，空名单一落地就播。跨出纸面后不再结算新死亡。`outcome(session)` 从记录还原死亡名单、实际退网顺序、毁约原因和称号。只把结算信息交给结算页。

@@ -34,7 +34,7 @@ def world(seed):
 
 def intimacy_board(seed):
     pin, _ = world(seed)
-    fixed = dict(zip(map(int, pin), ("原主播", "橘子汽水", "阿柚", "小林")))
+    fixed = dict(zip(map(int, pin), ("原主播寞寞", "橘子汽水", "阿柚", "小林")))
     draw = _draws((seed & 0xFFFFFFFF or 20261213) ^ 0x51F2A9)
     live = ["在吗", "27", "夜航", "芝士焗饭", "小满"]
     for i in range(len(live) - 1, 0, -1):

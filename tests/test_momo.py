@@ -145,7 +145,7 @@ def test_real_pacts_and_breach(script):
     assert "bind_芝士焗饭" not in s.stage()["choices"]
     report(s, "plan")
     assert s.state.broken["芝士焗饭"]["reason"] == "plan"
-    choose(s, "done")
+    choose(s, "stall")
     assert s.state.summaries["IV"]["fields"]["芝士焗饭"] == "idle"
 
 
@@ -185,7 +185,6 @@ def test_awaken_or_lose(script):
     assert s.state.node == "negotiate"
     assert s.state.active == ("insert", "realize")
     s.apply(dict(op="finish", name="realize"))
-    assert "done" not in s.stage()["choices"]
     assert s.state.values["trust27"] == 40
     report(s, "warm_27")
     assert s.state.values["trust27"] == 60
@@ -365,7 +364,7 @@ def test_early_signal_and_signal_timeout(script):
     report(s, "premature")
     assert s.state.active == ("insert", "premature")
     s.apply(dict(op="finish", name="premature"))
-    choose(s, "done")
+    choose(s, "stall")
     fields = s.state.summaries["IV"]["fields"]
     assert fields["27"] == fields["小满"] == "dead"
     assert fields["夜航"] == "idle"
@@ -375,16 +374,6 @@ def test_early_signal_and_signal_timeout(script):
     s.apply(dict(op="leave"))
     s.apply(dict(op="return", elapsed=31))
     assert s.state.node == "dead"
-
-
-def test_stall_and_done_settle_the_same_pacts(script):
-    def finish(exit_name):
-        s = play_proof(script, "all_firm", lambda s: len(s.state.bound) == 4)
-        choose(s, exit_name)
-        assert s.state.node == "clear"
-        return s.state.summaries["IV"]
-
-    assert finish("stall") == finish("done")
 
 
 def test_interim_deadlines(script):

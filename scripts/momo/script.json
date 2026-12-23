@@ -3303,7 +3303,7 @@
               "event": {"type": "next_夜航", "source": "dm:夜航", "message_id": "69", "origin": "fixture", "confidence": 1}
             },
             {"op": "choice", "name": "bind_夜航"},
-            {"op": "choice", "name": "done"}
+            {"op": "choice", "name": "stall"}
           ],
           "expect": {
             "fields": {"夜航": "firm", "芝士焗饭": "firm", "小满": "firm", "27": "firm", "trial": 1, "doors": 0},

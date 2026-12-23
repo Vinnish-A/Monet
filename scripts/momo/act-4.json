@@ -60,15 +60,6 @@
     "title": "取证和说服",
     "choices": {
       "stall": {"to": "lock0"},
-      "done": {
-        "to": "lock0",
-        "each": [
-          [{"pact:27": [1]}, {"state27": ["dead", "closed"]}, {"tier:27": ["broken"]}, {"count:false_27": [2]}],
-          [{"pact:小满": [1]}, {"state小满": ["dead", "closed"]}, {"tier:小满": ["broken"]}, {"count:false_小满": [2]}],
-          [{"pact:夜航": [1]}, {"state夜航": ["dead", "closed"]}, {"tier:夜航": ["broken"]}, {"count:false_夜航": [2]}],
-          [{"pact:芝士焗饭": [1]}, {"state芝士焗饭": ["dead", "closed"]}, {"tier:芝士焗饭": ["broken"]}, {"count:false_芝士焗饭": [2]}]
-        ]
-      },
       "bind_夜航": {
         "to": "negotiate",
         "bind": "夜航",

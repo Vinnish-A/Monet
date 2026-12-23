@@ -283,6 +283,7 @@
         "when": {"state夜航": ["open"], "pact:夜航": [1], "count:false_夜航": [0, 1]}
       },
       {"actor": "灰字", "channel": "composer", "mode": "meaning", "text": "算了，他好不容易才缓过来", "intent": "warn27"},
+      {"actor": "灰字", "channel": "composer", "mode": "meaning", "text": "别再问这个了，她好像不舒服", "intent": "pressed"},
       {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "你又不出门，打听这个做什么", "intent": "password"},
       {
         "actor": "27",

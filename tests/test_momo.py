@@ -533,10 +533,10 @@ def test_rank_and_durations_share_the_room_seed(script):
         assert replay_catalog(s) == {}
         pin, room = world(seed)
         board = intimacy_board(seed)
-        assert len(set(board)) == 9
+        assert len(set(board)) == 8
         assert (
             "".join(
-                str(board.index(x) + 1) for x in ("原主播寞寞", "橘子汽水", "阿柚", "小林")
+                str(board.index(x) + 1) for x in ("在吗", "橘子汽水", "阿柚", "小林")
             )
             == pin
         )

@@ -25,8 +25,8 @@ def world(seed):
     """Draw the replay duration then shuffle ranks, in the same order as vod.js."""
     draw = _draws(seed & 0xFFFFFFFF or 20261213)
     door = (3 + draw(4)) * 100 + 3 + draw(12)
-    ranks = list(range(1, 10))
-    for i in range(8, 0, -1):
+    ranks = list(range(1, 9))
+    for i in range(7, 0, -1):
         j = draw(i + 1)
         ranks[i], ranks[j] = ranks[j], ranks[i]
     return "".join(map(str, ranks[:4])), f"{311 if door == 314 else door:04}"
@@ -34,14 +34,14 @@ def world(seed):
 
 def intimacy_board(seed):
     pin, _ = world(seed)
-    fixed = dict(zip(map(int, pin), ("原主播寞寞", "橘子汽水", "阿柚", "小林")))
+    fixed = dict(zip(map(int, pin), ("在吗", "橘子汽水", "阿柚", "小林")))
     draw = _draws((seed & 0xFFFFFFFF or 20261213) ^ 0x51F2A9)
-    live = ["在吗", "27", "夜航", "芝士焗饭", "小满"]
+    live = ["27", "夜航", "芝士焗饭", "小满"]
     for i in range(len(live) - 1, 0, -1):
         j = draw(i + 1)
         live[i], live[j] = live[j], live[i]
     others = iter(live)
-    return [fixed.get(i) or next(others) for i in range(1, 10)]
+    return [fixed.get(i) or next(others) for i in range(1, 9)]
 
 
 def replay_catalog(session):

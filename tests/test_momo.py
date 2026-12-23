@@ -84,7 +84,7 @@ def tap(s):
         settle(s)
     choose(s, "honest")
     settle(s)
-    choose(s, "continue")
+    s.apply(dict(op="timeout", elapsed=900))
     for _ in range(4):
         settle(s)
     assert s.state.node == "tapping"
@@ -280,7 +280,7 @@ def test_slot_time_and_shortcut(script, tmp_path):
         settle(s)
     choose(s, "honest")
     settle(s)
-    choose(s, "continue")
+    s.apply(dict(op="timeout", elapsed=900))
     for _ in range(4):
         settle(s)
     choose(s, "throw_pen")

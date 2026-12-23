@@ -37,7 +37,7 @@ def test_archive_remains_open(story, response):
         s.apply(dict(op="choice", name=response))
         if s.state.active:
             s.apply(dict(op="action_settled", name=s.state.active[1]))
-    assert s.state.node == "archive" and s.stage()["choices"] == ["continue"]
+    assert s.state.node == "archive" and not s.stage()["choices"]
     report(s, "ask_412")
     report(s, "ask_655")
     report(s, "ask_hidden")

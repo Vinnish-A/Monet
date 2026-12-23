@@ -140,6 +140,19 @@ def exited(session):
     ]
 
 
+def wavering(session):
+    """Who is about to give in: 20 short of a pact or already past it (one proof can jump the line)."""
+    w = session.state
+    return [
+        name
+        for name, a in session.script.actors.items()
+        if a.pact is not None
+        and w.values[a.score] >= a.pact - 20
+        and w.values["state" + name] == "open"
+        and not w.counts.get("exit_" + name)
+    ]
+
+
 def visits(session):
     """Seconds since landing. A scream at each deadline, a shriek after the last."""
     deadline = 0

@@ -61,6 +61,12 @@ def replay_catalog(session):
     return clips
 
 
+def pen_named(session):
+    """玩家用的是灰字替他起的名字，同桌翻旧账时她要提一句。"""
+    if session.state.counts.get("pen_named"):
+        return session.script.tables["named"]["pen"]
+
+
 def memory(session):
     w = session.state
     lines = [
@@ -74,6 +80,8 @@ def memory(session):
             if w.values["saved"]
             else "芝士门外响了那么久，你也听见了吧？"
         )
+    if named := pen_named(session):
+        lines.append(named)
     return lines
 
 

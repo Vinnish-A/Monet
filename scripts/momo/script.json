@@ -1446,6 +1446,7 @@
     "leak27": {"source": "public", "set": {"split": 1}, "when": {"split": [0]}, "reactions": {"II": ["cut27"]}},
     "expose40": {"source": "dm:芝士焗饭"},
     "open_door": {"source": "dm:芝士焗饭"},
+    "pen_named": {"source": "session", "scope": ["I"]},
     "replay_open": {"source": "session", "scope": ["IV"]},
     "replay_control": {"source": "session", "scope": ["IV"]},
     "game_start": {"source": "session", "scope": ["IV"]},
@@ -2644,6 +2645,7 @@
     }
   },
   "tables": {
+    "named": {"pen": "名字还是我帮你起的呢"},
     "往事_寞寞": {
       "company": "以前跟同桌最要好，放学常一起走。她家近，走到她家楼下，两个人还得聊半天。",
       "game": "你跟同桌爱在草稿纸上下五子棋。有次两个人都没留神，早就连成六个了，还在下。",

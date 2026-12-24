@@ -132,14 +132,14 @@
     "title": "重连回来",
     "choices": {"back": {"to": "spill"}, "expired": {"to": "dead"}},
     "method": "reconnect",
-    "timeout": {"seconds": 60, "to": "dead"}
+    "timeout": {"seconds": 30, "to": "dead"}
   },
   "half_grace": {
     "act": "V",
     "title": "时间更少了",
     "choices": {"back": {"to": "spill"}, "expired": {"to": "dead"}},
     "method": "half_grace",
-    "timeout": {"seconds": 30, "to": "dead"}
+    "timeout": {"seconds": 15, "to": "dead"}
   },
   "spill": {"act": "V", "title": "她碰倒笔筒", "method": "spill", "wait": "action_settled", "routes": [{"to": "pen"}]},
   "pen": {

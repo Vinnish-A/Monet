@@ -469,7 +469,7 @@ def test_disconnect_and_grace(script):
         if elapsed == 60:
             assert s.stage()["grace"] == 30 and s.state.node == "welcome"
     assert s.state.node == "dead"
-    for name, t in [("alone", 60), ("doors1", 30)]:
+    for name, t in [("alone", 30), ("doors1", 15)]:
         s = play_proof(script, name)
         settle(s)
         choose(s, "deny")

@@ -262,6 +262,8 @@ def speech_context(session, actor, channel):
     data = {}
     if role := tables["speech_roles"].get(actor):
         data["身份"] = role
+    if "visitor_return" in w.visited and (actor == "寞寞" or actor in RESIDENTS):
+        data["那个游客"] = facts["visitor"]
     if actor == "寞寞":
         if scene := tables["speech_scene"].get(node) or tables["moments"].get(node):
             data["眼前"] = scene

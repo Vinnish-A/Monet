@@ -44,16 +44,6 @@ def test_archive_remains_open(story, response):
     assert s.state.values["day0"]
 
 
-def test_late_day_zero_does_not_open_shortcut(story):
-    s = checkpoint(story, "tapping")
-    for event in ("ask_868", "ask_412", "ask_655", "ask_hidden_late"):
-        report(s, event)
-    assert s.state.values["day0"]
-    s.apply(dict(op="choice", name="throw_pen"))
-    s.apply(dict(op="action_settled", name="thrown"))
-    assert "drag" not in s.stage()["choices"]
-
-
 @pytest.mark.parametrize("drag", [False, True])
 def test_pen_deadline(story, drag):
     s = Session(story)

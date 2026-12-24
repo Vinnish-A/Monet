@@ -336,13 +336,6 @@
     "required": {"群众": ["public"]}
   },
   "resist": {"act": "V", "title": "输入框空了", "method": "resist", "wait": "action_settled", "routes": [{"to": "B"}]},
-  "shortcut": {
-    "act": "V",
-    "title": "从试播画面落进楼里",
-    "method": "shortcut",
-    "wait": "action_settled",
-    "routes": [{"to": "landing", "set": {"shortcut": 1}}]
-  },
   "landing": {"act": "V", "title": "落在一楼门外", "method": "landing", "wait": "action_settled", "routes": [{"to": "gate"}], "snapshot": true},
   "gate": {
     "act": "V",
@@ -355,14 +348,6 @@
     "act": "V",
     "title": "一楼门厅",
     "method": "hall",
-    "wait": "action_settled",
-    "routes": [{"when": {"shortcut": [1]}, "to": "mislead"}, {"to": "stairs"}],
-    "events": ["found_芝士焗饭", "found_夜航", "found_小满", "found_27"]
-  },
-  "mislead": {
-    "act": "V",
-    "title": "楼上的笔尖亮了",
-    "method": "mislead",
     "wait": "action_settled",
     "routes": [{"to": "stairs"}],
     "events": ["found_芝士焗饭", "found_夜航", "found_小满", "found_27"]

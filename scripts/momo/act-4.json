@@ -3,7 +3,13 @@
     "act": "IV",
     "title": "芝士记下的事",
     "routes": [
-      {"to": "account", "award": {"trust芝士焗饭": 20}, "when": {"saved": [1]}},
+      {"to": "account", "award": {"trust芝士焗饭": 30}, "when": {"kept": [1]}},
+      {"to": "account", "award": {"trust芝士焗饭": 20}, "when": {"saved": [1], "kept": [0], "recalled": [0]}},
+      {
+        "to": "account",
+        "award": {"trust芝士焗饭": -20, "trust27": -20, "trust小满": -20, "trust夜航": -20},
+        "when": {"recalled": [1], "kept": [0]}
+      },
       {"to": "account", "set": {"state芝士焗饭": "dead"}}
     ]
   },
@@ -126,7 +132,7 @@
       }
     },
     "method": "negotiate",
-    "timeout": {"seconds": 2820, "to": "lock0"},
+    "timeout": {"seconds": 1500, "to": "lock0"},
     "examples": [
       {
         "actor": "提问箱",

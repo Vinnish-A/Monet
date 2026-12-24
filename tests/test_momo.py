@@ -87,15 +87,21 @@ def second_act(script, spent=False):
     return s
 
 
-def tap(s):
+def pardon(s):
     for _ in range(4):
         settle(s)
     choose(s, "honest")
     settle(s)
-    s.apply(dict(op="timeout", elapsed=900))
-    for _ in range(4):
+    s.apply(dict(op="timeout", elapsed=1020))
+    settle(s)
+    assert s.state.node == "pardon"
+
+
+def knock(s):
+    pardon(s)
+    for _ in range(5):
         settle(s)
-    assert s.state.node == "tapping"
+    assert s.state.node == "knock"
 
 
 def test_vod_and_double(script):
@@ -106,33 +112,57 @@ def test_vod_and_double(script):
         report(s, "ask_hidden")
     report(s, "ask_868")
     report(s, "ask_hidden")
-    tap(s)
-    choose(s, "throw_pen")
-    settle(s)
-    choose(s, "drag")
-    assert "shortcut" in s.path and s.state.values["saved"]
-    s = second_act(script, True)
-    tap(s)
-    assert "throw_pen" in s.stage()["choices"]
+    assert s.state.values["day0"]
 
 
-@pytest.mark.parametrize("response", ["drink", "paid_action", "timeout", "open_door"])
+@pytest.mark.parametrize("response", ["paid_action", "recall", "timeout", "open_door"])
 def test_rescue(script, response):
     s = second_act(script)
-    tap(s)
+    knock(s)
     report(s, "expose40")
-    s.report(None, {"channel": "public", "text": "别敲了"})
-    assert s.state.node == "tapping"
+    report(s, "excuse")
+    s.apply(dict(op="finish", name="excuse"))
+    s.report(None, {"channel": "public", "text": "别开门"})
+    assert s.state.node == "knock"
     if response == "timeout":
         timeout(s)
     elif response == "open_door":
         report(s, response)
     else:
         choose(s, response)
-    assert s.stage()["critical"]
+    settle(s)
+    assert s.state.node == {"paid_action": "hiding", "recall": "rest"}.get(response, "gone")
+    timeout(s)
+    assert s.state.node == "round"
+    alive = response in ("paid_action", "recall")
+    if alive:
+        said = [x["text"] for x in context(s, "芝士焗饭", "dm:芝士焗饭")["examples"]]
+        assert said == (["停了"] if response == "paid_action" else [])
     settle(s)
     assert s.state.node == "focus"
-    assert s.state.values["saved"] == (response in ("drink", "paid_action"))
+    assert s.state.values["saved"] == alive
+    settle(s)
+    assert s.state.values["trust芝士焗饭"] == {"paid_action": 20, "recall": -20}.get(response, 0)
+    assert s.state.values["trust夜航"] == (-20 if response == "recall" else 0)
+    assert s.state.values["state芝士焗饭"] == ("open" if alive else "dead")
+
+
+@pytest.mark.parametrize("node", ["pardon", "downstairs"])
+def test_convinced_cheese_never_leaves(script, node):
+    s = second_act(script)
+    pardon(s)
+    if node == "downstairs":
+        settle(s)
+    report(s, "convince_芝士焗饭")
+    settle(s)
+    assert s.state.node == "lazy"
+    settle(s)
+    assert s.state.node == "rest"
+    timeout(s)
+    settle(s)
+    settle(s)
+    assert "borrowed" not in s.path and s.state.values["trust芝士焗饭"] == 30
+    assert not {"lie_芝士焗饭", "remember_芝士焗饭"} & {e["type"] for e in s.stage()["events"]}
 
 
 def play_proof(script, name, stop=None):
@@ -273,38 +303,27 @@ def test_every_ending_replays(script):
     }
 
 
-def test_slot_time_and_shortcut(script, tmp_path):
+def test_slot_time(script, tmp_path):
     from monet import Store
     from scripts.momo.rules import push_door, world, replay_message
 
-    store = Store(tmp_path, "test")
     s = second_act(script)
     for k in ("ask_412", "ask_868", "ask_655", "ask_hidden", "dm_655"):
         report(s, k)
     assert world(s.seed)[0][:2] in replay_message(s, 655)
-    settle(s)
-    s.apply(dict(op="finish", name="reply_655"))
-    for _ in range(3):
-        settle(s)
-    choose(s, "honest")
-    settle(s)
-    s.apply(dict(op="timeout", elapsed=900))
-    for _ in range(4):
-        settle(s)
-    choose(s, "throw_pen")
-    settle(s)
+    store = Store(tmp_path, "test")
+    s = to_pen(script)
     choose(s, "drag")
-    settle(s)
+    choose(s, "enter")
     settle(s)
     choose(s, "code")
     settle(s)
-    assert s.state.node == "mislead"
-    settle(s)
+    assert s.state.node == "stairs"
     store.save(1, s)
     room = int(world(s.seed)[1])
     push_door(s, store, room, now_ns=store.started + 1799 * 10**9)
     settle(s)
-    assert s.state.node == "Ω" and "empty" not in s.path
+    assert s.state.node == "Ω"
     restored = store.load(1, script)
     push_door(restored, store, room, now_ns=store.started + 1801 * 10**9)
     assert restored.state.node == "ritual"
@@ -351,18 +370,20 @@ def test_seed_and_survivors(script):
     assert outcome(replay(script, s.export())) == outcome(s)
 
 
-def test_tapping_defers_interruptions(script):
+def test_knocking_defers_a_kick_until_he_is_back(script):
     s = second_act(script)
-    tap(s)
+    pardon(s)
+    settle(s)
+    settle(s)
     for _ in range(4):
         report(s, "offence")
-    assert s.state.active is None and s.stage()["timeout"] == 45
-    choose(s, "drink")
-    assert s.state.active == ("action", "drink")
-    settle(s)
-    assert s.state.active == ("insert", "kick")
+    assert s.state.active == ("action", "early_bell")
+    for _ in range(3):
+        settle(s)
+    assert s.state.node == "knock" and s.state.active == ("insert", "kick")
+    choose(s, "paid_action")
     s.apply(dict(op="finish", name="kick"))
-    assert s.state.active == ("action", "focus")
+    assert s.state.active == ("action", "woken")
 
 
 def test_early_signal_and_signal_timeout(script):
@@ -635,27 +656,6 @@ def test_shaky_cheese_does_not_join_the_queue(script):
     assert [a for _, a in visits(s)] == order
     assert all(a in line for a, line in zip(order, result["pursuit"][1:4], strict=True))
     assert set(result["dead"]) == set(order)
-
-
-@pytest.mark.parametrize("spent", [False, True])
-def test_every_paid_tap_choice_rescues_before_settlement(script, spent):
-    initial = second_act(script, spent)
-    tap(initial)
-    choices = initial.stage()["choices"]
-    assert {"paid_action", "drink"} <= set(choices)
-    if not spent:
-        assert "throw_pen" in choices
-    for choice in choices:
-        s = replay(script, initial.export())
-        choose(s, choice)
-        assert s.state.values["saved"] == 1
-        assert bool(s.state.values["throw"]) == (choice == "throw_pen")
-        assert s.state.active == ("action", s.state.node)
-        assert s.state.node == {"drink": "drink", "throw_pen": "thrown"}.get(choice, "interrupt")
-        restored = replay(script, s.export())
-        settle(restored)
-        assert restored.state.node == ("window" if choice == "throw_pen" else "focus")
-        assert restored.state.values["saved"] == 1
 
 
 def test_look_merges_in_flight_but_next_tier_still_plays(script):

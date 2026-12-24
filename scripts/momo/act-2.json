@@ -7,7 +7,9 @@
     "routes": [{"to": "visitor_return"}],
     "events": ["taunt", "urge_leave"],
     "examples": [
-      {"actor": "群众", "channel": "public", "mode": "literal", "text": "这页卷子写半天了还没翻页"},
+      {"actor": "群众", "channel": "public", "mode": "literal", "text": "一道B题做这么久"},
+      {"actor": "群众", "channel": "public", "mode": "literal", "text": "这么老的题型301早就不考了"},
+      {"actor": "群众", "channel": "public", "mode": "literal", "text": "这题狗都不写"},
       {"actor": "群众", "channel": "public", "mode": "literal", "text": "真就一直坐着啊，脖子不累吗"},
       {"actor": "小满", "channel": "public", "mode": "literal", "text": "别乱说了，快道个歉"},
       {"actor": "提问箱", "channel": "qbox", "mode": "meaning", "text": "不算吧", "intent": "real"},
@@ -106,7 +108,7 @@
     "title": "回放少了几天",
     "choices": {"pause": {"to": "shadow", "when": {"v868": [1], "paused": [0]}, "set": {"paused": 1}}},
     "method": "missing_recordings",
-    "timeout": {"seconds": 900, "to": "anonymous"},
+    "timeout": {"seconds": 1020, "to": "anonymous"},
     "events": ["leak27"],
     "examples": [
       {

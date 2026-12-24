@@ -74,12 +74,6 @@ def memory(session):
         if w.values["unreturned"]
         else "第一次见面，笔掉了，是你帮我捡回来的。"
     ]
-    if "tapping" in w.visited:
-        lines.append(
-            "芝士门外那阵敲门声，是你让我停下来的。"
-            if w.values["saved"]
-            else "芝士门外响了那么久，你也听见了吧？"
-        )
     if named := pen_named(session):
         lines.append(named)
     return lines
@@ -288,6 +282,9 @@ def speech_context(session, actor, channel):
         if actor == "芝士焗饭":
             if node in ("delivery", "downstairs"):
                 data["眼前"] = tables["moments"][node]
-            if node == "tapping" or w.values["saved"]:
-                data["门外"] = facts["tapping" if node == "tapping" else "saved"]
+            told = ("knock" if node in ("returned", "knock", "taken") else
+                    "woken" if node in ("woken", "hiding") else
+                    next((k for k in ("kept", "recalled", "saved") if w.values[k]), ""))
+            if told:
+                data["今晚的事"] = facts[told]
     return data

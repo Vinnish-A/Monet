@@ -155,14 +155,47 @@ def progress(session):
             frozenset(w.bound), steps, pursuit)
 
 
-def deadline(session, stall_at=None):
+# 番茄钟：从「在吗」起，这一轮专注还剩 5 分钟；之后休息 5 分钟、专注 25 分钟，一直轮下去。
+# 剧情会提前敲铃（芝士灭灯、她说不想学了、第四幕落幕），那一刻起从休息 5:00 重新走。
+FIRST_FOCUS = 300
+BREAK = 300
+ROUND = 1800
+BELLS = ("early_bell", "lazy", "clear")
+# 她出门认门去了，桌前只剩分身：点什么都不做
+ABSENT = ("early_bell", "borrowed", "returned", "knock", "woken", "hiding", "taken", "gone")
+# 他的绿点灭着，私聊发不出去
+OFFLINE = ("early_bell", "borrowed", "taken", "gone")
+NOT_BEFORE = {"rooster": FIRST_FOCUS, "visitor": FIRST_FOCUS + BREAK}
+# 芝士问要不要开门以后：没人理他多久会把「主播坐着呢」说出来，多久会自己去开门，最晚拖到休息剩多少
+EXCUSE = 20
+SILENT = 45
+LAST_MINUTE = 60
+STILL = 75
+
+
+def pomodoro(elapsed, bell=None):
+    if bell is None:
+        if elapsed < FIRST_FOCUS:
+            return dict(mode="focus", left=FIRST_FOCUS - elapsed)
+        bell = FIRST_FOCUS
+    at = max(0, elapsed - bell) % ROUND
+    if at < BREAK:
+        return dict(mode="break", left=BREAK - at)
+    return dict(mode="focus", left=ROUND - at)
+
+
+def deadline(session, stall_at=None, *, bell=0, quiet=0):
     """Absolute seconds since room entry, independent of score and performance receipts."""
     w = session.state
+    if w.node in ("rest", "hiding", "gone"):
+        return bell + BREAK
+    if w.node == "knock":
+        return min(quiet + SILENT, bell + BREAK - LAST_MINUTE)
     if w.node in ("archive", "shadow_reply"):
         return session.script.beats["archive"].timeout.seconds
     if w.node != "negotiate":
         return None
-    end = session.script.beats[w.node].timeout.seconds
+    end = bell + ROUND
     if stall_at is not None:
         end = min(end, stall_at)
     if (
@@ -175,9 +208,15 @@ def deadline(session, stall_at=None):
     return end
 
 
-def tick(session, elapsed, stall_at=None):
+def tick(session, elapsed, stall_at=None, *, bell=0, quiet=0):
     w = session.state
     if w.away:
+        return
+    if w.node in ("rest", "knock", "hiding", "gone"):
+        if w.active == ("insert", "kick"):
+            return
+        if elapsed >= deadline(session, bell=bell, quiet=quiet):
+            session.apply(dict(op="timeout", elapsed=session.script.beats[w.node].timeout.seconds))
         return
     if w.node in ("archive", "shadow_reply"):
         if elapsed >= deadline(session):
@@ -204,7 +243,7 @@ def tick(session, elapsed, stall_at=None):
                 confidence=1,
             )
         )
-    end = session.script.beats["negotiate"].timeout.seconds
+    end = bell + ROUND
     stalled = stall_at is not None and elapsed >= stall_at
     if stalled or elapsed >= end:
         # Do not carry a late insertion into the tablemate performance.

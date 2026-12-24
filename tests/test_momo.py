@@ -199,12 +199,12 @@ def test_evidence_is_verified_and_once(script):
     report(s, "old_pen_小满", **origin)
     with pytest.raises(ValueError):
         report(s, "old_pen_小满", **origin)
-    assert s.state.values["trust小满"] == 10
+    assert s.state.values["trust小满"] == 20
     report(s, "exam412_vague_小满")
     report(
         s, "exam412_rest_小满", key="412:exam", content=script.tables["vod"]["412:exam"]
     )
-    assert s.state.values["trust小满"] == 40
+    assert s.state.values["trust小满"] == 50
     assert "bind_小满" not in s.stage()["choices"]
     report(s, "panic")
     assert s.state.active == ("insert", "panic_exit")
@@ -765,13 +765,10 @@ def test_shaky_cheese_does_not_join_the_queue(script):
 
     s = Session(script)
     for cmd in script.summaries["IV"].proofs["all_firm"].commands:
-        if cmd.get("event", {}).get("type") in (
-            "old_pen_confirm_芝士焗饭",
-            "inside_confirm_芝士焗饭",
-        ):
+        if cmd.get("event", {}).get("type") == "remember_芝士焗饭":
             continue
         s.apply(cmd)
-    assert s.state.values["trust芝士焗饭"] == 80
+    assert s.state.values["trust芝士焗饭"] == 90
     assert s.state.summaries["IV"]["fields"]["芝士焗饭"] == "shaky"
     for name in (
         "clear",

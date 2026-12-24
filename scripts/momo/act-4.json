@@ -51,7 +51,7 @@
       },
       {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "你又不出门，打听这个做什么", "intent": "password"}
     ],
-    "events": ["wake_clip", "wake_reply"],
+    "events": ["wake_clip", "wake_reason", "wake_reply"],
     "required": {"寞寞": ["public"]}
   },
   "back": {
@@ -301,12 +301,12 @@
       }
     ],
     "events": [
-      "wake_clip", "wake_reply", "walkout", "premature", "also_夜航", "also_芝士焗饭", "also_小满", "also_27",
-      "old_pen_夜航", "old_pen_confirm_夜航", "inside_夜航", "inside_confirm_夜航", "false_夜航", "asked_夜航",
-      "warned_夜航", "old_pen_芝士焗饭", "old_pen_confirm_芝士焗饭", "inside_芝士焗饭", "inside_confirm_芝士焗饭", "false_芝士焗饭",
-      "asked_芝士焗饭", "warned_芝士焗饭", "old_pen_小满", "old_pen_confirm_小满", "inside_小满", "inside_confirm_小满",
-      "false_小满", "asked_小满", "warned_小满", "old_pen_27", "old_pen_confirm_27", "inside_27",
-      "inside_confirm_27", "false_27", "asked_27", "warned_27", "last_vague_27", "last_27",
+      "wake_clip", "wake_reason", "wake_reply", "walkout", "premature", "also_夜航", "also_芝士焗饭", "also_小满", "also_27",
+      "old_pen_夜航", "inside_夜航", "reason_夜航", "told_pen_夜航", "false_夜航", "asked_夜航",
+      "warned_夜航", "old_pen_芝士焗饭", "inside_芝士焗饭", "reason_芝士焗饭", "told_pen_芝士焗饭", "false_芝士焗饭",
+      "asked_芝士焗饭", "warned_芝士焗饭", "old_pen_小满", "inside_小满",
+      "reason_小满", "told_pen_小满", "false_小满", "asked_小满", "warned_小满", "old_pen_27", "inside_27",
+      "reason_27", "told_pen_27", "false_27", "asked_27", "warned_27", "last_vague_27", "last_27",
       "last_rest_27", "habit_vague_27", "habit_27", "habit_rest_27", "xiaolin_27", "confirm_27",
       "appeal_27", "warm_27", "cold_27", "last_vague_芝士焗饭", "last_芝士焗饭", "last_rest_芝士焗饭",
       "remember_芝士焗饭", "lie_芝士焗饭", "threat_芝士焗饭", "exam412_vague_小满", "exam412_小满", "exam412_rest_小满",

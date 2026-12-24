@@ -7,6 +7,13 @@ from monet import settlement
 from . import knowledge
 
 RESIDENTS = ("27", "小满", "芝士焗饭", "夜航")
+# What shakes each one's first reason for staying online, see knot().
+STAY = {
+    "27": ("xiaolin_27", "last_27", "last_vague_27", "habit_27", "habit_vague_27", "warm_27", "reason_27", "wake_reason", "wake_clip", "wake_reply"),
+    "小满": ("exam412_小满", "exam412_vague_小满", "calendar_小满", "missing_小满", "gone_小满", "gone_vague_小满", "reason_小满"),
+    "芝士焗饭": ("last_芝士焗饭", "last_vague_芝士焗饭", "lie_芝士焗饭", "remember_芝士焗饭", "reason_芝士焗饭"),
+    "夜航": ("alone_夜航", "orange_夜航", "orange_vague_夜航", "name_夜航", "callout_夜航", "another_夜航", "reason_夜航"),
+}
 
 
 # 公屏上不拿这里当回事的话，各算什么事件；升到第几级由事件自己定
@@ -266,6 +273,29 @@ def replay_message(session, day):
     )
 
 
+def tonight(session):
+    """What every viewer saw on the feed and the online list, whatever his own picture showed."""
+    w, t = session.state, session.script.tables["tonight"]
+    how = "dead" if w.values["state芝士焗饭"] == "dead" else next((k for k in ("kept", "recalled", "saved") if w.values[k]), "")
+    return [t[k] for k in ("online", "xiaolin", "visitor", how) if k in t]
+
+
+def knot(session, actor):
+    """The one thing still holding him back. Each proof moves it on, so what he
+    says to put the player off is always the next thing worth finding out."""
+    w, t = session.state, session.script.tables["knot_" + actor]
+    c, a = w.counts, session.script.actors[actor]
+    if actor in w.bound:
+        return ""
+    if not any(c.get(e) for e in STAY[actor]):
+        return t["stay"]
+    if not c.get("old_pen_" + actor):
+        return t["told" if c.get("told_pen_" + actor) else "pen"]
+    if not c.get("inside_" + actor):
+        return t["door"]
+    return t["ready" if w.values[a.score] >= a.pact else "still"]
+
+
 def speech_context(session, actor, channel):
     w, tables = session.state, session.script.tables
     node = w.node
@@ -275,6 +305,14 @@ def speech_context(session, actor, channel):
         data["身份"] = role
     if "visitor_return" in w.visited and (actor == "寞寞" or actor in RESIDENTS):
         data["那个游客"] = facts["visitor"]
+    if actor == "提问箱" and node in ("back", "negotiate"):
+        data["今晚人人看见的"] = tonight(session)
+        data["今晚的实话"] = tables["tonight"]["box"] + (
+            tables["tonight"]["box_dead"] if w.values["state芝士焗饭"] == "dead" else "")
+    if session.script.beats[node].act == "III" and node != "pardon" and "pardon" in w.visited:
+        data["今晚人人看见的"] = tables["tonight"]["xiaolin"] + "谁问起小林，别说他今晚没说过话。"
+    if actor == "寞寞" and channel == "public" and node in ("back", "negotiate"):
+        data["旧笔的事"] = tables["tonight"]["feed"]
     if actor == "寞寞":
         if scene := tables["speech_scene"].get(node) or tables["moments"].get(node):
             data["眼前"] = scene
@@ -290,8 +328,18 @@ def speech_context(session, actor, channel):
             data["本人见闻"] = "你做夜班二十多年，在这间直播间待了约三年。少出声是你自己图个安心，你不知道她会找谁。"
         if actor not in w.bound:
             data["约束"] = facts["unbound"]
-        if node == "empty" and actor in tables["views"]:
-            data["你的画面"] = tables["views"][actor]
+        if node in ("empty", "back", "negotiate") and actor in tables["views"]:
+            data["椅子空着那几分钟你的画面"] = tables["views"][actor]
+        if node in ("back", "negotiate"):
+            data["今晚人人看见的"] = tonight(session)
+            if said := [
+                f"第{day}天：{tables['own_comments'][key]}"
+                for day, flag in (("412", "v412"), ("655", "v655"), ("868", "v868"))
+                if w.values[flag] and (key := f"{actor}:{day}") in tables["own_comments"]
+            ]:
+                data["你在回放底下留过的评论"] = said
+        if node == "negotiate" and channel == "dm:" + actor:
+            data["你心里过不去的"] = knot(session, actor)
         if actor == "27" and node == "compare":
             data["眼前"] = tables["moments"]["screenshot"]
         if actor == "芝士焗饭":

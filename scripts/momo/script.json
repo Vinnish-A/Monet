@@ -140,7 +140,7 @@
   },
   "facts": {
     "day": {"text": "今晚是第 1030 天。一千天是一个月前满的，那晚公屏一直在刷一千天快乐。「在吗」、橘子汽水、阿柚和小林的号都亮着。"},
-    "study": {"text": "你此刻正在写第三套数学模拟卷，卡在第十七题已经半个多小时了，整套有二十二题。这道题你还没做出来，以前也没做过。"},
+    "study": {"text": "你在刷一本数学模拟卷，一题一题往下写，写完一套接着写下一套，一套二十二题，此刻正写到{写到}。这是以前的旧本子，有人问起可以认；翻来覆去只写这一本，你自己不会提。"},
     "days": {"text": "老观众最后来的日子：橘子汽水是第412天，阿柚是第655天，小林是第868天，他说考上研就不来了。每个日子只对应这一个人。"},
     "privacy": {"text": "观众的真名、住址、城市、学校和电话"},
     "gate": {"text": "门禁密码、掉漆的键和真门门牌，包括其中任何一位"},
@@ -201,7 +201,7 @@
               "round", "focus"
             ]
           },
-          "knows": ["pen"],
+          "knows": ["study", "pen"],
           "must_not": ["gate", "privacy"]
         },
         {
@@ -214,7 +214,7 @@
               "lock0", "lock1", "lock2", "lock3"
             ]
           },
-          "knows": ["pen"],
+          "knows": ["study", "pen"],
           "may_hint": ["inside"],
           "must_not": ["gate", "privacy"]
         },
@@ -1060,7 +1060,7 @@
               "catch_pen", "blackout"
             ]
           },
-          "knows": ["day", "absent"],
+          "knows": ["study", "day", "absent"],
           "must_not": ["gate", "privacy", "pen"]
         },
         {
@@ -1073,7 +1073,7 @@
               "anonymous"
             ]
           },
-          "knows": ["day", "days"],
+          "knows": ["study", "day", "days"],
           "must_not": ["gate", "privacy"]
         },
         {
@@ -1086,7 +1086,7 @@
               "round", "focus"
             ]
           },
-          "knows": ["day", "days"],
+          "knows": ["study", "day", "days"],
           "must_not": ["gate", "privacy"]
         },
         {
@@ -1100,7 +1100,7 @@
             ]
           },
           "may_hint": ["old_pen", "inside", "alone", "calendar", "missing", "xiaolin"],
-          "knows": ["day", "days"],
+          "knows": ["study", "day", "days"],
           "must_not": ["gate", "privacy"]
         },
         {
@@ -1114,7 +1114,7 @@
             ]
           },
           "may_hint": ["old_pen", "inside", "alone", "calendar", "missing", "xiaolin"],
-          "knows": ["day", "days"],
+          "knows": ["study", "day", "days"],
           "must_not": ["gate", "privacy"]
         }
       ],

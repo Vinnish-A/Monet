@@ -91,6 +91,7 @@ class Event(Model):
     count_limit: int = Field(default=1, ge=1)
     reactions: dict[ID, Annotated[list[ID], Field(min_length=1)]] = {}
     crisis: ID | None = None
+    urgent: bool = False  # breaks into the running action instead of queueing behind it
 
 
 class Edge(Model):
@@ -120,6 +121,17 @@ class Deadline(Model):
 class Disconnect(Deadline):
     counter: ID
     reduced: int = Field(gt=0)
+
+
+class Kick(Model):
+    """Thrown out by the story, not by the network. Every cause shares one count."""
+
+    insert: ID  # the performance that throws the player out
+    causes: dict[ID, ID]  # events whose reaction may be that insert, by cause
+    beats: dict[ID, ID] = {}  # beats that end with the player outside, by cause
+    grace: list[int] = Field(min_length=1)  # seconds to come back, by time; past the list, none
+    resume: dict[ID, Annotated[list[int], Field(min_length=1)]] = {}  # event counts after coming back
+    to: ID
 
 
 class Beat(Model):
@@ -162,6 +174,7 @@ class Summary(Model):
 
 class Script(Model):
     disconnect: Disconnect | None = None
+    kick: Kick | None = None
     summaries: dict[ID, Summary] = {}
     entry: ID
     variables: dict[ID, Variable] = {}

@@ -47,7 +47,14 @@
       {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "跟玩家道别。如果他提到原因，只顺着他的原因接一句。你只看得见公屏消息，不知道他在哪儿、做了什么。", "intent": "farewell"},
       {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "问这个干嘛呀，我又不点外卖", "intent": "password"}
     ]},
-  "removed": {"act": "I", "title": "一直没打招呼，被移出直播间", "ending": true},
+  "removed": {
+    "act": "I",
+    "title": "一直没打招呼，被移出直播间",
+    "method": "removed",
+    "wait": "action_settled",
+    "critical": true,
+    "routes": [{"when": {"kicked:zaima": [1]}, "to": "flood"}, {"to": "tips"}]
+  },
   "hello": {"act": "I", "title": "她回「我在」", "method": "hello", "wait": "action_settled", "routes": [{"to": "welcome"}]},
   "welcome": {
     "act": "I",

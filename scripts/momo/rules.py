@@ -273,6 +273,8 @@ def speech_context(session, actor, channel):
             data["刚才"] = facts["laugh"]
     elif actor in RESIDENTS:
         data["视角"] = facts["viewer"]
+        if w.kicks and not w.out:
+            data["新人"] = facts["kicked"]
         if actor == "夜航":
             data["本人见闻"] = "你做夜班二十多年，在这间直播间待了约三年。少出声是你自己图个安心，你不知道她会找谁。"
         if actor not in w.bound:

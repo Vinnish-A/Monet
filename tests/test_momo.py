@@ -238,7 +238,7 @@ def to_pen(script):
     settle(s)
     choose(s, "refuse")
     settle(s)
-    choose(s, "back")
+    s.apply(dict(op="return", elapsed=0))
     settle(s)
     return s
 
@@ -285,7 +285,7 @@ def test_ring_names_every_node_for_the_player(script):
     for node in nodes:
         assert node["title"] and node["title"] != node["id"]
         assert not any(word in node["title"] for word in ("Agent", "状态机", "节点"))
-    assert {n["id"] for n in nodes if n["ending"]} == {"dead", "removed", "A", "B", "C", "Ω"}
+    assert {n["id"] for n in nodes if n["ending"]} == {"dead", "A", "B", "C", "Ω"}
 
 
 def test_every_ending_replays(script):
@@ -293,7 +293,7 @@ def test_every_ending_replays(script):
 
     r = check(script)
     assert not (r["unreachable"] or r["unreachable_choices"] or r["unproven_nodes"])
-    assert set(r["endings"]) == set(r["proven_endings"]) == {"dead", "removed", "A", "B", "C", "Ω"}
+    assert set(r["endings"]) == set(r["proven_endings"]) == {"dead", "A", "B", "C", "Ω"}
     for name in r["proven_endings"]:
         s = jump(script, r, name)
         assert replay(script, s.export()).state.node == name
@@ -383,6 +383,8 @@ def test_knocking_defers_a_kick_until_he_is_back(script):
     assert s.state.node == "knock" and s.state.active == ("insert", "kick")
     choose(s, "paid_action")
     s.apply(dict(op="finish", name="kick"))
+    assert s.stage()["grace"] == 30 and not s.state.active
+    s.apply(dict(op="return", elapsed=3))
     assert s.state.active == ("action", "woken")
 
 
@@ -416,7 +418,16 @@ def test_silent_newcomer_is_urged_then_removed(script):
         spent.append(s.stage()["timeout"])
         timeout(s)
     assert spent == [60, 40, 50, 30, 25, 25]
-    assert s.state.node == "removed" and s.stage()["ending"]
+    assert s.state.node == "removed" and not s.stage()["ending"]
+    for node in ("flood", "tips", "tips"):
+        settle(s)
+        assert s.state.away
+        s.apply(dict(op="return", elapsed=8))
+        assert s.state.node == node
+        while s.state.node != "removed":
+            timeout(s)
+    settle(s)
+    assert s.state.node == "dead" and s.state.kicks == {"zaima": 4}
 
 
 @pytest.mark.parametrize("node", URGING)
@@ -468,18 +479,102 @@ def test_disconnect_and_grace(script):
         s.apply(dict(op="return", elapsed=elapsed))
         if elapsed == 60:
             assert s.stage()["grace"] == 30 and s.state.node == "welcome"
-    assert s.state.node == "dead"
-    for name, t in [("alone", 30), ("doors1", 15)]:
-        s = play_proof(script, name)
-        settle(s)
-        choose(s, "deny")
-        settle(s)
-        settle(s)
-        choose(s, "refuse")
-        settle(s)
-        assert s.stage()["timeout"] == t
-        timeout(s)
-        assert s.state.node == "dead"
+    assert s.state.node == "dead" and not s.state.kicks
+
+
+def outside(s, seconds=None):
+    """The kick has been played out. Come back in time, or stay out for good."""
+    assert s.state.away
+    s.apply(dict(op="return", elapsed=s.stage()["grace"] + 1 if seconds is None else seconds))
+
+
+def offend(s):
+    """How many more outbursts it takes to be thrown out."""
+    for n in range(1, 9):
+        report(s, "offence")
+        name = s.state.active[1]
+        s.apply(dict(op="finish", name=name))
+        if name == "kick":
+            return n
+
+
+def test_every_kick_shares_one_count(script):
+    s = seated(script)
+    node = s.state.node
+    assert offend(s) == 4 and s.stage()["grace"] == 30
+    outside(s, 30)
+    assert s.state.node == node and "reconnected" not in s.state.counts
+    report(s, "shots")
+    s.apply(dict(op="finish", name="kick"))
+    assert s.stage()["grace"] == 15
+    outside(s, 15)
+    assert offend(s) == 2 and s.stage()["grace"] == 8
+    outside(s, 8)
+    assert offend(s) == 1
+    assert s.state.node == "dead" and not s.state.away
+    assert s.state.kicks == {"offence": 3, "shots": 1} and s.state.out == "offence"
+    assert replay(script, s.export()).state == s.state
+
+
+def test_kicked_out_too_long(script):
+    for before in range(3):
+        s = seated(script)
+        while True:
+            report(s, "shots")
+            s.apply(dict(op="finish", name="kick"))
+            if sum(s.state.kicks.values()) > before:
+                break
+            outside(s, 0)
+        outside(s)
+        assert s.state.node == "dead" and s.state.out == "shots"
+
+
+def test_a_screenshot_kick_breaks_into_the_performance(script):
+    s = seated(script)
+    choose(s, "exam")
+    settle(s)
+    active = s.state.active
+    assert active[0] == "action"
+    report(s, "shots")
+    assert s.state.active == ("insert", "kick") and s.state.out == "shots"
+    s.apply(dict(op="finish", name="kick"))
+    outside(s, 3)
+    assert s.state.active == active
+    report(s, "shots")
+    s.apply(dict(op="finish", name="kick"))
+    outside(s)
+    assert s.state.node == "dead" and not s.state.active
+
+
+def test_closing_the_page_does_not_dodge_a_kick(script):
+    s = seated(script)
+    report(s, "shots")
+    s.apply(dict(op="leave"))
+    assert s.state.kicks == {"shots": 1} and s.stage()["grace"] == 30
+
+
+@pytest.mark.parametrize("before", [0, 1, 2, 3])
+def test_refusing_her_is_one_more_kick(script, before):
+    s = play_proof(script, "alone", lambda s: s.state.node == "negotiate")
+    while s.state.active:
+        s.apply(dict(op="finish", name=s.state.active[1]))
+    for _ in range(before):
+        report(s, "shots")
+        s.apply(dict(op="finish", name="kick"))
+        outside(s, 0)
+    choose(s, "stall")
+    settle(s)
+    choose(s, "deny")
+    settle(s)
+    settle(s)
+    choose(s, "refuse")
+    settle(s)
+    if before == 3:
+        assert s.state.node == "dead" and s.state.out == "refuse"
+        return
+    assert s.stage()["grace"] == [30, 15, 8][before]
+    outside(s, 5)
+    assert s.state.node == "spill"
 
 
 def test_early_box_lock_and_retry(script):
@@ -631,12 +726,14 @@ def test_shaky_cheese_does_not_join_the_queue(script):
         "memory",
         "refuse",
         "kick",
-        "back",
+        "return",
         "spill",
         "drag",
         "signal",
     ):
-        if s.state.active:
+        if name == "return":
+            s.apply(dict(op="return", elapsed=0))
+        elif s.state.active:
             settle(s)
         else:
             choose(s, name)

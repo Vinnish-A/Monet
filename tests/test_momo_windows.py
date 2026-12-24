@@ -49,8 +49,10 @@ def test_pen_deadline(story, drag):
     s = Session(story)
     for command in story.summaries["IV"].proofs["all_firm"].commands:
         s.apply(command)
-    for name in ["clear", "deny", "deny", "memory", "refuse", "kick", "back", "spill"]:
+    for name in ["clear", "deny", "deny", "memory", "refuse", "kick"]:
         s.apply(dict(op="action_settled" if s.state.active else "choice", name=name))
+    s.apply(dict(op="return", elapsed=0))
+    s.apply(dict(op="action_settled", name="spill"))
     if drag:
         s.apply(dict(op="choice", name="drag"))
     s.apply(dict(op="timeout", elapsed=30))

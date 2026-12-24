@@ -210,11 +210,9 @@ def deadline(session, stall_at=None, *, bell=0, quiet=0):
 
 def tick(session, elapsed, stall_at=None, *, bell=0, quiet=0):
     w = session.state
-    if w.away:
+    if w.away or w.active == ("insert", "kick"):
         return
     if w.node in ("rest", "knock", "hiding", "gone"):
-        if w.active == ("insert", "kick"):
-            return
         if elapsed >= deadline(session, bell=bell, quiet=quiet):
             session.apply(dict(op="timeout", elapsed=session.script.beats[w.node].timeout.seconds))
         return

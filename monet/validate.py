@@ -30,6 +30,9 @@ def domains(s):
         result["pact:" + key] = [0, 1]
     for key, event in s.events.items():
         result["count:" + key] = range(cap(event) + 1)
+    if s.kick:
+        for cause in {*s.kick.causes.values(), *s.kick.beats.values()}:
+            result["kicked:" + cause] = range(len(s.kick.grace) + 1)
     for act, spec in s.summaries.items():
         require(":" not in act, "invalid summary act")
         for field, source in spec.fields.items():
@@ -109,6 +112,19 @@ def validate(s):
             "disconnect must end",
         )
         refs([s.disconnect.counter], s.events)
+    if s.kick:
+        refs([s.kick.to, *s.kick.beats], s.beats)
+        refs([*s.kick.causes, *s.kick.resume], s.events)
+        require(s.beats[s.kick.to].ending, "a kick must end")
+        require(
+            all(s.beats[k].wait == "action_settled" for k in s.kick.beats),
+            "a kick needs its performance",
+        )
+        require(
+            {k for k, e in s.events.items() for row in e.reactions.values() if s.kick.insert in row}
+            == set(s.kick.causes),
+            "a kick needs a cause",
+        )
     refs(scores, s.variables)
     for key in scores:
         values = d[key]

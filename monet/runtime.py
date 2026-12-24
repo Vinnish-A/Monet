@@ -72,6 +72,8 @@ class State:
     suspended: tuple | None = None
     pending: list = field(default_factory=list)
     away: bool = False
+    out: str | None = None  # why she is throwing, or has thrown, the player out
+    kicks: dict = field(default_factory=dict)
     returned: bool = False
     snapshot: dict | None = None
     faults: list = field(default_factory=list)
@@ -113,6 +115,8 @@ def read(s, w, key):
         return int(name in w.bound)
     if kind == "count":
         return min(cap(s.events[name]), w.counts.get(name, 0))
+    if kind == "kicked":
+        return min(len(s.kick.grace), w.kicks.get(name, 0))
     raise ValueError(key)
 
 
@@ -186,9 +190,16 @@ def reaction(s, w, kind):
         return ("insert", row[min(w.counts[kind], len(row)) - 1])
 
 
+def perform(s, w, kind):
+    w.active = reaction(s, w, kind)
+    if s.kick and w.active == ("insert", s.kick.insert):
+        w.out = s.kick.causes[kind]
+    return w.active
+
+
 def pump(s, w):
     n = s.beats[w.node]
-    if w.active:
+    if w.active or (w.away and w.out):
         return
     if n.critical:
         if n.wait == "action_settled":
@@ -196,8 +207,7 @@ def pump(s, w):
         return
     while w.pending:
         kind = w.pending.pop(0)
-        w.active = reaction(s, w, kind)
-        if w.active:
+        if perform(s, w, kind):
             return
     if n.wait == "action_settled":
         w.active = ("action", n.method)
@@ -292,11 +302,33 @@ def grace(s, w):
     n = s.beats[w.node]
     if n.ending:
         return None
+    if w.away and w.out:
+        return s.kick.grace[sum(w.kicks.values()) - 1]
     if n.leave:
         return n.leave.seconds
     if s.disconnect:
         policy = s.disconnect
         return policy.reduced if w.counts.get(policy.counter) else policy.seconds
+
+
+def kicking(s, w):
+    """The cause, while the performance that throws the player out is on."""
+    if s.kick and w.active:
+        if w.active[0] == "action":
+            return s.kick.beats.get(w.node)
+        if w.active[1] == s.kick.insert:
+            return w.out
+
+
+def throw(s, w, cause):
+    """The door shuts behind the player. Past the last grace she is already there."""
+    w.active, w.suspended, w.out = w.suspended, None, cause
+    w.pending = [k for k in w.pending if k not in s.kick.causes]
+    w.kicks[cause] = w.kicks.get(cause, 0) + 1
+    if sum(w.kicks.values()) > len(s.kick.grace):
+        w.active = None
+        return s.kick.to
+    w.away = True
 
 
 def step(s, state, command, *, checking=False):
@@ -359,7 +391,10 @@ def step(s, state, command, *, checking=False):
         score(s, w, key, e, crossings)
         # Keep counting while an insert plays. Only a different reaction needs a slot.
         if key not in w.pending and (next_insert := reaction(s, w, key)):
-            if next_insert != w.active:
+            if e.urgent and not n.critical and (not w.active or w.active[0] == "action"):
+                w.suspended = w.active
+                perform(s, w, key)
+            elif next_insert != w.active:
                 w.pending.append(key)
         if n.wait == key or (
             n.goals
@@ -371,21 +406,41 @@ def step(s, state, command, *, checking=False):
             target = route(s, w, crossings)
     elif op == "action_settled":
         require(w.active == ("action", c.name), "wrong action")
-        w.active = None
-        target = route(s, w, crossings)
+        if cause := kicking(s, w):
+            target = throw(s, w, cause)
+        else:
+            w.active = None
+            target = route(s, w, crossings)
     elif op == "finish":
         require(
             w.active and w.active[0] != "action" and w.active[1] == c.name,
             "wrong performance",
         )
-        w.active, w.suspended = w.suspended, None
+        if cause := kicking(s, w):
+            target = throw(s, w, cause)
+        else:
+            w.active, w.suspended = w.suspended, None
     elif op == "leave":
-        require(grace(s, w), "no grace policy")
-        w.away = True
+        if cause := kicking(s, w):  # closing the page does not get around it
+            target = throw(s, w, cause)
+        else:
+            require(grace(s, w), "no grace policy")
+            w.away = True
     elif op == "return":
         require(w.away, "not away")
+        limit = grace(s, w)
         w.away = False
-        if c.elapsed <= grace(s, w):
+        if w.out:
+            if c.elapsed > limit:
+                w.active, target = None, s.kick.to
+            else:
+                times = w.kicks[w.out]
+                if counts := s.kick.resume.get(w.out):
+                    w.counts[w.out] = counts[min(times, len(counts)) - 1]
+                w.out = None
+                if w.node in s.kick.beats:
+                    target = route(s, w, crossings)
+        elif c.elapsed <= limit:
             w.returned = True
             if not n.leave:
                 k = s.disconnect.counter

@@ -243,6 +243,7 @@ def check(s):
             w.node,
             real and w.node not in skipped,
             w.away,
+            w.out,
             tuple(
                 classes[k].get(read(s, w, k)) if k in classes else read(s, w, k)
                 for k in live[w.node]

@@ -117,29 +117,10 @@
     "title": "被踢出直播间",
     "method": "kick",
     "wait": "action_settled",
-    "routes": [
-      {"when": {"summary:IV:doors": [2]}, "to": "recognized"},
-      {"when": {"summary:IV:doors": [1]}, "to": "half_grace"},
-      {"to": "reconnect"}
-    ],
+    "routes": [{"to": "spill"}],
     "critical": true,
     "examples": [{"actor": "寞寞", "channel": "tablemate", "mode": "meaning", "text": "听清他的拒绝，结合他说的具体内容作出冷淡的回应。"}],
     "required": {"寞寞": ["tablemate"]}
-  },
-  "recognized": {"act": "V", "title": "门外的声音贴近", "method": "recognized", "wait": "action_settled", "routes": [{"to": "dead"}]},
-  "reconnect": {
-    "act": "V",
-    "title": "重连回来",
-    "choices": {"back": {"to": "spill"}, "expired": {"to": "dead"}},
-    "method": "reconnect",
-    "timeout": {"seconds": 30, "to": "dead"}
-  },
-  "half_grace": {
-    "act": "V",
-    "title": "时间更少了",
-    "choices": {"back": {"to": "spill"}, "expired": {"to": "dead"}},
-    "method": "half_grace",
-    "timeout": {"seconds": 15, "to": "dead"}
   },
   "spill": {"act": "V", "title": "她碰倒笔筒", "method": "spill", "wait": "action_settled", "routes": [{"to": "pen"}]},
   "pen": {

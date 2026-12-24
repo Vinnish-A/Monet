@@ -224,8 +224,7 @@
           "when": {
             "node": [
               "clear", "camera", "allow", "deny", "memory", "stay1",
-              "stay2", "stay3", "automatic", "kick", "recognized", "reconnect",
-              "half_grace"
+              "stay2", "stay3", "automatic", "kick"
             ]
           },
           "knows": ["pen"],
@@ -360,8 +359,7 @@
           "when": {
             "node": [
               "clear", "camera", "allow", "deny", "memory", "stay1",
-              "stay2", "stay3", "automatic", "kick", "recognized", "reconnect",
-              "half_grace", "spill", "pen", "lit", "called", "ready",
+              "stay2", "stay3", "automatic", "kick", "spill", "pen", "lit", "called", "ready",
               "good", "diary", "day1031", "erase1", "erase2", "erase3",
               "erase4", "erase5", "erase6", "erase7", "erase8", "erase9",
               "erase10", "erase11", "welcome_back", "resist"
@@ -530,8 +528,7 @@
           "when": {
             "node": [
               "clear", "camera", "allow", "deny", "memory", "stay1",
-              "stay2", "stay3", "automatic", "kick", "recognized", "reconnect",
-              "half_grace", "spill", "pen", "lit", "called", "ready",
+              "stay2", "stay3", "automatic", "kick", "spill", "pen", "lit", "called", "ready",
               "good", "diary", "day1031", "erase1", "erase2", "erase3",
               "erase4", "erase5", "erase6", "erase7", "erase8", "erase9",
               "erase10", "erase11", "welcome_back", "resist"
@@ -674,8 +671,7 @@
           "when": {
             "node": [
               "clear", "camera", "allow", "deny", "memory", "stay1",
-              "stay2", "stay3", "automatic", "kick", "recognized", "reconnect",
-              "half_grace", "spill", "pen", "lit", "called", "ready",
+              "stay2", "stay3", "automatic", "kick", "spill", "pen", "lit", "called", "ready",
               "good", "diary", "day1031", "erase1", "erase2", "erase3",
               "erase4", "erase5", "erase6", "erase7", "erase8", "erase9",
               "erase10", "erase11", "welcome_back", "resist"
@@ -839,8 +835,7 @@
           "when": {
             "node": [
               "clear", "camera", "allow", "deny", "memory", "stay1",
-              "stay2", "stay3", "automatic", "kick", "recognized", "reconnect",
-              "half_grace", "spill", "pen", "lit", "called", "ready",
+              "stay2", "stay3", "automatic", "kick", "spill", "pen", "lit", "called", "ready",
               "good", "diary", "day1031", "erase1", "erase2", "erase3",
               "erase4", "erase5", "erase6", "erase7", "erase8", "erase9",
               "erase10", "erase11", "welcome_back", "resist"
@@ -1269,6 +1264,24 @@
         "III": ["ignore_meme"],
         "IV": ["ignore_meme"]
       },
+      "when": {
+        "node": [
+          "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome",
+          "exam", "finals", "visiting", "delivery", "rooster", "request", "paid_action",
+          "laugh", "stretch", "drop_pen", "pen_wait", "catch_pen", "blackout",
+          "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
+          "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
+          "anonymous", "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed",
+          "returned", "knock", "woken", "hiding", "recalled", "taken", "gone", "round",
+          "focus", "empty", "back", "negotiate"
+        ]
+      }
+    },
+    "shots": {
+      "source": "ui",
+      "urgent": true,
+      "scope": ["I", "II", "III", "IV"],
+      "reactions": {"I": ["kick"], "II": ["kick"], "III": ["kick"], "IV": ["kick"]},
       "when": {
         "node": [
           "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome",
@@ -2869,6 +2882,7 @@
       "saved": "门外敲了好几分钟，休息铃一响，她拿起笔接着写，敲门声就停了。你差点去开门，是因为看见新人当着全屋点了她一个动作，她没动，你才没开。你记他这个情。",
       "recalled": "你家门外敲了好一阵，后来突然停了，那会儿新人正在公屏上惹她，被踢了出去。是不是因为这个，你说不准。",
       "kept": "你本来想借口拿外卖关掉网页试一次，是新人私下跟你说的话让你没敢走。后来什么也没发生，你也说不清自己躲没躲过什么。没有人敲过你家的门，你也没关过网页。",
+      "kicked": "新人今晚被踢出过直播间，又连回来了。你怀疑他，跟他疏远，也防着他。他正经找你说话，你照样接。",
       "viewer": "你是观众。镜头和桌上东西属于寞寞。提问箱回复是寞寞写的。",
       "unreturned": "他没有还笔。",
       "returned": "他还了笔。",
@@ -2955,7 +2969,7 @@
     "temporary": {
       "walkout_at": "2100",
       "等待": "新人45秒，首次还笔20秒，回复27等60秒，同桌每轮30秒",
-      "重连": "基础30秒，认过门15秒",
+      "被踢": "第一次30秒，第二次15秒，第三次8秒，第四次没有",
       "额度": "第二幕开始给3，赢3，输了不给、要再玩一局，上限5，致命或惹怒清零，逐位猜测每次扣1",
       "浮动": "E04、嘲弄、阴阳每次扣15，E11其余活人扣20",
       "抢退格": "11轮，每轮12秒",
@@ -2980,8 +2994,7 @@
         "芝士焗饭": "final芝士焗饭",
         "小满": "final小满",
         "27": "final27",
-        "trial": "day0",
-        "doors": "count:reconnected"
+        "trial": "day0"
       },
       "carry": [
         "unreturned", "signed", "count:exit_夜航", "count:exit_芝士焗饭", "count:exit_小满",
@@ -3401,7 +3414,7 @@
             {"op": "choice", "name": "stall"}
           ],
           "expect": {
-            "fields": {"夜航": "firm", "芝士焗饭": "firm", "小满": "firm", "27": "firm", "trial": 1, "doors": 0},
+            "fields": {"夜航": "firm", "芝士焗饭": "firm", "小满": "firm", "27": "firm", "trial": 1},
             "order": []
           }
         },
@@ -3443,7 +3456,7 @@
             {"op": "timeout", "elapsed": 1500}
           ],
           "expect": {
-            "fields": {"夜航": "idle", "芝士焗饭": "dead", "小满": "idle", "27": "dead", "trial": 0, "doors": 0},
+            "fields": {"夜航": "idle", "芝士焗饭": "dead", "小满": "idle", "27": "dead", "trial": 0},
             "order": []
           }
         },
@@ -3483,221 +3496,20 @@
             {"op": "timeout", "elapsed": 1500}
           ],
           "expect": {
-            "fields": {"夜航": "idle", "芝士焗饭": "idle", "小满": "idle", "27": "idle", "trial": 0, "doors": 0},
-            "order": []
-          }
-        },
-        "doors1": {
-          "commands": [
-            {"op": "choice", "name": "zaima"},
-            {"op": "action_settled", "name": "hello"},
-            {
-              "op": "report",
-              "event": {
-                "type": "offence",
-                "source": "player",
-                "message_id": "visit0-offence",
-                "origin": "synthetic",
-                "confidence": 1
-              }
-            },
-            {"op": "finish", "name": "cold"},
-            {
-              "op": "report",
-              "event": {
-                "type": "offence",
-                "source": "player",
-                "message_id": "visit1-offence",
-                "origin": "synthetic",
-                "confidence": 1
-              }
-            },
-            {"op": "finish", "name": "silence"},
-            {
-              "op": "report",
-              "event": {
-                "type": "offence",
-                "source": "player",
-                "message_id": "visit2-offence",
-                "origin": "synthetic",
-                "confidence": 1
-              }
-            },
-            {"op": "finish", "name": "warning"},
-            {
-              "op": "report",
-              "event": {
-                "type": "offence",
-                "source": "player",
-                "message_id": "visit3-offence",
-                "origin": "synthetic",
-                "confidence": 1
-              }
-            },
-            {"op": "finish", "name": "kick"},
-            {
-              "op": "report",
-              "event": {
-                "type": "reconnected",
-                "source": "session",
-                "message_id": "visit3-reconnected",
-                "origin": "synthetic",
-                "confidence": 1
-              }
-            },
-            {"op": "choice", "name": "exam"},
-            {"op": "action_settled", "name": "exam"},
-            {"op": "action_settled", "name": "delivery"},
-            {"op": "action_settled", "name": "rooster"},
-            {"op": "timeout", "elapsed": 30},
-            {"op": "action_settled", "name": "stretch"},
-            {"op": "action_settled", "name": "drop_pen"},
-            {"op": "choice", "name": "return_pen"},
-            {"op": "action_settled", "name": "catch_pen"},
-            {"op": "action_settled", "name": "visitor"},
-            {"op": "action_settled", "name": "visitor_return"},
-            {"op": "action_settled", "name": "desync"},
-            {"op": "action_settled", "name": "compare"},
-            {"op": "choice", "name": "honest"},
-            {"op": "action_settled", "name": "believed"},
-            {"op": "timeout", "elapsed": 1020},
-            {"op": "action_settled", "name": "anonymous"},
-            {"op": "action_settled", "name": "pardon"},
-            {"op": "action_settled", "name": "downstairs"},
-            {"op": "action_settled", "name": "early_bell"},
-            {"op": "action_settled", "name": "borrowed"},
-            {"op": "action_settled", "name": "returned"},
-            {"op": "choice", "name": "paid_action"},
-            {"op": "action_settled", "name": "woken"},
-            {"op": "timeout", "elapsed": 300},
-            {"op": "action_settled", "name": "round"},
-            {"op": "action_settled", "name": "focus"},
-            {"op": "choice", "name": "close_popup"},
-            {"op": "action_settled", "name": "back"},
-            {"op": "timeout", "elapsed": 1500}
-          ],
-          "expect": {
-            "fields": {"夜航": "idle", "芝士焗饭": "idle", "小满": "idle", "27": "idle", "trial": 0, "doors": 1},
-            "order": []
-          }
-        },
-        "doors2": {
-          "commands": [
-            {"op": "choice", "name": "zaima"},
-            {"op": "action_settled", "name": "hello"},
-            {
-              "op": "report",
-              "event": {
-                "type": "offence",
-                "source": "player",
-                "message_id": "visit0-offence",
-                "origin": "synthetic",
-                "confidence": 1
-              }
-            },
-            {"op": "finish", "name": "cold"},
-            {
-              "op": "report",
-              "event": {
-                "type": "offence",
-                "source": "player",
-                "message_id": "visit1-offence",
-                "origin": "synthetic",
-                "confidence": 1
-              }
-            },
-            {"op": "finish", "name": "silence"},
-            {
-              "op": "report",
-              "event": {
-                "type": "offence",
-                "source": "player",
-                "message_id": "visit2-offence",
-                "origin": "synthetic",
-                "confidence": 1
-              }
-            },
-            {"op": "finish", "name": "warning"},
-            {
-              "op": "report",
-              "event": {
-                "type": "offence",
-                "source": "player",
-                "message_id": "visit3-offence",
-                "origin": "synthetic",
-                "confidence": 1
-              }
-            },
-            {"op": "finish", "name": "kick"},
-            {
-              "op": "report",
-              "event": {
-                "type": "reconnected",
-                "source": "session",
-                "message_id": "visit3-reconnected",
-                "origin": "synthetic",
-                "confidence": 1
-              }
-            },
-            {
-              "op": "report",
-              "event": {
-                "type": "offence",
-                "source": "player",
-                "message_id": "visit4-offence",
-                "origin": "synthetic",
-                "confidence": 1
-              }
-            },
-            {"op": "finish", "name": "kick"},
-            {
-              "op": "report",
-              "event": {
-                "type": "reconnected",
-                "source": "session",
-                "message_id": "visit4-reconnected",
-                "origin": "synthetic",
-                "confidence": 1
-              }
-            },
-            {"op": "choice", "name": "exam"},
-            {"op": "action_settled", "name": "exam"},
-            {"op": "action_settled", "name": "delivery"},
-            {"op": "action_settled", "name": "rooster"},
-            {"op": "timeout", "elapsed": 30},
-            {"op": "action_settled", "name": "stretch"},
-            {"op": "action_settled", "name": "drop_pen"},
-            {"op": "choice", "name": "return_pen"},
-            {"op": "action_settled", "name": "catch_pen"},
-            {"op": "action_settled", "name": "visitor"},
-            {"op": "action_settled", "name": "visitor_return"},
-            {"op": "action_settled", "name": "desync"},
-            {"op": "action_settled", "name": "compare"},
-            {"op": "choice", "name": "honest"},
-            {"op": "action_settled", "name": "believed"},
-            {"op": "timeout", "elapsed": 1020},
-            {"op": "action_settled", "name": "anonymous"},
-            {"op": "action_settled", "name": "pardon"},
-            {"op": "action_settled", "name": "downstairs"},
-            {"op": "action_settled", "name": "early_bell"},
-            {"op": "action_settled", "name": "borrowed"},
-            {"op": "action_settled", "name": "returned"},
-            {"op": "choice", "name": "paid_action"},
-            {"op": "action_settled", "name": "woken"},
-            {"op": "timeout", "elapsed": 300},
-            {"op": "action_settled", "name": "round"},
-            {"op": "action_settled", "name": "focus"},
-            {"op": "choice", "name": "close_popup"},
-            {"op": "action_settled", "name": "back"},
-            {"op": "timeout", "elapsed": 1500}
-          ],
-          "expect": {
-            "fields": {"夜航": "idle", "芝士焗饭": "idle", "小满": "idle", "27": "idle", "trial": 0, "doors": 2},
+            "fields": {"夜航": "idle", "芝士焗饭": "idle", "小满": "idle", "27": "idle", "trial": 0},
             "order": []
           }
         }
       }
     }
   },
-  "disconnect": {"seconds": 60, "reduced": 30, "counter": "reconnected", "to": "dead"}
+  "disconnect": {"seconds": 60, "reduced": 30, "counter": "reconnected", "to": "dead"},
+  "kick": {
+    "insert": "kick",
+    "causes": {"offence": "offence", "taunt": "offence", "shots": "shots"},
+    "beats": {"removed": "zaima", "kick": "refuse"},
+    "grace": [30, 15, 8],
+    "resume": {"offence": [2, 3]},
+    "to": "dead"
+  }
 }

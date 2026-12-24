@@ -318,8 +318,11 @@ def speech_context(session, actor, channel):
             data["眼前"] = scene
         if channel == "tablemate":
             data["掉笔那会儿"] = facts["unreturned" if w.values["unreturned"] else "returned"]
+            data["桌上"] = facts["cups"]
         if node in ("drop_pen", "pen_wait") and "laugh" in w.visited:
             data["刚才"] = facts["laugh"]
+        if w.kicks and not w.out:
+            data["这个新人"] = facts["kicked_by_you"] + "".join(facts["kicked_" + why] for why in w.kicks)
     elif actor in RESIDENTS:
         data["视角"] = facts["viewer"]
         if w.kicks and not w.out:

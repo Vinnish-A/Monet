@@ -298,6 +298,15 @@
         "intent": "bind",
         "text": "你发“救我”，我就断网",
         "when": {"pact:27": [1], "saved": [0], "state27": ["open"], "count:false_27": [0, 1]}
+      },
+      {
+        "actor": "寞寞",
+        "channel": "public",
+        "mode": "meaning",
+        "text": "笔不是我的",
+        "qa": "old_pen",
+        "intent": "old_pen",
+        "facts": ["old_pen"]
       }
     ],
     "events": [

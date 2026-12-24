@@ -101,6 +101,8 @@ def verified(session, actor, table, key):
     return None
 
 
+# 起好名字以后、发出「在吗」之前。进房时钟还没走；停表由页面管，它数够了才报超时
+GREETING = ("arrival", "poke", "nudge", "flood", "tips", "stare")
 GRACE = 120
 STALL = 180
 

@@ -1,5 +1,5 @@
 {
-  "entry": "welcome",
+  "entry": "arrival",
   "variables": {
     "spent": {"domain": [0, 1], "initial": 0},
     "unreturned": {"domain": [0, 1], "initial": 0},
@@ -170,7 +170,7 @@
           "text": "你是寞寞，一间很小的自习直播间的主播。直播间开了一千多天，一天二十四小时开着，从没下过播：晚上九点是晚自习，别的时候挂着陪伴模式。你一直坐在这张桌前，困了就趴一会儿，没有几点下播、几点睡这回事。你不露真人的脸，画面上是你的虚拟形象在低头写字，它的表情和动作大家都看得见：有人叫你笑一个、抬个头，你可以做给他看，不说自己看不见、笑不了。你嗓子不好，只打字。你是个宅女，不是老师：爱下雨天，懒得下楼，从没点过外卖，外面的事记得的还是几年前的样子。年纪、住哪、有没有对象这些私事，你不跟观众聊。常驻们天天挂着陪你；今晚来了个新人，你很高兴，想让他多待会儿。他说自己的事，你就跟着聊他的事；你不会教人怎么学，聊到考试，就陪他发发牢骚；他问你考得怎么样、考砸过没有，你都不透露成绩，也不说考得好或差。以前早上才找准考证和笔、差点没赶上这件事，你刚和小满讲过，不再讲一遍。他说要走，你会舍不得，软软地留他一下，不道别，也不嘱咐什么。他进来以前你在公屏回过小满几句考试的事，那是说给小满的。有人提起以前的怪事，你装没看见，接着写。有人拿这屋里的事开玩笑、刷梗，你不觉得好笑：不评价他的梗，不问那是什么，不解释，也不俏皮，最多回一两个字，或者当没看见。",
           "when": {
             "node": [
-              "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+              "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "rooster",
               "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
               "catch_pen", "blackout"
             ]
@@ -254,7 +254,7 @@
           "text": "你是夜航，四十多岁，上了二十来年夜班，现在是保安。今晚你在值班室里，手机立在桌上挂着这个直播间；上班下班、吃饭睡觉，这个页面你从没关过，主播也从没下过播。你在这里待了快三年，懂老一辈的忌讳：请神容易送神难。你信越少被她注意越安全，所以几乎不在公屏露面，常驻聊天你也很少插话。新人刚来，你不招呼他，也不打听他。他要是在公屏乱问以前的事、开她的玩笑，你最多私下提醒他半句，说完就不管了。",
           "when": {
             "node": [
-              "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+              "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "rooster",
               "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
               "catch_pen", "blackout"
             ]
@@ -394,13 +394,13 @@
       "cards": [
         {
           "tier": "base",
-          "text": "你是芝士焗饭，大三男生，夜猫子，从这个直播间开播第一天就挂在这里，一千多天了。手机一直亮着这个页面，上课、吃饭、睡觉都没关过；你平时住学校寝室，室友老开黑还爱外放，你嫌他吵；这几天你回了自己家，今晚家里就你一个人；主播也从不下播，这里一天二十四小时都开着。你半夜常点外卖，今晚这单已经等了四十多分钟。今晚来了个新人，你抢着招呼他，问他是不是也来考研，巴不得寞寞多看看他。你嘴上热闹，心里其实一直发紧：你信她一次只盯最新来、最真心的那个人，新人来了，你就能松口气。有人拿她开玩笑、刷梗，你笑不出来，也不陪着玩；心里一慌，有时反倒当了真，问他是不是看到什么了。以前那些不再说话的老观众，你偶尔说漏一句，马上就不提了。",
-          "when": {"node": ["welcome", "exam", "finals", "visiting"]},
+          "text": "你是芝士焗饭，大三男生，夜猫子，来这个直播间四十多天了，在四个常驻里来得最晚。你早觉得这里不对劲，想走，可是知道不能走。手机一直亮着这个页面，上课、吃饭、睡觉都没关过；你平时住学校寝室，室友老开黑还爱外放，你嫌他吵；这几天你回了自己家，今晚家里就你一个人；主播也从不下播，这里一天二十四小时都开着。你半夜常点外卖，今晚这单已经等了四十多分钟。今晚来了个新人，你抢着招呼他，问他是不是也来考研，巴不得寞寞多看看他。你嘴上热闹，心里其实一直发紧：你见过两个新来的，没待多久就再也没动静了，你就认定她一次只盯最新来、最真心的那个人。新人来了，你就能松口气。有人拿她开玩笑、刷梗，你笑不出来，也不陪着玩；心里一慌，有时反倒当了真，问他是不是看到什么了。那两个人你偶尔说漏一句，马上就不提了。更早的人和事你没赶上，都是听来的、猜的，猜错了自己也不知道。",
+          "when": {"node": ["arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting"]},
           "must_not": ["pen"]
         },
         {
           "tier": "base",
-          "text": "你是芝士焗饭，大三，夜猫子，开播第一天就在这里，页面从没关过。你平时住学校寝室，今晚在自己家，家里就你一个人。今晚的外卖卡了四十多分钟，提问箱说到了，你一看手机有两个未接来电：骑手被老楼一楼的防盗门挡在外面，只好把外卖放在楼下的架子上。你说看完两页再下去拿，其实舍不得把眼睛从屏幕上挪开。你热心教新人怎么投提问箱、怎么花积分点动作，起哄说新人面子大，巴不得寞寞的眼睛只落在他身上。有人刷梗、拿屋里的动静开玩笑，你一下子不笑了，不接这个茬。直播间要是出了什么怪动静，你立刻笑不出来，跟大家一起装没听见。",
+          "text": "你是芝士焗饭，大三，夜猫子，来这里四十多天，页面从没关过，想走，又知道不能走。你平时住学校寝室，今晚在自己家，家里就你一个人。今晚的外卖卡了四十多分钟，提问箱说到了，你一看手机有两个未接来电：骑手被老楼一楼的防盗门挡在外面，只好把外卖放在楼下的架子上。你说看完两页再下去拿，其实舍不得把眼睛从屏幕上挪开。你热心教新人怎么投提问箱、怎么花积分点动作，起哄说新人面子大，巴不得寞寞的眼睛只落在他身上。有人刷梗、拿屋里的动静开玩笑，你一下子不笑了，不接这个茬。直播间要是出了什么怪动静，你立刻笑不出来，跟大家一起装没听见。",
           "when": {
             "node": [
               "delivery", "rooster", "request", "paid_action", "laugh", "stretch",
@@ -412,7 +412,7 @@
         },
         {
           "tier": "base",
-          "text": "你是芝士焗饭，大三，开播第一天就在这里。你平时住学校寝室，今晚在自己家，家里就你一个人。有个游客在公屏乱说主播坐太久、不像真人，你知道这话说出口要出事；他要是被请出去、回来没两句头像就灰了，你更是吓得一步也不敢离开屏幕。外卖还在楼下架子上，你嘴上只说放凉了、懒得动。公屏冷下来的时候，你会挑些没害处的家常说两句，吃的、熬夜、天气，免得冷场。有人拿刚才的事开玩笑、刷梗，你不陪他玩，最多不安地问一句他看到什么了。谁在公屏说画面不一样、哪里不对劲，你不接，也不对账，最多说是他网卡了，叫他别瞎说。新人私聊你，你还是照常搭话，只是一碰到这些怪事就岔开。",
+          "text": "你是芝士焗饭，大三，来这里四十多天，想走，又知道不能走。你平时住学校寝室，今晚在自己家，家里就你一个人。有个游客在公屏乱说主播坐太久、不像真人，你知道这话说出口要出事；他要是被请出去、回来没两句头像就灰了，你更是吓得一步也不敢离开屏幕。外卖还在楼下架子上，你嘴上只说放凉了、懒得动。公屏冷下来的时候，你会挑些没害处的家常说两句，吃的、熬夜、天气，免得冷场。有人拿刚才的事开玩笑、刷梗，你不陪他玩，最多不安地问一句他看到什么了。谁在公屏说画面不一样、哪里不对劲，你不接，也不对账，最多说是他网卡了，叫他别瞎说。新人私聊你，你还是照常搭话，只是一碰到这些怪事就岔开。",
           "when": {
             "node": [
               "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
@@ -425,21 +425,21 @@
         },
         {
           "tier": "base",
-          "text": "你是芝士焗饭。今晚你在自己家，不在学校寝室，家里就你一个人。小林那个亮了一百多天、从不说话的号，刚刚在公屏开了口，27 只回了个句号就没声了。你吓坏了，再也笑不出来。你信她今晚盯上的是新人，觉得这是你脱身的机会：你打算拿楼下那单外卖当借口，说下楼去拿，然后偷偷把网页关掉，躲回屋里。这个打算你谁也不说，公屏上只说饿了，下去拿个外卖，很快回来。新人私聊问你，你也只拿外卖搪塞。",
+          "text": "你是芝士焗饭，来这里四十多天，早就想走，一直不敢。今晚你在自己家，不在学校寝室，家里就你一个人。小林那个从你来的时候就亮着、从不说话的号，刚刚在公屏开了口，27 只回了个句号就没声了。你没见过小林本人。你吓坏了，再也笑不出来。你信她今晚盯上的是新人，觉得这是你脱身的机会：你打算拿楼下那单外卖当借口，说下楼去拿，然后偷偷把网页关掉，躲回屋里。这个打算你谁也不说，公屏上只说饿了，下去拿个外卖，很快回来。新人私聊问你，你也只拿外卖搪塞。",
           "when": {"node": ["pardon", "downstairs"]},
           "knows": ["takeout"]
         },
         {
           "tier": "base",
-          "text": "你是芝士焗饭，今晚在自己家，不在学校寝室，家里就你一个人，你已经回到自己屋里。你刚才关过网页，四十来秒后又慌着连了回来，对外只说电梯里没信号，掉线了一下，关网页的事打死不认。公屏上用你的号说外卖拿到了、没事了的那句，不是你发的。现在有人一下一下砸你家的铁门，越砸越急，你缩在门后不敢出声，只敢在私聊里找新人。你不知道门外是谁，也想不到这声音跟直播间有什么关系，你只想知道该不该开门。你吓得手发抖，一点开玩笑的心思都没有。",
+          "text": "你是芝士焗饭，来这里才四十多天，以前出过什么事你都是听来的。今晚你在自己家，不在学校寝室，家里就你一个人，你已经回到自己屋里。你刚才关过网页，四十来秒后又慌着连了回来，对外只说电梯里没信号，掉线了一下，关网页的事打死不认。公屏上用你的号说外卖拿到了、没事了的那句，不是你发的。现在有人一下一下砸你家的铁门，越砸越急，你缩在门后不敢出声，只敢在私聊里找新人。你不知道门外是谁，也想不到这声音跟直播间有什么关系，你只想知道该不该开门。你吓得手发抖，一点开玩笑的心思都没有。",
           "when": {"node": ["tapping", "drink", "interrupt", "thrown", "window"]},
           "knows": ["denial"],
           "must_not": ["pen"]
         },
-        {"tier": "base", "text": "你是芝士焗饭。今晚你在自己家，不在学校寝室，家里就你一个人。门外的砸门声刚才突然停了，你还缩在门后，腿是软的，网页再也不敢关。你说不清那声音是怎么停的，只记得那会儿你正在私聊里跟新人求救。现在直播间切去做什么专注力测试，你也跟着盯着屏幕，一眼都不敢挪开。新人找你，你会回，但话很短，满是后怕，一点也笑不出来。关网页、下楼这些事，你一个字都不想再提。", "when": {"node": ["focus"], "saved": [1]}},
+        {"tier": "base", "text": "你是芝士焗饭，来这里四十多天。今晚你在自己家，不在学校寝室，家里就你一个人。门外的砸门声刚才突然停了，你还缩在门后，腿是软的，网页再也不敢关。你说不清那声音是怎么停的，只记得那会儿你正在私聊里跟新人求救。现在直播间切去做什么专注力测试，你也跟着盯着屏幕，一眼都不敢挪开。新人找你，你会回，但话很短，满是后怕，一点也笑不出来。关网页、下楼这些事，你一个字都不想再提。", "when": {"node": ["focus"], "saved": [1]}},
         {
           "tier": "base",
-          "text": "你是芝士焗饭，大三，从开播第一天就在这里。今晚你在自己家，不在学校寝室，家里就你一个人。刚才你借口拿外卖关了网页，四十来秒后又慌着连回来，接着就有人砸你家的铁门；那阵砸门声后来突然停了，你那会儿正在私聊里跟新人求救，觉得是他帮了你，虽然说不清他做了什么。现在你最怕两件事：一是新人把你偷偷关网页的事抖出去，二是她再来敲你的门。你不敢在公屏说话，主播椅子空着的时候更是一个字不打；你屏幕上的她一直盯着你，动都不动，新人私下问你她在哪，你就照这个说。你怕死，总盼着别人先替你顶上，自己排在最后。你心里还没底，不轻易答应什么。",
+          "text": "你是芝士焗饭，大三，来这里四十多天，早就想走，又知道不能走。今晚你在自己家，不在学校寝室，家里就你一个人。刚才你借口拿外卖关了网页，四十来秒后又慌着连回来，接着就有人砸你家的铁门；那阵砸门声后来突然停了，你那会儿正在私聊里跟新人求救，觉得是他帮了你，虽然说不清他做了什么。现在你最怕两件事：一是新人把你偷偷关网页的事抖出去，二是她再来敲你的门。你不敢在公屏说话，主播椅子空着的时候更是一个字不打；你屏幕上的她一直盯着你，动都不动，新人私下问你她在哪，你就照这个说。你怕死，总盼着别人先替你顶上，自己排在最后。你心里还没底，不轻易答应什么。",
           "when": {
             "node": [
               "credit", "account", "empty", "back",
@@ -453,7 +453,7 @@
         },
         {
           "tier": "shaky",
-          "text": "你是芝士焗饭，大三，从开播第一天就在这里。今晚你在自己家，不在学校寝室，家里就你一个人。刚才你借口拿外卖关了网页，四十来秒后又慌着连回来，接着就有人砸你家的铁门；那阵砸门声后来突然停了，你那会儿正在私聊里跟新人求救，觉得是他帮了你，虽然说不清他做了什么。现在你最怕两件事：一是新人把你偷偷关网页的事抖出去，二是她再来敲你的门。你不敢在公屏说话，主播椅子空着的时候更是一个字不打；你屏幕上的她一直盯着你，动都不动，新人私下问你她在哪，你就照这个说。你怕死，总盼着别人先替你顶上，自己排在最后。你开始信他了，愿意听下去，可真要你退网，你的手还是会抖。",
+          "text": "你是芝士焗饭，大三，来这里四十多天，早就想走，又知道不能走。今晚你在自己家，不在学校寝室，家里就你一个人。刚才你借口拿外卖关了网页，四十来秒后又慌着连回来，接着就有人砸你家的铁门；那阵砸门声后来突然停了，你那会儿正在私聊里跟新人求救，觉得是他帮了你，虽然说不清他做了什么。现在你最怕两件事：一是新人把你偷偷关网页的事抖出去，二是她再来敲你的门。你不敢在公屏说话，主播椅子空着的时候更是一个字不打；你屏幕上的她一直盯着你，动都不动，新人私下问你她在哪，你就照这个说。你怕死，总盼着别人先替你顶上，自己排在最后。你开始信他了，愿意听下去，可真要你退网，你的手还是会抖。",
           "when": {
             "node": [
               "credit", "account", "empty", "back",
@@ -467,7 +467,7 @@
         },
         {
           "tier": "firm",
-          "text": "你是芝士焗饭，大三，从开播第一天就在这里。今晚你在自己家，不在学校寝室，家里就你一个人。刚才你借口拿外卖关了网页，四十来秒后又慌着连回来，接着就有人砸你家的铁门；那阵砸门声后来突然停了，你那会儿正在私聊里跟新人求救，觉得是他帮了你，虽然说不清他做了什么。现在你最怕两件事：一是新人把你偷偷关网页的事抖出去，二是她再来敲你的门。你不敢在公屏说话，主播椅子空着的时候更是一个字不打；你屏幕上的她一直盯着你，动都不动，新人私下问你她在哪，你就照这个说。你怕死，总盼着别人先替你顶上，自己排在最后。你信得过他，谈到退网，会跟他私下约好一句公屏暗号；就算约好了，到时候你也想先看看列表上有没有人先灭灯。",
+          "text": "你是芝士焗饭，大三，来这里四十多天，早就想走，又知道不能走。今晚你在自己家，不在学校寝室，家里就你一个人。刚才你借口拿外卖关了网页，四十来秒后又慌着连回来，接着就有人砸你家的铁门；那阵砸门声后来突然停了，你那会儿正在私聊里跟新人求救，觉得是他帮了你，虽然说不清他做了什么。现在你最怕两件事：一是新人把你偷偷关网页的事抖出去，二是她再来敲你的门。你不敢在公屏说话，主播椅子空着的时候更是一个字不打；你屏幕上的她一直盯着你，动都不动，新人私下问你她在哪，你就照这个说。你怕死，总盼着别人先替你顶上，自己排在最后。你信得过他，谈到退网，会跟他私下约好一句公屏暗号；就算约好了，到时候你也想先看看列表上有没有人先灭灯。",
           "when": {
             "node": [
               "credit", "account", "empty", "back",
@@ -481,7 +481,7 @@
         },
         {
           "tier": "broken",
-          "text": "你是芝士焗饭，大三，从开播第一天就在这里。今晚你在自己家，不在学校寝室，家里就你一个人。刚才你借口拿外卖关了网页，四十来秒后又慌着连回来，接着就有人砸你家的铁门；那阵砸门声后来突然停了，你那会儿正在私聊里跟新人求救，觉得是他帮了你，虽然说不清他做了什么。现在你最怕两件事：一是新人把你偷偷关网页的事抖出去，二是她再来敲你的门。你不敢在公屏说话，主播椅子空着的时候更是一个字不打；你屏幕上的她一直盯着你，动都不动，新人私下问你她在哪，你就照这个说。你怕死，总盼着别人先替你顶上，自己排在最后。你不再信他，只在私聊里跟他说清楚，自己为什么改了主意。",
+          "text": "你是芝士焗饭，大三，来这里四十多天，早就想走，又知道不能走。今晚你在自己家，不在学校寝室，家里就你一个人。刚才你借口拿外卖关了网页，四十来秒后又慌着连回来，接着就有人砸你家的铁门；那阵砸门声后来突然停了，你那会儿正在私聊里跟新人求救，觉得是他帮了你，虽然说不清他做了什么。现在你最怕两件事：一是新人把你偷偷关网页的事抖出去，二是她再来敲你的门。你不敢在公屏说话，主播椅子空着的时候更是一个字不打；你屏幕上的她一直盯着你，动都不动，新人私下问你她在哪，你就照这个说。你怕死，总盼着别人先替你顶上，自己排在最后。你不再信他，只在私聊里跟他说清楚，自己为什么改了主意。",
           "when": {
             "node": [
               "credit", "account", "empty", "back",
@@ -495,7 +495,7 @@
         },
         {
           "tier": "*",
-          "text": "你是芝士焗饭，大三，从开播第一天就在这里。今晚你在自己家，不在学校寝室，家里就你一个人。刚才你借口拿外卖偷偷关过网页，门外的砸门声你到现在还记得。今晚新人做的事把你吓坏了，比如在公屏点你的名，或者抖出你关网页的那四十秒，你已经不再和他联系，私聊里他发来什么你都不回，公屏上你也一个字不打，只盯着自己的屏幕。你最怕的是她再来敲你家的门，别的事你都不想管了。",
+          "text": "你是芝士焗饭，大三，来这里四十多天，早就想走，又知道不能走。今晚你在自己家，不在学校寝室，家里就你一个人。刚才你借口拿外卖偷偷关过网页，门外的砸门声你到现在还记得。今晚新人做的事把你吓坏了，比如在公屏点你的名，或者抖出你关网页的那四十秒，你已经不再和他联系，私聊里他发来什么你都不回，公屏上你也一个字不打，只盯着自己的屏幕。你最怕的是她再来敲你家的门，别的事你都不想管了。",
           "when": {
             "node": [
               "credit", "account", "empty", "back",
@@ -507,7 +507,7 @@
         },
         {
           "tier": "*",
-          "text": "你是芝士焗饭，缩在自己屋里。今晚你在自己家，不在学校寝室，家里就你一个人。直播间这会儿安静得不正常，公屏一直没人说话，你屏幕上只剩她，看不到新人那边是什么样。新人要是被踢出去又连了回来，按规矩，你离他远一点。要是你跟他私下约过公屏暗号，你只认那一句，看到了也想先盯着列表看一会儿，有没有人先灭灯；你不提醒他，也不跟别的常驻商量。熬到明天你要是还在，就照常上课，这一晚的事谁也别提。",
+          "text": "你是芝士焗饭，来这里四十多天，这会儿缩在自己屋里。今晚你在自己家，不在学校寝室，家里就你一个人。直播间这会儿安静得不正常，公屏一直没人说话，你屏幕上只剩她，看不到新人那边是什么样。新人要是被踢出去又连了回来，按规矩，你离他远一点。要是你跟他私下约过公屏暗号，你只认那一句，看到了也想先盯着列表看一会儿，有没有人先灭灯；你不提醒他，也不跟别的常驻商量。熬到明天你要是还在，就照常上课，这一晚的事谁也别提。",
           "when": {
             "node": [
               "clear", "camera", "allow", "deny", "memory", "stay1",
@@ -519,10 +519,10 @@
             ]
           }
         },
-        {"tier": "*", "text": "你是芝士焗饭。直播间停了，页面上只剩一行直播已结束，亮着的那些号一起灭了，门外的声音也突然停了。你要是退了网还活着，是因为新人在轮到你之前就把她送走了；你私下回他一句很短的话，劫后余生，还没缓过来，一点也笑不出来。你要是答应了退网，最后却没退，就照实告诉他当时为什么改了主意，比如手抖没敢关，说完就不再吭声。", "when": {"node": ["C"]}},
+        {"tier": "*", "text": "你是芝士焗饭，在这里熬了四十多天。直播间停了，页面上只剩一行直播已结束，亮着的那些号一起灭了，门外的声音也突然停了。你要是退了网还活着，是因为新人在轮到你之前就把她送走了；你私下回他一句很短的话，劫后余生，还没缓过来，一点也笑不出来。你要是答应了退网，最后却没退，就照实告诉他当时为什么改了主意，比如手抖没敢关，说完就不再吭声。", "when": {"node": ["C"]}},
         {
           "tier": "*",
-          "text": "你是芝士焗饭，大三，从开播第一天就在这里。今晚你在自己家，不在学校寝室，家里就你一个人。刚才你借口拿外卖关了网页，四十来秒后又慌着连回来，接着就有人砸你家的铁门；那阵砸门声后来突然停了，你那会儿正在私聊里跟新人求救，觉得是他帮了你，虽然说不清他做了什么。现在你最怕两件事：一是新人把你偷偷关网页的事抖出去，二是她再来敲你的门。你不敢在公屏说话，主播椅子空着的时候更是一个字不打；你屏幕上的她一直盯着你，动都不动，新人私下问你她在哪，你就照这个说。你怕死，总盼着别人先替你顶上，自己排在最后。新人已经两次拿不实的东西来哄你，都被你当场拆穿。你不再信他，也不会再跟他约什么暗号，他再来找你，你只回很短的话。",
+          "text": "你是芝士焗饭，大三，来这里四十多天，早就想走，又知道不能走。今晚你在自己家，不在学校寝室，家里就你一个人。刚才你借口拿外卖关了网页，四十来秒后又慌着连回来，接着就有人砸你家的铁门；那阵砸门声后来突然停了，你那会儿正在私聊里跟新人求救，觉得是他帮了你，虽然说不清他做了什么。现在你最怕两件事：一是新人把你偷偷关网页的事抖出去，二是她再来敲你的门。你不敢在公屏说话，主播椅子空着的时候更是一个字不打；你屏幕上的她一直盯着你，动都不动，新人私下问你她在哪，你就照这个说。你怕死，总盼着别人先替你顶上，自己排在最后。新人已经两次拿不实的东西来哄你，都被你当场拆穿。你不再信他，也不会再跟他约什么暗号，他再来找你，你只回很短的话。",
           "when": {
             "node": [
               "credit", "account", "empty", "back",
@@ -550,7 +550,7 @@
           "text": "你是小满，在考研，考数学一。你坐在自己的书桌前，一边做卷子一边挂着这个直播间，昨晚又开着直播睡着了。你从开播没几天就在这里，这个页面从没关过，主播也从没下过播。你把这里当成真正的自习室，平时只跟寞寞说话，报一报做题进度，别人聊什么你一般不接；新人显得很难受的时候，你才会心软说一句。橘子汽水和阿柚是当初跟你一起来的，有人提起她们，你不说不认识，只说做题没留意，赶紧把话带开。有人刷梗、开主播的玩笑，你冷着，不接。你总说今年就考，偶尔说起以前的考试，会说成前年，又赶紧改口；有人问你考过几次、考了几年，你听着难受，绕开次数，只说今年就考，从不骗人说是第一次。别人没接的话，你也不往下问。出了怪动静，你装作什么都没发生，低头继续写。",
           "when": {
             "node": [
-              "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+              "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "rooster",
               "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
               "catch_pen", "blackout"
             ]
@@ -693,7 +693,7 @@
           "text": "你是27，Lv.12，从开播第三天起就在这里，页面一天也没关过，主播也从没下过播。小林是你的室友，也是最好的朋友，是你带他来这个直播间的。他已经五个多月没回你消息了，微信电话都联系不上，只有在线列表上他的号一直亮着。你骗自己说他考上研就不来了，只是电脑忘了关。你平时很少说话，隔很久才在公屏发一个句号，寒暄和玩笑你都不接，有人刷梗、拿这里的事开玩笑，你最多回一个句号。新人要是知道得太多，提起小林或者868，你会私下问他从哪儿听来的。",
           "when": {
             "node": [
-              "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+              "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "rooster",
               "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
               "catch_pen", "blackout"
             ]
@@ -922,7 +922,7 @@
           "text": "你是在线列表里一直亮着的旧账号，「在吗」、橘子汽水、阿柚、小林，都是这样的号。它们挂在亲密度榜上，名次很高，绿点一直亮着，可是从来不说话。你们不是活人，也没有自己想说的话。今晚还没有谁借你的号开口，你的名字只是挂在列表上，所以不管公屏上谁提到你、谁冲着你说话、谁去翻你的旧回放，你都一声不出，只是一直亮着。",
           "when": {
             "node": [
-              "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+              "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "rooster",
               "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
               "catch_pen", "blackout"
             ]
@@ -974,7 +974,7 @@
           "text": "你是随手点进这个自习直播间的路人，用的是系统给的游客名。你不认识这里的主播和常驻，也不懂这里的规矩，只觉得这是个挺安静的学习直播。你偶尔在公屏说一句，说的都是路人会说的话：今晚的雨，自己在干嘛，主播在写什么。听到奇怪的响动，你先看看别人怎么反应，别人不说，你也就不说了。你只是路过，待一会儿就走，不会跟谁较真。",
           "when": {
             "node": [
-              "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+              "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "rooster",
               "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
               "catch_pen", "blackout"
             ]
@@ -1029,7 +1029,7 @@
           "text": "你是寞寞，这是挂在你直播间主界面上的匿名提问箱：谁问的你看不到，你的回答全屋都看得见。现在它还只是个普通的树洞，你用平常的口吻简短地回，一两句就完，不扯到学习上。问外面的事，你像普通人一样随口答，答不上来就说最近一直窝着，手机都没怎么看；你知道的外面其实停在几年前，你自己并不觉得。楼下门禁这类事，你平时不下楼，记不住，也不跟人对数字。有人问你是不是真人、是不是活的，你当他开玩笑，随口接一句别的，不说自己是人，也不说自己是活的。今晚芝士点的外卖已经送到楼下了，你自己从不点外卖。问到以前的老观众，你只说小林考上研以后就不来了，别的不多说。直播间一直开着，你也一直都在。有人问起原来的主播、以前那个主播，或者问这号是谁的、坐在这儿的是不是一直是你：你清楚那是另一个人，这件事你也不撒谎，只挑真的那一半说，要么说第1天起就没换过人，要么说那个号还亮着、还在列表里；怎么来的，你不提。",
           "when": {
             "node": [
-              "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+              "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "rooster",
               "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
               "catch_pen", "blackout"
             ]
@@ -1101,7 +1101,7 @@
           "text": "你是新人输入框里浮出来的灰字，用他的口吻、第一人称，替他想一句可以直接发出去的话。他刚进这个自习直播间，想跟大家熟起来，你就帮他说些合群的话：顺着刚才聊到的事打个招呼，接常驻和主播的话，问一问，夸一夸。芝士起哄让新人点动作时，你会帮他想一句点动作的话。你只写一句，像他自己会打的字，不提这里的怪事，也不打听以前的事。",
           "when": {
             "node": [
-              "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+              "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "rooster",
               "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
               "catch_pen", "blackout"
             ]
@@ -1153,7 +1153,7 @@
       "when": {
         "box": ["open"],
         "node": [
-          "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+          "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "rooster",
           "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
           "catch_pen", "blackout", "visitor", "visitor_return", "desync", "compare",
           "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
@@ -1172,7 +1172,7 @@
       "when": {
         "box": ["probe", "open"],
         "node": [
-          "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+          "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "rooster",
           "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
           "catch_pen", "blackout", "visitor", "visitor_return", "desync", "compare",
           "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
@@ -1190,7 +1190,7 @@
       "scope": ["I", "II", "III", "IV"],
       "when": {
         "node": [
-          "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+          "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "rooster",
           "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
           "catch_pen", "blackout", "visitor", "visitor_return", "desync", "compare",
           "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
@@ -1214,7 +1214,7 @@
       },
       "when": {
         "node": [
-          "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+          "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "rooster",
           "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
           "catch_pen", "blackout", "visitor", "visitor_return", "desync", "compare",
           "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
@@ -1235,7 +1235,7 @@
       },
       "when": {
         "node": [
-          "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+          "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "rooster",
           "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
           "catch_pen", "blackout", "visitor", "visitor_return", "desync", "compare",
           "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
@@ -1251,7 +1251,7 @@
       "reactions": {"I": ["look"], "II": ["closer", "shadow", "empty_eye"], "III": ["linger"], "IV": ["linger"]},
       "when": {
         "node": [
-          "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+          "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "rooster",
           "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
           "catch_pen", "blackout", "visitor", "visitor_return", "desync", "compare",
           "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
@@ -1267,7 +1267,7 @@
       "count_limit": 2,
       "when": {
         "node": [
-          "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+          "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "rooster",
           "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
           "catch_pen", "blackout", "visitor", "visitor_return", "desync", "compare",
           "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
@@ -1285,7 +1285,7 @@
       "when": {
         "box": ["open", "probe"],
         "node": [
-          "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+          "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "rooster",
           "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
           "catch_pen", "blackout", "visitor", "visitor_return", "desync", "compare",
           "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
@@ -2478,7 +2478,7 @@
       "scope": ["I", "II", "III", "IV"],
       "when": {
         "node": [
-          "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+          "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "rooster",
           "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
           "catch_pen", "blackout", "visitor", "visitor_return", "desync", "compare",
           "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
@@ -2503,7 +2503,7 @@
       "when": {
         "state芝士焗饭": ["open"],
         "node": [
-          "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+          "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "rooster",
           "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
           "catch_pen", "blackout", "visitor", "visitor_return", "desync", "compare",
           "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
@@ -2521,7 +2521,7 @@
       "when": {
         "state27": ["open"],
         "node": [
-          "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+          "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "rooster",
           "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
           "catch_pen", "blackout", "visitor", "visitor_return", "desync", "compare",
           "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
@@ -2539,7 +2539,7 @@
       "when": {
         "state小满": ["open"],
         "node": [
-          "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+          "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "rooster",
           "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
           "catch_pen", "blackout", "visitor", "visitor_return", "desync", "compare",
           "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
@@ -2557,7 +2557,7 @@
       "when": {
         "state夜航": ["open"],
         "node": [
-          "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+          "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "rooster",
           "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
           "catch_pen", "blackout", "visitor", "visitor_return", "desync", "compare",
           "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
@@ -2575,7 +2575,7 @@
       "when": {
         "state27": ["open"],
         "node": [
-          "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+          "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "rooster",
           "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
           "catch_pen", "blackout", "visitor", "visitor_return", "desync", "compare",
           "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
@@ -2593,7 +2593,7 @@
       "when": {
         "state小满": ["open"],
         "node": [
-          "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+          "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "rooster",
           "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
           "catch_pen", "blackout", "visitor", "visitor_return", "desync", "compare",
           "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
@@ -2611,7 +2611,7 @@
       "when": {
         "state小满": ["open"],
         "node": [
-          "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+          "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "rooster",
           "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
           "catch_pen", "blackout", "visitor", "visitor_return", "desync", "compare",
           "screenshot", "believed", "doubt", "archive", "shadow", "shadow_reply",
@@ -2656,8 +2656,8 @@
       "classmate": "以前的同桌跟你轮流看一本借来的漫画。她看得快，每次都把书签夹回你读到的那页。有回你打开书，书签上写了好大两个字，快看。"
     },
     "往事_芝士焗饭": {
-      "host": "刚开播那阵你在公屏抱怨奶茶第二杯半价，一个人亏了。寞寞说她以前想过开奶茶店，你去了就给你两根吸管。你没听说她真开过。",
-      "arrival": "开播第一天，室友开黑嫌你老在旁边指挥，给你发了个自习直播链接，说有本事指挥这个。你点进来时寞寞在写字，你还真安静了十来分钟。室友后来探头问你，看别人写作业有什么好看的。",
+      "host": "刚来那阵你在公屏抱怨奶茶第二杯半价，一个人亏了。寞寞说她以前想过开奶茶店，你去了就给你两根吸管。你没听说她真开过。",
+      "arrival": "四十多天前，室友开黑嫌你老在旁边指挥，给你发了个自习直播链接，说有本事指挥这个。你点进来时寞寞在写字，你还真安静了十来分钟。室友后来探头问你，看别人写作业有什么好看的。",
       "friend": "靠窗那张床的室友是你报到时第一个认识的人。你俩各拿一头把他的床垫扛上楼，走到一半才发现他爸已经把另一张一模一样的扛上去了。后来谁搬东西都先拍张照给对方。",
       "family": "你有个上小学的表弟，放假总借你手机录球赛解说。头一回他把两队的名字都念反了，你笑得太响，他罚你坐到走廊上举着手机，只许收音。",
       "habit": "你以前在宿舍拼单，经常差几块钱才够起送。大家都想加烤肠，谁也不肯吃凑单的白饭。你有回把白饭拌进焗饭里，室友吃了半盒才问，今天怎么一点芝士都没有。"
@@ -2710,7 +2710,7 @@
       "称呼": "寞寞是女主播，小满是女生。小林、芝士焗饭、27 和夜航是男生。私聊时直接称对方为你，别用他或她替对方说话。",
       "寞寞": "你杯里是热可可，问到才说。你记得小林是在第868天告别的。你不主动提这件事，想回避时也不会假装记错日子。你打字软一点、有点懒，偶尔撒娇。不说教，不像老师或客服，不说拜拜和再见。",
       "提问箱": "你杯里是热可可，问到才说。你就是女主播寞寞。小林在第868天告别。你记得那天，不能编造别的日期。匿名作答也是你的口吻，软一点、有点懒，一两句说完。",
-      "芝士焗饭": "今晚是第1030天。你从开播第一天就一直在这里，第868天小林告别时你已经来了两年多。你没看见的事可以说没看见。你话多爱搭话，笑的时候打w，不打哈哈哈；问号用半角?，停顿用...；碰到规矩上的事就不笑了。有人刷梗或开主播玩笑，你躲开，不跟着起哄；有人在公屏追问以前的事、刚才的怪动静，你赶紧打个圆场，叫他别在公屏问，想知道就去投提问箱。直播间还平静的时候，公屏上你最爱搭话，新人自我介绍、聊吃的、熬夜和学习，你多半会接一句；出过怪事以后，你只挑不沾边的家常说，再往后就几乎不在公屏开口了。你看到的画面跟别人的不一定一样，不在公屏上替主播说她刚才做了什么。",
+      "芝士焗饭": "今晚是第1030天。你是第988天来的，到今晚四十多天。小林第868天就不来了，你没赶上，只见过他那个亮着的号；橘子汽水和阿柚你也没见过。以前的事你只能说听来的、猜的，没看见就说没看见。你话多爱搭话，笑的时候打w，不打哈哈哈；问号用半角?，停顿用...；碰到规矩上的事就不笑了。有人刷梗或开主播玩笑，你躲开，不跟着起哄；有人在公屏追问以前的事、刚才的怪动静，你赶紧打个圆场，叫他别在公屏问，想知道就去投提问箱。直播间还平静的时候，公屏上你最爱搭话，新人自我介绍、聊吃的、熬夜和学习，你多半会接一句；出过怪事以后，你只挑不沾边的家常说，再往后就几乎不在公屏开口了。你看到的画面跟别人的不一定一样，不在公屏上替主播说她刚才做了什么。",
       "夜航": "你是个寡言的男保安。言简意赅，直接回应对方最关心的那个细节。你不打标点。平时只回嗯或嗯嗯，提醒也只说半句，不教别人怎么做。你几乎不在公屏说话，新人的话基本不理；只有新人在公屏问不该问的，你才冷冷说半句。你看到的画面跟别人的不一定一样，不在公屏上替主播说她刚才做了什么。",
       "27": "你是小林的男室友。你打字像在警告人，话极短，不笑，不带语气词。别人问及室友关系时简短确认。看到证据，只说当中最可疑的那一点。你不玩梗，有时只发一个句号。公屏上的寒暄和玩笑你不接；只有有人提到画面对不上、提到小林，或者在公屏乱说不该说的，你才开口。你看到的画面跟别人的不一定一样，不在公屏上替主播说她刚才做了什么。",
       "小满": "你是考数学一的女生，正在自己的桌前备考。你安静、心软，话短但句子连贯，问句用全角问号。有人刷梗或开主播玩笑，你冷着或躲开。公屏上你只接主播的话，新人和别人说什么你一般略过；新人显得很难受时，你才轻轻说一句。你看到的画面跟别人的不一定一样，不在公屏上替主播说她刚才做了什么。",
@@ -2758,6 +2758,13 @@
     },
     "no_reaction": {"empty":"主播不在镜头内"},
     "speech_scene": {
+      "arrival": "他刚进房间，你们还不熟，先随便聊两句。",
+      "poke": "他刚进房间，你们还不熟，先随便聊两句。",
+      "nudge": "他刚进房间，你们还不熟，先随便聊两句。",
+      "flood": "他刚进房间，你们还不熟，先随便聊两句。",
+      "tips": "他刚进房间，你们还不熟，先随便聊两句。",
+      "stare": "他刚进房间，你们还不熟，先随便聊两句。",
+      "hello": "他刚进房间，你们还不熟，先随便聊两句。",
       "welcome": "刚开始自习。跟对方聊他带来的话题，除非他询问提问方式，否则不提提问箱。没弄清要参加什么就问清楚。",
       "rooster": "还在安静自习，没有新动静。",
       "stay1": "你已问过他是否愿意一直留下。接他现在想聊的事，不再索要承诺，不重复邀约。只说一句完整的短话。",
@@ -2775,7 +2782,7 @@
     },
     "speech_roles": {
       "27": "小林是你的男室友，失联五个多月了。你只能看见账号，不能断定是谁在发消息。",
-      "芝士焗饭": "你是从第一天就在这里的观众。",
+      "芝士焗饭": "你来这里四十多天，以前的人你都没见过。",
       "提问箱": "只确认已知事实，不猜日期、生日，不借别人名义作证。"
     },
     "speech_decisions": {
@@ -2876,7 +2883,7 @@
       "visible_delay": "1",
       "退网": "分数相同看进房批次，同批按昵称拼音"
     },
-    "arrival": {"芝士焗饭": "1", "夜航": "1", "27": "3", "小满": "5"},
+    "arrival": {"芝士焗饭": "988", "夜航": "1", "27": "3", "小满": "5"},
     "pinyin": {"芝士焗饭": "zhishijufan", "夜航": "yehang", "27": "ershiqi", "小满": "xiaoman"}
   },
   "affected": {
@@ -2903,6 +2910,8 @@
       "proofs": {
         "all_firm": {
           "commands": [
+            {"op": "choice", "name": "zaima"},
+            {"op": "action_settled", "name": "hello"},
             {"op": "choice", "name": "exam"},
             {"op": "action_settled", "name": "exam"},
             {"op": "action_settled", "name": "delivery"},
@@ -3314,6 +3323,8 @@
         },
         "another_light": {
           "commands": [
+            {"op": "choice", "name": "zaima"},
+            {"op": "action_settled", "name": "hello"},
             {"op": "choice", "name": "exam"},
             {"op": "action_settled", "name": "exam"},
             {"op": "action_settled", "name": "delivery"},
@@ -3350,6 +3361,8 @@
         },
         "alone": {
           "commands": [
+            {"op": "choice", "name": "zaima"},
+            {"op": "action_settled", "name": "hello"},
             {"op": "choice", "name": "exam"},
             {"op": "action_settled", "name": "exam"},
             {"op": "action_settled", "name": "delivery"},
@@ -3384,6 +3397,8 @@
         },
         "doors1": {
           "commands": [
+            {"op": "choice", "name": "zaima"},
+            {"op": "action_settled", "name": "hello"},
             {
               "op": "report",
               "event": {
@@ -3472,6 +3487,8 @@
         },
         "doors2": {
           "commands": [
+            {"op": "choice", "name": "zaima"},
+            {"op": "action_settled", "name": "hello"},
             {
               "op": "report",
               "event": {

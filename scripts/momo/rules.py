@@ -124,10 +124,9 @@ def wait_seconds(session, actor, sees_dark):
         return 0
     delay = int(session.script.tables["temporary"]["visible_delay"])
     if actor in ("夜航", "芝士焗饭"):
-        # Same score and arrival group must retain the nickname tie-break.
-        batch = session.script.tables["arrival"][actor]
+        # Same score waits equally long, so whoever arrived first still leaves first.
         score = session.state.values[session.script.actors[actor].score]
-        delay += Random(f"{session.seed}/observe/{batch}/{score}").randint(10, 20)
+        delay += Random(f"{session.seed}/observe/{score}").randint(10, 20)
     return delay
 
 

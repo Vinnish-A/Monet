@@ -20,6 +20,14 @@ def settle(s):
     s.apply(dict(op="action_settled", name=name))
 
 
+def seated(script, seed=42):
+    """He sent 在吗 and she answered: the welcome beat."""
+    s = Session(script, seed)
+    choose(s, "zaima")
+    settle(s)
+    return s
+
+
 def timeout(s):
     s.apply(dict(op="timeout", elapsed=s.stage()["timeout"]))
 
@@ -41,7 +49,7 @@ def report(s, kind, **kw):
 @pytest.mark.parametrize("order", ["paid_action", "laugh", None])
 @pytest.mark.parametrize("returned", [False, True])
 def test_first_drop(script, intro, order, returned):
-    s = Session(script)
+    s = seated(script)
     assert "pen" not in context(s, "27", "dm:27")["facts"]
     assert s.report(None, dict(channel="public", text="我看看外面的雨"))
     assert s.state.node == "welcome"
@@ -64,7 +72,7 @@ def test_first_drop(script, intro, order, returned):
 
 
 def second_act(script, spent=False):
-    s = Session(script)
+    s = seated(script)
     choose(s, "exam")
     for _ in range(3):
         settle(s)
@@ -247,7 +255,7 @@ def test_ring_names_every_node_for_the_player(script):
     for node in nodes:
         assert node["title"] and node["title"] != node["id"]
         assert not any(word in node["title"] for word in ("Agent", "状态机", "节点"))
-    assert {n["id"] for n in nodes if n["ending"]} == {"dead", "A", "B", "C", "Ω"}
+    assert {n["id"] for n in nodes if n["ending"]} == {"dead", "removed", "A", "B", "C", "Ω"}
 
 
 def test_every_ending_replays(script):
@@ -255,7 +263,7 @@ def test_every_ending_replays(script):
 
     r = check(script)
     assert not (r["unreachable"] or r["unreachable_choices"] or r["unproven_nodes"])
-    assert set(r["endings"]) == set(r["proven_endings"]) == {"dead", "A", "B", "C", "Ω"}
+    assert set(r["endings"]) == set(r["proven_endings"]) == {"dead", "removed", "A", "B", "C", "Ω"}
     for name in r["proven_endings"]:
         s = jump(script, r, name)
         assert replay(script, s.export()).state.node == name
@@ -376,8 +384,33 @@ def test_early_signal_and_signal_timeout(script):
     assert s.state.node == "dead"
 
 
-def test_interim_deadlines(script):
+URGING = ("arrival", "poke", "nudge", "flood", "tips", "stare")
+
+
+def test_silent_newcomer_is_urged_then_removed(script):
     s = Session(script)
+    spent = []
+    for node in URGING:
+        assert s.state.node == node and s.stage()["choices"] == ["zaima"]
+        spent.append(s.stage()["timeout"])
+        timeout(s)
+    assert spent == [60, 40, 50, 30, 25, 25]
+    assert s.state.node == "removed" and s.stage()["ending"]
+
+
+@pytest.mark.parametrize("node", URGING)
+def test_greeting_works_at_every_rung(script, node):
+    s = Session(script)
+    while s.state.node != node:
+        timeout(s)
+    choose(s, "zaima")
+    assert s.stage()["active"] == ("action", "hello")
+    settle(s)
+    assert s.state.node == "welcome" and s.stage()["timeout"] == 45
+
+
+def test_interim_deadlines(script):
+    s = seated(script)
     assert s.stage()["timeout"] == 45
     timeout(s)
     assert s.state.node == "visiting"
@@ -408,7 +441,7 @@ def test_interim_deadlines(script):
 
 
 def test_disconnect_and_grace(script):
-    s = Session(script)
+    s = seated(script)
     for elapsed in (60, 31):
         s.apply(dict(op="leave"))
         s.apply(dict(op="return", elapsed=elapsed))
@@ -497,8 +530,8 @@ def test_penalties_and_order(script):
     assert departures(s, ["小满", "芝士焗饭", "夜航", "27"]) == [
         "27",
         "夜航",
-        "芝士焗饭",
         "小满",
+        "芝士焗饭",
     ]
     from scripts.momo.rules import wait_seconds
 
@@ -626,7 +659,7 @@ def test_every_paid_tap_choice_rescues_before_settlement(script, spent):
 
 
 def test_look_merges_in_flight_but_next_tier_still_plays(script):
-    s = Session(script)
+    s = seated(script)
     report(s, "away_screen")
     report(s, "away_screen")
     assert s.state.counts["away_screen"] == 2

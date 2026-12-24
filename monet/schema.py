@@ -91,6 +91,9 @@ class Event(Model):
     count_limit: int = Field(default=1, ge=1)
     reactions: dict[ID, Annotated[list[ID], Field(min_length=1)]] = {}
     crisis: ID | None = None
+    climbs: ID | None = None  # another event's ladder: counted there too, and its reaction plays
+    floor: int = Field(default=1, ge=1)  # the rung the first one lands on
+    spare: list[ID] = []  # acts where the very first one is let off
     urgent: bool = False  # breaks into the running action instead of queueing behind it
 
 

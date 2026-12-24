@@ -5,7 +5,7 @@
     "method": "visitor",
     "wait": "action_settled",
     "routes": [{"to": "visitor_return"}],
-    "events": ["taunt", "urge_leave"],
+    "events": ["urge_leave"],
     "examples": [
       {"actor": "群众", "channel": "public", "mode": "literal", "text": "一道B题做这么久"},
       {"actor": "群众", "channel": "public", "mode": "literal", "text": "这么老的题型301早就不考了"},

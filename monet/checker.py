@@ -163,6 +163,7 @@ def inputs(s, w, serial, live):
             or e.known
             or e.set
             or "count:" + key in live
+            or "count:" + str(e.climbs) in live
             or e.points
             and (
                 e.score in live

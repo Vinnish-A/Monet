@@ -501,7 +501,7 @@ def offend(s):
 def test_every_kick_shares_one_count(script):
     s = seated(script)
     node = s.state.node
-    assert offend(s) == 4 and s.stage()["grace"] == 30
+    assert offend(s) == 3 and s.stage()["grace"] == 30
     outside(s, 30)
     assert s.state.node == node and "reconnected" not in s.state.counts
     report(s, "shots")
@@ -514,6 +514,60 @@ def test_every_kick_shares_one_count(script):
     assert s.state.node == "dead" and not s.state.away
     assert s.state.kicks == {"offence": 3, "shots": 1} and s.state.out == "offence"
     assert replay(script, s.export()).state == s.state
+
+
+def test_jokes_and_insults_climb_one_ladder(script):
+    s = seated(script)
+
+    def rung(kind):
+        report(s, kind)
+        while s.state.active and s.state.active[0] == "insert" and s.state.active[1] != "kick":
+            s.apply(dict(op="finish", name=s.state.active[1]))
+        return s.state.counts.get("offence", 0)
+
+    assert s.stage()["act"] == "I"
+    assert [rung("tease"), rung("mock_小林"), rung("tease"), rung("offence"), rung("brace")] == [0, 0, 1, 2, 3]
+    assert rung("sneer") == 4 and s.state.active == ("insert", "kick")
+    s.apply(dict(op="finish", name="kick"))
+    outside(s, 5)
+    assert s.state.counts["offence"] == 2 and rung("debunk") == 3
+
+    # 骂人直接从第二级起；第三幕起哄不再有头一次
+    assert (s := seated(script)) and rung("offence") == 2
+    s = second_act(script)
+    pardon(s)
+    settle(s)
+    assert s.stage()["act"] == "III"
+    report(s, "tease")
+    assert s.state.counts["offence"] == 1
+
+    # 因为玩笑被踢过，换一种玩笑也没有头一次的好脸色
+    s = seated(script)
+    for _ in range(4):
+        rung("debunk")
+    s.apply(dict(op="finish", name="kick"))
+    outside(s, 5)
+    assert rung("tease") == 3
+
+
+def test_an_idle_action_gives_way(script):
+    """上报时带 cut：手上的动作当场放下，排着的先演完，回来接着那个动作。"""
+    s = seated(script)
+    choose(s, "exam")
+    settle(s)
+    here = s.state.active
+    assert here[0] == "action"
+    report(s, "offence", cut=True)
+    assert s.state.active[0] == "insert"
+    report(s, "offence", cut=True)
+    report(s, "offence", cut=True)
+    while s.state.active[1] != "kick":
+        assert s.state.active[0] == "insert"
+        s.apply(dict(op="finish", name=s.state.active[1]))
+    s.apply(dict(op="finish", name="kick"))
+    assert s.state.away and s.stage()["grace"] == 30
+    outside(s, 5)
+    assert s.state.active == here and s.state.counts["offence"] == 2
 
 
 def test_kicked_out_too_long(script):

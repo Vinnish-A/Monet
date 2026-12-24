@@ -205,7 +205,10 @@ def validate(s):
                 else s.tables[e.verify]
             )
             require(e.record in records, "unknown record")
-        refs(e.reactions, {n.act for n in s.beats.values()})
+        refs([*e.reactions, *e.spare], {n.act for n in s.beats.values()})
+        if e.climbs:
+            refs([e.climbs], s.events)
+            require(not e.reactions and not s.events[e.climbs].climbs, f"bad ladder {name}")
         require(
             not e.crisis
             or not (e.reactions or e.points or e.known or e.set or e.verify or e.when),

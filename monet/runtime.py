@@ -19,6 +19,7 @@ class Report(Model):
     confidence: float = Field(gt=0, le=1)
     key: ID | None = None
     content: Text | None = None
+    cut: bool = False  # the action on is only idling: its reaction need not wait for it
 
 
 class Command(Model):
@@ -190,11 +191,30 @@ def reaction(s, w, kind):
         return ("insert", row[min(w.counts[kind], len(row)) - 1])
 
 
+def climb(s, w, key):
+    """Kinds of one offence share a ladder. Returns the event whose reaction is due, if any."""
+    e = s.events[key]
+    top = e.climbs or key
+    kicked = s.kick and w.kicks.get(s.kick.causes.get(top))
+    if w.counts[key] == 1 and s.beats[w.node].act in e.spare and not kicked:
+        return None
+    if e.climbs:
+        w.counts[top] = w.counts.get(top, 0) + 1
+    w.counts[top] = max(e.floor, w.counts[top])
+    return top
+
+
 def perform(s, w, kind):
     w.active = reaction(s, w, kind)
     if s.kick and w.active == ("insert", s.kick.insert):
         w.out = s.kick.causes[kind]
     return w.active
+
+
+def queued(s, w):
+    while w.pending:
+        if perform(s, w, w.pending.pop(0)):
+            return True
 
 
 def pump(s, w):
@@ -205,10 +225,8 @@ def pump(s, w):
         if n.wait == "action_settled":
             w.active = ("action", n.method)
         return
-    while w.pending:
-        kind = w.pending.pop(0)
-        if perform(s, w, kind):
-            return
+    if queued(s, w):
+        return
     if n.wait == "action_settled":
         w.active = ("action", n.method)
 
@@ -378,6 +396,7 @@ def step(s, state, command, *, checking=False):
         key = r.type
         w.seen.add(identity)
         w.counts[key] = w.counts.get(key, 0) + 1
+        top = climb(s, w, key)
         w.values.update(e.set)
         if e.meter:
             m = e.meter
@@ -390,12 +409,12 @@ def step(s, state, command, *, checking=False):
         w.known.update(e.known)
         score(s, w, key, e, crossings)
         # Keep counting while an insert plays. Only a different reaction needs a slot.
-        if key not in w.pending and (next_insert := reaction(s, w, key)):
-            if e.urgent and not n.critical and (not w.active or w.active[0] == "action"):
+        if top and top not in w.pending and (next_insert := reaction(s, w, top)):
+            if (e.urgent or r.cut) and not n.critical and (not w.active or w.active[0] == "action"):
                 w.suspended = w.active
-                perform(s, w, key)
+                perform(s, w, top)
             elif next_insert != w.active:
-                w.pending.append(key)
+                w.pending.append(top)
         if n.wait == key or (
             n.goals
             and n.wait != "action_settled"
@@ -418,7 +437,7 @@ def step(s, state, command, *, checking=False):
         )
         if cause := kicking(s, w):
             target = throw(s, w, cause)
-        else:
+        elif crisis or not w.suspended or not queued(s, w):  # an action picks up after what is queued
             w.active, w.suspended = w.suspended, None
     elif op == "leave":
         if cause := kicking(s, w):  # closing the page does not get around it

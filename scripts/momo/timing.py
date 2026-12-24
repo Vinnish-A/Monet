@@ -166,6 +166,13 @@ ABSENT = ("early_bell", "borrowed", "returned", "knock", "woken", "hiding", "tak
 # 他的绿点灭着，私聊发不出去
 OFFLINE = ("early_bell", "borrowed", "taken", "gone")
 NOT_BEFORE = {"rooster": FIRST_FOCUS, "visitor": FIRST_FOCUS + BREAK}
+
+
+def idling(node, elapsed):
+    """她只是在写题、歇着等铃、做他点的动作，别人在闲聊。来了要紧的事，手上这个当场放下，回头再接着。"""
+    return node in ("delivery", "paid_action", "downstairs") or elapsed < NOT_BEFORE.get(node, 0)
+
+
 # 芝士问要不要开门以后：没人理他多久会把「主播坐着呢」说出来，多久会自己去开门，最晚拖到休息剩多少
 EXCUSE = 20
 SILENT = 45

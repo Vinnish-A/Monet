@@ -9,6 +9,17 @@ from . import knowledge
 RESIDENTS = ("27", "小满", "芝士焗饭", "夜航")
 
 
+# 公屏上不拿这里当回事的话，各算什么事件；升到第几级由事件自己定
+JESTS = dict(起哄="tease", 壮胆="brace", 拆台="debunk", 损她="sneer", 攻击="offence")
+# 看笑话：笑的是谁，扣的是谁的分。原主播没有人替他难过
+LAUGHED_AT = dict(小林="mock_小林", 橘子汽水="mock_橘子汽水", 阿柚="mock_阿柚",
+                  游客="mock_visitor", 芝士焗饭="mock_cheese")
+
+
+def rung(session):
+    return session.state.counts.get("offence", 0)
+
+
 def _draws(t):
 
     def draw(size):

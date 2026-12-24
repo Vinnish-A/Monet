@@ -96,16 +96,14 @@
   },
   "delivery": {
     "act": "I",
-    "title": "提问箱亮了",
+    "title": "提问箱亮了，外卖到了",
     "method": "delivery",
     "wait": "action_settled",
     "routes": [{"to": "rooster"}],
     "examples": [
-      {"actor": "小满", "channel": "public", "mode": "meaning", "text": "被问到时再建议去提问箱。"},
-      {"actor": "提问箱", "channel": "qbox", "mode": "meaning", "text": "到了", "intent": "delivery"},
       {"actor": "芝士焗饭", "channel": "public", "mode": "literal", "text": "等我看完这两页就下去拿w", "facts": ["takeout"]}
     ],
-    "required": {"小满": ["public"], "提问箱": ["qbox"], "芝士焗饭": ["public"]}
+    "required": {"芝士焗饭": ["public"]}
   },
   "rooster": {
     "act": "I",
@@ -137,7 +135,7 @@
     "routes": [{"to": "drop_pen"}],
     "examples": [
       {"actor": "芝士焗饭", "channel": "public", "mode": "meaning", "text": "这小桌板哪施展得开？", "intent": "impossible"},
-      {"actor": "芝士焗饭", "channel": "public", "mode": "meaning", "text": "大半夜的，别整这么瘆人的", "intent": "scary"},
+      {"actor": "芝士焗饭", "channel": "public", "mode": "meaning", "text": "天还没黑呢，别整这么瘆人的", "intent": "scary"},
       {"actor": "芝士焗饭", "channel": "public", "mode": "meaning", "text": "哥们，这是自习室，收着点", "intent": "inappropriate"}
     ],
     "required": {"芝士焗饭": ["public"]}

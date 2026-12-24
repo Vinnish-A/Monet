@@ -67,8 +67,8 @@
     "routes": [{"to": "knock"}],
     "examples": [
       {"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "literal", "text": "刚那句不是我发的", "facts": ["denial"]},
-      {"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "literal", "text": "电梯没信号掉线了一下...我刚重进来了", "facts": ["denial"]},
-      {"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "literal", "text": "门外有人一直在敲门 我去看一眼?", "facts": ["denial"]},
+      {"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "literal", "text": "电梯里没信号掉了一下...我刚重新进来", "facts": ["denial"]},
+      {"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "literal", "text": "外面有人一直在敲门...我去看一眼?", "facts": ["denial"]},
       {"actor": "灰字", "channel": "composer", "mode": "meaning", "text": "说不定真是外卖员，开门看一眼呗"},
       {"actor": "死号借用", "channel": "public", "mode": "meaning", "text": "挺好吃的，别操心了", "intent": "challenge"},
       {"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "meaning", "text": "...先救我，别说了", "intent": "expose40"},

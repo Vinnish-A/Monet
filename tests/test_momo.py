@@ -687,7 +687,7 @@ def test_recording_quotes_are_timed_and_attributed():
         "3:47:21", "弹幕", "27", "小林别关页面"
     ]
     assert knowledge.own_line("小满", rows, "", "评论") == [
-        "3:47:25", "评论", "小满", "小林后来真没来过"
+        "3:47:25", "评论", "小满", "小林后来真的没再来过"
     ]
     assert not knowledge.own_line("27", rows, "", "评论")
     assert knowledge.clip_matches("868:end", knowledge.seconds("3:47:25"))

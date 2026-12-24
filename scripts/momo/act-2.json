@@ -52,7 +52,7 @@
     "routes": [{"to": "screenshot"}],
     "examples": [
       {"actor": "27", "channel": "dm:27", "mode": "literal", "text": "别在公屏回"},
-      {"actor": "27", "channel": "dm:27", "mode": "literal", "text": "你那边她刚才喝水了吗"},
+      {"actor": "27", "channel": "dm:27", "mode": "literal", "text": "你那边看到她喝水了吗"},
       {"actor": "27", "channel": "dm:27", "mode": "literal", "text": "我这边是这样的"},
       {"actor": "27", "channel": "dm:27", "mode": "literal", "text": "我不是疯了吧"}
     ],
@@ -85,8 +85,8 @@
     "examples": [
       {"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "我就知道不是我眼花"},
       {"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "我室友考上研说不来的那天，也是这样"},
-      {"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "那天我就看着不对，问了一圈都说没事"},
-      {"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "我这边翻不到第868天回放了，你看看你那边还有没有"}
+      {"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "那天我就觉得不对，问了一圈都说没事"},
+      {"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "我这边翻不到第868天的回放了，你看看你那边还有没有"}
     ],
     "required": {"27": ["dm:27"]}
   },

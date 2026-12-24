@@ -287,9 +287,9 @@ def knot(session, actor):
     c, a = w.counts, session.script.actors[actor]
     if actor in w.bound:
         return ""
-    if not any(c.get(e) for e in STAY[actor]):
-        return t["stay"]
     if not c.get("old_pen_" + actor):
+        if not any(c.get(e) for e in STAY[actor]):
+            return t["stay"]
         return t["told" if c.get("told_pen_" + actor) else "pen"]
     if not c.get("inside_" + actor):
         return t["door"]
@@ -343,6 +343,10 @@ def speech_context(session, actor, channel):
                 data["你在回放底下留过的评论"] = said
         if node == "negotiate" and channel == "dm:" + actor:
             data["你心里过不去的"] = knot(session, actor)
+        if actor == "27" and channel == "dm:27" and session.script.beats[node].act in ("II", "III", "IV"):
+            data["小林走的那晚"] = facts["night27"]
+        if actor == "芝士焗饭" and "borrowed" in w.visited:
+            data["你号上那句话"] = facts["borrowed"]
         if actor == "27" and node == "compare":
             data["眼前"] = tables["moments"]["screenshot"]
         if actor == "芝士焗饭":

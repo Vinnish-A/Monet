@@ -327,6 +327,7 @@ def test_store(tmp_path, game):
     with bad(ValueError):
         Store(tmp_path, "../x")
     store = Store(tmp_path, "x")
+    assert store.enter()
     t = store.started
     hub(game)
     for i in range(1, 7):
@@ -337,7 +338,9 @@ def test_store(tmp_path, game):
     game.apply(None, dict(channel="open", text="raw"))
     clip(game)
     store.save(6, game)
-    assert Store(tmp_path, "x").started == t
+    again = Store(tmp_path, "x")
+    assert not again.enter()
+    assert again.started == t
     assert not store.load(1, game.script).dialogue
     assert store.load(6, game.script).export() == game.export()
     assert "raw" not in json.dumps(game.export()["decisions"])

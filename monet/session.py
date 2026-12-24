@@ -250,8 +250,6 @@ class Store:
         self.root = Path(root) / session_id
         self.root.mkdir(parents=True, exist_ok=True, mode=0o700)
         self.meta = self.root / "session.json"
-        if not self.meta.exists():
-            self.write(self.meta, {"started": time.time_ns()})
 
     def write(self, path, obj):
         with NamedTemporaryFile(
@@ -260,8 +258,18 @@ class Store:
             tmp.write(canonical(obj))
         os.replace(tmp.name, path)
 
+    def enter(self):
+        """Start the entrance clock. True only the first time; reloads and restores keep it."""
+        if self.meta.exists():
+            return False
+        self.write(self.meta, {"started": time.time_ns()})
+        return True
+
     @property
     def started(self):
+        """Before the player enters, the clock still reads zero."""
+        if not self.meta.exists():
+            return time.time_ns()
         return json.loads(self.meta.read_text())["started"]
 
     def slot(self, index):

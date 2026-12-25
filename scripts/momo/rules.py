@@ -288,7 +288,9 @@ def knot(session, actor):
     if actor in w.bound:
         return ""
     if not c.get("old_pen_" + actor):
-        if not any(c.get(e) for e in STAY[actor]):
+        # 27 开了窍会说“夜航比我清楚”，玩家去问他，他得真说得出来
+        why = STAY[actor] + (STAY["27"] if actor == "夜航" else ())
+        if not any(c.get(e) for e in why):
             return t["stay"]
         return t["told" if c.get("told_pen_" + actor) else "pen"]
     if not c.get("inside_" + actor):
@@ -313,6 +315,8 @@ def speech_context(session, actor, channel):
         data["今晚人人看见的"] = tables["tonight"]["xiaolin"] + "谁问起小林，别说他今晚没说过话。"
     if actor == "寞寞" and channel == "public" and node in ("back", "negotiate"):
         data["旧笔的事"] = tables["tonight"]["feed"]
+    if actor == "寞寞" and session.script.beats[node].act == "V":
+        data["旧笔的事"] = tables["tonight"]["alone"]
     if actor == "寞寞":
         if scene := tables["speech_scene"].get(node) or tables["moments"].get(node):
             data["眼前"] = scene
@@ -345,6 +349,8 @@ def speech_context(session, actor, channel):
             data["你心里过不去的"] = knot(session, actor)
         if actor == "27" and channel == "dm:27" and session.script.beats[node].act in ("II", "III", "IV"):
             data["小林走的那晚"] = facts["night27"]
+        if actor == "27" and channel == "dm:27" and "screenshot" in w.visited:
+            data["你发过的图"] = facts["shot"]
         if actor == "芝士焗饭" and "borrowed" in w.visited:
             data["你号上那句话"] = facts["borrowed"]
         if actor == "27" and node == "compare":

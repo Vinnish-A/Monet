@@ -124,7 +124,7 @@ def plan(
         )
     if channel == "tablemate":
         result["还笔"] = (
-            "掉笔那会儿玩家没还笔。" if w.values["unreturned"] else "掉笔那会儿玩家已经还过笔。"
+            "掉笔那会儿玩家没还笔。" if w.values["unreturned"] else "掉笔那会儿玩家已经还过笔，是还到你手里。他要是说把笔还给原来的主人，那是另一回事，不能说早就还过了。"
         )
     if channel != "dm:" + actor:
         return result

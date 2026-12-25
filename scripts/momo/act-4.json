@@ -307,7 +307,8 @@
         "qa": "old_pen",
         "intent": "old_pen",
         "facts": ["old_pen"]
-      }
+      },
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "门是有的，你找不到", "qa": "inside", "intent": "inside", "facts": ["inside"]}
     ],
     "events": [
       "wake_clip", "wake_reason", "wake_reply", "walkout", "premature", "also_夜航", "also_芝士焗饭", "also_小满", "also_27",

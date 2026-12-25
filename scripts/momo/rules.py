@@ -277,7 +277,14 @@ def tonight(session):
     """What every viewer saw on the feed and the online list, whatever his own picture showed."""
     w, t = session.state, session.script.tables["tonight"]
     how = "dead" if w.values["state芝士焗饭"] == "dead" else next((k for k in ("kept", "recalled", "saved") if w.values[k]), "")
-    return [t[k] for k in ("online", "xiaolin", "visitor", how) if k in t]
+    seen = [t[k] for k in ("online", "xiaolin", "visitor", how) if k in t]
+    return seen + [t["early"].format("、".join(lost))] if (lost := called_too_soon(session)) else seen
+
+
+def called_too_soon(session):
+    """Whoever left on a signal given before the player had gone in. The lamp came back on, he did not."""
+    w = session.state
+    return [a for a in RESIDENTS if w.counts.get("premature") and a in w.bound and w.values["state" + a] == "dead"]
 
 
 def knot(session, actor):
@@ -332,7 +339,7 @@ def speech_context(session, actor, channel):
         if w.kicks and not w.out:
             data["新人"] = facts["kicked"]
         if actor == "夜航":
-            data["本人见闻"] = "你做夜班二十多年，在这间直播间待了约三年。少出声是你自己图个安心，你不知道她会找谁。"
+            data["本人见闻"] = "你做夜班二十多年，在这间直播间待了约三年。橘子汽水、阿柚、小林不再说话那几天你都在，只是没敢细看，别说自己那时候不在。少出声是你自己图个安心，你不知道她会找谁。"
         if actor not in w.bound:
             data["约束"] = facts["unbound"]
         if node in ("empty", "back", "negotiate") and actor in tables["views"]:

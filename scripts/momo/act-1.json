@@ -53,7 +53,7 @@
     "method": "removed",
     "wait": "action_settled",
     "critical": true,
-    "routes": [{"when": {"kicked:zaima": [1]}, "to": "flood"}, {"to": "tips"}]
+    "routes": [{"when": {"kicked:zaima": [1]}, "to": "flood"}, {"to": "stare"}]
   },
   "hello": {"act": "I", "title": "她回「我在」", "method": "hello", "wait": "action_settled", "routes": [{"to": "welcome"}]},
   "welcome": {

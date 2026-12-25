@@ -419,7 +419,7 @@ def test_silent_newcomer_is_urged_then_removed(script):
         timeout(s)
     assert spent == [60, 40, 50, 30, 25, 25]
     assert s.state.node == "removed" and not s.stage()["ending"]
-    for node in ("flood", "tips", "tips"):
+    for node in ("flood", "stare", "stare"):
         settle(s)
         assert s.state.away
         s.apply(dict(op="return", elapsed=8))

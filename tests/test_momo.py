@@ -55,14 +55,22 @@ def test_first_drop(script, intro, order, returned):
     assert s.state.node == "welcome"
     choose(s, intro)
     assert not context(s, "寞寞", "public")["examples"]
-    for _ in range(3):
+    for node in (intro, "delivery", "heart_plea"):
+        assert s.state.node == node
+        assert "paid_action" not in s.stage()["choices"]
         settle(s)
+    assert s.state.node == "cheese_order" and s.state.values["cheese_spent"] == 200
+    assert not s.state.values["spent"] and "paid_action" not in s.stage()["choices"]
+    settle(s)
+    assert s.state.node == "request" and "rooster" not in s.state.visited
     choose(s, order) if order else timeout(s)
     with pytest.raises(ValueError):
         s.apply(dict(op="timeout", elapsed=999))
     settle(s)
     settle(s)
     choose(s, "return_pen" if returned else "withhold")
+    settle(s)
+    assert s.state.node == "rooster"
     settle(s)
     assert s.state.node == "visitor"
     assert s.state.values["quota"] == 3
@@ -74,7 +82,7 @@ def test_first_drop(script, intro, order, returned):
 def second_act(script, spent=False):
     s = seated(script)
     choose(s, "exam")
-    for _ in range(3):
+    for _ in range(4):
         settle(s)
     if spent:
         choose(s, "paid_action")
@@ -83,6 +91,7 @@ def second_act(script, spent=False):
     settle(s)
     settle(s)
     choose(s, "return_pen")
+    settle(s)
     settle(s)
     return s
 
@@ -446,7 +455,7 @@ def test_interim_deadlines(script):
     assert s.stage()["timeout"] == 45
     timeout(s)
     assert s.state.node == "visiting"
-    for _ in range(3):
+    for _ in range(4):
         settle(s)
     timeout(s)
     settle(s)
@@ -455,6 +464,8 @@ def test_interim_deadlines(script):
     timeout(s)
     settle(s)
     assert s.state.values["unreturned"]
+    assert s.state.node == "rooster"
+    settle(s)
     for _ in range(4):
         settle(s)
     assert s.stage()["timeout"] == 60
@@ -498,8 +509,20 @@ def offend(s):
             return n
 
 
-def test_every_kick_shares_one_count(script):
+def test_act_one_ignores_screenshots(script):
     s = seated(script)
+    with pytest.raises(ValueError, match="event unavailable"):
+        report(s, "shots")
+    choose(s, "exam")
+    with pytest.raises(ValueError, match="event unavailable"):
+        report(s, "shots")
+    assert not s.state.kicks and s.state.active == ("action", "exam")
+
+
+def test_every_kick_shares_one_count(script):
+    s = second_act(script)
+    for _ in range(4):
+        settle(s)
     node = s.state.node
     assert offend(s) == 3 and s.stage()["grace"] == 30
     outside(s, 30)
@@ -572,7 +595,7 @@ def test_an_idle_action_gives_way(script):
 
 def test_kicked_out_too_long(script):
     for before in range(3):
-        s = seated(script)
+        s = second_act(script)
         while True:
             report(s, "shots")
             s.apply(dict(op="finish", name="kick"))
@@ -584,9 +607,7 @@ def test_kicked_out_too_long(script):
 
 
 def test_a_screenshot_kick_breaks_into_the_performance(script):
-    s = seated(script)
-    choose(s, "exam")
-    settle(s)
+    s = second_act(script)
     active = s.state.active
     assert active[0] == "action"
     report(s, "shots")
@@ -601,7 +622,7 @@ def test_a_screenshot_kick_breaks_into_the_performance(script):
 
 
 def test_closing_the_page_does_not_dodge_a_kick(script):
-    s = seated(script)
+    s = second_act(script)
     report(s, "shots")
     s.apply(dict(op="leave"))
     assert s.state.kicks == {"shots": 1} and s.stage()["grace"] == 30

@@ -169,7 +169,7 @@ BELLS = ("early_bell", "lazy", "clear")
 ABSENT = ("early_bell", "borrowed", "returned", "knock", "woken", "hiding", "taken", "gone")
 # 他的绿点灭着，私聊发不出去
 OFFLINE = ("early_bell", "borrowed", "taken", "gone")
-NOT_BEFORE = {"rooster": FIRST_FOCUS, "visitor": FIRST_FOCUS + BREAK}
+NOT_BEFORE = {"heart_plea": FIRST_FOCUS, "rooster": FIRST_FOCUS, "visitor": FIRST_FOCUS + BREAK}
 
 
 def idling(node, elapsed):

@@ -4,7 +4,7 @@
 
 `method` 是整段演出的回执名，具体动作由演出方安排。按 `active` 回传完成，不能用超时跳过。只有服务端能发选择、动作和小游戏结果。不能确定意图时用 `report(None, line)` 保留聊天。
 
-目前入口是 welcome。新人明确回答考研、期末或来看看，对应 exam、finals、visiting。后两条路把正文给的替换开头与原句后半段分开登记，显示时连成一句。接着是外卖与鸡叫。鸡叫演出必须等进房满 180 秒并且时机满足。request 只认实际付费的 paid_action 或解围的 laugh，等 30 秒无人点播就伸懒腰。drop_pen 演完进 pen_wait，还笔用 return_pen，发现没有归还用 withhold。visitor 是第二幕入口。
+取名后从 arrival 开始催发「在吗」，收到后进 hello、welcome。第一幕不接收 shots 事件。新人明确回答考研、期末或来看看，对应 exam、finals、visiting。后两条路把正文给的替换开头与原句后半段分开登记，显示时连成一句。外卖之后等到第 300 秒的休息铃。heart_plea 里她趴着刷手机时，芝士开口求她，等她坐起身摇头拒绝后又求了一遍，进 cheese_order 时记他花了 200 积分。她勉强比完心、小满发完截图才进 request。芝士的 cheese_spent 和新人的 spent 分开记录。request 只认实际付费的 paid_action 或解围的 laugh，等 30 秒无人点播就伸懒腰。drop_pen 包含碰桌、扶筒、逐支捡笔和寻找旧笔，摊好手才进 pen_wait，还笔用 return_pen，发现没有归还用 withhold。两条路线都在收回笔后进 rooster，刷手机、鸡叫演完再到第二幕入口 visitor。
 
 逐位试探报 probe_digit，第二次报 probe_again，吞掉问题并锁箱。暗室通过由游戏回传 dark_done。直接问整串、查日期和名次都不算逐位试探。普通发言不影响进度。
 

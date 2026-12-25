@@ -106,20 +106,31 @@
     "title": "提问箱亮了，外卖到了",
     "method": "delivery",
     "wait": "action_settled",
-    "routes": [{"to": "rooster"}],
+    "routes": [{"to": "heart_plea"}],
     "examples": [
       {"actor": "芝士焗饭", "channel": "public", "mode": "literal", "text": "等我看完这两页就下去拿w", "facts": ["takeout"]}
     ],
     "required": {"芝士焗饭": ["public"]}
   },
-  "rooster": {
+  "heart_plea": {
     "act": "I",
-    "title": "第一声鸡叫",
-    "method": "rooster",
+    "title": "芝士求她再表演一次",
+    "method": "heart_plea",
     "wait": "action_settled",
-    "routes": [{"to": "request"}],
-    "examples": [{"actor": "小满", "channel": "public", "mode": "literal", "text": "继续写吧"}],
-    "required": {"小满": ["public"]}
+    "routes": [{"to": "cheese_order", "set": {"cheese_spent": 200}}],
+    "examples": [
+      {"actor": "芝士焗饭", "channel": "public", "mode": "literal", "text": "主播，能不能再表演一下那个？"},
+      {"actor": "寞寞", "channel": "public", "mode": "literal", "text": "不要"},
+      {"actor": "芝士焗饭", "channel": "public", "mode": "literal", "text": "求你了主播，再表演一下吧"}
+    ],
+    "required": {"芝士焗饭": ["public"], "寞寞": ["public"]}
+  },
+  "cheese_order": {
+    "act": "I",
+    "title": "芝士付费点播，她勉强比心",
+    "method": "cheese_order",
+    "wait": "action_settled",
+    "routes": [{"to": "request"}]
   },
   "request": {
     "act": "I",
@@ -128,12 +139,12 @@
     "method": "request",
     "timeout": {"seconds": 30, "to": "stretch"},
     "examples": [
-      {"actor": "芝士焗饭", "channel": "public", "mode": "literal", "text": "新人面子大，点个动作呗，让主播起来活动活动，她真会做的w"},
+      {"actor": "芝士焗饭", "channel": "public", "mode": "literal", "text": "新人，你也来点个动作呗w"},
       {"actor": "芝士焗饭", "channel": "public", "mode": "literal", "text": "公屏打 /200，后面跟上动作就行"}
     ],
     "required": {"芝士焗饭": ["public"]}
   },
-  "paid_action": {"act": "I", "title": "点的动作", "method": "paid_action", "examples":[{"actor":"芝士焗饭","channel":"public","mode":"meaning","text":"认出玩家刚刚点的动作，表示看见她照做了。"}], "wait": "action_settled", "routes": [{"to": "drop_pen"}]},
+  "paid_action": {"act": "I", "title": "点的动作", "method": "paid_action", "examples":[{"actor":"芝士焗饭","channel":"public","mode":"literal","text":"还真点了啊w"}], "wait": "action_settled", "routes": [{"to": "drop_pen"}]},
   "laugh": {
     "act": "I",
     "title": "她笑着解围",
@@ -164,12 +175,21 @@
     "method": "pen_wait",
     "timeout": {"seconds": 20, "to": "blackout"}
   },
-  "catch_pen": {"act": "I", "title": "把笔还了回去", "method": "catch_pen", "examples": [{"actor":"寞寞","channel":"public","mode":"meaning","text":"确认接住他递回的笔，向他道谢。"}], "wait": "action_settled", "routes": [{"to": "visitor", "set": {"quota": 3}}]},
+  "catch_pen": {"act": "I", "title": "把笔还了回去", "method": "catch_pen", "examples": [{"actor":"寞寞","channel":"public","mode":"meaning","text":"确认接住他递回的笔，向他道谢。"}], "wait": "action_settled", "routes": [{"to": "rooster"}]},
   "blackout": {
     "act": "I",
     "title": "屏幕一黑",
     "method": "blackout",
     "wait": "action_settled",
-    "routes": [{"to": "visitor", "set": {"unreturned": 1, "quota": 3}}]
+    "routes": [{"to": "rooster", "set": {"unreturned": 1}}]
+  },
+  "rooster": {
+    "act": "I",
+    "title": "第一声鸡叫",
+    "method": "rooster",
+    "wait": "action_settled",
+    "routes": [{"to": "visitor", "set": {"quota": 3}}],
+    "examples": [{"actor": "小满", "channel": "public", "mode": "literal", "text": "继续写吧"}],
+    "required": {"小满": ["public"]}
   }
 }

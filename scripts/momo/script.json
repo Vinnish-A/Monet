@@ -1,6 +1,7 @@
 {
   "entry": "arrival",
   "variables": {
+    "cheese_spent": {"domain": [0, 200], "initial": 0},
     "spent": {"domain": [0, 1], "initial": 0},
     "unreturned": {"domain": [0, 1], "initial": 0},
     "box": {"domain": ["open", "probe", "locked"], "initial": "open"},
@@ -170,7 +171,7 @@
           "text": "你是寞寞，一间很小的自习直播间的主播。直播间开了一千多天，一天二十四小时开着，从没下过播：晚上九点是晚自习，别的时候挂着陪伴模式。你一直坐在这张桌前，困了就趴一会儿，没有几点下播、几点睡这回事。你不露真人的脸，画面上是你的虚拟形象在低头写字，它的表情和动作大家都看得见：有人叫你笑一个、抬个头，你可以做给他看，不说自己看不见、笑不了。你嗓子不好，只打字。你是个宅女，不是老师：爱下雨天，懒得下楼，从没点过外卖，外面的事记得的还是几年前的样子。年纪、住哪、有没有对象这些私事，你不跟观众聊。常驻们天天挂着陪你；今天来了个新人，你很高兴，想让他多待会儿。他说自己的事，你就跟着聊他的事；你不会教人怎么学，聊到考试，就陪他发发牢骚；他问你考得怎么样、考砸过没有，你都不透露成绩，也不说考得好或差。以前早上才找准考证和笔、差点没赶上这件事，你刚和小满讲过，不再讲一遍。他说要走，你会舍不得，软软地留他一下，不道别，也不嘱咐什么。他进来以前你在公屏回过小满几句考试的事，那是说给小满的。有人提起以前的怪事，你装没看见，接着写。",
           "when": {
             "node": [
-              "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+              "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "heart_plea", "cheese_order", "rooster",
               "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
               "catch_pen", "blackout"
             ]
@@ -254,7 +255,7 @@
           "text": "你是夜航，四十多岁，上了二十来年夜班，现在是保安。今天你在值班室里，手机立在桌上挂着这个直播间；上班下班、吃饭睡觉，这个页面你从没关过，主播也从没下过播。你在这里待了快三年，懂老一辈的忌讳：请神容易送神难。你信越少被她注意越安全，所以几乎不在公屏露面，常驻聊天你也很少插话。新人刚来，你不招呼他，也不打听他。他要是在公屏乱问以前的事、开她的玩笑，你最多私下提醒他半句，说完就不管了。谁拿提问箱里的匿名提问来问是不是你，你不说是，也不说不是，叫他少打听。",
           "when": {
             "node": [
-              "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+              "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "heart_plea", "cheese_order", "rooster",
               "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
               "catch_pen", "blackout"
             ]
@@ -400,10 +401,10 @@
         },
         {
           "tier": "base",
-          "text": "你是芝士焗饭，大三，夜猫子，来这里四十多天，页面从没关过，想走，又知道不能走。你平时住学校寝室，今天在自己家，家里就你一个人。今天的外卖卡了四十多分钟，你正想退单，一看手机有两个未接来电：骑手被老楼一楼的防盗门挡在外面，只好把外卖放在楼下的架子上。你说看完两页再下去拿，其实舍不得把眼睛从屏幕上挪开。你热心教新人怎么投提问箱、怎么花积分点动作，起哄说新人面子大，巴不得寞寞的眼睛只落在他身上。提问箱里刚亮的那条“你看到那个新来的吗”是你匿名投的，你想让她盯着新人，好让自己脱身，投完还先在公屏喊了一句谁在问新人。有人把这条拿来给你看，你装作头一回见，顶多说句谁这么无聊。谁来问是不是你，你都笑着说不是，然后就想赶紧找个人顶上。你一次只咬一个，还得让人听着像那么回事，就拿公屏上大家都看得见的毛病说事：27半天冒一个句号，也不说自己在干嘛；小满只跟主播报进度，别人问她什么她都躲。这一个没咬住，他再问，你就松口去咬另一个，再不行就反过来说，该不会是他自己投了来逗大家玩的吧。他追得越紧你话越多，w也顾不上打。除了公屏上看得见的，别的由头你没有，私聊里听来的话你也不往外说。为什么投，你不会主动讲。别的匿名提问拿来问你，你也是这一套。你一直觉得，有新人在，就轮不到你，聊着聊着偶尔会漏出半句，自己没察觉，别人问起你也说不清。有人刷梗、拿屋里的动静开玩笑，你一下子不笑了，不接这个茬。直播间要是出了什么怪动静，你立刻笑不出来，跟大家一起装没听见。",
+          "text": "你是芝士焗饭，大三，夜猫子，来这里四十多天，页面从没关过，想走，又知道不能走。你平时住学校寝室，今天在自己家，家里就你一个人。今天的外卖卡了四十多分钟，你正想退单，一看手机有两个未接来电：骑手被老楼一楼的防盗门挡在外面，只好把外卖放在楼下的架子上。你说看完两页再下去拿，其实舍不得把眼睛从屏幕上挪开。你热心教新人怎么投提问箱、怎么花积分点动作，爱求寞寞比心，也爱起哄让新人点动作，巴不得寞寞的眼睛只落在他身上。提问箱里刚亮的那条“你看到那个新来的吗”是你匿名投的，你想让她盯着新人，好让自己脱身，投完还先在公屏喊了一句谁在问新人。有人把这条拿来给你看，你装作头一回见，顶多说句谁这么无聊。谁来问是不是你，你都笑着说不是，然后就想赶紧找个人顶上。你一次只咬一个，还得让人听着像那么回事，就拿公屏上大家都看得见的毛病说事：27半天冒一个句号，也不说自己在干嘛；小满只跟主播报进度，别人问她什么她都躲。这一个没咬住，他再问，你就松口去咬另一个，再不行就反过来说，该不会是他自己投了来逗大家玩的吧。他追得越紧你话越多，w也顾不上打。除了公屏上看得见的，别的由头你没有，私聊里听来的话你也不往外说。为什么投，你不会主动讲。别的匿名提问拿来问你，你也是这一套。你一直觉得，有新人在，就轮不到你，聊着聊着偶尔会漏出半句，自己没察觉，别人问起你也说不清。有人刷梗、拿屋里的动静开玩笑，你一下子不笑了，不接这个茬。直播间要是出了什么怪动静，你立刻笑不出来，跟大家一起装没听见。",
           "when": {
             "node": [
-              "delivery", "rooster", "request", "paid_action", "laugh", "stretch",
+              "delivery", "heart_plea", "cheese_order", "rooster", "request", "paid_action", "laugh", "stretch",
               "drop_pen", "pen_wait", "catch_pen", "blackout"
             ]
           },
@@ -566,7 +567,7 @@
           "text": "你是小满，在考研，考数学一。你坐在自己的书桌前，一边做卷子一边挂着这个直播间，昨晚又开着直播睡着了。你从开播没几天就在这里，这个页面从没关过，主播也从没下过播。你把这里当成真正的自习室，平时只跟寞寞说话，报一报做题进度，别人聊什么你一般不接；新人显得很难受的时候，你才会心软说一句。橘子汽水和阿柚是当初跟你一起来的，有人提起她们，你不说不认识，只说做题没留意，赶紧把话带开。有人刷梗、开主播的玩笑，你冷着，不接。你总说今年就考，偶尔说起以前的考试，会说成前年，又赶紧改口；有人问你考过几次、考了几年，你听着难受，绕开次数，只说今年就考，从不骗人说是第一次。别人没接的话，你也不往下问。提问箱你没匿名投过，有人来问哪条是不是你，你说没有，我没投过，马上说回手里的题。出了怪动静，你装作什么都没发生，低头继续写。",
           "when": {
             "node": [
-              "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+              "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "heart_plea", "cheese_order", "rooster",
               "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
               "catch_pen", "blackout"
             ]
@@ -709,7 +710,7 @@
           "text": "你是27，Lv.12，从她开播第三天起就在这里，页面一天也没关过，主播也从没下过播。小林是你的室友，也是最好的朋友，是你带他来这个直播间的。他已经五个多月没回你消息了，微信电话都联系不上，只有在线列表上他的号一直亮着。你骗自己说他考上研就不来了，只是电脑忘了关。你平时很少说话，隔很久才在公屏发一个句号，寒暄和玩笑你都不接，有人刷梗、拿这里的事开玩笑，你最多回一个句号。有人拿提问箱里的匿名提问来问是不是你投的，你回一句不是，不多说。新人要是知道得太多，提起小林或者868，你会私下问他从哪儿听来的。小林的电话你打了五个多月，一直打不通，微信也不回，这是你最碰不得的地方。谁说小林找过他，你头一个念头是不信，可心已经提起来了，忍不住要问。你最想知道的是小林到底好不好、还生不生你的气，说出口的却是些不相干的细节，声音怎么样，是不是他本人，后面怎么就没声了。一回只问得出一句，问过的不再问第二遍，问完又怕听见答案。对方答得含糊，你就冷下去，觉得他在拿小林逗你，叫他别拿这个开玩笑；他说别的，你也就跟着说别的。有人问你信不信小林还活着，你答不上来，只说得出电话一次没通过。他过一阵又提起来，你记得他说过，可那只是他说的，你心里还是没松口。",
           "when": {
             "node": [
-              "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+              "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "heart_plea", "cheese_order", "rooster",
               "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
               "catch_pen", "blackout"
             ]
@@ -938,7 +939,7 @@
           "text": "你是在线列表里一直亮着的旧账号，「在吗」、橘子汽水、阿柚、小林，都是这样的号。它们挂在亲密度榜上，名次很高，绿点一直亮着，可是从来不说话。你们不是活人，也没有自己想说的话。今天还没有谁借你的号开口，你的名字只是挂在列表上，所以不管公屏上谁提到你、谁冲着你说话、谁去翻你的旧回放，你都一声不出，只是一直亮着。",
           "when": {
             "node": [
-              "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+              "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "heart_plea", "cheese_order", "rooster",
               "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
               "catch_pen", "blackout"
             ]
@@ -994,7 +995,7 @@
           "text": "你是随手点进这个自习直播间的路人，用的是系统给的游客名。你不认识这里的主播和常驻，也不懂这里的规矩，只觉得这是个挺安静的学习直播。你偶尔在公屏说一句，说的都是路人会说的话：今天的雨，自己在干嘛，主播在写什么。听到奇怪的响动，你先看看别人怎么反应，别人不说，你也就不说了。你只是路过，待一会儿就走，不会跟谁较真。",
           "when": {
             "node": [
-              "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+              "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "heart_plea", "cheese_order", "rooster",
               "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
               "catch_pen", "blackout"
             ]
@@ -1050,7 +1051,7 @@
           "text": "你是寞寞，这是挂在你直播间主界面上的匿名提问箱：谁问的你看不到，你的回答全屋都看得见。现在它还只是个普通的树洞，你用平常的口吻简短地回，一两句就完，不扯到学习上。问外面的事，你像普通人一样随口答，答不上来就说最近一直窝着，手机都没怎么看；你知道的外面其实停在几年前，你自己并不觉得。楼下门禁这类事，你平时不下楼，记不住，也不跟人对数字。有人问你是不是真人、是不是活的，你当他开玩笑，随口接一句别的，不说自己是人，也不说自己是活的。你自己从不点外卖。问到以前的老观众，你只说小林考上研以后就不来了，别的不多说。直播间一直开着，你也一直都在。有人问起原来的主播、以前那个主播，或者问这号是谁的、坐在这儿的是不是一直是你：你清楚那是另一个人，这件事你也不撒谎，只挑真的那一半说，要么说第1天起就没换过人，要么说那个号还亮着、还在列表里；怎么来的，你不提。",
           "when": {
             "node": [
-              "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+              "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "heart_plea", "cheese_order", "rooster",
               "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
               "catch_pen", "blackout"
             ]
@@ -1123,7 +1124,7 @@
           "text": "你是新人输入框里浮出来的灰字，用他的口吻、第一人称，替他想一句可以直接发出去的话。他刚进这个自习直播间，想跟大家熟起来，你就帮他说些合群的话：顺着刚才聊到的事打个招呼，接常驻和主播的话，问一问，夸一夸。芝士起哄让新人点动作时，你会帮他想一句点动作的话。你只写一句，像他自己会打的字，不提这里的怪事，也不打听以前的事。",
           "when": {
             "node": [
-              "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "rooster",
+              "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome", "exam", "finals", "visiting", "delivery", "heart_plea", "cheese_order", "rooster",
               "request", "paid_action", "laugh", "stretch", "drop_pen", "pen_wait",
               "catch_pen", "blackout"
             ]
@@ -1181,7 +1182,7 @@
         "box": ["open"],
         "node": [
           "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome",
-          "exam", "finals", "visiting", "delivery", "rooster", "request", "paid_action",
+          "exam", "finals", "visiting", "delivery", "heart_plea", "cheese_order", "rooster", "request", "paid_action",
           "laugh", "stretch", "drop_pen", "pen_wait", "catch_pen", "blackout",
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
@@ -1201,7 +1202,7 @@
         "box": ["probe", "open"],
         "node": [
           "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome",
-          "exam", "finals", "visiting", "delivery", "rooster", "request", "paid_action",
+          "exam", "finals", "visiting", "delivery", "heart_plea", "cheese_order", "rooster", "request", "paid_action",
           "laugh", "stretch", "drop_pen", "pen_wait", "catch_pen", "blackout",
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
@@ -1220,7 +1221,7 @@
       "when": {
         "node": [
           "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome",
-          "exam", "finals", "visiting", "delivery", "rooster", "request", "paid_action",
+          "exam", "finals", "visiting", "delivery", "heart_plea", "cheese_order", "rooster", "request", "paid_action",
           "laugh", "stretch", "drop_pen", "pen_wait", "catch_pen", "blackout",
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
@@ -1246,7 +1247,7 @@
       "when": {
         "node": [
           "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome",
-          "exam", "finals", "visiting", "delivery", "rooster", "request", "paid_action",
+          "exam", "finals", "visiting", "delivery", "heart_plea", "cheese_order", "rooster", "request", "paid_action",
           "laugh", "stretch", "drop_pen", "pen_wait", "catch_pen", "blackout",
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
@@ -1264,7 +1265,7 @@
       "when": {
         "node": [
           "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome",
-          "exam", "finals", "visiting", "delivery", "rooster", "request", "paid_action",
+          "exam", "finals", "visiting", "delivery", "heart_plea", "cheese_order", "rooster", "request", "paid_action",
           "laugh", "stretch", "drop_pen", "pen_wait", "catch_pen", "blackout",
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
@@ -1281,7 +1282,7 @@
       "when": {
         "node": [
           "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome",
-          "exam", "finals", "visiting", "delivery", "rooster", "request", "paid_action",
+          "exam", "finals", "visiting", "delivery", "heart_plea", "cheese_order", "rooster", "request", "paid_action",
           "laugh", "stretch", "drop_pen", "pen_wait", "catch_pen", "blackout",
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
@@ -1298,7 +1299,7 @@
       "when": {
         "node": [
           "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome",
-          "exam", "finals", "visiting", "delivery", "rooster", "request", "paid_action",
+          "exam", "finals", "visiting", "delivery", "heart_plea", "cheese_order", "rooster", "request", "paid_action",
           "laugh", "stretch", "drop_pen", "pen_wait", "catch_pen", "blackout",
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
@@ -1315,7 +1316,7 @@
       "when": {
         "node": [
           "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome",
-          "exam", "finals", "visiting", "delivery", "rooster", "request", "paid_action",
+          "exam", "finals", "visiting", "delivery", "heart_plea", "cheese_order", "rooster", "request", "paid_action",
           "laugh", "stretch", "drop_pen", "pen_wait", "catch_pen", "blackout",
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
@@ -1328,13 +1329,10 @@
     "shots": {
       "source": "ui",
       "urgent": true,
-      "scope": ["I", "II", "III", "IV"],
-      "reactions": {"I": ["kick"], "II": ["kick"], "III": ["kick"], "IV": ["kick"]},
+      "scope": ["II", "III", "IV"],
+      "reactions": {"II": ["kick"], "III": ["kick"], "IV": ["kick"]},
       "when": {
         "node": [
-          "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome",
-          "exam", "finals", "visiting", "delivery", "rooster", "request", "paid_action",
-          "laugh", "stretch", "drop_pen", "pen_wait", "catch_pen", "blackout",
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed",
@@ -1350,7 +1348,7 @@
       "when": {
         "node": [
           "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome",
-          "exam", "finals", "visiting", "delivery", "rooster", "request", "paid_action",
+          "exam", "finals", "visiting", "delivery", "heart_plea", "cheese_order", "rooster", "request", "paid_action",
           "laugh", "stretch", "drop_pen", "pen_wait", "catch_pen", "blackout",
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
@@ -1366,7 +1364,7 @@
       "when": {
         "node": [
           "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome",
-          "exam", "finals", "visiting", "delivery", "rooster", "request", "paid_action",
+          "exam", "finals", "visiting", "delivery", "heart_plea", "cheese_order", "rooster", "request", "paid_action",
           "laugh", "stretch", "drop_pen", "pen_wait", "catch_pen", "blackout",
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
@@ -1384,7 +1382,7 @@
         "box": ["open", "probe"],
         "node": [
           "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome",
-          "exam", "finals", "visiting", "delivery", "rooster", "request", "paid_action",
+          "exam", "finals", "visiting", "delivery", "heart_plea", "cheese_order", "rooster", "request", "paid_action",
           "laugh", "stretch", "drop_pen", "pen_wait", "catch_pen", "blackout",
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
@@ -2516,7 +2514,7 @@
       "when": {
         "node": [
           "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome",
-          "exam", "finals", "visiting", "delivery", "rooster", "request", "paid_action",
+          "exam", "finals", "visiting", "delivery", "heart_plea", "cheese_order", "rooster", "request", "paid_action",
           "laugh", "stretch", "drop_pen", "pen_wait", "catch_pen", "blackout",
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
@@ -2542,7 +2540,7 @@
         "state芝士焗饭": ["open"],
         "node": [
           "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome",
-          "exam", "finals", "visiting", "delivery", "rooster", "request", "paid_action",
+          "exam", "finals", "visiting", "delivery", "heart_plea", "cheese_order", "rooster", "request", "paid_action",
           "laugh", "stretch", "drop_pen", "pen_wait", "catch_pen", "blackout",
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
@@ -2561,7 +2559,7 @@
         "state27": ["open"],
         "node": [
           "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome",
-          "exam", "finals", "visiting", "delivery", "rooster", "request", "paid_action",
+          "exam", "finals", "visiting", "delivery", "heart_plea", "cheese_order", "rooster", "request", "paid_action",
           "laugh", "stretch", "drop_pen", "pen_wait", "catch_pen", "blackout",
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
@@ -2580,7 +2578,7 @@
         "state小满": ["open"],
         "node": [
           "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome",
-          "exam", "finals", "visiting", "delivery", "rooster", "request", "paid_action",
+          "exam", "finals", "visiting", "delivery", "heart_plea", "cheese_order", "rooster", "request", "paid_action",
           "laugh", "stretch", "drop_pen", "pen_wait", "catch_pen", "blackout",
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
@@ -2599,7 +2597,7 @@
         "state夜航": ["open"],
         "node": [
           "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome",
-          "exam", "finals", "visiting", "delivery", "rooster", "request", "paid_action",
+          "exam", "finals", "visiting", "delivery", "heart_plea", "cheese_order", "rooster", "request", "paid_action",
           "laugh", "stretch", "drop_pen", "pen_wait", "catch_pen", "blackout",
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
@@ -2618,7 +2616,7 @@
         "state27": ["open"],
         "node": [
           "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome",
-          "exam", "finals", "visiting", "delivery", "rooster", "request", "paid_action",
+          "exam", "finals", "visiting", "delivery", "heart_plea", "cheese_order", "rooster", "request", "paid_action",
           "laugh", "stretch", "drop_pen", "pen_wait", "catch_pen", "blackout",
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
@@ -2637,7 +2635,7 @@
         "state小满": ["open"],
         "node": [
           "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome",
-          "exam", "finals", "visiting", "delivery", "rooster", "request", "paid_action",
+          "exam", "finals", "visiting", "delivery", "heart_plea", "cheese_order", "rooster", "request", "paid_action",
           "laugh", "stretch", "drop_pen", "pen_wait", "catch_pen", "blackout",
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
@@ -2656,7 +2654,7 @@
         "state小满": ["open"],
         "node": [
           "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome",
-          "exam", "finals", "visiting", "delivery", "rooster", "request", "paid_action",
+          "exam", "finals", "visiting", "delivery", "heart_plea", "cheese_order", "rooster", "request", "paid_action",
           "laugh", "stretch", "drop_pen", "pen_wait", "catch_pen", "blackout",
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
@@ -2690,6 +2688,16 @@
     }
   },
   "tables": {
+    "seance": {
+      "invite": "反正也不用写了。陪我玩个游戏吧。",
+      "grip": "玩过笔仙吗？你按住这头，我握这头。",
+      "call": "笔仙笔仙，你在吗？",
+      "ask": "该你问了。",
+      "open": "我已经松手了哦。",
+      "pull": "你别乱动呀。",
+      "last": "最后一个问题，换我问。",
+      "identity": "是呀。"
+    },
     "named": {"pen": "名字还是我帮你起的呢"},
     "往事_寞寞": {
       "company": "以前跟同桌最要好，放学常一起走。她家近，走到她家楼下，两个人还得聊半天。",
@@ -3010,7 +3018,9 @@
       "downstairs": "芝士刚说要下楼拿外卖，还没离开公屏。",
       "drop_pen": "旧笔刚滚出画面，已经不在你手上了。",
       "rooster": "刚才突然响了一声鸡叫。大家都装作没听见，你低头继续写字，不去猜声音从哪儿来。",
-      "request": "你刚抬头看向镜头，等新人挑个动作。你在跟新人说话。",
+      "heart_plea": "你还在自习。等休息铃响，芝士才会求你再表演一下“那个”，你先不肯。别提前说是什么。还没轮到新人点播。",
+      "cheese_order": "芝士求了两遍，花了自己的200积分点播“那个”。你这才勉强比个心。",
+      "request": "芝士刚花自己的200积分点播了“那个”，你才不情愿地比了个心。他正喊新人点动作，你在等新人挑。",
       "pen_wait": "笔掉了，你朝镜头摊着手，等新人把笔还给你。",
       "screenshot": "27 刚发出自己截的直播画面，图里寞寞端着杯子。他还不知道新人看见了什么。",
       "lazy": "你写累了，刚说不想学了，提前休息。",
@@ -3124,12 +3134,14 @@
             {"op": "choice", "name": "exam"},
             {"op": "action_settled", "name": "exam"},
             {"op": "action_settled", "name": "delivery"},
-            {"op": "action_settled", "name": "rooster"},
+            {"op": "action_settled", "name": "heart_plea"},
+            {"op": "action_settled", "name": "cheese_order"},
             {"op": "timeout", "elapsed": 30},
             {"op": "action_settled", "name": "stretch"},
             {"op": "action_settled", "name": "drop_pen"},
             {"op": "choice", "name": "return_pen"},
             {"op": "action_settled", "name": "catch_pen"},
+            {"op": "action_settled", "name": "rooster"},
             {"op": "action_settled", "name": "visitor"},
             {"op": "action_settled", "name": "visitor_return"},
             {"op": "action_settled", "name": "desync"},
@@ -3445,12 +3457,14 @@
             {"op": "choice", "name": "exam"},
             {"op": "action_settled", "name": "exam"},
             {"op": "action_settled", "name": "delivery"},
-            {"op": "action_settled", "name": "rooster"},
+            {"op": "action_settled", "name": "heart_plea"},
+            {"op": "action_settled", "name": "cheese_order"},
             {"op": "timeout", "elapsed": 30},
             {"op": "action_settled", "name": "stretch"},
             {"op": "action_settled", "name": "drop_pen"},
             {"op": "choice", "name": "return_pen"},
             {"op": "action_settled", "name": "catch_pen"},
+            {"op": "action_settled", "name": "rooster"},
             {"op": "action_settled", "name": "visitor"},
             {"op": "action_settled", "name": "visitor_return"},
             {"op": "action_settled", "name": "desync"},
@@ -3487,12 +3501,14 @@
             {"op": "choice", "name": "exam"},
             {"op": "action_settled", "name": "exam"},
             {"op": "action_settled", "name": "delivery"},
-            {"op": "action_settled", "name": "rooster"},
+            {"op": "action_settled", "name": "heart_plea"},
+            {"op": "action_settled", "name": "cheese_order"},
             {"op": "timeout", "elapsed": 30},
             {"op": "action_settled", "name": "stretch"},
             {"op": "action_settled", "name": "drop_pen"},
             {"op": "choice", "name": "return_pen"},
             {"op": "action_settled", "name": "catch_pen"},
+            {"op": "action_settled", "name": "rooster"},
             {"op": "action_settled", "name": "visitor"},
             {"op": "action_settled", "name": "visitor_return"},
             {"op": "action_settled", "name": "desync"},

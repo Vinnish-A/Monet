@@ -62,12 +62,29 @@ def intimacy_board(seed):
     return [fixed.get(i) or next(others) for i in range(1, 9)]
 
 
+REPLAY_DAYS = {"412": "v412", "655": "v655", "868": "v868", "0": "day0"}
+REPLAY_IDS = {day: f"d{int(day) or 1:04d}" for day in REPLAY_DAYS}
+
+
+def replay_access(session, viewer):
+    """同一场回放，主播能管理、观众能检索、玩家能打开是三件事。"""
+    values = session.state.values
+    result = {}
+    for day, key in REPLAY_DAYS.items():
+        public = day != "0" and bool(values[key])
+        if viewer in ("寞寞", "提问箱"):
+            result[day] = "公开" if public else "隐藏"
+        elif public:
+            result[day] = "公开"
+        elif viewer == "player" and values[key]:
+            result[day] = "仅自己可见"
+    return result
+
+
 def replay_catalog(session):
-    w = session.state
+    """玩家本人可以播放的场次和时长。不能用它推断其他人的权限。"""
     clips = {}
-    for day, key in (("412", "v412"), ("655", "v655"), ("868", "v868"), ("0", "day0")):
-        if not w.values[key]:
-            continue
+    for day in replay_access(session, "player"):
         if day == "0":
             code = world(session.seed)[1]
             clips[day] = code[:2] + ":" + code[2:]
@@ -323,6 +340,11 @@ def speech_context(session, actor, channel):
     node = w.node
     facts = tables["speech_facts"]
     data = {}
+    if actor in ("寞寞", "提问箱"):
+        data["你管理的回放"] = replay_access(session, actor)
+        data["回放列表"] = "这些是你亲手收过的回放。只谈对方问的那场，别把藏着的几天报给他。"
+    elif actor in RESIDENTS and (days := replay_access(session, actor)):
+        data["回放列表"] = "、".join(f"第{day}天" for day in days) + "又能看了，所有人都看得见。说到哪场才谈哪场。"
     if role := tables["speech_roles"].get(actor):
         data["身份"] = role
     if node != "visitor_return" and "visitor_return" in w.visited and (actor == "寞寞" or actor in RESIDENTS):

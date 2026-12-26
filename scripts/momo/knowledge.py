@@ -110,6 +110,18 @@ def recollections(session, actor, channel, text):
     return notes
 
 
+def replay_reply(session, actor, day):
+    """回放这条线索的答复只取当下列表，不能把找不到说成永远看不了。"""
+    from .rules import replay_access
+
+    visible = day in replay_access(session, actor)
+    if actor == "27" and day == "868":
+        if visible:
+            return "我这边也有了，刚才还缺那天"
+        return "我这边也没有。提问箱里有人问过，她说是藏了"
+    return ""
+
+
 def plan(
     session,
     actor,
@@ -119,6 +131,7 @@ def plan(
     at=None,
     key="",
     public=False,
+    access=False,
     attendance=False,
     pen=False,
     pact=False,
@@ -127,7 +140,7 @@ def plan(
     kind="",
 ):
     """Return only facts this speaker can use now. A lookup never awards evidence."""
-    from .rules import replay_catalog
+    from .rules import replay_access
 
     w = session.state
     result = {}
@@ -174,7 +187,18 @@ def plan(
         result["经历"] = (
             f"第{day}天你早就在这里了。橘子汽水和阿柚先后失联，此后你没再和她们一起自习。"
         )
-    available = day in replay_catalog(session)
+    available = day in replay_access(session, actor)
+    if access:
+        result["场次"] = day
+        if available:
+            result["已经公开"] = f"第{day}天的回放现在谁都能看。"
+        result["找回放"] = (
+            "这场已经回到列表里，你自己也看得见。"
+            if available else
+            "你这边也翻不到。你不知道怎样才能重新看到，不敢断定永远找不回来。"
+            + ("你记得提问箱里有人问过藏起来的回放，她回过有。你自己一直没敢问。"
+               if actor == "27" and day == "868" and "anonymous" not in w.visited else "")
+        ) + "说你自己看到的，不指挥他去做什么。"
     if attendance and "经历" in result and not pact and not key:
         # Membership and access to the recording are separate questions.
         answer = "那时候我早就在这儿自习了。"
@@ -183,6 +207,10 @@ def plan(
         else:
             answer += "可我这边还没这场回放。"
         result["确定答复"] = answer
+    if day == "0" and key in ("0:pen", "0:ritual") and day in replay_access(session, "player"):
+        result["试播"] = session.script.tables["vod"][key]
+        result["回放"] = "对方拿来的是试播片段。你能看他拿来的这一段，自己翻列表找不到这场。"
+        return result
     if not available:
         result["回放"] = "这场回放你在列表里翻不到，不能说自己查过。"
         return result
@@ -190,10 +218,7 @@ def plan(
         ("第868天那场回放在列表里没了五个多月，今晚又翻得到了。" if day == "868" else f"第{day}天那场回放在列表里翻得到。")
         + "当时不在场也能去看。只按给出的记录说话，分清当时的弹幕和后来的评论。"
     )
-    if day == "0":
-        if key in ("0:pen", "0:ritual"):
-            result["试播"] = session.script.tables["vod"][key]
-    else:
+    if day != "0":
         if at is None and day == "868" and key == "868:end":
             at = next(
                 m["at"] for m in recordings()[day]["moments"] if m["id"] == "xiaolin"

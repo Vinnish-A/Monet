@@ -930,3 +930,19 @@ def test_no_knocking_when_he_was_persuaded_to_stay(script):
     assert not rules.knot(s, "27")
     assert not rules.knot(s, "芝士焗饭")
     assert "没事了，吃两口" in str(rules.tonight(s))
+
+
+def test_replay_access_is_per_viewer(script):
+    from scripts.momo.rules import replay_access
+
+    s = Session(script, 1)
+    for actor in ("寞寞","提问箱"):
+        assert replay_access(s, actor) == dict.fromkeys(("412","655","868","0"),"隐藏")
+    assert replay_access(s, "player") == replay_access(s, "27") == {}
+    s = second_act(script)
+    for key in ("ask_868", "ask_412", "ask_655", "ask_hidden"):
+        report(s, key)
+    public = {"412":"公开", "655":"公开", "868":"公开"}
+    assert replay_access(s, "27") == public
+    assert replay_access(s, "player") == {**public, "0":"仅自己可见"}
+    assert replay_access(s, "寞寞") == {**public, "0":"隐藏"}

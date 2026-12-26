@@ -139,8 +139,7 @@
     "method": "request",
     "timeout": {"seconds": 30, "to": "stretch"},
     "examples": [
-      {"actor": "芝士焗饭", "channel": "public", "mode": "literal", "text": "新人，你也来点个动作呗w"},
-      {"actor": "芝士焗饭", "channel": "public", "mode": "literal", "text": "公屏打 /200，后面跟上动作就行"}
+      {"actor": "芝士焗饭", "channel": "public", "mode": "literal", "text": "寞寞对新来的可好了，你说啥她肯定都做。来，点个动作吧w"}
     ],
     "required": {"芝士焗饭": ["public"]}
   },
@@ -175,7 +174,7 @@
     "method": "pen_wait",
     "timeout": {"seconds": 20, "to": "blackout"}
   },
-  "catch_pen": {"act": "I", "title": "把笔还了回去", "method": "catch_pen", "examples": [{"actor":"寞寞","channel":"public","mode":"meaning","text":"确认接住他递回的笔，向他道谢。"}], "wait": "action_settled", "routes": [{"to": "rooster"}]},
+  "catch_pen": {"act": "I", "title": "把笔还了回去", "method": "catch_pen", "wait": "action_settled", "routes": [{"to": "rooster"}]},
   "blackout": {
     "act": "I",
     "title": "屏幕一黑",

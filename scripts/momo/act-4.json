@@ -148,7 +148,7 @@
         "actor": "提问箱",
         "channel": "qbox",
         "mode": "meaning",
-        "text": "就算拿到了，你也找不到她的门",
+        "text": "就算你拿到了笔，也找不到她的门",
         "qa": "inside",
         "intent": "inside",
         "when": {"box": ["open", "probe"]},
@@ -208,7 +208,7 @@
         "actor": "夜航",
         "channel": "dm:夜航",
         "mode": "meaning",
-        "text": "你怎么进去",
+        "text": "我不掺和",
         "intent": "no_proof",
         "when": {
           "state夜航": ["open"],
@@ -221,7 +221,7 @@
         "actor": "芝士焗饭",
         "channel": "dm:芝士焗饭",
         "mode": "meaning",
-        "text": "你先说清楚你怎么进去",
+        "text": "我不敢退...她要是找上我家怎么办?",
         "intent": "no_proof",
         "when": {
           "state芝士焗饭": ["open"],
@@ -234,7 +234,7 @@
         "actor": "小满",
         "channel": "dm:小满",
         "mode": "meaning",
-        "text": "你先说清楚你怎么进去",
+        "text": "我不敢关，万一跟她们一样呢？",
         "intent": "no_proof",
         "when": {
           "state小满": ["open"],
@@ -247,7 +247,7 @@
         "actor": "27",
         "channel": "dm:27",
         "mode": "meaning",
-        "text": "你先说清楚你怎么进去",
+        "text": "不行，小林那晚的事我放不下",
         "intent": "no_proof",
         "when": {
           "state27": ["open"],

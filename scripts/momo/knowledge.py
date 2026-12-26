@@ -63,10 +63,23 @@ def own_line(actor, lines, text, kind):
 def checked(session, channel):
     """Rebuild this recipient's evidence from accepted events on the active branch."""
     facts = {}
-    for row in session.records:
-        event = row["command"].get("event")
+    # 公屏上亲口承认和提问箱的回答都算证据。按核实当时的原件署名，
+    # 不能拿后来改过的说法，或示例台词的字面，倒推这句话是在哪儿说的。
+    originals = {}
+    entries = {row["at"]: row["line"] for row in session.dialogue}
+    for at, row in enumerate(session.records, 1):
+        cmd = row["command"]
+        if cmd["op"] == "display" and at in entries:
+            line = entries[at]
+            if line.get("actor") in ("寞寞", "提问箱"):
+                originals[line["text"]] = "提问箱" if line["channel"] == "qbox" else "公屏"
+        event = cmd.get("event")
         if event and event["source"] == channel and event.get("key"):
-            facts[event["key"]] = event["content"]
+            key, text = event["key"], event["content"]
+            if session.script.events[event["type"]].verify == "qa":
+                facts[key] = dict(发言人="寞寞", 出处=originals[text], 原话=text)
+            else:
+                facts[key] = text
     return facts
 
 

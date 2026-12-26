@@ -863,3 +863,70 @@ def test_recording_quotes_are_timed_and_attributed():
     assert not knowledge.clip_matches("868:end", knowledge.seconds("0:00:25"))
     assert not knowledge.clip_matches("868:end", knowledge.seconds("3:47:41"))
     assert "0" not in knowledge.recordings()
+
+
+def test_each_resident_has_their_own_reasons(script):
+    from scripts.momo import rules
+
+    s = play_proof(script, "all_firm", lambda s: len(s.state.qa) == 5)
+    t = script.tables
+    assert "moves" not in t
+    night = rules.speech_context(s, "夜航", "dm:夜航")
+    assert night["你心里过不去的"] == t["knot_夜航"]["stay"]
+    report(s, "reason_27")
+    assert rules.knot(s, "27") == t["knot_27"]["pen"]
+    assert rules.speech_context(s, "夜航", "dm:夜航") == night
+    report(s, "told_pen_夜航")
+    assert rules.knot(s, "夜航") == t["knot_夜航"]["told"]
+    assert not s.state.counts.get("old_pen_夜航")
+    assert "你心里过不去的" not in rules.speech_context(s, "夜航", "public")
+    for actor in rules.RESIDENTS:
+        assert "你先说清楚" not in str(context(s, actor, "dm:" + actor)["examples"])
+    assert len({t["knot_" + a]["door"] for a in rules.RESIDENTS}) == 4
+
+
+@pytest.mark.parametrize("actor", ["夜航", "小满", "27", "芝士焗饭"])
+@pytest.mark.parametrize("first", ["inside", "old_pen"])
+def test_either_piece_of_evidence_can_come_first(script, actor, first):
+    from scripts.momo import rules
+
+    s = play_proof(script, "all_firm", lambda s: len(s.state.qa) == 5)
+    t = script.tables["knot_" + actor]
+    for key in (first, "old_pen" if first == "inside" else "inside"):
+        report(s, key + "_" + actor, key=key, content=s.state.qa[key])
+        if first == key:
+            assert rules.knot(s, actor) == t["door" if key == "old_pen" else "pen"]
+            assert "bind_" + actor not in s.stage()["choices"]
+    can_bind = "bind_" + actor in s.stage()["choices"]
+    assert rules.knot(s, actor) == t["ready" if can_bind else "still"]
+    if can_bind:
+        choose(s, "bind_" + actor)
+        assert not rules.knot(s, actor)
+
+
+def test_no_knocking_when_he_was_persuaded_to_stay(script):
+    from scripts.momo import rules
+
+    s = second_act(script)
+    pardon(s)
+    report(s, "convince_芝士焗饭")
+    settle(s)
+    settle(s)
+    timeout(s)
+    settle(s)
+    settle(s)
+    choose(s, "close_popup")
+    settle(s)
+    assert "拿到了，没事了" not in str(rules.tonight(s))
+    assert "敲门" not in rules.speech_context(s, "提问箱", "qbox")["今晚的实话"]
+    assert "没有人敲过" in rules.speech_context(s, "芝士焗饭", "dm:芝士焗饭")["今晚的事"]
+
+    s = play_proof(script, "alone", lambda s: s.state.node == "negotiate")
+    assert "拿到了，没事了" in str(rules.tonight(s))
+    assert "敲门" in rules.speech_context(s, "提问箱", "qbox")["今晚的实话"]
+    assert "你号上那句话" not in rules.speech_context(s, "芝士焗饭", "public")
+
+    s = play_proof(script, "another_light", lambda s: s.state.node == "negotiate")
+    assert not rules.knot(s, "27")
+    assert not rules.knot(s, "芝士焗饭")
+    assert "没事了，吃两口" in str(rules.tonight(s))

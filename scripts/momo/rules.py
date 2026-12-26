@@ -276,8 +276,16 @@ def replay_message(session, day):
 def tonight(session):
     """What every viewer saw on the feed and the online list, whatever his own picture showed."""
     w, t = session.state, session.script.tables["tonight"]
-    how = "dead" if w.values["state芝士焗饭"] == "dead" else next((k for k in ("kept", "recalled", "saved") if w.values[k]), "")
-    seen = [t[k] for k in ("online", "xiaolin", "visitor", how) if k in t]
+    seen = [t["online"], t["xiaolin"], t["visitor"]]
+    if "borrowed" in w.visited:
+        seen.append(t["borrowed"])
+    # A later death after an early signal does not change what happened in Act III.
+    if not w.values["saved"]:
+        seen.append(t["dead"])
+    elif w.values["recalled"]:
+        seen.append(t["recalled"])
+    elif not w.values["kept"]:
+        seen.append(t["saved"])
     return seen + [t["early"].format("、".join(lost))] if (lost := called_too_soon(session)) else seen
 
 
@@ -288,18 +296,23 @@ def called_too_soon(session):
 
 
 def knot(session, actor):
-    """The one thing still holding him back. Each proof moves it on, so what he
-    says to put the player off is always the next thing worth finding out."""
+    """A private concern, based only on what reached this person."""
     w, t = session.state, session.script.tables["knot_" + actor]
     c, a = w.counts, session.script.actors[actor]
-    if actor in w.bound:
+    if (
+        actor in w.bound
+        or actor in w.broken
+        or w.values["state" + actor] != "open"
+        or c.get("false_" + actor, 0) >= 2
+        or actor == "27" and (w.values["split"] or not (w.values["saved"] or w.values["awake"]))
+    ):
         return ""
     if not c.get("old_pen_" + actor):
-        # 27 开了窍会说“夜航比我清楚”，玩家去问他，他得真说得出来
-        why = STAY[actor] + (STAY["27"] if actor == "夜航" else ())
-        if not any(c.get(e) for e in why):
-            return t["stay"]
-        return t["told" if c.get("told_pen_" + actor) else "pen"]
+        if c.get("told_pen_" + actor):
+            return t["told"]
+        if c.get("inside_" + actor) or any(c.get(e) for e in STAY[actor]):
+            return t["pen"]
+        return t["stay"]
     if not c.get("inside_" + actor):
         return t["door"]
     return t["ready" if w.values[a.score] >= a.pact else "still"]
@@ -312,14 +325,17 @@ def speech_context(session, actor, channel):
     data = {}
     if role := tables["speech_roles"].get(actor):
         data["身份"] = role
-    if "visitor_return" in w.visited and (actor == "寞寞" or actor in RESIDENTS):
+    if node != "visitor_return" and "visitor_return" in w.visited and (actor == "寞寞" or actor in RESIDENTS):
         data["那个游客"] = facts["visitor"]
     if actor == "提问箱" and node in ("back", "negotiate"):
         data["今晚人人看见的"] = tonight(session)
-        data["今晚的实话"] = tables["tonight"]["box"] + (
-            tables["tonight"]["box_dead"] if w.values["state芝士焗饭"] == "dead" else "")
+        data["今晚的实话"] = tables["tonight"]["box"]
+        if "borrowed" in w.visited:
+            data["今晚的实话"] += tables["tonight"]["box_borrowed"]
+        if not w.values["saved"]:
+            data["今晚的实话"] += tables["tonight"]["box_dead"]
     if session.script.beats[node].act == "III" and node != "pardon" and "pardon" in w.visited:
-        data["今晚人人看见的"] = tables["tonight"]["xiaolin"] + "谁问起小林，别说他今晚没说过话。"
+        data["今晚人人看见的"] = tables["tonight"]["xiaolin"]
     if actor == "寞寞" and channel == "public" and node in ("back", "negotiate"):
         data["旧笔的事"] = tables["tonight"]["feed"]
     if actor == "寞寞" and session.script.beats[node].act == "V":
@@ -336,14 +352,17 @@ def speech_context(session, actor, channel):
             data["这个新人"] = facts["kicked_by_you"] + "".join(facts["kicked_" + why] for why in w.kicks)
     elif actor in RESIDENTS:
         data["视角"] = facts["viewer"]
+        if node != "visitor_return" and "visitor_return" in w.visited and (actor != "芝士焗饭" or session.script.beats[node].act == "II"):
+            data["本人见闻"] = "今晚没人敲过你家的门。游客说起敲门声，你也只看见了他发的字。"
         if w.kicks and not w.out:
             data["新人"] = facts["kicked"]
         if actor == "夜航":
-            data["本人见闻"] = "你做夜班二十多年，在这间直播间待了约三年。橘子汽水、阿柚、小林不再说话那几天你都在，只是没敢细看，别说自己那时候不在。少出声是你自己图个安心，你不知道她会找谁。"
-        if actor not in w.bound:
+            data["本人见闻"] = data.get("本人见闻", "") + "你上了二十多年夜班，在这里挂了快三年。橘子汽水、阿柚、小林不再说话的那几天，你都在场，没敢细看。你不知道她会去找谁。"
+        if channel == "dm:" + actor and actor not in w.bound:
             data["约束"] = facts["unbound"]
         if node in ("empty", "back", "negotiate") and actor in tables["views"]:
             data["椅子空着那几分钟你的画面"] = tables["views"][actor]
+            data["掉笔那会儿"] = facts["no_pen"]
         if node in ("back", "negotiate"):
             data["今晚人人看见的"] = tonight(session)
             if said := [
@@ -353,18 +372,19 @@ def speech_context(session, actor, channel):
             ]:
                 data["你在回放底下留过的评论"] = said
         if node == "negotiate" and channel == "dm:" + actor:
-            data["你心里过不去的"] = knot(session, actor)
+            if concern := knot(session, actor):
+                data["你心里过不去的"] = concern
         if actor == "27" and channel == "dm:27" and session.script.beats[node].act in ("II", "III", "IV"):
             data["小林走的那晚"] = facts["night27"]
         if actor == "27" and channel == "dm:27" and "screenshot" in w.visited:
             data["你发过的图"] = facts["shot"]
-        if actor == "芝士焗饭" and "borrowed" in w.visited:
+        if actor == "芝士焗饭" and channel == "dm:芝士焗饭" and "borrowed" in w.visited:
             data["你号上那句话"] = facts["borrowed"]
         if actor == "27" and node == "compare":
             data["眼前"] = tables["moments"]["screenshot"]
-        if actor == "芝士焗饭":
-            if node in ("delivery", "downstairs"):
-                data["眼前"] = tables["moments"][node]
+        if actor == "芝士焗饭" and node in ("delivery", "downstairs"):
+            data["眼前"] = tables["moments"][node]
+        if actor == "芝士焗饭" and channel == "dm:芝士焗饭":
             told = ("knock" if node in ("returned", "knock", "taken") else
                     "woken" if node in ("woken", "hiding") else
                     next((k for k in ("kept", "recalled", "saved") if w.values[k]), ""))

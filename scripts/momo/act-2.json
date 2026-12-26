@@ -26,6 +26,8 @@
     "examples": [
       {"actor": "群众", "channel": "public", "mode": "literal", "text": "卧槽她刚才一直在座位上吗"},
       {"actor": "群众", "channel": "public", "mode": "literal", "text": "那刚才外面敲门的是谁"},
+      {"actor": "群众", "channel": "public", "mode": "literal", "text": "没事了，刚才门口有个人长得跟主播挺像的"},
+      {"actor": "群众", "channel": "public", "mode": "literal", "text": "我看岔了，别在意"},
       {"actor": "提问箱", "channel": "qbox", "mode": "meaning", "text": "没有呀，他留下来了", "intent": "visitor_gone"},
       {"actor": "夜航", "channel": "dm:夜航", "mode": "literal", "text": "少在公屏问这些"}
     ],

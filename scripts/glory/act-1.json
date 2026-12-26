@@ -1,0 +1,101 @@
+{
+  "G0": {
+    "act": "IF",
+    "choices": {
+      "awaken": {
+        "to": "G0a"
+      }
+    }
+  },
+  "G0a": {
+    "act": "IF",
+    "choices": {
+      "order": {
+        "to": "G0b"
+      }
+    }
+  },
+  "G0b": {
+    "act": "IF",
+    "choices": {
+      "catch": {
+        "to": "G1"
+      }
+    }
+  },
+  "G1": {
+    "act": "IF",
+    "choices": {
+      "leave": {
+        "to": "F1"
+      },
+      "kick": {
+        "to": "G4b"
+      },
+      "enter": {
+        "to": "G6"
+      }
+    }
+  },
+  "G4b": {
+    "act": "IF",
+    "choices": {
+      "return": {
+        "to": "G1"
+      },
+      "expired": {
+        "to": "F1"
+      }
+    }
+  },
+  "G6": {
+    "act": "IF",
+    "choices": {
+      "meet": {
+        "to": "W2"
+      },
+      "run": {
+        "to": "G7"
+      }
+    }
+  },
+  "G7": {
+    "act": "IF",
+    "choices": {
+      "seize": {
+        "to": "W1"
+      },
+      "deliver": {
+        "to": "F2"
+      }
+    }
+  },
+  "W1": {
+    "act": "IF",
+    "choices": {
+      "reclaim": {
+        "to": "G8"
+      }
+    }
+  },
+  "W2": {
+    "act": "IF",
+    "choices": {
+      "reclaim": {
+        "to": "G8"
+      }
+    }
+  },
+  "G8": {
+    "act": "IF",
+    "ending": true
+  },
+  "F1": {
+    "act": "IF",
+    "ending": true
+  },
+  "F2": {
+    "act": "IF",
+    "ending": true
+  }
+}

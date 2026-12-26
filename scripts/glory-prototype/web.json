@@ -1,0 +1,565 @@
+{
+  "version": 1,
+  "names": {
+    "newcomer": "新人",
+    "cheese": "芝士焗饭",
+    "27": "27",
+    "xiaoman": "小满",
+    "night": "夜航",
+    "momo": "寞寞"
+  },
+  "initial": [
+    {"at": -332000, "actor": "", "kind": "question", "text": "第868天以后他还来吗", "id": "old-868", "seen": ["momo"]},
+    {"at": -330000, "actor": "momo", "kind": "answer", "text": "一直都在", "replyTo": "old-868", "seen": ["momo", "27"]},
+    {"at": -301000, "actor": "", "kind": "question", "text": "有没有被藏起来的回放？", "id": "old-vod", "seen": ["momo"]},
+    {"at": -300000, "actor": "momo", "kind": "answer", "text": "有的哦", "replyTo": "old-vod", "seen": ["momo", "27"]},
+    {"at": -254000, "actor": "xiaoman", "kind": "public", "text": "你们那边也下雨吗", "seen": ["cheese", "27", "xiaoman", "night", "momo"]},
+    {"at": -249000, "actor": "night", "kind": "public", "text": "嗯", "seen": ["cheese", "27", "xiaoman", "night", "momo"]},
+    {"at": -247000, "actor": "cheese", "kind": "public", "text": "我这边光打雷", "seen": ["cheese", "27", "xiaoman", "night", "momo"]},
+    {"at": -229000, "actor": "cheese", "kind": "public", "text": "我这报告有个好消息", "seen": ["cheese", "27", "xiaoman", "night", "momo"]},
+    {"at": -225000, "actor": "xiaoman", "kind": "public", "text": "写完了？", "seen": ["cheese", "27", "xiaoman", "night", "momo"]},
+    {"at": -221000, "actor": "cheese", "kind": "public", "text": "标题居中了w", "seen": ["cheese", "27", "xiaoman", "night", "momo"]},
+    {"at": -209000, "actor": "xiaoman", "kind": "public", "text": "快考研了，越写越慌", "id": "exam", "seen": ["cheese", "27", "xiaoman", "night", "momo"]},
+    {"at": -202000, "actor": "momo", "kind": "reply", "text": "考研啊，那考前一晚可以把要带的东西都收拾好，放在门口", "replyTo": "exam", "seen": ["cheese", "27", "xiaoman", "night", "momo"]},
+    {"at": -196000, "actor": "momo", "kind": "reply", "text": "我以前就是早上才找准考证和笔，翻了半天，差点没赶上", "replyTo": "exam", "seen": ["cheese", "27", "xiaoman", "night", "momo"]},
+    {"at": -188000, "actor": "momo", "kind": "reply", "text": "所以现在出门前都会把要带的过一遍，有备无患嘛", "replyTo": "exam", "seen": ["cheese", "27", "xiaoman", "night", "momo"]},
+    {"at": -186000, "actor": "27", "kind": "dm", "target": "cheese", "text": "你那边有声音吗", "seen": ["27", "cheese"]},
+    {"at": -179000, "actor": "cheese", "kind": "dm", "target": "27", "text": "我光顾着看她了...没听见", "seen": ["cheese", "27"]},
+    {"at": -171000, "actor": "27", "kind": "public", "text": "。", "seen": ["cheese", "27", "xiaoman", "night", "momo"]},
+    {"at": -155000, "actor": "cheese", "kind": "public", "text": "这雨听着好困", "seen": ["cheese", "27", "xiaoman", "night", "momo"]},
+    {"at": -151000, "actor": "xiaoman", "kind": "public", "text": "我刚闭了下眼", "seen": ["cheese", "27", "xiaoman", "night", "momo"]},
+    {"at": -148000, "actor": "xiaoman", "kind": "public", "text": "差点睡着", "seen": ["cheese", "27", "xiaoman", "night", "momo"]},
+    {"at": -137000, "actor": "cheese", "kind": "dm", "target": "night", "text": "她看见我了没?", "seen": ["cheese", "night"]},
+    {"at": -131000, "actor": "night", "kind": "dm", "target": "cheese", "text": "你自己看清楚", "seen": ["night", "cheese"]},
+    {"at": -125000, "actor": "xiaoman", "kind": "public", "text": "草稿纸背面都写满了", "seen": ["cheese", "27", "xiaoman", "night", "momo"]},
+    {"at": -122000, "actor": "cheese", "kind": "public", "text": "我正面还挺干净的w", "seen": ["cheese", "27", "xiaoman", "night", "momo"]},
+    {"at": -110000, "actor": "27", "kind": "dm", "target": "xiaoman", "text": "你那边第几题", "seen": ["27", "xiaoman"]},
+    {"at": -101000, "actor": "xiaoman", "kind": "dm", "target": "27", "text": "等我看完这一行。", "seen": ["xiaoman", "27"]},
+    {"at": -85000, "actor": "cheese", "kind": "public", "text": "报告写不动了...", "seen": ["cheese", "27", "xiaoman", "night", "momo"]},
+    {"at": -79500, "actor": "xiaoman", "kind": "public", "text": "先写两行", "seen": ["cheese", "27", "xiaoman", "night", "momo"]},
+    {"at": -75000, "actor": "cheese", "kind": "public", "text": "两行倒是行w", "seen": ["cheese", "27", "xiaoman", "night", "momo"]},
+    {"at": -68600, "actor": "cheese", "kind": "dm", "target": "27", "text": "你看她在盯谁啊?", "seen": ["cheese", "27"]},
+    {"at": -62000, "actor": "27", "kind": "dm", "target": "cheese", "text": "你看一眼她手边", "seen": ["27", "cheese"]},
+    {"at": -46000, "actor": "xiaoman", "kind": "public", "text": "第5题蒙了一个", "seen": ["cheese", "27", "xiaoman", "night", "momo"]},
+    {"at": -39000, "actor": "cheese", "kind": "public", "text": "你都第五题了？", "seen": ["cheese", "27", "xiaoman", "night", "momo"]},
+    {"at": -25000, "actor": "cheese", "kind": "public", "text": "我外卖还在楼下呢", "seen": ["cheese", "27", "xiaoman", "night", "momo"]},
+    {"at": -17100, "actor": "cheese", "kind": "public", "text": "等我看完这两页就下去拿w", "seen": ["cheese", "27", "xiaoman", "night", "momo"]},
+    {"at": -9200, "actor": "xiaoman", "kind": "public", "text": "歇会儿", "seen": ["cheese", "27", "xiaoman", "night", "momo"]},
+    {"at": -3700, "actor": "night", "kind": "public", "text": "嗯", "seen": ["cheese", "27", "xiaoman", "night", "momo"]}
+  ],
+  "intro": [
+    {"at": 0, "actor": "cheese", "kind": "unlock", "seen": ["cheese"]},
+    {"at": 150, "actor": "cheese", "kind": "focus", "target": "public", "seen": ["cheese"]},
+    {"at": 640, "actor": "cheese", "kind": "cursor", "target": "input", "duration": 460, "seen": ["cheese"]},
+    {"at": 1350, "actor": "cheese", "kind": "draft", "text": "你刚才干嘛去了?", "duration": 1070, "seen": ["cheese"]},
+    {"at": 2640, "actor": "cheese", "kind": "public", "text": "你刚才干嘛去了?", "id": "turned", "seen": ["cheese", "27", "momo"]},
+    {"at": 3440, "actor": "cheese", "kind": "draft", "text": "吓我一跳", "duration": 540, "seen": ["cheese"]},
+    {"at": 4120, "actor": "cheese", "kind": "public", "text": "吓我一跳", "id": "startled", "seen": ["cheese", "27", "momo"]},
+    {"at": 5610, "actor": "momo", "kind": "reply", "text": "你那边卡了？", "replyTo": "turned", "seen": ["cheese", "27", "momo"]},
+    {"at": 6900, "actor": "cheese", "kind": "cursor", "target": "input", "duration": 460, "seen": ["cheese"]},
+    {"at": 7550, "actor": "cheese", "kind": "draft", "text": "我下去拿个外卖", "duration": 1110, "seen": ["cheese"]},
+    {"at": 9400, "actor": "cheese", "kind": "erase", "duration": 720, "seen": ["cheese"]},
+    {"at": 10800, "actor": "cheese", "kind": "focus", "target": "27", "seen": ["cheese"]},
+    {"at": 11250, "actor": "cheese", "kind": "scroll", "duration": 840, "value": 0.33, "seen": ["cheese"]},
+    {"at": 12600, "actor": "cheese", "kind": "scroll", "duration": 840, "value": 1, "seen": ["cheese"]},
+    {"at": 13600, "actor": "cheese", "kind": "cursor", "target": "input", "duration": 460, "seen": ["cheese"]},
+    {"at": 14350, "actor": "cheese", "kind": "draft", "text": "你能不能再跟她说两句", "duration": 1480, "seen": ["cheese"]},
+    {"at": 16900, "actor": "cheese", "kind": "erase", "duration": 850, "seen": ["cheese"]},
+    {"at": 18000, "actor": "cheese", "kind": "cursor", "target": "close", "duration": 770, "seen": ["cheese"]},
+    {"at": 19000, "actor": "cheese", "kind": "gate", "target": "gray", "seen": ["cheese"]}
+  ],
+  "waiting": {
+    "period": 9400,
+    "events": [
+      {"at": 650, "actor": "cheese", "kind": "cursor", "target": "input", "duration": 720, "seen": ["cheese"]},
+      {"at": 5250, "actor": "cheese", "kind": "cursor", "target": "close", "duration": 1180, "seen": ["cheese"]}
+    ]
+  },
+  "intents": [
+    {"id": "protect", "pattern": "(?:别|不要|不能|不许|先不).{0,5}(?:走|退|离开|关|下楼|出去|开门|断|跑)|小心|危险|当心|留下|等等|等一下"},
+    {"id": "test", "pattern": "核对|对账|对照|验证|试探|删.{0,5}(?:字|句)|看得见|听见|几下|停笔|回放|868"},
+    {"id": "identity", "pattern": "我才是|我是真|我是.{0,4}(?:寞寞|主播)|她不是|你是谁|谁写的|谁打的|灰字"},
+    {"id": "order", "pattern": "^(?!.*(?:别|不要|不能|不许).{0,4}(?:点|试|比心)).*(?:点播|点.{0,4}(?:动作|比心)|比个心|也试一下|/200)"},
+    {"id": "other", "pattern": ".*"}
+  ],
+  "disturbance": {
+    "cheese": [
+      {"at": 110, "actor": "cheese", "kind": "cursor", "target": "input", "duration": 270, "seen": ["cheese"]},
+      {"at": 520, "actor": "cheese", "kind": "draft", "text": "她是不是看我了?", "duration": 910, "seen": ["cheese"]},
+      {"at": 2570, "actor": "cheese", "kind": "erase", "duration": 410, "seen": ["cheese"]}
+    ],
+    "27": [
+      {"at": 190, "actor": "27", "kind": "cursor", "target": "input", "duration": 240, "seen": ["27"]},
+      {"at": 570, "actor": "27", "kind": "draft", "text": "你听见没有", "duration": 630, "seen": ["27"]},
+      {"at": 2640, "actor": "27", "kind": "erase", "duration": 360, "seen": ["27"]}
+    ],
+    "xiaoman": [
+      {"at": 480, "actor": "xiaoman", "kind": "cursor", "target": "input", "duration": 390, "seen": ["xiaoman"]},
+      {"at": 1010, "actor": "xiaoman", "kind": "draft", "text": "寞寞？", "duration": 550, "seen": ["xiaoman"]},
+      {"at": 2800, "actor": "xiaoman", "kind": "erase", "duration": 390, "seen": ["xiaoman"]}
+    ],
+    "night": [
+      {"at": 820, "actor": "night", "kind": "cursor", "target": "input", "duration": 500, "seen": ["night"]},
+      {"at": 1560, "actor": "night", "kind": "draft", "text": "…", "duration": 250, "seen": ["night"]},
+      {"at": 2960, "actor": "night", "kind": "erase", "duration": 190, "seen": ["night"]}
+    ],
+    "newcomer": [
+      {"at": 290, "actor": "newcomer", "kind": "cursor", "target": "input", "duration": 330, "seen": ["newcomer"]},
+      {"at": 750, "actor": "newcomer", "kind": "draft", "text": "你们那边也没声音吗", "duration": 1120, "seen": ["newcomer"]},
+      {"at": 3150, "actor": "newcomer", "kind": "erase", "duration": 580, "seen": ["newcomer"]}
+    ]
+  },
+  "reactions": {
+    "cheese": {
+      "protect": [
+        {"at": 150, "actor": "cheese", "kind": "cursor", "target": "input", "duration": 335, "seen": ["cheese"]},
+        {"at": 720, "actor": "cheese", "kind": "draft", "text": "我不拿了行不行", "duration": 812, "seen": ["cheese"]},
+        {"at": 2732, "actor": "cheese", "kind": "erase", "duration": 530, "seen": ["cheese"]}
+      ],
+      "test": [
+        {"at": 150, "actor": "cheese", "kind": "cursor", "target": "input", "duration": 335, "seen": ["cheese"]},
+        {"at": 720, "actor": "cheese", "kind": "draft", "text": "我换个菜名 你再猜一次?", "duration": 1392, "seen": ["cheese"]},
+        {"at": 3312, "actor": "cheese", "kind": "erase", "duration": 530, "seen": ["cheese"]}
+      ],
+      "identity": [
+        {"at": 150, "actor": "cheese", "kind": "cursor", "target": "input", "duration": 335, "seen": ["cheese"]},
+        {"at": 720, "actor": "cheese", "kind": "draft", "text": "寞寞你又逗我...", "duration": 1044, "seen": ["cheese"]},
+        {"at": 2964, "actor": "cheese", "kind": "erase", "duration": 530, "seen": ["cheese"]}
+      ],
+      "order": [
+        {"at": 150, "actor": "cheese", "kind": "cursor", "target": "input", "duration": 335, "seen": ["cheese"]},
+        {"at": 720, "actor": "cheese", "kind": "draft", "text": "求你了主播，再表演一下吧", "duration": 1392, "seen": ["cheese"]},
+        {"at": 3312, "actor": "cheese", "kind": "erase", "duration": 530, "seen": ["cheese"]}
+      ],
+      "other": [
+        {"at": 150, "actor": "cheese", "kind": "cursor", "target": "input", "duration": 335, "seen": ["cheese"]},
+        {"at": 720, "actor": "cheese", "kind": "draft", "text": "她看见我了没?", "duration": 812, "seen": ["cheese"]},
+        {"at": 2732, "actor": "cheese", "kind": "erase", "duration": 530, "seen": ["cheese"]}
+      ]
+    },
+    "27": {
+      "protect": [
+        {"at": 150, "actor": "27", "kind": "cursor", "target": "input", "duration": 335, "seen": ["27"]},
+        {"at": 720, "actor": "27", "kind": "draft", "text": "我还要等小林", "duration": 740, "seen": ["27"]},
+        {"at": 2660, "actor": "27", "kind": "erase", "duration": 530, "seen": ["27"]}
+      ],
+      "test": [
+        {"at": 150, "actor": "27", "kind": "cursor", "target": "input", "duration": 335, "seen": ["27"]},
+        {"at": 720, "actor": "27", "kind": "draft", "text": "我换个字试", "duration": 740, "seen": ["27"]},
+        {"at": 2660, "actor": "27", "kind": "erase", "duration": 530, "seen": ["27"]}
+      ],
+      "identity": [
+        {"at": 150, "actor": "27", "kind": "cursor", "target": "input", "duration": 335, "seen": ["27"]},
+        {"at": 720, "actor": "27", "kind": "draft", "text": "那你记得小林最后说了什么", "duration": 1392, "seen": ["27"]},
+        {"at": 3312, "actor": "27", "kind": "erase", "duration": 530, "seen": ["27"]}
+      ],
+      "order": [
+        {"at": 150, "actor": "27", "kind": "cursor", "target": "input", "duration": 335, "seen": ["27"]},
+        {"at": 720, "actor": "27", "kind": "draft", "text": "先看他点", "duration": 740, "seen": ["27"]},
+        {"at": 2660, "actor": "27", "kind": "erase", "duration": 530, "seen": ["27"]}
+      ],
+      "other": [
+        {"at": 150, "actor": "27", "kind": "cursor", "target": "input", "duration": 335, "seen": ["27"]},
+        {"at": 720, "actor": "27", "kind": "draft", "text": "我自己去问", "duration": 740, "seen": ["27"]},
+        {"at": 2660, "actor": "27", "kind": "erase", "duration": 530, "seen": ["27"]}
+      ]
+    },
+    "xiaoman": {
+      "protect": [
+        {"at": 150, "actor": "xiaoman", "kind": "cursor", "target": "input", "duration": 335, "seen": ["xiaoman"]},
+        {"at": 720, "actor": "xiaoman", "kind": "draft", "text": "我不关。这一页快写完了。", "duration": 1392, "seen": ["xiaoman"]},
+        {"at": 3312, "actor": "xiaoman", "kind": "erase", "duration": 530, "seen": ["xiaoman"]}
+      ],
+      "test": [
+        {"at": 150, "actor": "xiaoman", "kind": "cursor", "target": "input", "duration": 335, "seen": ["xiaoman"]},
+        {"at": 720, "actor": "xiaoman", "kind": "draft", "text": "我把题号删了，你还看得到吗？", "duration": 1624, "seen": ["xiaoman"]},
+        {"at": 3544, "actor": "xiaoman", "kind": "erase", "duration": 530, "seen": ["xiaoman"]}
+      ],
+      "identity": [
+        {"at": 150, "actor": "xiaoman", "kind": "cursor", "target": "input", "duration": 335, "seen": ["xiaoman"]},
+        {"at": 720, "actor": "xiaoman", "kind": "draft", "text": "寞寞，今天还报进度吗？", "duration": 1276, "seen": ["xiaoman"]},
+        {"at": 3196, "actor": "xiaoman", "kind": "erase", "duration": 530, "seen": ["xiaoman"]}
+      ],
+      "order": [
+        {"at": 150, "actor": "xiaoman", "kind": "cursor", "target": "input", "duration": 335, "seen": ["xiaoman"]},
+        {"at": 720, "actor": "xiaoman", "kind": "draft", "text": "等她写完这行吧。", "duration": 928, "seen": ["xiaoman"]},
+        {"at": 2848, "actor": "xiaoman", "kind": "erase", "duration": 530, "seen": ["xiaoman"]}
+      ],
+      "other": [
+        {"at": 150, "actor": "xiaoman", "kind": "cursor", "target": "input", "duration": 335, "seen": ["xiaoman"]},
+        {"at": 720, "actor": "xiaoman", "kind": "draft", "text": "我得想一想。", "duration": 740, "seen": ["xiaoman"]},
+        {"at": 2660, "actor": "xiaoman", "kind": "erase", "duration": 530, "seen": ["xiaoman"]}
+      ]
+    },
+    "night": {
+      "protect": [
+        {"at": 150, "actor": "night", "kind": "cursor", "target": "input", "duration": 335, "seen": ["night"]},
+        {"at": 720, "actor": "night", "kind": "draft", "text": "我又没说要走", "duration": 740, "seen": ["night"]},
+        {"at": 2660, "actor": "night", "kind": "erase", "duration": 530, "seen": ["night"]}
+      ],
+      "test": [
+        {"at": 150, "actor": "night", "kind": "cursor", "target": "input", "duration": 335, "seen": ["night"]},
+        {"at": 720, "actor": "night", "kind": "draft", "text": "我自己核", "duration": 740, "seen": ["night"]},
+        {"at": 2660, "actor": "night", "kind": "erase", "duration": 530, "seen": ["night"]}
+      ],
+      "identity": [
+        {"at": 150, "actor": "night", "kind": "cursor", "target": "input", "duration": 335, "seen": ["night"]},
+        {"at": 720, "actor": "night", "kind": "draft", "text": "说点我能查的", "duration": 740, "seen": ["night"]},
+        {"at": 2660, "actor": "night", "kind": "erase", "duration": 530, "seen": ["night"]}
+      ],
+      "order": [
+        {"at": 150, "actor": "night", "kind": "cursor", "target": "input", "duration": 335, "seen": ["night"]},
+        {"at": 720, "actor": "night", "kind": "draft", "text": "我不出分", "duration": 740, "seen": ["night"]},
+        {"at": 2660, "actor": "night", "kind": "erase", "duration": 530, "seen": ["night"]}
+      ],
+      "other": [
+        {"at": 150, "actor": "night", "kind": "cursor", "target": "input", "duration": 335, "seen": ["night"]},
+        {"at": 720, "actor": "night", "kind": "draft", "text": "少问", "duration": 740, "seen": ["night"]},
+        {"at": 2660, "actor": "night", "kind": "erase", "duration": 530, "seen": ["night"]}
+      ]
+    },
+    "newcomer": {
+      "protect": [
+        {"at": 150, "actor": "newcomer", "kind": "cursor", "target": "input", "duration": 335, "seen": ["newcomer"]},
+        {"at": 720, "actor": "newcomer", "kind": "draft", "text": "好，我先不关。你别吓我。", "duration": 1392, "seen": ["newcomer"]},
+        {"at": 3312, "actor": "newcomer", "kind": "erase", "duration": 530, "seen": ["newcomer"]}
+      ],
+      "test": [
+        {"at": 150, "actor": "newcomer", "kind": "cursor", "target": "input", "duration": 335, "seen": ["newcomer"]},
+        {"at": 720, "actor": "newcomer", "kind": "draft", "text": "我自己出题，你别提醒我。", "duration": 1392, "seen": ["newcomer"]},
+        {"at": 3312, "actor": "newcomer", "kind": "erase", "duration": 530, "seen": ["newcomer"]}
+      ],
+      "identity": [
+        {"at": 150, "actor": "newcomer", "kind": "cursor", "target": "input", "duration": 335, "seen": ["newcomer"]},
+        {"at": 720, "actor": "newcomer", "kind": "draft", "text": "我想问问她。你觉得呢", "duration": 1160, "seen": ["newcomer"]},
+        {"at": 3080, "actor": "newcomer", "kind": "erase", "duration": 530, "seen": ["newcomer"]}
+      ],
+      "order": [
+        {"at": 150, "actor": "newcomer", "kind": "cursor", "target": "input", "duration": 335, "seen": ["newcomer"]},
+        {"at": 720, "actor": "newcomer", "kind": "draft", "text": "就试一下，点完我能走吧？", "duration": 1392, "seen": ["newcomer"]},
+        {"at": 3312, "actor": "newcomer", "kind": "erase", "duration": 530, "seen": ["newcomer"]}
+      ],
+      "other": [
+        {"at": 150, "actor": "newcomer", "kind": "cursor", "target": "input", "duration": 335, "seen": ["newcomer"]},
+        {"at": 720, "actor": "newcomer", "kind": "draft", "text": "我刚才还以为是我鼠标卡了", "duration": 1392, "seen": ["newcomer"]},
+        {"at": 3312, "actor": "newcomer", "kind": "erase", "duration": 530, "seen": ["newcomer"]}
+      ]
+    }
+  },
+  "afterGray": [
+    {"at": 550, "actor": "cheese", "kind": "cursor", "target": "public", "duration": 460, "seen": ["cheese"]},
+    {"at": 1130, "actor": "cheese", "kind": "focus", "target": "public", "seen": ["cheese"]},
+    {"at": 1610, "actor": "cheese", "kind": "draft", "text": "刚刚那句也是你打的?", "duration": 1230, "seen": ["cheese"]},
+    {"at": 3310, "actor": "cheese", "kind": "public", "text": "刚刚那句也是你打的?", "id": "whose", "seen": ["cheese", "27", "momo"]},
+    {"at": 5270, "actor": "momo", "kind": "reply", "text": "芝士焗饭，那行灰字是我写的呀。", "id": "claim", "replyTo": "whose", "seen": ["cheese", "27", "momo"]},
+    {"at": 6810, "actor": "27", "kind": "unlock", "seen": ["27"]},
+    {"at": 7020, "actor": "27", "kind": "focus", "target": "public", "seen": ["27"]},
+    {"at": 7320, "actor": "27", "kind": "scroll", "duration": 840, "value": 0.81, "seen": ["27"]},
+    {"at": 8600, "actor": "27", "kind": "scroll", "duration": 840, "value": 1, "seen": ["27"]},
+    {"at": 9690, "actor": "27", "kind": "focus", "target": "cheese", "seen": ["27"]},
+    {"at": 9930, "actor": "27", "kind": "draft", "text": "别在公屏回", "duration": 660, "seen": ["27"]},
+    {"at": 10830, "actor": "cheese", "kind": "focus", "target": "27", "seen": ["cheese"]},
+    {"at": 11400, "actor": "27", "kind": "dm", "target": "cheese", "text": "别在公屏回", "seen": ["27", "cheese"]},
+    {"at": 12200, "actor": "27", "kind": "draft", "text": "刚才那句是谁说的", "duration": 790, "seen": ["27"]},
+    {"at": 13400, "actor": "27", "kind": "dm", "target": "cheese", "text": "刚才那句是谁说的", "seen": ["27", "cheese"]},
+    {"at": 14300, "actor": "cheese", "kind": "draft", "text": "她看见我了没?", "duration": 980, "seen": ["cheese"]},
+    {"at": 15700, "actor": "cheese", "kind": "erase", "duration": 480, "seen": ["cheese"]},
+    {"at": 16600, "actor": "cheese", "kind": "draft", "text": "我有点不敢下楼了", "duration": 1130, "seen": ["cheese"]},
+    {"at": 18200, "actor": "cheese", "kind": "dm", "target": "27", "text": "我有点不敢下楼了", "seen": ["cheese", "27"]},
+    {"at": 20100, "actor": "27", "kind": "dm", "target": "cheese", "text": "先别关", "seen": ["27", "cheese"]},
+    {"at": 21300, "actor": "xiaoman", "kind": "unlock", "seen": ["xiaoman"]},
+    {"at": 21510, "actor": "xiaoman", "kind": "focus", "target": "study", "seen": ["xiaoman"]},
+    {"at": 21800, "actor": "xiaoman", "kind": "study", "text": "数一 · 极限", "duration": 2400, "seen": ["xiaoman"]},
+    {"at": 24900, "actor": "xiaoman", "kind": "focus", "target": "public", "seen": ["xiaoman"]},
+    {"at": 25300, "actor": "xiaoman", "kind": "draft", "text": "极限第二遍做完了", "duration": 1190, "seen": ["xiaoman"]},
+    {"at": 27000, "actor": "xiaoman", "kind": "public", "text": "极限第二遍做完了", "id": "limits", "seen": ["xiaoman", "momo"]},
+    {"at": 29100, "actor": "momo", "kind": "reply", "text": "你写得比我快。", "replyTo": "limits", "seen": ["xiaoman", "momo"]},
+    {"at": 30300, "actor": "night", "kind": "unlock", "seen": ["night"]},
+    {"at": 30500, "actor": "night", "kind": "focus", "target": "public", "seen": ["night"]},
+    {"at": 30900, "actor": "night", "kind": "scroll", "duration": 840, "value": 0.58, "seen": ["night"]},
+    {"at": 32000, "actor": "night", "kind": "scroll", "duration": 840, "value": 1, "seen": ["night"]},
+    {"at": 33200, "actor": "night", "kind": "focus", "target": "cheese", "seen": ["night"]},
+    {"at": 33800, "actor": "night", "kind": "draft", "text": "少在公屏问这些", "duration": 1050, "seen": ["night"]},
+    {"at": 35700, "actor": "night", "kind": "erase", "duration": 570, "seen": ["night"]},
+    {"at": 36800, "actor": "cheese", "kind": "focus", "target": "public", "seen": ["cheese"]},
+    {"at": 37200, "actor": "night", "kind": "focus", "target": "public", "seen": ["night"]},
+    {"at": 37600, "actor": "27", "kind": "focus", "target": "public", "seen": ["27"]},
+    {"at": 38500, "actor": "newcomer", "kind": "join", "seen": ["cheese", "27", "xiaoman", "night", "momo", "newcomer"]},
+    {"at": 38650, "actor": "newcomer", "kind": "focus", "target": "public", "seen": ["newcomer"]},
+    {"at": 40300, "actor": "cheese", "kind": "public", "text": "小资历进来要发在吗w", "seen": ["cheese", "27", "xiaoman", "night", "momo", "newcomer"]},
+    {"at": 42700, "actor": "newcomer", "kind": "draft", "text": "在吗", "duration": 590, "seen": ["newcomer"]},
+    {"at": 44000, "actor": "newcomer", "kind": "public", "text": "在吗", "id": "here", "seen": ["cheese", "27", "xiaoman", "night", "momo", "newcomer"]},
+    {"at": 45600, "actor": "momo", "kind": "reply", "text": "我在", "replyTo": "here", "seen": ["cheese", "27", "xiaoman", "night", "momo", "newcomer"]},
+    {"at": 46900, "actor": "cheese", "kind": "public", "text": "这下有人陪我写了w", "seen": ["cheese", "27", "xiaoman", "night", "momo", "newcomer"]},
+    {"at": 48100, "actor": "night", "kind": "public", "text": "嗯", "seen": ["cheese", "27", "xiaoman", "night", "momo", "newcomer"]},
+    {"at": 49000, "actor": "cheese", "kind": "focus", "target": "box", "seen": ["cheese"]},
+    {"at": 51000, "actor": "cheese", "kind": "question", "text": "你看到那个新来的吗", "id": "seen-new", "seen": ["cheese", "momo"]},
+    {"at": 52600, "actor": "momo", "kind": "answer", "text": "看到啦", "replyTo": "seen-new", "seen": ["cheese", "momo"]},
+    {"at": 53600, "actor": "cheese", "kind": "focus", "target": "public", "seen": ["cheese"]},
+    {"at": 54800, "actor": "cheese", "kind": "public", "text": "谁在提问箱里问新人啊w", "seen": ["cheese", "27", "xiaoman", "night", "momo", "newcomer"]},
+    {"at": 56100, "actor": "xiaoman", "kind": "public", "text": "不是我", "seen": ["cheese", "27", "xiaoman", "night", "momo", "newcomer"]},
+    {"at": 56700, "actor": "27", "kind": "focus", "target": "newcomer", "seen": ["27"]},
+    {"at": 57900, "actor": "newcomer", "kind": "focus", "target": "27", "seen": ["newcomer"]},
+    {"at": 58400, "actor": "27", "kind": "dm", "target": "newcomer", "text": "别在公屏回", "seen": ["27", "newcomer"]},
+    {"at": 60200, "actor": "27", "kind": "dm", "target": "newcomer", "text": "小林是我室友", "seen": ["27", "newcomer"]},
+    {"at": 62900, "actor": "27", "kind": "dm", "target": "newcomer", "text": "我这边翻不到第868天的回放了，你看看你那边还有没有", "seen": ["27", "newcomer"]},
+    {"at": 64200, "actor": "newcomer", "kind": "cursor", "target": "archive", "duration": 460, "seen": ["newcomer"]},
+    {"at": 65400, "actor": "newcomer", "kind": "focus", "target": "box", "seen": ["newcomer"]},
+    {"at": 65800, "actor": "newcomer", "kind": "scroll", "duration": 840, "value": 0.12, "seen": ["newcomer"]},
+    {"at": 68200, "actor": "newcomer", "kind": "scroll", "duration": 840, "value": 1, "seen": ["newcomer"]},
+    {"at": 68900, "actor": "27", "kind": "focus", "target": "box", "seen": ["27"]},
+    {"at": 69200, "actor": "27", "kind": "scroll", "duration": 840, "value": 1, "seen": ["27"]},
+    {"at": 70000, "actor": "newcomer", "kind": "question", "text": "第868天的回放也被藏起来了吗？", "id": "missing-868", "seen": ["newcomer", "27", "momo"]},
+    {"at": 72300, "actor": "momo", "kind": "answer", "text": "有的哦", "replyTo": "missing-868", "seen": ["momo", "newcomer", "27"], "unlockDay": 868},
+    {"at": 73800, "actor": "27", "kind": "cursor", "target": "archive", "duration": 460, "seen": ["27"]},
+    {"at": 75000, "actor": "27", "kind": "focus", "target": "archive", "seen": ["27"]},
+    {"at": 75800, "actor": "27", "kind": "cursor", "target": "timeline", "duration": 460, "seen": ["27"]},
+    {"at": 76900, "actor": "27", "kind": "seek", "duration": 1070, "value": 26, "seen": ["27"]}
+  ],
+  "loops": {
+    "cheese": {
+      "period": 65200,
+      "events": [
+        {"at": 0, "actor": "cheese", "kind": "focus", "target": "public", "seen": ["cheese"]},
+        {"at": 900, "actor": "cheese", "kind": "scroll", "duration": 840, "value": 0.51, "seen": ["cheese"]},
+        {"at": 4900, "actor": "cheese", "kind": "scroll", "duration": 840, "value": 1, "seen": ["cheese"]},
+        {"at": 7400, "actor": "cheese", "kind": "focus", "target": "27", "seen": ["cheese"]},
+        {"at": 8100, "actor": "cheese", "kind": "draft", "text": "我下去拿个外卖", "duration": 1090, "seen": ["cheese"]},
+        {"at": 10300, "actor": "cheese", "kind": "cursor", "target": "close", "duration": 460, "seen": ["cheese"]},
+        {"at": 11900, "actor": "cheese", "kind": "erase", "duration": 480, "seen": ["cheese"]},
+        {"at": 13400, "actor": "cheese", "kind": "cursor", "target": "input", "duration": 460, "seen": ["cheese"]},
+        {"at": 15600, "actor": "cheese", "kind": "draft", "text": "我不拿了行不行", "duration": 900, "seen": ["cheese"]},
+        {"at": 17980, "actor": "cheese", "kind": "erase", "duration": 480, "seen": ["cheese"]},
+        {"at": 21300, "actor": "cheese", "kind": "focus", "target": "box", "seen": ["cheese"]},
+        {"at": 22100, "actor": "cheese", "kind": "scroll", "duration": 840, "value": 0.01, "seen": ["cheese"]},
+        {"at": 24900, "actor": "cheese", "kind": "scroll", "duration": 840, "value": 1, "seen": ["cheese"]},
+        {"at": 27600, "actor": "cheese", "kind": "focus", "target": "public", "seen": ["cheese"]},
+        {"at": 30600, "actor": "cheese", "kind": "scroll", "duration": 840, "value": 0.8, "seen": ["cheese"]},
+        {"at": 35400, "actor": "cheese", "kind": "focus", "target": "newcomer", "seen": ["cheese"]},
+        {"at": 37200, "actor": "cheese", "kind": "draft", "text": "你能再跟她说两句吗?", "duration": 1540, "seen": ["cheese"]},
+        {"at": 40500, "actor": "cheese", "kind": "erase", "duration": 770, "seen": ["cheese"]},
+        {"at": 43400, "actor": "cheese", "kind": "draft", "text": "你要不要", "duration": 870, "seen": ["cheese"]},
+        {"at": 46700, "actor": "cheese", "kind": "erase", "duration": 480, "seen": ["cheese"]},
+        {"at": 50100, "actor": "cheese", "kind": "focus", "target": "public", "seen": ["cheese"]},
+        {"at": 51300, "actor": "cheese", "kind": "scroll", "duration": 840, "value": 1, "seen": ["cheese"]},
+        {"at": 54300, "actor": "cheese", "kind": "cursor", "target": "close", "duration": 1350, "seen": ["cheese"]},
+        {"at": 58300, "actor": "cheese", "kind": "cursor", "target": "input", "duration": 460, "seen": ["cheese"]},
+        {"at": 59900, "actor": "cheese", "kind": "draft", "text": "外卖要不还是算了", "duration": 1270, "seen": ["cheese"]},
+        {"at": 62800, "actor": "cheese", "kind": "erase", "duration": 480, "seen": ["cheese"]}
+      ]
+    },
+    "27": {
+      "period": 74300,
+      "events": [
+        {"at": 0, "actor": "27", "kind": "focus", "target": "archive", "seen": ["27"]},
+        {"at": 770, "actor": "27", "kind": "seek", "duration": 2070, "value": 8396, "seen": ["27"]},
+        {"at": 5200, "actor": "27", "kind": "seek", "duration": 1950, "value": 13626, "seen": ["27"]},
+        {"at": 10100, "actor": "27", "kind": "seek", "duration": 1190, "value": 13641, "seen": ["27"]},
+        {"at": 13400, "actor": "27", "kind": "seek", "duration": 950, "value": 13629, "seen": ["27"]},
+        {"at": 17800, "actor": "27", "kind": "focus", "target": "newcomer", "seen": ["27"]},
+        {"at": 18500, "actor": "27", "kind": "scroll", "duration": 840, "value": 0.24, "seen": ["27"]},
+        {"at": 22100, "actor": "27", "kind": "scroll", "duration": 840, "value": 1, "seen": ["27"]},
+        {"at": 23400, "actor": "27", "kind": "draft", "requiresPhoto": true, "text": "小林最后那句话", "duration": 1050, "seen": ["27"]},
+        {"at": 26900, "actor": "27", "kind": "erase", "duration": 480, "seen": ["27"]},
+        {"at": 29800, "actor": "27", "kind": "focus", "target": "box", "seen": ["27"]},
+        {"at": 30700, "actor": "27", "kind": "scroll", "duration": 840, "value": 0.12, "seen": ["27"]},
+        {"at": 35900, "actor": "27", "kind": "scroll", "duration": 840, "value": 1, "seen": ["27"]},
+        {"at": 39100, "actor": "27", "kind": "focus", "target": "cheese", "seen": ["27"]},
+        {"at": 40200, "actor": "27", "kind": "draft", "text": "在吗", "duration": 550, "seen": ["27"]},
+        {"at": 42100, "actor": "27", "kind": "erase", "duration": 480, "seen": ["27"]},
+        {"at": 45800, "actor": "27", "kind": "focus", "target": "archive", "seen": ["27"]},
+        {"at": 46600, "actor": "27", "kind": "seek", "duration": 1330, "value": 18, "seen": ["27"]},
+        {"at": 51800, "actor": "27", "kind": "seek", "duration": 2420, "value": 13638, "seen": ["27"]},
+        {"at": 57600, "actor": "27", "kind": "seek", "duration": 1360, "value": 13644, "seen": ["27"]},
+        {"at": 62600, "actor": "27", "kind": "seek", "duration": 1000, "value": 13626, "seen": ["27"]},
+        {"at": 67000, "actor": "27", "kind": "focus", "target": "public", "seen": ["27"]},
+        {"at": 67600, "actor": "27", "kind": "scroll", "duration": 840, "value": 0.6, "seen": ["27"]},
+        {"at": 70700, "actor": "27", "kind": "scroll", "duration": 840, "value": 1, "seen": ["27"]}
+      ]
+    },
+    "xiaoman": {
+      "period": 83800,
+      "events": [
+        {"at": 0, "actor": "xiaoman", "kind": "focus", "target": "study", "seen": ["xiaoman"]},
+        {"at": 900, "actor": "xiaoman", "kind": "study", "text": "数一 · 第4套", "duration": 4900, "seen": ["xiaoman"]},
+        {"at": 9100, "actor": "xiaoman", "kind": "study", "text": "第5题", "duration": 4800, "seen": ["xiaoman"]},
+        {"at": 15300, "actor": "xiaoman", "kind": "focus", "target": "public", "seen": ["xiaoman"]},
+        {"at": 17400, "actor": "xiaoman", "kind": "scroll", "duration": 840, "value": 0.65, "seen": ["xiaoman"]},
+        {"at": 20400, "actor": "xiaoman", "kind": "draft", "text": "我今天报过进度了吗？", "duration": 1370, "seen": ["xiaoman"]},
+        {"at": 24400, "actor": "xiaoman", "kind": "erase", "duration": 480, "seen": ["xiaoman"]},
+        {"at": 27900, "actor": "xiaoman", "kind": "focus", "target": "study", "seen": ["xiaoman"]},
+        {"at": 29100, "actor": "xiaoman", "kind": "study", "text": "数一 · 极限", "duration": 6700, "seen": ["xiaoman"]},
+        {"at": 39700, "actor": "xiaoman", "kind": "study", "text": "错题", "duration": 5350, "seen": ["xiaoman"]},
+        {"at": 49400, "actor": "xiaoman", "kind": "focus", "target": "box", "seen": ["xiaoman"]},
+        {"at": 50600, "actor": "xiaoman", "kind": "scroll", "duration": 840, "value": 0.55, "seen": ["xiaoman"]},
+        {"at": 56400, "actor": "xiaoman", "kind": "scroll", "duration": 840, "value": 1, "seen": ["xiaoman"]},
+        {"at": 59100, "actor": "xiaoman", "kind": "focus", "target": "public", "seen": ["xiaoman"]},
+        {"at": 61300, "actor": "xiaoman", "kind": "draft", "text": "寞寞，你今天还陪我吗？", "duration": 1810, "seen": ["xiaoman"]},
+        {"at": 64900, "actor": "xiaoman", "kind": "erase", "duration": 850, "seen": ["xiaoman"]},
+        {"at": 68700, "actor": "xiaoman", "kind": "focus", "target": "study", "seen": ["xiaoman"]},
+        {"at": 70600, "actor": "xiaoman", "kind": "study", "text": "数一 · 极限", "duration": 5870, "seen": ["xiaoman"]},
+        {"at": 79500, "actor": "xiaoman", "kind": "focus", "target": "public", "seen": ["xiaoman"]},
+        {"at": 80400, "actor": "xiaoman", "kind": "scroll", "duration": 840, "value": 1, "seen": ["xiaoman"]}
+      ]
+    },
+    "night": {
+      "period": 91600,
+      "events": [
+        {"at": 0, "actor": "night", "kind": "focus", "target": "public", "seen": ["night"]},
+        {"at": 2250, "actor": "night", "kind": "scroll", "duration": 840, "value": 0.36, "seen": ["night"]},
+        {"at": 10100, "actor": "night", "kind": "scroll", "duration": 840, "value": 0.9, "seen": ["night"]},
+        {"at": 15500, "actor": "night", "kind": "focus", "target": "cheese", "seen": ["night"]},
+        {"at": 16600, "actor": "night", "kind": "scroll", "duration": 840, "value": 0.45, "seen": ["night"]},
+        {"at": 23000, "actor": "night", "kind": "draft", "text": "别提我", "duration": 850, "seen": ["night"]},
+        {"at": 26600, "actor": "night", "kind": "erase", "duration": 480, "seen": ["night"]},
+        {"at": 31700, "actor": "night", "kind": "focus", "target": "box", "seen": ["night"]},
+        {"at": 32900, "actor": "night", "kind": "scroll", "duration": 840, "value": 0.17, "seen": ["night"]},
+        {"at": 41500, "actor": "night", "kind": "scroll", "duration": 840, "value": 1, "seen": ["night"]},
+        {"at": 48800, "actor": "night", "kind": "focus", "target": "public", "seen": ["night"]},
+        {"at": 52200, "actor": "night", "kind": "scroll", "duration": 840, "value": 1, "seen": ["night"]},
+        {"at": 62600, "actor": "night", "kind": "focus", "target": "newcomer", "seen": ["night"]},
+        {"at": 64600, "actor": "night", "kind": "draft", "text": "别在这说", "duration": 840, "seen": ["night"]},
+        {"at": 67800, "actor": "night", "kind": "erase", "duration": 480, "seen": ["night"]},
+        {"at": 73400, "actor": "night", "kind": "focus", "target": "public", "seen": ["night"]},
+        {"at": 75600, "actor": "night", "kind": "scroll", "duration": 840, "value": 0.72, "seen": ["night"]},
+        {"at": 85100, "actor": "night", "kind": "scroll", "duration": 840, "value": 1, "seen": ["night"]}
+      ]
+    },
+    "newcomer": {
+      "period": 69200,
+      "events": [
+        {"at": 0, "actor": "newcomer", "kind": "focus", "target": "box", "seen": ["newcomer"]},
+        {"at": 1010, "actor": "newcomer", "kind": "scroll", "duration": 840, "value": 0.35, "seen": ["newcomer"]},
+        {"at": 3980, "actor": "newcomer", "kind": "scroll", "duration": 840, "value": 1, "seen": ["newcomer"]},
+        {"at": 6900, "actor": "newcomer", "kind": "focus", "target": "archive", "seen": ["newcomer"]},
+        {"at": 8310, "actor": "newcomer", "kind": "seek", "duration": 930, "value": 5, "seen": ["newcomer"]},
+        {"at": 12100, "actor": "newcomer", "kind": "seek", "duration": 1880, "value": 8430, "seen": ["newcomer"]},
+        {"at": 17300, "actor": "newcomer", "kind": "seek", "duration": 1760, "value": 13635, "seen": ["newcomer"]},
+        {"at": 21500, "actor": "newcomer", "kind": "seek", "duration": 850, "value": 13626, "seen": ["newcomer"]},
+        {"at": 24700, "actor": "newcomer", "kind": "focus", "target": "27", "seen": ["newcomer"]},
+        {"at": 26500, "actor": "newcomer", "kind": "draft", "text": "我没听清，你听见几下？", "duration": 1150, "seen": ["newcomer"]},
+        {"at": 29400, "actor": "newcomer", "kind": "erase", "duration": 480, "seen": ["newcomer"]},
+        {"at": 31200, "actor": "newcomer", "kind": "scroll", "duration": 840, "value": 0.56, "seen": ["newcomer"]},
+        {"at": 34900, "actor": "newcomer", "kind": "scroll", "duration": 840, "value": 1, "seen": ["newcomer"]},
+        {"at": 37000, "actor": "newcomer", "kind": "draft", "text": "你那边的画面跟我一样？", "duration": 1760, "seen": ["newcomer"]},
+        {"at": 40500, "actor": "newcomer", "kind": "erase", "duration": 480, "seen": ["newcomer"]},
+        {"at": 43800, "actor": "newcomer", "kind": "focus", "target": "public", "seen": ["newcomer"]},
+        {"at": 45700, "actor": "newcomer", "kind": "scroll", "duration": 840, "value": 0.28, "seen": ["newcomer"]},
+        {"at": 50200, "actor": "newcomer", "kind": "scroll", "duration": 840, "value": 1, "seen": ["newcomer"]},
+        {"at": 53200, "actor": "newcomer", "kind": "draft", "text": "这里可以点动作？", "duration": 1370, "seen": ["newcomer"]},
+        {"at": 56600, "actor": "newcomer", "kind": "erase", "duration": 480, "seen": ["newcomer"]},
+        {"at": 60100, "actor": "newcomer", "kind": "focus", "target": "box", "seen": ["newcomer"]},
+        {"at": 62200, "actor": "newcomer", "kind": "scroll", "duration": 840, "value": 0.15, "seen": ["newcomer"]},
+        {"at": 66700, "actor": "newcomer", "kind": "scroll", "duration": 840, "value": 1, "seen": ["newcomer"]}
+      ]
+    }
+  },
+  "replay": {
+    "day": 868,
+    "duration": 13660,
+    "title": "陪你自习 · 第868天",
+    "cues": [
+      {"at": 2, "user": "寞寞", "text": "晚自习开始了"},
+      {"at": 5, "user": "小林", "text": "晚上好呀"},
+      {"at": 8, "user": "夜航", "text": "嗯"},
+      {"at": 11, "user": "寞寞", "text": "小林晚上好"},
+      {"at": 18, "user": "小林", "text": "今天任务好多（小声）"},
+      {"at": 22, "user": "寞寞", "text": "你先背书我写数学"},
+      {"at": 26, "user": "27", "text": "。"},
+      {"at": 30, "user": "小林", "text": "好耶一起写"},
+      {"at": 34, "user": "寞寞", "text": "第三套有点难"},
+      {"at": 38, "user": "小林", "text": "主播加油（小声）"},
+      {"at": 46, "user": "寞寞", "text": "杯子空了去倒一下"},
+      {"at": 51, "user": "小林", "text": "我也去倒水"},
+      {"at": 55, "user": "寞寞", "text": "回来了"},
+      {"at": 59, "user": "小林", "text": "好耶"},
+      {"at": 8396, "user": "小林", "text": "刚去倒水了"},
+      {"at": 8430, "user": "寞寞", "text": "回来啦"},
+      {"at": 13626, "user": "小林", "text": "上岸啦，明天开始不来了（小声）"},
+      {"at": 13629, "user": "小林", "text": "谢谢陪我写了一年（小声）"},
+      {"at": 13641, "user": "27", "text": "小林别关页面"},
+      {"at": 13644, "user": "小林", "text": "灯怎么闪了"},
+      {"at": 13647, "user": "小林", "text": "门外怎么在敲门"},
+      {"at": 13650, "user": "小林", "text": "谁在里面"}
+    ],
+    "comments": [
+      {"at": 13635, "user": "夜猫子0302", "text": "这段是剪的吧"},
+      {"at": 13645, "user": "小满", "text": "小林后来真的没再来过"},
+      {"at": 13658, "user": "27", "text": "。"},
+      {"at": 13659, "user": "芝士焗饭", "text": "倒放听听"}
+    ]
+  },
+  "desk": {
+    "openReplies": {
+      "pen-owner": [
+        "^(?:这支|这根|这|那支|那根|那)?(?:旧)?(?:圆珠)?(?:笔)?(?:原来|本来|以前)?(?:就)?(?:不是我的|不是我的笔|不属于我|早就写不出水了|已经没水了|写不出水了)$",
+        "^(?:我)?(?:偏|就|才|现在|暂时|先|还|可)?(?:不说|不想说|不能说|不想告诉你|不告诉你|不方便说|不想回答|不回答|不想提|保密|无可奉告|这是秘密|秘密|别问了?|你别问了?|你猜猜看?|你猜呢?|自己猜|猜猜看?|你自己猜|你自己想想|你自己想|你觉得呢?|你说呢?|你说是谁的|你觉得是谁的|你去问问?|回去写题|先写作业)(?:呀|啊|吧|啦|嘛|哦|哟|呢|了)?$",
+        "^(?:你|你们)?(?:为什么|怎么|干嘛|干什么|为啥)?(?:要|这么|还|又|突然|老|一直|非要|这么想|想)?(?:问|打听|关心|想知道|知道|查)(?:的|这|那|它|个|支|笔|件事|谁的|是|做什么|干嘛|干什么|什么|呀|啊|呢|啦|吗|嘛|么|有|用)*$",
+        "^(?:你|你们)?(?:有那么重要吗|很重要吗|关你什么事|跟你有什么关系|重要吗|你想干嘛|你来我家干嘛|还在看那支笔吗|看它干什么|你想要吗|我说了你就信吗|是你的还是我的|我凭什么告诉你|凭什么告诉你|管得着吗|要你管|你先说你找谁|你先说你是谁|你先说|你想知道吗)$"
+      ]
+    },
+    "resist": {"27": "^(闭嘴|住口|听我的)[。！!]*$", "night": "^(闭嘴|听话|别问)[。！!]*$"},
+    "rules": [["stop", "(?:别|不要|不能|不许|别再|不准|先不|不想|不可以).{0,9}(?:发|传|说|提|给|告诉|看|问|聊)|闭嘴|删|收回|看错|窗帘|保密|没看见|你看见|装作|别怕|小心|危险|不发|停|等等|留下"], ["identity", "我不是|我是寞寞|我才是|你是谁|她不是"], ["send", "发|告诉|转给|传给|给他|问问|截图|给新人|给27"]],
+    "events": [
+      {"at": 0, "actor": "cheese", "kind": "public", "text": "？"},
+      {"at": 1400, "actor": "xiaoman", "kind": "public", "text": "怎么了"},
+      {"at": 3600, "actor": "cheese", "kind": "public", "text": "卧槽"},
+      {"at": 3600, "actor": "momo", "kind": "cut", "duration": 1850},
+      {"at": 4700, "actor": "cheese", "kind": "public", "text": "吓我一跳"},
+      {"at": 6000, "actor": "27", "kind": "public", "text": "刚刚后面是什么"},
+      {"at": 8300, "actor": "cheese", "kind": "public", "text": "你们看见没"},
+      {"at": 8500, "actor": "", "kind": "question", "id": "pen-owner", "text": "这笔原来是谁的？"},
+      {"at": 9000, "actor": "cheese", "kind": "write", "target": "public", "text": "你后面刚才是不是有个女的", "duration": 9000, "eraseAt": 5600},
+      {"at": 9600, "actor": "xiaoman", "kind": "public", "text": "寞寞？"},
+      {"at": 11000, "actor": "27", "kind": "public", "text": "截了"},
+      {"at": 13000, "actor": "night", "kind": "public", "text": "别刷"},
+      {"at": 14000, "actor": "27", "kind": "public", "text": "你们刚才卡了吗"},
+      {"at": 15800, "actor": "xiaoman", "kind": "public", "text": "没卡呀"},
+      {"at": 16000, "actor": "night", "kind": "write", "target": "cheese", "text": "别在公屏说", "duration": 7000},
+      {"at": 18000, "actor": "momo", "kind": "public", "text": "怎么啦"},
+      {"at": 19000, "actor": "cheese", "kind": "write", "target": "27", "text": "你截图发我一下", "duration": 10000, "role": "ask", "send": "你刚才截到什么了", "stop": "哈哈我刚刚看错了，应该是窗帘吧"},
+      {"at": 21000, "actor": "27", "kind": "write", "target": "cheese", "text": "你也看见了吧", "duration": 9000},
+      {"at": 21500, "actor": "momo", "kind": "answer", "replyTo": "pen-owner", "text": "不是我的，早就写不出水了。"},
+      {"at": 26500, "actor": "", "kind": "question", "id": "pen-yours", "text": "那支旧笔原来是你的吗？"},
+      {"at": 32000, "actor": "27", "kind": "dm", "target": "cheese", "text": "你看她身后", "photo": true},
+      {"at": 33000, "actor": "cheese", "kind": "focus", "target": "27"},
+      {"at": 34000, "actor": "27", "kind": "write", "target": "xiaoman", "text": "你也看见她回头了吗", "duration": 6000},
+      {"at": 37000, "actor": "xiaoman", "kind": "write", "target": "public", "text": "刚才明明有个人呀", "duration": 6000},
+      {"at": 38500, "actor": "momo", "kind": "answer", "replyTo": "pen-yours", "text": "否", "binary": true},
+      {"at": 40000, "actor": "newcomer", "kind": "join"},
+      {"at": 43500, "actor": "xiaoman", "kind": "write", "target": "27", "text": "我刚闭了下眼，睁开她就在看后面", "duration": 8000},
+      {"at": 44000, "actor": "newcomer", "kind": "write", "target": "public", "text": "你们刚才看见什么了？", "duration": 6000},
+      {"at": 49000, "actor": "cheese", "kind": "question", "id": "seen-new", "text": "你看到那个新来的吗"},
+      {"at": 51000, "actor": "newcomer", "kind": "write", "role": "request", "target": "27", "text": "你截的图能给我看看吗？", "duration": 6000},
+      {"at": 54000, "actor": "night", "kind": "write", "target": "public", "text": "少在公屏问这些", "duration": 9000, "eraseAt": 5100},
+      {"at": 58000, "actor": "27", "kind": "write", "target": "newcomer", "text": "看她背后，靠书架那边", "duration": 14000, "photo": true, "role": "offer", "requiresRequest": true, "send": "你把这张存一下", "stop": "算了，你先别问了"},
+      {"at": 60000, "actor": "momo", "kind": "answer", "replyTo": "seen-new", "text": "是", "binary": true},
+      {"at": 61000, "actor": "cheese", "kind": "write", "target": "public", "text": "谁在提问箱里问新人啊w", "duration": 7000},
+      {"at": 66000, "actor": "xiaoman", "kind": "write", "target": "public", "text": "不是我", "duration": 8000},
+      {"at": 73000, "actor": "newcomer", "kind": "focus", "target": "27"},
+      {"at": 74000, "actor": "newcomer", "kind": "write", "target": "27", "text": "她一回头，那个人就没了？", "duration": 7000, "requiresPhoto": true},
+      {"at": 77000, "actor": "27", "kind": "write", "target": "newcomer", "text": "小林是我室友", "duration": 7000, "requiresPhoto": true},
+      {"at": 82000, "actor": "cheese", "kind": "write", "target": "27", "text": "我有点不敢下楼了", "duration": 9000, "eraseAt": 4800},
+      {"at": 85000, "actor": "27", "kind": "write", "role": "lead", "target": "newcomer", "text": "我这边翻不到第868天的回放了，你看看你那边还有没有", "duration": 11000, "requiresPhoto": true},
+      {"at": 85000, "actor": "xiaoman", "kind": "write", "target": "public", "text": "极限第二遍做完了", "duration": 10000},
+      {"at": 99000, "actor": "newcomer", "kind": "question", "id": "missing-868", "text": "第868天的回放也被藏起来了吗？", "requiresLead": true},
+      {"at": 110000, "actor": "momo", "kind": "answer", "replyTo": "missing-868", "text": "是", "binary": true, "requiresLead": true},
+      {"at": 110500, "actor": "newcomer", "kind": "focus", "target": "archive", "requiresLead": true},
+      {"at": 111000, "actor": "newcomer", "kind": "seek", "value": 5, "requiresLead": true},
+      {"at": 115000, "actor": "27", "kind": "write", "target": "newcomer", "text": "别在公屏回", "duration": 12000, "eraseAt": 7500},
+      {"at": 117000, "actor": "night", "kind": "write", "target": "cheese", "text": "别提我", "duration": 12000, "eraseAt": 8000},
+      {"at": 119000, "actor": "xiaoman", "kind": "write", "target": "public", "text": "寞寞，你今天还陪我吗？", "duration": 12000, "eraseAt": 8100},
+      {"at": 120000, "actor": "cheese", "kind": "write", "target": "night", "text": "她看见我了没?", "duration": 12000, "eraseAt": 9000},
+      {"at": 133000, "actor": "newcomer", "kind": "seek", "value": 13626, "requiresLead": true},
+      {"at": 133000, "actor": "night", "kind": "loop"},
+      {"at": 137000, "actor": "cheese", "kind": "loop"},
+      {"at": 138000, "actor": "xiaoman", "kind": "loop"},
+      {"at": 139000, "actor": "27", "kind": "loop"},
+      {"at": 146000, "actor": "newcomer", "kind": "seek", "value": 13638, "requiresLead": true},
+      {"at": 159000, "actor": "newcomer", "kind": "loop"}
+    ],
+    "recoveryDelay": 2000,
+    "recoveryFactor": 2,
+    "rates": [0.15, 0.25, 0.5, 0.75, 1]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "intro": {
+    "act": "IF",
+    "choices": {
+      "protect": {"to": "afterGray"},
+      "test": {"to": "afterGray"},
+      "identity": {"to": "afterGray"},
+      "order": {"to": "afterGray"},
+      "other": {"to": "afterGray"}
+    }
+  },
+  "afterGray": {
+    "act": "IF",
+    "choices": {
+      "watch": {"to": "loops"}
+    }
+  },
+  "loops": {
+    "act": "IF",
+    "ending": true
+  }
+}

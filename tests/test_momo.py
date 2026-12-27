@@ -861,17 +861,19 @@ def test_away_screen_starts_in_second_act_and_next_tier_still_plays(script):
 def test_recording_quotes_are_timed_and_attributed():
     from scripts.momo import knowledge
 
-    rows = knowledge.excerpt("868", knowledge.seconds("3:47:25"))
+    rows = knowledge.excerpt("868", knowledge.seconds("1:53:44"))
     assert knowledge.own_line("27", rows, "小林别关页面", "") == [
-        "3:47:21", "弹幕", "27", "小林别关页面"
+        "1:53:40", "弹幕", "27", "小林别关页面"
     ]
     assert knowledge.own_line("小满", rows, "", "评论") == [
-        "3:47:25", "评论", "小满", "小林后来真的没再来过"
+        "1:53:44", "评论", "小满", "小林后来真的没再来过"
     ]
     assert not knowledge.own_line("27", rows, "", "评论")
-    assert knowledge.clip_matches("868:end", knowledge.seconds("3:47:25"))
-    assert not knowledge.clip_matches("868:end", knowledge.seconds("0:00:25"))
-    assert not knowledge.clip_matches("868:end", knowledge.seconds("3:47:41"))
+    for key in ("868:end", "868:chat"):
+        for clock in ("1:53:24", "1:53:44", "1:53:50", "1:53:58"):
+            assert knowledge.clip_matches(key, knowledge.seconds(clock)), (key, clock)
+        for clock in ("0:00:25", "1:53:23", "1:53:59", "3:47:25", "3:47:40", "3:47:41"):
+            assert not knowledge.clip_matches(key, knowledge.seconds(clock)), (key, clock)
     assert "0" not in knowledge.recordings()
 
 

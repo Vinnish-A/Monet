@@ -1,4 +1,4 @@
-"""按剧本版本迁移对画面记录和踢出原因。转换以后仍须逐条重放校验。"""
+"""按剧本版本迁移剧情记录与回放证据。转换以后仍须逐条重放校验。"""
 
 from pathlib import Path
 
@@ -12,6 +12,7 @@ CONTROLS = "9592f997605a77e14bed5f9dda6a5db6611cee958369eb6d536c8646d0997cdd"
 DESK_SLAM = "d2de3cfd579fd14a6d488501139841d279a647bcf89f19fcdce2c46811c48a6e"
 XIAOMAN = "75a524f3b6d22ecfd7108598eb5fcf8cf38eca591f45afff15ce125674872261"
 NIGHT = "4c467fa6af72df2742236da47317a8eda73bd7889af91af01912a590e37575da"
+MIDPOINT = "4e6c50976e2d27138ee0a862243ceb2984b645d1a2f91a89ec598c7f04afe2b9"
 
 
 def upgrade(data):
@@ -25,17 +26,34 @@ def upgrade(data):
         if decisions.get("script") == CONTROLS:
             # 只删去按停网页后的第二句，事件和已记录的后果不变。
             decisions["script"] = DESK_SLAM
+        # 两项更早的迁移会在中途重放存档，先将它们要核验的回放原文换到新版。
+        if decisions.get("script") in (DESK_SLAM, XIAOMAN, NIGHT):
+            _move_868(decisions)
         if decisions.get("script") == DESK_SLAM:
             if any(_tab(row["command"]) for row in decisions["records"]):
                 return _drop_unsolicited(_remove_first_act_switches(data))
             # 小满的名场面沿用原来的动作回执，不新增玩家截图。
             decisions["script"] = XIAOMAN
         if decisions.get("script") == XIAOMAN:
-            decisions["script"] = NIGHT
+            decisions["script"] = MIDPOINT
             return _drop_unsolicited(data)
+        if decisions.get("script") == NIGHT:
+            decisions["script"] = MIDPOINT
         return data
     except (KeyError, TypeError, AttributeError, IndexError) as exc:
         raise ValueError("invalid save") from exc
+
+
+def _move_868(decisions):
+    # 只替换核验用的原文。玩家的转述、已发的台词和每一步的状态摘要一律保留。
+    for record in decisions["records"]:
+        cmd = record["command"]
+        if cmd["op"] != "report" or cmd["event"].get("key") != "868:end":
+            continue
+        event = cmd["event"]
+        if event["content"] != "小林告别后最后约三十五秒，暂停时椅后人影还在靠近。":
+            raise ValueError("unverified evidence")
+        event["content"] = "回放中段小林告别的约三十五秒，暂停时椅后人影还在靠近。"
 
 
 def _text_chat(data):

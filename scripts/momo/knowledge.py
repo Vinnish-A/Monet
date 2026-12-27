@@ -58,12 +58,12 @@ def excerpt(day, at):
 
 
 def clip_matches(key, at):
-    """An explicit playhead outside the final scene cannot prove the farewell."""
+    """Match the 35-second farewell scene, not the separate scare at the end of the replay."""
     if at is None or key not in ("868:end", "868:chat"):
         return True
     vod = recordings()["868"]
     scene = next(m for m in vod["moments"] if m["id"] == "xiaolin")
-    return scene["at"] + min(x["dt"] for x in scene["lines"]) <= at <= vod["durSec"]
+    return scene["at"] - 14 <= at < scene["at"] + 21
 
 
 def own_line(actor, lines, text, kind):
@@ -233,22 +233,23 @@ def plan(
         ("第868天那场回放在列表里没了五个多月，今晚又翻得到了。" if day == "868" else f"第{day}天那场回放在列表里翻得到。")
         + "当时不在场也能去看。只按给出的记录说话，分清当时的弹幕和后来的评论。"
     )
-    if day != "0":
-        if at is None and day == "868" and key == "868:end":
-            at = next(
-                m["at"] for m in recordings()[day]["moments"] if m["id"] == "xiaolin"
-            )
-        if at is not None:
-            lines = excerpt(day, at)
-            result["回放原文"] = lines
-            if row := own_line(actor, lines, text, kind):
-                clock, source, _, words = row
-                result["本人原话"] = row
-                if not pact:
-                    answer = f"{clock} 那句“{words}”是我发的。"
-                    if source == "评论":
-                        answer = f"那条评论是我留的。我写的是“{words}”。"
-                    if deleted:
-                        answer += "\n他私下回你的话，我这边看不到。"
-                    result["确定答复"] = answer
+    if day == "868" and w.values["v868"]:
+        result["回放"] += "小林告别那段在回放中间，不能把那时的闪光和留言说成片尾的。别主动报时间或提示暂停。"
+        if not clip_matches("868:end", at):
+            result["回放"] += "对方给出的时刻不在小林告别那段。"
+        if at is None and key == "868:end":
+            at = next(m["at"] for m in recordings()[day]["moments"] if m["id"] == "xiaolin")
+    if day != "0" and at is not None:
+        lines = excerpt(day, at)
+        result["回放原文"] = lines
+        if row := own_line(actor, lines, text, kind):
+            clock, source, _, words = row
+            result["本人原话"] = row
+            if not pact:
+                answer = f"{clock} 那句“{words}”是我发的。"
+                if source == "评论":
+                    answer = f"那条评论是我留的。我写的是“{words}”。"
+                if deleted:
+                    answer += "\n他私下回你的话，我这边看不到。"
+                result["确定答复"] = answer
     return result

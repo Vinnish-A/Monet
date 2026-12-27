@@ -335,6 +335,9 @@ def knot(session, actor):
     return t["ready" if w.values[a.score] >= a.pact else "still"]
 
 
+SHOT_WARNINGS = (("夜航", "谁在截屏，不要再截了"), ("27", "快删掉"))
+
+
 NIGHT_WARNINGS = {
     "urge_leave": "你看见他在公屏催那个游客关网页，怕他再催，才私下找他。挑你担心的那件事说一句。",
     "visitor_alarm": "你看见他在公屏追问刚才那个游客的事，怕他再当众问下去，想私下拦他一句。你也不知道门外是谁。",
@@ -348,6 +351,8 @@ def chat_context(session, actor, channel):
     data = {}
     if channel == "public" or channel.startswith("dm:"):
         data["聊天方式"] = "公屏和私聊都发不了截图。要对画面就用自己的话说，别让人发图，也别说收到了图。"
+    if channel.startswith("dm:"):
+        data["聊天方式"] += "私聊只有文字，彼此听不到对方房间的声音。自己的动静只能打字告诉对方，不能让对方帮忙听。"
     if actor == "夜航" and channel == "dm:夜航":
         for row in session.dialogue:
             cmd = session.records[row["at"]-1]["command"]
@@ -392,6 +397,8 @@ def speech_context(session, actor, channel):
         data["身份"] = role
     if node != "visitor_return" and "visitor_return" in w.visited and (actor == "寞寞" or actor in RESIDENTS):
         data["那个游客"] = facts["visitor"]
+        if actor in RESIDENTS:
+            data["那个游客"] += "你不知道他现在是死是活。寞寞在箱里说的话只能转述，不能凭她的话断定他平安或出事。"
     if actor == "提问箱" and node in ("back", "negotiate"):
         data["今晚人人看见的"] = tonight(session)
         data["今晚的实话"] = tables["tonight"]["box"]
@@ -442,10 +449,16 @@ def speech_context(session, actor, channel):
         if actor == "27" and channel == "dm:27" and session.script.beats[node].act in ("II", "III", "IV"):
             data["小林走的那晚"] = facts["night27"]
         if actor == "27" and channel == "dm:27" and "screenshot" in w.visited:
-            data["你跟他对过的画面"] = facts["cup"]
+            data["你跟他对过的画面"] = facts["cup"] + (
+                "你们对过了，那一刻画面对不上。你看见的是她端着杯子。玩家那边的细节按他的原话记。"
+                if w.values["truth"] else "玩家那边是什么样，只听他自己说。"
+            )
         if actor == "芝士焗饭" and channel == "dm:芝士焗饭" and "borrowed" in w.visited:
             data["你号上那句话"] = facts["borrowed"]
-        if actor == "27" and node == "compare":
+        if actor == "27" and node == "compare" and channel == "dm:27" and not any(
+            row["line"]["channel"] == channel and not row["line"].get("actor")
+            for row in session.dialogue
+        ):
             data["眼前"] = tables["moments"]["screenshot"]
         if actor == "芝士焗饭" and node in ("delivery", "downstairs"):
             data["眼前"] = tables["moments"][node]

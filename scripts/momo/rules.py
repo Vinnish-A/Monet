@@ -335,6 +335,12 @@ def knot(session, actor):
     return t["ready" if w.values[a.score] >= a.pact else "still"]
 
 
+NIGHT_WARNINGS = {
+    "urge_leave": "你看见他在公屏催那个游客关网页，怕他再催，才私下找他。挑你担心的那件事说一句。",
+    "visitor_alarm": "你看见他在公屏追问刚才那个游客的事，怕他再当众问下去，想私下拦他一句。你也不知道门外是谁。",
+}
+
+
 def chat_context(session, actor, channel):
     """公屏玩笑谁都看得到，图留在小满自己手里。只有寞寞知道自己为什么纵着她。"""
     w, tables = session.state, session.script.tables
@@ -342,6 +348,14 @@ def chat_context(session, actor, channel):
     data = {}
     if channel == "public" or channel.startswith("dm:"):
         data["聊天方式"] = "公屏和私聊都发不了截图。要对画面就用自己的话说，别让人发图，也别说收到了图。"
+    if actor == "夜航" and channel == "dm:夜航":
+        for row in session.dialogue:
+            cmd = session.records[row["at"]-1]["command"]
+            line = row["line"]
+            if (cmd.get("event", {}).get("type") in NIGHT_WARNINGS
+                    and line["channel"] == "public" and not line.get("actor")):
+                data["你来提醒他的缘由"] = line["text"]
+                break
     if actor in ("寞寞", "提问箱"):
         data["你和小满"] = facts["momo_xiaoman"]
         if session.script.beats[w.node].act in session.script.events["shots"].scope:

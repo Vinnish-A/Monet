@@ -1450,6 +1450,7 @@
         ]
       }
     },
+    "visitor_alarm": {"source": "public"},
     "urge_leave": {"source": "public", "reactions": {"II": ["night_warn"]}, "points": -15, "affected": "all"},
     "box_cooldown": {
       "source": "game",

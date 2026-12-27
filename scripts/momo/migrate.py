@@ -11,6 +11,7 @@ TEXT_CHAT = "6558920c7395174d65b066b8d62cc2e9677a722378046c0adcba7f67b488e614"
 CONTROLS = "9592f997605a77e14bed5f9dda6a5db6611cee958369eb6d536c8646d0997cdd"
 DESK_SLAM = "d2de3cfd579fd14a6d488501139841d279a647bcf89f19fcdce2c46811c48a6e"
 XIAOMAN = "75a524f3b6d22ecfd7108598eb5fcf8cf38eca591f45afff15ce125674872261"
+NIGHT = "4c467fa6af72df2742236da47317a8eda73bd7889af91af01912a590e37575da"
 
 
 def upgrade(data):
@@ -26,9 +27,12 @@ def upgrade(data):
             decisions["script"] = DESK_SLAM
         if decisions.get("script") == DESK_SLAM:
             if any(_tab(row["command"]) for row in decisions["records"]):
-                return _remove_first_act_switches(data)
+                return _drop_unsolicited(_remove_first_act_switches(data))
             # 小满的名场面沿用原来的动作回执，不新增玩家截图。
             decisions["script"] = XIAOMAN
+        if decisions.get("script") == XIAOMAN:
+            decisions["script"] = NIGHT
+            return _drop_unsolicited(data)
         return data
     except (KeyError, TypeError, AttributeError, IndexError) as exc:
         raise ValueError("invalid save") from exc
@@ -85,3 +89,22 @@ def _remove_first_act_switches(data):
         if not fresh.apply(cmd, lines.get(at)):
             raise ValueError(f"cannot migrate screen record {at}")
     return fresh.export()
+
+
+def _drop_unsolicited(data):
+    # 旧版在游客重连时自动记了一条夜航私聊。只去掉那条剧本原文，保留真实对话。
+    records = data["decisions"]["records"]
+    for row in data["dialogue"]:
+        if row["line"] != dict(actor="夜航", channel="dm:夜航", example=0, facts=[], text="少在公屏问这些"):
+            continue
+        at = row["at"]
+        if records[at - 1]["command"] != {"op": "chat"}:
+            continue
+        replay(load(Path(__file__).parent), data)
+        records.pop(at - 1)
+        data["dialogue"].remove(row)
+        for item in data["dialogue"]:
+            if item["at"] > at:
+                item["at"] -= 1
+        break
+    return data

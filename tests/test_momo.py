@@ -509,13 +509,14 @@ def offend(s):
             return n
 
 
-def test_act_one_ignores_screenshots(script):
+@pytest.mark.parametrize("cause", ["shots", "controls"])
+def test_act_one_ignores_viewer_controls_and_screenshots(script, cause):
     s = seated(script)
     with pytest.raises(ValueError, match="event unavailable"):
-        report(s, "shots")
+        report(s, cause)
     choose(s, "exam")
     with pytest.raises(ValueError, match="event unavailable"):
-        report(s, "shots")
+        report(s, cause)
     assert not s.state.kicks and s.state.active == ("action", "exam")
 
 
@@ -606,19 +607,38 @@ def test_kicked_out_too_long(script):
         assert s.state.node == "dead" and s.state.out == "shots"
 
 
-def test_a_screenshot_kick_breaks_into_the_performance(script):
+@pytest.mark.parametrize("cause", ["shots", "controls"])
+def test_viewer_kick_breaks_into_the_performance(script, cause):
     s = second_act(script)
     active = s.state.active
     assert active[0] == "action"
-    report(s, "shots")
-    assert s.state.active == ("insert", "kick") and s.state.out == "shots"
+    report(s, cause)
+    assert s.state.active == ("insert", "kick") and s.state.out == cause
+    assert not s.state.away and not s.state.kicks
     s.apply(dict(op="finish", name="kick"))
+    assert s.state.kicks == {cause: 1}
     outside(s, 3)
     assert s.state.active == active
-    report(s, "shots")
+    report(s, cause)
     s.apply(dict(op="finish", name="kick"))
     outside(s)
     assert s.state.node == "dead" and not s.state.active
+
+
+def test_controls_and_shots_keep_separate_causes(script):
+    from scripts.momo.rules import speech_context
+
+    s = second_act(script)
+    for cause, seconds in (("controls", 30), ("shots", 15)):
+        report(s, cause)
+        s.apply(dict(op="finish", name="kick"))
+        assert s.stage()["grace"] == seconds
+        outside(s, 0)
+        s = replay(script, s.export())
+        memory = speech_context(s, "寞寞", "public")["这个新人"]
+        assert "暂停直播" in memory
+        assert ("截你的图" in memory) == (cause == "shots")
+    assert s.state.kicks == {"controls": 1, "shots": 1}
 
 
 def test_closing_the_page_does_not_dodge_a_kick(script):

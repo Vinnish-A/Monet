@@ -1405,6 +1405,21 @@
         ]
       }
     },
+    "controls": {
+      "source": "ui",
+      "urgent": true,
+      "scope": ["II", "III", "IV"],
+      "reactions": {"II": ["kick"], "III": ["kick"], "IV": ["kick"]},
+      "when": {
+        "node": [
+          "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
+          "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
+          "anonymous", "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed",
+          "returned", "knock", "woken", "hiding", "recalled", "taken", "gone", "round",
+          "focus", "empty", "back", "negotiate"
+        ]
+      }
+    },
     "away_screen": {
       "source": "ui",
       "scope": ["I", "II", "III", "IV"],
@@ -3051,6 +3066,15 @@
       "keep": "劝你不要退出",
       "death": "玩家已遇害，根据你本人的经历留最后一条私信。"
     },
+    "control_3": {"away": "stare", "mute": "ear", "pause": "look"},
+    "control_5": {"away": "call", "mute": "whisper", "pause": "glass"},
+    "control_shared": {"7": "warn", "8": "freeze"},
+    "control_lines": {
+      "avoid": "你就这么不想看见我啊。",
+      "button": "原来按这里就好了。",
+      "trapped": "这下你就跑不掉了。",
+      "whisper": "装聋啊？我贴着你耳朵说。"
+    },
     "speech_facts": {
       "visitor": "今晚有个新来的游客挑剔主播，公屏上写着他已被移出直播间，不是他自己退的。过了一分钟左右他又连进来，说了“卧槽她刚才一直在座位上吗”“那刚才外面敲门的是谁”。过了一会儿，他说门口有个人长得像主播，又说自己看岔了，让大家别在意。随后他的头像灰了，再没说过话。这些全屋都看得见。",
       "knock": "有人一直在敲你家的门。你还没开，正盯着直播里的主播，她好好地坐在椅子上。",
@@ -3061,6 +3085,7 @@
       "cups": "桌上有两杯热可可，都冒着热气。你手边那杯是你自己的，另一杯是你刚推到他那边、给他倒的。",
       "kicked_by_you": "跟你说话的这个新人，今晚被你请出过直播间，他自己又点了重新进入。",
       "kicked_offence": "请他出去，是因为他一直拿你和这间屋子说笑、说难听话。",
+      "kicked_controls": "请他出去，是因为他总想躲开你，反复切走画面、静音或暂停直播。",
       "kicked_shots": "请他出去，是因为他一直在截你的图。",
       "kicked_refuse": "请他出去，是因为他不肯留下来做你的同桌。",
       "kicked_zaima": "请他出去，是因为他进来那么久，一直不肯发「在吗」。",
@@ -3608,7 +3633,7 @@
   "disconnect": {"seconds": 60, "reduced": 30, "counter": "reconnected", "to": "dead"},
   "kick": {
     "insert": "kick",
-    "causes": {"offence": "offence", "shots": "shots"},
+    "causes": {"offence": "offence", "shots": "shots", "controls": "controls"},
     "beats": {"removed": "zaima", "kick": "refuse"},
     "grace": [30, 15, 8],
     "resume": {"offence": [2, 3]},

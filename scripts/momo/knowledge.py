@@ -115,6 +115,8 @@ def replay_reply(session, actor, day):
     from .rules import replay_access
 
     visible = day in replay_access(session, actor)
+    if actor == "提问箱" and day == "0" and day in replay_access(session, "player"):
+        return "还有一场试播，给你一个人看。"
     if actor == "27" and day == "868":
         if visible:
             return "我这边也有了，刚才还缺那天"

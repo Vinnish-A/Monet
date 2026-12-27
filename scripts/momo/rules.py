@@ -335,13 +335,40 @@ def knot(session, actor):
     return t["ready" if w.values[a.score] >= a.pact else "still"]
 
 
-def speech_context(session, actor, channel):
+def chat_context(session, actor, channel):
+    """公屏玩笑谁都看得到，图留在小满自己手里。只有寞寞知道自己为什么纵着她。"""
     w, tables = session.state, session.script.tables
-    node = w.node
     facts = tables["speech_facts"]
     data = {}
     if channel == "public" or channel.startswith("dm:"):
         data["聊天方式"] = "公屏和私聊都发不了截图。要对画面就用自己的话说，别让人发图，也别说收到了图。"
+    if actor in ("寞寞", "提问箱"):
+        data["你和小满"] = facts["momo_xiaoman"]
+        if session.script.beats[w.node].act in session.script.events["shots"].scope:
+            data["谁能截图"] = (
+                "别人来问能不能拍你，你不肯，说是替小满拍也不行。"
+                "你就当没看见小满的小动作，谁问你偏不偏心你都不认。光是问一声，别当人家已经拍了。"
+            )
+    elif actor == "小满":
+        data["你存的图"] = facts["xiaoman_pictures"]
+    elif actor not in RESIDENTS:
+        return data
+    # 结算完才进记忆。没点动作而伸懒腰的那条路上只有第一句。
+    moments = tables["famous_moments"]
+    done = [node for node in moments if node in w.visited and node != w.node]
+    if done:
+        data["小满在公屏打过的字"] = [moments[node] for node in done]
+        if actor in ("小满", "寞寞", "提问箱"):
+            pictures = {"cheese_order": "芝士点的比心", "paid_action": "新人点的动作", "laugh": "寞寞笑着解围"}
+            data["小满自己留着的截图"] = [pictures[node] for node in done]
+    return data
+
+
+def speech_context(session, actor, channel):
+    w, tables = session.state, session.script.tables
+    node = w.node
+    facts = tables["speech_facts"]
+    data = chat_context(session, actor, channel)
     if actor in ("寞寞", "提问箱"):
         data["你管理的回放"] = replay_access(session, actor)
         data["回放列表"] = "这些是你亲手收过的回放。只谈对方问的那场，别把藏着的几天报给他。"

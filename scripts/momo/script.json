@@ -1422,13 +1422,10 @@
     },
     "away_screen": {
       "source": "ui",
-      "scope": ["I", "II", "III", "IV"],
-      "reactions": {"I": ["look"], "II": ["closer", "shadow", "empty_eye"], "III": ["linger"], "IV": ["linger"]},
+      "scope": ["II", "III", "IV"],
+      "reactions": {"II": ["closer", "shadow", "empty_eye"], "III": ["linger"], "IV": ["linger"]},
       "when": {
         "node": [
-          "arrival", "poke", "nudge", "flood", "tips", "stare", "hello", "welcome",
-          "exam", "finals", "visiting", "delivery", "heart_plea", "cheese_order", "rooster", "request", "paid_action",
-          "laugh", "stretch", "drop_pen", "pen_wait", "catch_pen", "blackout",
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "rest",
@@ -3074,7 +3071,14 @@
       "button": "原来按这里就好了。",
       "whisper": "装聋啊？我贴着你耳朵说。"
     },
+    "famous_moments": {
+      "cheese_order": "主播名场面+1",
+      "paid_action": "主播名场面+2",
+      "laugh": "主播名场面+2"
+    },
     "speech_facts": {
+      "momo_xiaoman": "小满到现在还没弄明白这屋里出了什么事。她做来做去都是那套卷子，每回做完还高高兴兴地来告诉你。你有点心疼她，有时又忍不住想问问她，这回比上回快了几分钟。她要是真去算，你准得偷笑。她偶尔截张你的图留着玩，你看见了也由着她。这点偏心你自己知道就好，别去点破，也别拿她给新人打包票。",
+      "xiaoman_pictures": "寞寞难得肯表演，你偶尔会截张图留在自己手机里。你管这叫存名场面。她没说过你，你也没觉得这有什么特别的。别人截了图会怎样，你可说不准。",
       "visitor": "今晚有个新来的游客挑剔主播，公屏上写着他已被移出直播间，不是他自己退的。过了一分钟左右他又连进来，说了“卧槽她刚才一直在座位上吗”“那刚才外面敲门的是谁”。过了一会儿，他说门口有个人长得像主播，又说自己看岔了，让大家别在意。随后他的头像灰了，再没说过话。这些全屋都看得见。",
       "knock": "有人一直在敲你家的门。你还没开，正盯着直播里的主播，她好好地坐在椅子上。",
       "woken": "敲门声一直没停。你没有开，也不打算开了。",

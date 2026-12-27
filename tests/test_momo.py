@@ -509,7 +509,7 @@ def offend(s):
             return n
 
 
-@pytest.mark.parametrize("cause", ["shots", "controls"])
+@pytest.mark.parametrize("cause", ["shots", "controls", "away_screen"])
 def test_act_one_ignores_viewer_controls_and_screenshots(script, cause):
     s = seated(script)
     with pytest.raises(ValueError, match="event unavailable"):
@@ -847,17 +847,7 @@ def test_shaky_cheese_does_not_join_the_queue(script):
     assert set(result["dead"]) == set(order)
 
 
-def test_look_merges_in_flight_but_next_tier_still_plays(script):
-    s = seated(script)
-    report(s, "away_screen")
-    report(s, "away_screen")
-    assert s.state.counts["away_screen"] == 2
-    timeout(s)
-    assert s.state.node == "visiting" and s.state.active == ("insert", "look")
-    s.apply(dict(op="finish", name="look"))
-    assert s.state.active == ("action", "visiting")
-    assert replay(script, s.export()).state == s.state
-
+def test_away_screen_starts_in_second_act_and_next_tier_still_plays(script):
     s = second_act(script)
     while s.state.active:
         settle(s)
@@ -987,3 +977,86 @@ def test_box_registers_replay_requests_only_while_eligible(script):
     assert box_replays(s) == {"ask_hidden": "ask_hidden", "trial": "ask_hidden"}
     report(s, "ask_hidden")
     assert not box_replays(s)
+
+
+@pytest.mark.parametrize("order", [None, "paid_action", "laugh"])
+def test_xiaoman_keeps_her_own_pictures(script, order):
+    from scripts.momo.rules import speech_context
+
+    s = seated(script)
+    choose(s, "exam")
+    for _ in range(3):
+        settle(s)
+    assert s.state.node == "cheese_order"
+    assert "小满在公屏打过的字" not in speech_context(s, "寞寞", "public")
+    settle(s)
+    first = ["主播名场面+1"]
+    assert speech_context(s, "小满", "public")["小满在公屏打过的字"] == first
+    if order:
+        choose(s, order)
+    else:
+        timeout(s)
+    assert speech_context(s, "寞寞", "public")["小满在公屏打过的字"] == first
+    settle(s)
+    expected = first + (["主播名场面+2"] if order else [])
+    assert not s.state.kicks and not s.state.out
+    assert not {"controls", "shots"}.intersection(e["type"] for e in s.stage()["events"])
+    s = replay(script, s.export())
+    for actor, channel in (("寞寞", "public"), ("提问箱", "qbox"), ("小满", "dm:小满"), ("27", "dm:27")):
+        data = speech_context(s, actor, channel)
+        assert "谁能截图" not in data
+        assert data["小满在公屏打过的字"] == expected
+        assert ("你和小满" in data) == (actor in ("寞寞", "提问箱"))
+        assert ("你存的图" in data) == (actor == "小满")
+        if actor == "27":
+            assert "小满自己留着的截图" not in data
+        else:
+            pictures = data["小满自己留着的截图"]
+            assert len(pictures) == len(expected) and pictures[0] == "芝士点的比心"
+            if order == "laugh":
+                assert pictures[1] == "寞寞笑着解围"
+
+
+def test_saved_first_act_switch_does_not_skip_the_first_second_act_reaction(script):
+    from scripts.momo import migrate
+
+    old = migrate._old_screen_script(script)
+    s = seated(old)
+    report(s, "away_screen")
+    report(s, "away_screen")
+    timeout(s)
+
+    def saved():
+        data = s.export()
+        data["decisions"]["script"] = migrate.DESK_SLAM
+        return data
+
+    waiting = replay(script, migrate.upgrade(saved()))
+    assert waiting.state.active == ("action", "visiting")
+    assert not waiting.state.counts.get("away_screen")
+    s.apply(dict(op="finish", name="look"))
+    s.apply(None, dict(channel="public", text="我回来了"))
+    for _ in range(4):
+        settle(s)
+    timeout(s)
+    settle(s)
+    settle(s)
+    choose(s, "return_pen")
+    settle(s)
+    settle(s)
+    while s.state.active:
+        settle(s)
+    report(s, "away_screen")
+    assert s.state.active == ("insert", "empty_eye")
+    active = replay(script, migrate.upgrade(saved()))
+    assert active.state.active == ("insert", "closer")
+    s.apply(dict(op="finish", name="empty_eye"))
+    restored = replay(script, migrate.upgrade(saved()))
+    assert restored.state.counts["away_screen"] == 1
+    assert restored.state.node == s.state.node
+    assert not restored.state.active
+    assert restored.dialogue[-1]["line"]["text"] == "我回来了"
+    damaged = saved()
+    damaged["decisions"]["records"][2]["after"] = "invalid"
+    with pytest.raises(ValueError):
+        migrate.upgrade(damaged)

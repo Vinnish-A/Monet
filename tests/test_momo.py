@@ -946,3 +946,24 @@ def test_replay_access_is_per_viewer(script):
     assert replay_access(s, "27") == public
     assert replay_access(s, "player") == {**public, "0":"仅自己可见"}
     assert replay_access(s, "寞寞") == {**public, "0":"隐藏"}
+
+
+def test_box_registers_replay_requests_only_while_eligible(script):
+    from scripts.momo.timing import box_replays
+    from scripts.momo.knowledge import earlier_broadcasts
+    from scripts.momo.rules import replay_access
+    early = Session(script, 41)
+    assert earlier_broadcasts(early) == {}
+    assert set(box_replays(early)) == {"ask_412", "ask_655", "ask_868"}
+    s = second_act(script)
+    for key in ("ask_655", "ask_412", "ask_868"):
+        assert "ask_hidden" not in box_replays(s)
+        report(s, key)
+        assert key not in box_replays(s)
+        assert set(earlier_broadcasts(s)) == set(replay_access(s, "27"))
+    assert {day: row["提到的另一场"] for day, row in earlier_broadcasts(s).items()} == {
+        "868": "阿柚离开的那一天", "655": "橘子汽水离开的那一天", "412": "正式开播以前那次试播"
+    }
+    assert box_replays(s) == {"ask_hidden": "ask_hidden", "trial": "ask_hidden"}
+    report(s, "ask_hidden")
+    assert not box_replays(s)

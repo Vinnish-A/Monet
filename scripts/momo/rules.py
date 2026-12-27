@@ -340,6 +340,8 @@ def speech_context(session, actor, channel):
     node = w.node
     facts = tables["speech_facts"]
     data = {}
+    if channel == "public" or channel.startswith("dm:"):
+        data["聊天方式"] = "公屏和私聊都发不了截图。要对画面就用自己的话说，别让人发图，也别说收到了图。"
     if actor in ("寞寞", "提问箱"):
         data["你管理的回放"] = replay_access(session, actor)
         data["回放列表"] = "这些是你亲手收过的回放。只谈对方问的那场，别把藏着的几天报给他。"
@@ -399,7 +401,7 @@ def speech_context(session, actor, channel):
         if actor == "27" and channel == "dm:27" and session.script.beats[node].act in ("II", "III", "IV"):
             data["小林走的那晚"] = facts["night27"]
         if actor == "27" and channel == "dm:27" and "screenshot" in w.visited:
-            data["你发过的图"] = facts["shot"]
+            data["你跟他对过的画面"] = facts["cup"]
         if actor == "芝士焗饭" and channel == "dm:芝士焗饭" and "borrowed" in w.visited:
             data["你号上那句话"] = facts["borrowed"]
         if actor == "27" and node == "compare":

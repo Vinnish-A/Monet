@@ -48,21 +48,21 @@
   },
   "compare": {
     "act": "II",
-    "title": "27 发来截图",
+    "title": "27 问她有没有喝水",
     "method": "compare",
     "wait": "action_settled",
     "routes": [{"to": "screenshot"}],
     "examples": [
       {"actor": "27", "channel": "dm:27", "mode": "literal", "text": "别在公屏回"},
       {"actor": "27", "channel": "dm:27", "mode": "literal", "text": "你那边看到她喝水了吗"},
-      {"actor": "27", "channel": "dm:27", "mode": "literal", "text": "我这边是这样的"},
+      {"actor": "27", "channel": "dm:27", "mode": "literal", "text": "我这边她端着杯子，半天没放下"},
       {"actor": "27", "channel": "dm:27", "mode": "literal", "text": "我不是疯了吧"}
     ],
     "required": {"27": ["dm:27"]}
   },
   "screenshot": {
     "act": "II",
-    "title": "截图对账",
+    "title": "对一对各自看到的画面",
     "choices": {
       "honest": {"to": "believed", "set": {"truth": 1}, "known": ["mismatch"], "when": {"split": [0]}},
       "gray": {"to": "doubt", "when": {"split": [0]}},
@@ -71,8 +71,8 @@
     "method": "compare_reply",
     "events": ["leak27"],
     "examples": [
-      {"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "我刚截的。你那边呢？", "intent": "compare"},
-      {"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "我发的图，还是你那边？", "intent": "clarify"},
+      {"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "她还端着呢。你那边呢？", "intent": "compare"},
+      {"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "你说的是你那边吗？", "intent": "clarify"},
       {"actor": "灰字", "channel": "composer", "mode": "literal", "text": "是你那边卡了吧"}
     ],
     "required": {"灰字": ["composer"]},

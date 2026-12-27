@@ -12,6 +12,24 @@ APPEALS = {
 }
 QUESTIONS = ("old_pen", "inside", "alone", "xiaolin", "calendar", "missing")
 REPLAYS = ("ask_412", "ask_655", "ask_868")
+TRIAL_EVENTS = ("ask_hidden", "ask_hidden_late")
+
+
+def box_replays(session):
+    """提问箱能认领的回放请求。问漏了哪场、找试播都指向本幕的试播事件，第一幕只记普通场次。"""
+    stage = session.stage()
+    if stage["away"] or session.state.values["box"] == "locked":
+        return {}
+    if stage["act"] == "I":
+        return {key: key for key in REPLAYS}
+    available = {event["type"] for event in stage["events"] if event["source"] == "qbox"}
+    requests = {key: key for key in REPLAYS if key in available}
+    for key in TRIAL_EVENTS:
+        if key in available:
+            requests["ask_hidden"] = requests["trial"] = key
+    return requests
+
+
 RECEIVED = {
     "honest": "他说的是他屏幕上的情形。你还没有和自己看到的画面对过。",
     "report_shadow": "他刚说了看到人影的位置。你自己还没看见。",

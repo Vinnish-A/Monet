@@ -13,6 +13,21 @@ def recordings():
     return {str(v["day"]): v for v in data["vods"] if v["day"] in (412, 655, 868)}
 
 
+def earlier_broadcasts(session):
+    """只读本局已经公开的原片。提问里说的天数有时是出处，并非要找的场次。"""
+    from .rules import replay_access
+
+    mentions = {"868": "阿柚离开的那一天", "655": "橘子汽水离开的那一天", "412": "正式开播以前那次试播"}
+    return {
+        day: {"弹幕": line["text"], "提到的另一场": mentions[day]}
+        for day, access in replay_access(session, "提问箱").items()
+        if access == "公开"
+        for moment in recordings()[day]["moments"]
+        for line in moment["lines"]
+        if line.get("earlier")
+    }
+
+
 def seconds(clock):
     value = 0
     for part in clock.split(":"):
@@ -156,8 +171,6 @@ def plan(
         )
     if channel != "dm:" + actor:
         return result
-    if actor == "27" and session.stage()["act"] == "IV":
-        result["截图"] = "只能用文字说明自己看到的东西。不要说这次要发图或刚发了图。"
     if pact or actor in w.bound:
         result["分工"] = (
             "玩家留在直播间发信号。你是收到信号后考虑退网的人，担心的是你自己退网的后果。"

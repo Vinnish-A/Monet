@@ -1,7 +1,6 @@
 """Trusted service decisions for the study room. No player records or model calls."""
 
 from random import Random
-from time import time_ns
 
 from monet import settlement
 from . import knowledge
@@ -114,18 +113,11 @@ def memory(session):
     return lines
 
 
-def push_door(session, store, room, *, now_ns=None):
-    """Called after the physical push. Store.started is shared across all slots."""
-    now = time_ns() if now_ns is None else now_ns
+def push_door(session, room):
     if room == 314:
         name = "safe"
     elif room != int(world(session.seed)[1]):
         name = "trap"
-    elif (
-        now - store.started
-        < int(session.script.tables["temporary"]["omega_seconds"]) * 10**9
-    ):
-        name = "under_30"
     else:
         name = "true_door"
     session.apply(dict(op="choice", name=name))
@@ -229,7 +221,7 @@ def outcome(session, addressed=()):
                     if actor != "小满"
                     else f"进楼后 {at // 60} 分 {at % 60} 秒，她找到了小满。楼外那声惨叫是她发出的。"
                 )
-            elif w.node in ("C", "Ω"):
+            elif w.node == "C":
                 timeline.append(f"她还没找到{actor}，你就结束了这场直播。")
             else:
                 timeline.append(f"你在楼里出事时，她还没找到{actor}。")

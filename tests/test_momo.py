@@ -294,7 +294,7 @@ def test_ring_names_every_node_for_the_player(script):
     for node in nodes:
         assert node["title"] and node["title"] != node["id"]
         assert not any(word in node["title"] for word in ("Agent", "状态机", "节点"))
-    assert {n["id"] for n in nodes if n["ending"]} == {"dead", "A", "B", "C", "Ω"}
+    assert {n["id"] for n in nodes if n["ending"]} == {"dead", "A", "B", "C"}
 
 
 def test_every_ending_replays(script):
@@ -302,7 +302,7 @@ def test_every_ending_replays(script):
 
     r = check(script)
     assert not (r["unreachable"] or r["unreachable_choices"] or r["unproven_nodes"])
-    assert set(r["endings"]) == set(r["proven_endings"]) == {"dead", "A", "B", "C", "Ω"}
+    assert set(r["endings"]) == set(r["proven_endings"]) == {"dead", "A", "B", "C"}
     for name in r["proven_endings"]:
         s = jump(script, r, name)
         assert replay(script, s.export()).state.node == name
@@ -312,7 +312,7 @@ def test_every_ending_replays(script):
     }
 
 
-def test_slot_time(script, tmp_path):
+def test_true_door_and_restored_slot_enter_ritual(script, tmp_path):
     from monet import Store
     from scripts.momo.rules import push_door, world, replay_message
 
@@ -330,11 +330,10 @@ def test_slot_time(script, tmp_path):
     assert s.state.node == "stairs"
     store.save(1, s)
     room = int(world(s.seed)[1])
-    push_door(s, store, room, now_ns=store.started + 1799 * 10**9)
-    settle(s)
-    assert s.state.node == "Ω"
+    push_door(s, room)
+    assert s.state.node == "ritual"
     restored = store.load(1, script)
-    push_door(restored, store, room, now_ns=store.started + 1801 * 10**9)
+    push_door(restored, room)
     assert restored.state.node == "ritual"
 
 

@@ -13,6 +13,7 @@ DESK_SLAM = "d2de3cfd579fd14a6d488501139841d279a647bcf89f19fcdce2c46811c48a6e"
 XIAOMAN = "75a524f3b6d22ecfd7108598eb5fcf8cf38eca591f45afff15ce125674872261"
 NIGHT = "4c467fa6af72df2742236da47317a8eda73bd7889af91af01912a590e37575da"
 MIDPOINT = "4e6c50976e2d27138ee0a862243ceb2984b645d1a2f91a89ec598c7f04afe2b9"
+MAINLINE = "7b807b637d418559c62a00b17211d967189354cd6f654a4db20f8752230259b0"
 
 
 def upgrade(data):
@@ -35,10 +36,11 @@ def upgrade(data):
             # 小满的名场面沿用原来的动作回执，不新增玩家截图。
             decisions["script"] = XIAOMAN
         if decisions.get("script") == XIAOMAN:
-            decisions["script"] = MIDPOINT
+            decisions["script"] = MAINLINE
             return _drop_unsolicited(data)
-        if decisions.get("script") == NIGHT:
-            decisions["script"] = MIDPOINT
+        # 旧版正常路线的每步回执保持原样，由 replay 按新剧本逐条验证。
+        if decisions.get("script") in (NIGHT, MIDPOINT):
+            decisions["script"] = MAINLINE
         return data
     except (KeyError, TypeError, AttributeError, IndexError) as exc:
         raise ValueError("invalid save") from exc

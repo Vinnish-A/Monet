@@ -340,7 +340,6 @@
       "caught": {"to": "dead"},
       "safe": {"to": "room314"},
       "trap": {"to": "trap"},
-      "under_30": {"to": "light"},
       "true_door": {"to": "ritual"}
     },
     "method": "stairs",
@@ -387,7 +386,6 @@
     "events": ["found_芝士焗饭", "found_夜航", "found_小满", "found_27"]
   },
   "unplug": {"act": "V", "title": "红灯熄灭", "method": "unplug", "wait": "action_settled", "routes": [{"to": "C"}]},
-  "light": {"act": "V", "title": "推开真门", "method": "light", "wait": "action_settled", "routes": [{"to": "Ω"}]},
   "A": {"act": "V", "title": "一直都在", "ending": true},
   "B": {"act": "V", "title": "正在输入", "ending": true},
   "C": {
@@ -429,6 +427,5 @@
       }
     ]
   },
-  "dead": {"act": "V", "title": "死亡", "ending": true},
-  "Ω": {"act": "V", "title": "光荣的进化", "ending": true}
+  "dead": {"act": "V", "title": "死亡", "ending": true}
 }

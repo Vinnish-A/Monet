@@ -348,10 +348,12 @@ def test_seed_and_survivors(script):
         wait_seconds,
     )
 
+    rooms = set()
     for i in range(1024):
         password, room = world(i)
         assert len(set(password)) == 4 and "0" not in password
-        assert 3 <= int(room[1]) <= 6 and 3 <= int(room[2:]) <= 14 and room != "0314"
+        rooms.add(room)
+    assert rooms == {f"0{floor}{n:02}" for floor in range(4, 7) for n in range(3, 15)}
     s = to_pen(script)
     choose(s, "signal")
     batch = departures(s, ["小满", "夜航", "芝士焗饭", "27"])

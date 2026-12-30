@@ -42,12 +42,12 @@ def _draws(t):
 def world(seed):
     """Draw the replay duration then shuffle ranks, in the same order as vod.js."""
     draw = _draws(seed & 0xFFFFFFFF or 20261213)
-    door = (3 + draw(4)) * 100 + 3 + draw(12)
+    door = (4 + draw(3)) * 100 + 3 + draw(12)
     ranks = list(range(1, 9))
     for i in range(7, 0, -1):
         j = draw(i + 1)
         ranks[i], ranks[j] = ranks[j], ranks[i]
-    return "".join(map(str, ranks[:4])), f"{311 if door == 314 else door:04}"
+    return "".join(map(str, ranks[:4])), f"{door:04}"
 
 
 def intimacy_board(seed):

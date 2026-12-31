@@ -3,7 +3,7 @@
 from pathlib import Path
 
 from monet import Session, load, replay
-from monet.schema import digest
+from monet.schema import Edge, Example, digest
 
 
 IMAGE_CHAT = "f5273a08d96f3d7df6de7672e193e0e68c50ea963523c65bcb6c36ebcca88f72"
@@ -13,35 +13,116 @@ DESK_SLAM = "d2de3cfd579fd14a6d488501139841d279a647bcf89f19fcdce2c46811c48a6e"
 XIAOMAN = "75a524f3b6d22ecfd7108598eb5fcf8cf38eca591f45afff15ce125674872261"
 NIGHT = "4c467fa6af72df2742236da47317a8eda73bd7889af91af01912a590e37575da"
 MIDPOINT = "4e6c50976e2d27138ee0a862243ceb2984b645d1a2f91a89ec598c7f04afe2b9"
-MAINLINE = "7b807b637d418559c62a00b17211d967189354cd6f654a4db20f8752230259b0"
+PRE_WAND = "7b807b637d418559c62a00b17211d967189354cd6f654a4db20f8752230259b0"
+
+
+PRE_DEPARTURE = "841fd1810804ca967d2ddfa3f1839d6c46f809290714b7c8728ea04fa5484170"
+MAINLINE = "820a61cd18a611e906cf23eb0032d0fe8d03d0bc654aa25931d14de5bca8e882"
+_WAND_COMMANDS = [
+    {"op": "timeout", "elapsed": 10},
+    {"op": "choice", "name": "use_wand"},
+    {"op": "choice", "name": "track_wand"},
+]
+
+
+def _pre_departure(script):
+    """只供核对旧档。新剧本里 early_bell 没有公屏台词。"""
+    old = script.model_copy(deep=True)
+    bell = old.beats["early_bell"]
+    bell.examples = [Example(actor="寞寞", channel="public", mode="literal", text="休息一下吧")]
+    bell.required = {"寞寞": ["public"]}
+    before = "现在是休息。直播里的你放下了笔，坐在椅子上歇着。新人点你做动作，你不做，也不说为什么；问起来就当没看见，或者只说在休息。"
+    moments = old.tables["moments"]
+    moments["early_bell"] = before
+    for node in ("borrowed", "returned", "knock", "woken", "hiding", "taken", "gone"):
+        moments[node] = before + "芝士的账号在公屏报过平安。有人问芝士怎么样、问敲门声，你都不接，不说知道什么。"
+    if digest(old.model_dump()) != PRE_DEPARTURE:
+        raise ValueError("pre-departure script mismatch")
+    return old
+
+
+def _pre_wand(script):
+    """还原旧剧情的校验模型。全量状态摘要含剧本变量，不能直接换版本号。"""
+    old = _pre_departure(script)
+    for key in ("refunded", "penRescue", "penTease", "penTable"):
+        del old.variables[key]
+    nodes = {"refund_wait", "wand_check", "pen_stop"}
+    for key in nodes:
+        del old.beats[key]
+    old.beats["cheese_order"].title = "芝士付费点播，她勉强比心"
+    knock = old.beats["knock"].choices
+    knock["paid_action"] = Edge(to="woken", set={"saved": 1})
+    del knock["use_wand"], knock["take_pen"], old.beats["hiding"].choices["take_pen"]
+    del old.beats["round"].examples[0].when["penRescue"]
+    del old.beats["empty"].choices["intercept_pen"], old.beats["empty"].choices["pull_pen"]
+    cards = [c for actor in old.actors.values() for c in actor.cards]
+    for rule in [*old.events.values(), *cards]:
+        if "node" in rule.when:
+            rule.when["node"] = [n for n in rule.when["node"] if n not in nodes]
+    for card in old.actors["芝士焗饭"].cards:
+        card.text = card.text.replace("喜欢用逗猫棒逗寞寞", "喜欢看寞寞比心")
+    del old.tables["visitor_whisper"], old.tables["pen_taunt"], old.tables["speech_facts"]["penRescue"]
+    old.tables["tonight"]["saved"] = "芝士说要下楼拿外卖。新人当众点了寞寞一个动作，屏幕上的她没做。"
+    old.tables["speech_facts"]["saved"] = "门外敲了好几分钟，休息铃一响，她拿起笔接着写，敲门声就停了。你差点去开门，是因为看见正跟你私聊的这个人当着全屋点了她一个动作，她没动，你才没开。你记他这个情。"
+    old.tables["moments"]["cheese_order"] = "芝士求了两遍，花了自己的200积分点播“那个”。你这才勉强比个心。"
+    old.tables["moments"]["request"] = "芝士刚花自己的200积分点播了“那个”，你才不情愿地比了个心。他正喊新人点动作，你在等新人挑。"
+    for proof in old.summaries["IV"].proofs.values():
+        commands = proof.commands
+        for i in range(len(commands)):
+            if commands[i:i+3] == _WAND_COMMANDS:
+                del commands[i:i+3]
+                break
+    if digest(old.model_dump()) != PRE_WAND:
+        raise ValueError("pre-wand script mismatch")
+    return old
+
+
+def _upgrade_records(current, old, data):
+    verified = replay(old, data)
+    fresh = Session(current, verified.seed)
+    lines = {row["at"]: row["line"] for row in verified.dialogue}
+    for at, record in enumerate(verified.records, 1):
+        cmd = record["command"]
+        # 旧版 paid_action 也用于第一幕。仅第三幕门外已经救人时补齐新路径。
+        rescued = verified.version == PRE_WAND and fresh.state.node == "knock" and cmd == {"op":"choice", "name":"paid_action"}
+        line = lines.get(at)
+        if fresh.state.node == "early_bell" and line and line.get("actor") == "寞寞" and line["channel"] == "public" and line["text"] == old.beats["early_bell"].examples[0].text:
+            if cmd == {"op":"chat"}:
+                continue
+            line = None
+        if not fresh.apply(cmd, line):
+            raise ValueError(f"cannot migrate record {at}")
+        if rescued:
+            for ack in _WAND_COMMANDS:
+                if not fresh.apply(ack):
+                    raise ValueError(f"cannot restore rescue at {at}")
+    return fresh.export()
 
 
 def upgrade(data):
     try:
         decisions = data["decisions"]
-        if decisions.get("script") == IMAGE_CHAT:
+        version = decisions.get("script")
+        if version not in (IMAGE_CHAT, TEXT_CHAT, CONTROLS, DESK_SLAM, XIAOMAN, NIGHT, MIDPOINT, PRE_WAND, PRE_DEPARTURE):
+            return data
+        current = load(Path(__file__).parent)
+        if version == PRE_DEPARTURE:
+            return _upgrade_records(current, _pre_departure(current), data)
+        # 对话、切屏等早期迁移的重放必须使用当时的变量集合。
+        script = _pre_wand(current)
+        if version == IMAGE_CHAT:
             _text_chat(data)
-        if decisions.get("script") == TEXT_CHAT:
-            # 新增事件，旧记录的命令和状态不变。
-            decisions["script"] = CONTROLS
-        if decisions.get("script") == CONTROLS:
-            # 只删去按停网页后的第二句，事件和已记录的后果不变。
+        if decisions["script"] in (TEXT_CHAT, CONTROLS):
             decisions["script"] = DESK_SLAM
-        # 两项更早的迁移会在中途重放存档，先将它们要核验的回放原文换到新版。
-        if decisions.get("script") in (DESK_SLAM, XIAOMAN, NIGHT):
+        if decisions["script"] in (DESK_SLAM, XIAOMAN, NIGHT):
             _move_868(decisions)
-        if decisions.get("script") == DESK_SLAM:
-            if any(_tab(row["command"]) for row in decisions["records"]):
-                return _drop_unsolicited(_remove_first_act_switches(data))
-            # 小满的名场面沿用原来的动作回执，不新增玩家截图。
-            decisions["script"] = XIAOMAN
-        if decisions.get("script") == XIAOMAN:
-            decisions["script"] = MAINLINE
-            return _drop_unsolicited(data)
-        # 旧版正常路线的每步回执保持原样，由 replay 按新剧本逐条验证。
-        if decisions.get("script") in (NIGHT, MIDPOINT):
-            decisions["script"] = MAINLINE
-        return data
+        if decisions["script"] == DESK_SLAM and any(_tab(row["command"]) for row in decisions["records"]):
+            data = _remove_first_act_switches(data, script)
+        else:
+            decisions["script"] = PRE_WAND
+        if version in (IMAGE_CHAT, TEXT_CHAT, CONTROLS, DESK_SLAM, XIAOMAN):
+            data = _drop_unsolicited(data, script)
+        return _upgrade_records(current, script, data)
     except (KeyError, TypeError, AttributeError, IndexError) as exc:
         raise ValueError("invalid save") from exc
 
@@ -87,8 +168,7 @@ def _old_screen_script(script):
     return previous
 
 
-def _remove_first_act_switches(data):
-    script = load(Path(__file__).parent)
+def _remove_first_act_switches(data, script):
     old = _old_screen_script(script)
     # 先按原规则逐条校验，不能把损坏的记录当成新档重签。
     data["decisions"]["script"] = digest(old.model_dump())
@@ -111,7 +191,7 @@ def _remove_first_act_switches(data):
     return fresh.export()
 
 
-def _drop_unsolicited(data):
+def _drop_unsolicited(data, script):
     # 旧版在游客重连时自动记了一条夜航私聊。只去掉那条剧本原文，保留真实对话。
     records = data["decisions"]["records"]
     for row in data["dialogue"]:
@@ -120,7 +200,7 @@ def _drop_unsolicited(data):
         at = row["at"]
         if records[at - 1]["command"] != {"op": "chat"}:
             continue
-        replay(load(Path(__file__).parent), data)
+        replay(script, data)
         records.pop(at - 1)
         data["dialogue"].remove(row)
         for item in data["dialogue"]:

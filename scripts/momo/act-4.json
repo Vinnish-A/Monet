@@ -17,7 +17,11 @@
   "empty": {
     "act": "IV",
     "title": "椅子空了",
-    "choices": {"close_popup": {"to": "back"}},
+    "choices": {
+      "close_popup": {"to": "back"},
+      "intercept_pen": {"to": "empty", "when": {"penRescue": [0], "penTease": [0]}, "set": {"penTease": 1}},
+      "pull_pen": {"to": "lock0", "each": [[{"penRescue": [1]}, {"penTease": [1]}]], "set": {"penTable": 1}}
+    },
     "method": "empty",
     "timeout": {"seconds": 180, "to": "back"},
     "examples": [

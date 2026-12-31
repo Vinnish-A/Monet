@@ -265,8 +265,8 @@ def check(s):
             parents[key].add(parent)
         if key not in seen:
             require(
-                len(seen) < 50000,
-                "超出抽象能力：图状态超过 50000，请考虑登记幕间结果单",
+                len(seen) < 90000,
+                "超出抽象能力：图状态超过 90000，请考虑登记幕间结果单",
             )
             seen.add(key)
             todo.append((key, w, history))

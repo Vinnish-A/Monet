@@ -127,7 +127,7 @@
   },
   "cheese_order": {
     "act": "I",
-    "title": "芝士付费点播，她勉强比心",
+    "title": "芝士点播逗猫棒，她伸手去抓",
     "method": "cheese_order",
     "wait": "action_settled",
     "routes": [{"to": "request"}]

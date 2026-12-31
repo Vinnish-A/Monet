@@ -183,8 +183,8 @@ FIRST_FOCUS = 300
 BREAK = 300
 ROUND = 1800
 BELLS = ("early_bell", "lazy", "clear")
-# 她出门认门去了，桌前只剩分身：点什么都不做
-ABSENT = ("early_bell", "borrowed", "returned", "knock", "woken", "hiding", "taken", "gone")
+# 她在门外，桌前的身体不会回应点播
+ABSENT = ("early_bell", "borrowed", "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "taken", "gone")
 # 他的绿点灭着，私聊发不出去
 OFFLINE = ("early_bell", "borrowed", "taken", "gone")
 NOT_BEFORE = {"heart_plea": FIRST_FOCUS, "rooster": FIRST_FOCUS, "visitor": FIRST_FOCUS + BREAK}

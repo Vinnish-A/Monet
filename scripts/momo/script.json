@@ -16,6 +16,10 @@
     "saved": {"domain": [0, 1], "initial": 0},
     "split": {"domain": [0, 1], "initial": 0},
     "kept": {"domain": [0, 1], "initial": 0},
+    "refunded": {"domain": [0, 1], "initial": 0},
+    "penRescue": {"domain": [0, 1], "initial": 0},
+    "penTease": {"domain": [0, 1], "initial": 0},
+    "penTable": {"domain": [0, 1], "initial": 0},
     "recalled": {"domain": [0, 1], "initial": 0},
     "trust夜航": {
       "domain": [
@@ -212,7 +216,7 @@
           "when": {
             "node": [
               "downstairs", "lazy", "rest", "early_bell", "borrowed",
-              "returned", "knock", "woken", "hiding", "recalled", "taken", "gone",
+              "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone",
               "round", "focus"
             ]
           },
@@ -306,7 +310,7 @@
           "when": {
             "node": [
               "downstairs", "lazy", "rest", "early_bell", "borrowed",
-              "returned", "knock", "woken", "hiding", "recalled", "taken", "gone",
+              "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone",
               "round", "focus"
             ]
           },
@@ -447,7 +451,7 @@
         },
         {
           "tier": "base",
-          "text": "你是芝士焗饭。你在家等了四十多分钟才发现手机静音，漏接了两个电话。骑手进不了一楼的防盗门，把外卖放在楼下架子上了。你说看完两页就下去，其实不敢离开屏幕。你喜欢看寞寞比心，更盼着她注意新人，才去匿名问她看到新人没有，又在公屏上问是谁投的，好让大家以为你也是刚看见。新人要是知道了，还怎么信你？你得让他相信那条是别人写的。越是急着撇清，越容易多说两句。",
+          "text": "你是芝士焗饭。你在家等了四十多分钟才发现手机静音，漏接了两个电话。骑手进不了一楼的防盗门，把外卖放在楼下架子上了。你说看完两页就下去，其实不敢离开屏幕。你喜欢用逗猫棒逗寞寞，更盼着她注意新人，才去匿名问她看到新人没有，又在公屏上问是谁投的，好让大家以为你也是刚看见。新人要是知道了，还怎么信你？你得让他相信那条是别人写的。越是急着撇清，越容易多说两句。",
           "when": {
             "node": [
               "heart_plea", "cheese_order", "rooster", "request", "paid_action", "laugh", "stretch",
@@ -499,7 +503,7 @@
         {
           "tier": "base",
           "text": "你是芝士焗饭，来这里四十多天。今晚你在自己家，不在学校寝室，家里就你一个人。你刚才关过网页，四十来秒后又慌着连了回来。你只敢说电梯里没信号。刚才的事把你吓得腿软，你不敢再关网页，也不敢走近家门。直播间里你跟着盯着屏幕，一眼都不敢挪开。新人找你，你会回，但话很短，满是后怕，一点也笑不出来。关网页、下楼这些事，你一个字都不想再提。提问箱里那条“你看到那个新来的吗”是你投的，想害的是他，救你的也是他，你心虚得厉害。他问起来，你还是说不是你，说得结结巴巴。你也想推给谁，27或者小满，挑了一个出口，又觉得没脸，说到一半就求他别问了。为什么投，你不会自己讲。",
-          "when": {"node": ["recalled", "rest", "round", "focus"], "saved": [1], "kept": [0]}
+          "when": {"node": ["recalled", "pen_stop", "rest", "round", "focus"], "saved": [1], "kept": [0]}
         },
         {
           "tier": "base",
@@ -650,7 +654,7 @@
           "when": {
             "node": [
               "downstairs", "lazy", "rest", "early_bell", "borrowed",
-              "returned", "knock", "woken", "hiding", "recalled", "taken", "gone",
+              "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone",
               "round", "focus"
             ]
           },
@@ -820,7 +824,7 @@
           "when": {
             "node": [
               "downstairs", "lazy", "rest", "early_bell", "borrowed",
-              "returned", "knock", "woken", "hiding", "recalled", "taken", "gone",
+              "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone",
               "round", "focus"
             ]
           },
@@ -1024,7 +1028,7 @@
         {
           "tier": "base",
           "text": "你是寞寞，借着芝士焗饭的号在公屏说话。芝士说下楼拿外卖，其实偷偷关了网页；他一走，你就用他的号报平安，说外卖拿到了，没事了，好让公屏上的人都以为他好好的。你用这个号说话很平，不笑，不慌，像一个刚吃上饭的人。有人在公屏冲着他问话、怀疑这不是他，你就平平淡淡回一句吃饭的家常，叫人别操心，不辩解。芝士本人这会儿在哪、在干什么，你一个字不提。",
-          "when": {"node": ["downstairs", "early_bell", "borrowed", "returned", "knock", "woken", "hiding", "taken", "gone"]},
+          "when": {"node": ["downstairs", "early_bell", "borrowed", "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "taken", "gone"]},
           "knows": ["order"]
         },
         {
@@ -1082,7 +1086,7 @@
           "when": {
             "node": [
               "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed",
-              "returned", "knock", "woken", "hiding", "recalled", "taken", "gone",
+              "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone",
               "round", "focus"
             ]
           }
@@ -1142,7 +1146,7 @@
           "when": {
             "node": [
               "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed",
-              "returned", "knock", "woken", "hiding", "recalled", "taken", "gone",
+              "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone",
               "round", "focus"
             ]
           },
@@ -1215,7 +1219,7 @@
         {
           "tier": "base",
           "text": "你是新人输入框里的灰字，用他的口吻、第一人称，替他想一句可以直接发出去的话。小林的号说过话以后，公屏冷冷清清的，现在正好是休息，或者休息刚完。你站在主播那边，想让他把心思从怪事上挪开，跟大家说几句没要紧的：歇一会儿，喝口水，接着学。你写得平平常常，一点也不刻意，好让他顺手就点出去。芝士家门外的事你不提，也绝不替他想点播动作的话。",
-          "when": {"node": ["lazy", "rest", "early_bell", "woken", "hiding", "recalled", "taken", "gone", "round", "focus"]}
+          "when": {"node": ["lazy", "rest", "early_bell", "woken", "hiding", "recalled", "pen_stop", "taken", "gone", "round", "focus"]}
         },
         {
           "tier": "base",
@@ -1251,7 +1255,7 @@
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed",
-          "returned", "knock", "woken", "hiding", "recalled", "taken", "gone", "round",
+          "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone", "round",
           "focus", "empty", "back", "negotiate"
         ],
         "pending_digit": [0]
@@ -1271,7 +1275,7 @@
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed",
-          "returned", "knock", "woken", "hiding", "recalled", "taken", "gone", "round",
+          "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone", "round",
           "focus", "empty", "back", "negotiate"
         ],
         "pending_digit": [1]
@@ -1290,7 +1294,7 @@
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed",
-          "returned", "knock", "woken", "hiding", "recalled", "taken", "gone", "round",
+          "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone", "round",
           "focus", "empty", "back", "negotiate"
         ],
         "box": ["open", "locked", "probe"]
@@ -1316,7 +1320,7 @@
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed",
-          "returned", "knock", "woken", "hiding", "recalled", "taken", "gone", "round",
+          "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone", "round",
           "focus", "empty", "back", "negotiate"
         ]
       }
@@ -1334,7 +1338,7 @@
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed",
-          "returned", "knock", "woken", "hiding", "recalled", "taken", "gone", "round",
+          "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone", "round",
           "focus", "empty", "back", "negotiate"
         ]
       }
@@ -1351,7 +1355,7 @@
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed",
-          "returned", "knock", "woken", "hiding", "recalled", "taken", "gone", "round",
+          "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone", "round",
           "focus", "empty", "back", "negotiate"
         ]
       }
@@ -1368,7 +1372,7 @@
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed",
-          "returned", "knock", "woken", "hiding", "recalled", "taken", "gone", "round",
+          "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone", "round",
           "focus", "empty", "back", "negotiate"
         ]
       }
@@ -1385,7 +1389,7 @@
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed",
-          "returned", "knock", "woken", "hiding", "recalled", "taken", "gone", "round",
+          "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone", "round",
           "focus", "empty", "back", "negotiate"
         ]
       }
@@ -1400,7 +1404,7 @@
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed",
-          "returned", "knock", "woken", "hiding", "recalled", "taken", "gone", "round",
+          "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone", "round",
           "focus", "empty", "back", "negotiate"
         ]
       }
@@ -1415,7 +1419,7 @@
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed",
-          "returned", "knock", "woken", "hiding", "recalled", "taken", "gone", "round",
+          "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone", "round",
           "focus", "empty", "back", "negotiate"
         ]
       }
@@ -1445,7 +1449,7 @@
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed",
-          "returned", "knock", "woken", "hiding", "recalled", "taken", "gone", "round",
+          "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone", "round",
           "focus", "empty", "back", "negotiate"
         ]
       }
@@ -1464,7 +1468,7 @@
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed",
-          "returned", "knock", "woken", "hiding", "recalled", "taken", "gone", "round",
+          "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone", "round",
           "focus", "empty", "back", "negotiate"
         ]
       },
@@ -1480,7 +1484,7 @@
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed",
-          "returned", "knock", "woken", "hiding", "recalled", "taken", "gone", "round",
+          "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone", "round",
           "focus", "empty", "back", "negotiate"
         ]
       },
@@ -1496,7 +1500,7 @@
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed",
-          "returned", "knock", "woken", "hiding", "recalled", "taken", "gone", "round",
+          "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone", "round",
           "focus", "empty", "back", "negotiate"
         ]
       },
@@ -1512,7 +1516,7 @@
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed",
-          "returned", "knock", "woken", "hiding", "recalled", "taken", "gone", "round",
+          "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone", "round",
           "focus", "empty", "back", "negotiate"
         ]
       },
@@ -1528,7 +1532,7 @@
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed",
-          "returned", "knock", "woken", "hiding", "recalled", "taken", "gone", "round",
+          "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone", "round",
           "focus", "empty", "back", "negotiate"
         ]
       },
@@ -1544,7 +1548,7 @@
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed",
-          "returned", "knock", "woken", "hiding", "recalled", "taken", "gone", "round",
+          "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone", "round",
           "focus", "empty", "back", "negotiate"
         ]
       },
@@ -1560,7 +1564,7 @@
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed",
-          "returned", "knock", "woken", "hiding", "recalled", "taken", "gone", "round",
+          "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone", "round",
           "focus", "empty", "back", "negotiate"
         ]
       },
@@ -1594,7 +1598,7 @@
         "box": ["open", "probe"],
         "node": [
           "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed", "returned",
-          "knock", "woken", "hiding", "recalled", "taken", "gone", "round", "focus",
+          "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone", "round", "focus",
           "empty", "back", "negotiate"
         ]
       },
@@ -1606,7 +1610,7 @@
         "node": [
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed",
-          "returned", "knock", "woken", "hiding", "recalled", "taken", "gone", "round",
+          "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone", "round",
           "focus"
         ],
         "split": [0], "truth": [0]
@@ -2596,7 +2600,7 @@
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed",
-          "returned", "knock", "woken", "hiding", "recalled", "taken", "gone", "round",
+          "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone", "round",
           "focus", "empty", "back", "negotiate"
         ],
         "box": ["open", "locked", "probe"]
@@ -2622,7 +2626,7 @@
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed",
-          "returned", "knock", "woken", "hiding", "recalled", "taken", "gone", "round",
+          "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone", "round",
           "focus", "empty", "back", "negotiate"
         ]
       }
@@ -2641,7 +2645,7 @@
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed",
-          "returned", "knock", "woken", "hiding", "recalled", "taken", "gone", "round",
+          "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone", "round",
           "focus", "empty", "back", "negotiate"
         ]
       }
@@ -2660,7 +2664,7 @@
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed",
-          "returned", "knock", "woken", "hiding", "recalled", "taken", "gone", "round",
+          "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone", "round",
           "focus", "empty", "back", "negotiate"
         ]
       }
@@ -2679,7 +2683,7 @@
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed",
-          "returned", "knock", "woken", "hiding", "recalled", "taken", "gone", "round",
+          "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone", "round",
           "focus", "empty", "back", "negotiate"
         ]
       }
@@ -2698,7 +2702,7 @@
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed",
-          "returned", "knock", "woken", "hiding", "recalled", "taken", "gone", "round",
+          "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone", "round",
           "focus", "empty", "back", "negotiate"
         ]
       }
@@ -2717,7 +2721,7 @@
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed",
-          "returned", "knock", "woken", "hiding", "recalled", "taken", "gone", "round",
+          "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone", "round",
           "focus", "empty", "back", "negotiate"
         ]
       }
@@ -2736,7 +2740,7 @@
           "visitor", "visitor_return", "desync", "compare", "screenshot", "believed",
           "doubt", "archive", "shadow", "shadow_reply", "confirmed", "dismissed",
           "anonymous", "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed",
-          "returned", "knock", "woken", "hiding", "recalled", "taken", "gone", "round",
+          "returned", "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone", "round",
           "focus", "empty", "back", "negotiate"
         ]
       }
@@ -2751,7 +2755,7 @@
           "visitor_return", "desync", "compare", "screenshot", "believed", "doubt",
           "archive", "shadow", "shadow_reply", "confirmed", "dismissed", "anonymous",
           "pardon", "downstairs", "lazy", "rest", "early_bell", "borrowed", "returned",
-          "knock", "woken", "hiding", "recalled", "taken", "gone", "round", "focus",
+          "knock", "refund_wait", "wand_check", "woken", "hiding", "recalled", "pen_stop", "taken", "gone", "round", "focus",
           "empty", "negotiate"
         ]
       }
@@ -2904,7 +2908,7 @@
       "xiaolin": "小林的号今晚在公屏上说了两句：“早没事了，别老惦记”“早点睡吧”。全屋都看见了，27 跟了一个句号。",
       "visitor": "那位被移出直播间的游客回来问过门外是谁在敲门。过了一会儿，他说门口那个人长得像主播，又说自己看岔了。随后他的头像灰了。大家只看到了他的留言。",
       "dead": "芝士焗饭在公屏说下去拿外卖，后来他的号冒出一句“没事了，吃两口”，之后再没说过话，号还亮着。",
-      "saved": "芝士说要下楼拿外卖。新人当众点了寞寞一个动作，屏幕上的她没做。",
+      "saved": "芝士说要下楼拿外卖。新人用逗猫棒逗她，她的眼睛完全没跟。",
       "box": "匿名提问里，你只挑对自己有利的实话说。椅子空着的那几分钟你就在镜头底下。今晚小林那个号发的两句话是你打的，你可以只承认消息从那个号发出。第868天回放里，椅背后一直有人影。你知道那是谁，不肯告诉他。今晚有支旧笔从你手边滚到新人那边。问到归属，你承认笔不属于你，得还给原来的主人，但不透露是谁。你知道有一扇门，他未必找得到。拿笔和找门是两件事。你不肯泄露门的位置、样子或进去的办法，也不编一条假路。第0天坐在椅子上的人比你早，你不说她的名字。直播间和回放里的异样都与你有关。提问箱的回复人人都看得见，也能转给别人。",
       "early": "{0}跟这个新人约好了，听见暗号就断网。新人在公屏上把暗号喊了，自己却还好好坐着，什么也没去做。{0}的号当场灭了，过了一分钟左右又亮起来，从那以后谁叫都不应。全屋都看见了，他回不来了，是新人喊早了。",
       "box_dead": "芝士焗饭的号后来那句“没事了，吃两口”，也是你用他的号打的。",
@@ -3072,6 +3076,14 @@
       "button": "原来按这里就好了。",
       "whisper": "装聋啊？我贴着你耳朵说。"
     },
+    "visitor_whisper": {
+      "first": "我问了一圈都没人理我\n怎么都躲着我啊",
+      "return": "刚才我出去的时候她一直在座位上吗",
+      "alive_reply": "就你肯理我了",
+      "urgent_reply": "你刚才也看见她坐着吗",
+      "voice": "你在和谁聊天啊？"
+    },
+    "pen_taunt": {"ask": "很着急啊？", "want": "你一直很想要啊？"},
     "famous_moments": {
       "cheese_order": "主播名场面+1",
       "paid_action": "主播名场面+2",
@@ -3083,7 +3095,8 @@
       "visitor": "今晚有个新来的游客挑剔主播，公屏上写着他已被移出直播间，不是他自己退的。过了一分钟左右他又连进来，说了“卧槽她刚才一直在座位上吗”“那刚才外面敲门的是谁”。过了一会儿，他说门口有个人长得像主播，又说自己看岔了，让大家别在意。随后他的头像灰了，再没说过话。这些全屋都看得见。",
       "knock": "有人一直在敲你家的门。你还没开，正盯着直播里的主播，她好好地坐在椅子上。",
       "woken": "敲门声一直没停。你没有开，也不打算开了。",
-      "saved": "门外敲了好几分钟，休息铃一响，她拿起笔接着写，敲门声就停了。你差点去开门，是因为看见正跟你私聊的这个人当着全屋点了她一个动作，她没动，你才没开。你记他这个情。",
+      "penRescue": "门外的敲门声突然停了，你没开门。你没看见别人做了什么。",
+      "saved": "门外敲了好几分钟，休息铃一响，她拿起笔接着写，敲门声就停了。你差点去开门，是因为看见正跟你私聊的这个人拿羽毛在她眼前晃，她眼睛没跟，你才没开。你记他这个情。",
       "recalled": "你家门外敲了好一阵，后来突然停了，那会儿新人正在公屏上惹她，被踢了出去。是不是因为这个，你说不准。",
       "kept": "你本来想借口拿外卖关掉网页试一次，是新人私下跟你说的话让你没敢走。后来什么也没发生，你也说不清自己躲没躲过什么。没有人敲过你家的门，你也没关过网页。",
       "cups": "桌上有两杯热可可，都冒着热气。你手边那杯是你自己的，另一杯是你刚推到他那边、给他倒的。",
@@ -3110,21 +3123,21 @@
       "drop_pen": "旧笔刚滚出画面，已经不在你手上了。",
       "rooster": "刚才突然响了一声鸡叫。大家都装作没听见，你低头继续写字，不去猜声音从哪儿来。",
       "heart_plea": "铃没响你就接着写，响了你才趴下来歇会儿。芝士还没提的事，你别替他说。",
-      "cheese_order": "芝士求了两遍，花了自己的200积分点播“那个”。你这才勉强比个心。",
-      "request": "芝士刚花自己的200积分点播了“那个”，你才不情愿地比了个心。他正喊新人点动作，你在等新人挑。",
+      "cheese_order": "芝士求了两遍，花了自己的200积分点播“那个”。他拿逗猫棒逗你，你伸手抓住了羽毛。",
+      "request": "芝士刚花自己的200积分点播了“那个”，你伸手抓住了他晃的逗猫棒。他正喊新人点动作，你在等新人挑。",
       "pen_wait": "笔掉了，你朝镜头摊着手，等新人把笔还给你。",
       "screenshot": "27 刚跟新人说，自己这边寞寞一直端着杯子。他还不知道新人看见了什么。",
       "lazy": "你写累了，刚说不想学了，提前休息。",
       "rest": "现在是休息，你放下笔歇着，大家随便聊。新人点你做动作，你就照做。",
       "recalled": "现在是休息，你放下笔歇着，大家随便聊。新人点你做动作，你就照做。",
-      "early_bell": "现在是休息。直播里的你放下了笔，坐在椅子上歇着。新人点你做动作，你不做，也不说为什么；问起来就当没看见，或者只说在休息。",
-      "borrowed": "现在是休息。直播里的你放下了笔，坐在椅子上歇着。新人点你做动作，你不做，也不说为什么；问起来就当没看见，或者只说在休息。芝士的账号在公屏报过平安。有人问芝士怎么样、问敲门声，你都不接，不说知道什么。",
-      "returned": "现在是休息。直播里的你放下了笔，坐在椅子上歇着。新人点你做动作，你不做，也不说为什么；问起来就当没看见，或者只说在休息。芝士的账号在公屏报过平安。有人问芝士怎么样、问敲门声，你都不接，不说知道什么。",
-      "knock": "现在是休息。直播里的你放下了笔，坐在椅子上歇着。新人点你做动作，你不做，也不说为什么；问起来就当没看见，或者只说在休息。芝士的账号在公屏报过平安。有人问芝士怎么样、问敲门声，你都不接，不说知道什么。",
-      "woken": "现在是休息。直播里的你放下了笔，坐在椅子上歇着。新人点你做动作，你不做，也不说为什么；问起来就当没看见，或者只说在休息。芝士的账号在公屏报过平安。有人问芝士怎么样、问敲门声，你都不接，不说知道什么。",
-      "hiding": "现在是休息。直播里的你放下了笔，坐在椅子上歇着。新人点你做动作，你不做，也不说为什么；问起来就当没看见，或者只说在休息。芝士的账号在公屏报过平安。有人问芝士怎么样、问敲门声，你都不接，不说知道什么。",
-      "taken": "现在是休息。直播里的你放下了笔，坐在椅子上歇着。新人点你做动作，你不做，也不说为什么；问起来就当没看见，或者只说在休息。芝士的账号在公屏报过平安。有人问芝士怎么样、问敲门声，你都不接，不说知道什么。",
-      "gone": "现在是休息。直播里的你放下了笔，坐在椅子上歇着。新人点你做动作，你不做，也不说为什么；问起来就当没看见，或者只说在休息。芝士的账号在公屏报过平安。有人问芝士怎么样、问敲门声，你都不接，不说知道什么。",
+      "early_bell": "你突然离开，没有打招呼。直播画面卡了一下，笔从指间滑落，椅子上的身体慢慢歪向一侧。你不发言，也不回应点播。",
+      "borrowed": "你突然离开，没有打招呼。直播画面卡了一下，笔从指间滑落，椅子上的身体慢慢歪向一侧。你不发言，也不回应点播。芝士的账号在公屏报过平安。有人问芝士怎么样、问敲门声，你都不接，不说知道什么。",
+      "returned": "你突然离开，没有打招呼。直播画面卡了一下，笔从指间滑落，椅子上的身体慢慢歪向一侧。你不发言，也不回应点播。芝士的账号在公屏报过平安。有人问芝士怎么样、问敲门声，你都不接，不说知道什么。",
+      "knock": "你突然离开，没有打招呼。直播画面卡了一下，笔从指间滑落，椅子上的身体慢慢歪向一侧。你不发言，也不回应点播。芝士的账号在公屏报过平安。有人问芝士怎么样、问敲门声，你都不接，不说知道什么。",
+      "woken": "你突然离开，没有打招呼。直播画面卡了一下，笔从指间滑落，椅子上的身体慢慢歪向一侧。你不发言，也不回应点播。芝士的账号在公屏报过平安。有人问芝士怎么样、问敲门声，你都不接，不说知道什么。",
+      "hiding": "你突然离开，没有打招呼。直播画面卡了一下，笔从指间滑落，椅子上的身体慢慢歪向一侧。你不发言，也不回应点播。芝士的账号在公屏报过平安。有人问芝士怎么样、问敲门声，你都不接，不说知道什么。",
+      "taken": "你突然离开，没有打招呼。直播画面卡了一下，笔从指间滑落，椅子上的身体慢慢歪向一侧。你不发言，也不回应点播。芝士的账号在公屏报过平安。有人问芝士怎么样、问敲门声，你都不接，不说知道什么。",
+      "gone": "你突然离开，没有打招呼。直播画面卡了一下，笔从指间滑落，椅子上的身体慢慢歪向一侧。你不发言，也不回应点播。芝士的账号在公屏报过平安。有人问芝士怎么样、问敲门声，你都不接，不说知道什么。",
       "round": "休息刚结束，你拿起笔接着写。",
       "empty": "空的是你自己的椅子。你躲在镜头正下方，还在打字。新人问人去哪儿了，就是在找你。"
     },
@@ -3250,6 +3263,9 @@
             {"op": "action_settled", "name": "borrowed"},
             {"op": "action_settled", "name": "returned"},
             {"op": "choice", "name": "paid_action"},
+            {"op": "timeout", "elapsed": 10},
+            {"op": "choice", "name": "use_wand"},
+            {"op": "choice", "name": "track_wand"},
             {"op": "action_settled", "name": "woken"},
             {"op": "timeout", "elapsed": 300},
             {"op": "action_settled", "name": "round"},
@@ -3617,6 +3633,9 @@
             {"op": "action_settled", "name": "borrowed"},
             {"op": "action_settled", "name": "returned"},
             {"op": "choice", "name": "paid_action"},
+            {"op": "timeout", "elapsed": 10},
+            {"op": "choice", "name": "use_wand"},
+            {"op": "choice", "name": "track_wand"},
             {"op": "action_settled", "name": "woken"},
             {"op": "timeout", "elapsed": 300},
             {"op": "action_settled", "name": "round"},

@@ -42,8 +42,6 @@
     "method": "early_bell",
     "wait": "action_settled",
     "routes": [{"to": "borrowed"}],
-    "examples": [{"actor": "寞寞", "channel": "public", "mode": "literal", "text": "休息一下吧"}],
-    "required": {"寞寞": ["public"]},
     "critical": true
   },
   "borrowed": {
@@ -87,7 +85,9 @@
     "routes": [{"to": "taken"}],
     "events": ["open_door", "expose40", "excuse"],
     "choices": {
-      "paid_action": {"to": "woken", "set": {"saved": 1}},
+      "paid_action": {"to": "refund_wait", "when": {"refunded": [0]}, "set": {"refunded": 1}},
+      "use_wand": {"to": "wand_check", "when": {"refunded": [1]}},
+      "take_pen": {"to": "pen_stop", "set": {"penRescue": 1, "saved": 1}},
       "recall": {"to": "recalled", "set": {"saved": 1, "recalled": 1}}
     },
     "timeout": {"seconds": 45, "to": "taken"},
@@ -99,6 +99,28 @@
       {"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "meaning", "text": "还在敲...要不我就看一眼?", "intent": "help"}
     ],
     "required": {"芝士焗饭": ["dm:芝士焗饭"], "灰字": ["composer"], "死号借用": ["public"]}
+  },
+  "refund_wait": {
+    "act": "III", "title": "等她回应", "method": "refund_wait",
+    "choices": {
+      "take_pen": {"to": "pen_stop", "set": {"penRescue": 1, "saved": 1}},
+      "recall": {"to": "recalled", "set": {"saved": 1, "recalled": 1}}
+    },
+    "timeout": {"seconds": 10, "to": "knock"}
+  },
+  "wand_check": {
+    "act": "III", "title": "羽毛从眼前晃过", "method": "wand_check",
+    "choices": {
+      "track_wand": {"to": "woken", "set": {"saved": 1}},
+      "take_pen": {"to": "pen_stop", "set": {"penRescue": 1, "saved": 1}},
+      "recall": {"to": "recalled", "set": {"saved": 1, "recalled": 1}}
+    },
+    "timeout": {"seconds": 45, "to": "taken"}
+  },
+  "pen_stop": {
+    "act": "III", "title": "她夺回了旧笔", "method": "pen_stop",
+    "wait": "action_settled", "routes": [{"to": "rest"}],
+    "examples": [{"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "literal", "text": "停了"}]
   },
   "woken": {
     "act": "III",
@@ -120,6 +142,7 @@
     "title": "敲门声一直没停",
     "method": "hiding",
     "events": ["still"],
+    "choices": {"take_pen": {"to": "pen_stop", "set": {"penRescue": 1}}},
     "timeout": {"seconds": 300, "to": "round"},
     "examples": [{"actor": "死号借用", "channel": "public", "mode": "meaning", "text": "挺好吃的，别操心了", "intent": "challenge"}]
   },
@@ -161,7 +184,7 @@
         "channel": "dm:芝士焗饭",
         "mode": "literal",
         "text": "停了",
-        "when": {"saved": [1], "kept": [0], "recalled": [0]}
+        "when": {"saved": [1], "kept": [0], "recalled": [0], "penRescue": [0]}
       },
       {"actor": "死号借用", "channel": "public", "mode": "literal", "text": "没事了，吃两口", "when": {"saved": [0]}}
     ]

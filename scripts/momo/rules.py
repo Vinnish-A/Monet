@@ -293,7 +293,7 @@ def tonight(session):
         seen.append(t["dead"])
     elif w.values["recalled"]:
         seen.append(t["recalled"])
-    elif not w.values["kept"]:
+    elif "woken" in w.visited:
         seen.append(t["saved"])
     return seen + [t["early"].format("、".join(lost))] if (lost := called_too_soon(session)) else seen
 
@@ -370,7 +370,7 @@ def chat_context(session, actor, channel):
     if done:
         data["小满在公屏打过的字"] = [moments[node] for node in done]
         if actor in ("小满", "寞寞", "提问箱"):
-            pictures = {"cheese_order": "芝士点的比心", "paid_action": "新人点的动作", "laugh": "寞寞笑着解围"}
+            pictures = {"cheese_order": "芝士玩的逗猫棒", "paid_action": "新人点的动作", "laugh": "寞寞笑着解围"}
             data["小满自己留着的截图"] = [pictures[node] for node in done]
     return data
 
@@ -455,9 +455,9 @@ def speech_context(session, actor, channel):
         if actor == "芝士焗饭" and node in ("delivery", "downstairs"):
             data["眼前"] = tables["moments"][node]
         if actor == "芝士焗饭" and channel == "dm:芝士焗饭":
-            told = ("knock" if node in ("returned", "knock", "taken") else
+            told = ("knock" if node in ("returned", "knock", "refund_wait", "wand_check", "taken") else
                     "woken" if node in ("woken", "hiding") else
-                    next((k for k in ("kept", "recalled", "saved") if w.values[k]), ""))
+                    next((k for k in ("kept", "recalled", "penRescue", "saved") if w.values[k]), ""))
             if told:
                 data["今晚的事"] = facts[told]
     return data

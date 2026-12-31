@@ -139,6 +139,12 @@ def test_rescue(script, response):
         report(s, response)
     else:
         choose(s, response)
+    if response == "paid_action":
+        assert s.state.node == "refund_wait" and not s.state.values["saved"]
+        timeout(s)
+        choose(s, "use_wand")
+        assert not s.state.values["saved"]
+        choose(s, "track_wand")
     settle(s)
     assert s.state.node == {"paid_action": "hiding", "recall": "rest"}.get(response, "gone")
     timeout(s)
@@ -395,7 +401,7 @@ def test_knocking_defers_a_kick_until_he_is_back(script):
     s.apply(dict(op="finish", name="kick"))
     assert s.stage()["grace"] == 30 and not s.state.active
     s.apply(dict(op="return", elapsed=3))
-    assert s.state.active == ("action", "woken")
+    assert s.state.node == "refund_wait" and not s.state.values["saved"]
 
 
 def test_early_signal_and_signal_timeout(script):
@@ -1015,7 +1021,7 @@ def test_xiaoman_keeps_her_own_pictures(script, order):
             assert "小满自己留着的截图" not in data
         else:
             pictures = data["小满自己留着的截图"]
-            assert len(pictures) == len(expected) and pictures[0] == "芝士点的比心"
+            assert len(pictures) == len(expected) and pictures[0] == "芝士玩的逗猫棒"
             if order == "laugh":
                 assert pictures[1] == "寞寞笑着解围"
 
@@ -1023,7 +1029,7 @@ def test_xiaoman_keeps_her_own_pictures(script, order):
 def test_saved_first_act_switch_does_not_skip_the_first_second_act_reaction(script):
     from scripts.momo import migrate
 
-    old = migrate._old_screen_script(script)
+    old = migrate._old_screen_script(migrate._pre_wand(script))
     s = seated(old)
     report(s, "away_screen")
     report(s, "away_screen")
@@ -1063,3 +1069,46 @@ def test_saved_first_act_switch_does_not_skip_the_first_second_act_reaction(scri
     damaged["decisions"]["records"][2]["after"] = "invalid"
     with pytest.raises(ValueError):
         migrate.upgrade(damaged)
+
+
+@pytest.mark.parametrize("at", ["knock", "refund_wait", "wand_check", "hiding", "tease", "ignore"])
+@pytest.mark.parametrize("day0", [False, True])
+def test_old_pen_at_the_frame(script, at, day0):
+    s = second_act(script)
+    if day0:
+        for room in ("412", "655", "868", "hidden"):
+            report(s, "ask_" + room)
+    knock(s)
+    if at != "knock":
+        choose(s, "paid_action")
+        assert s.stage()["timeout"] == 10
+        if at != "refund_wait":
+            timeout(s)
+            assert "paid_action" not in s.stage()["choices"]
+            choose(s, "use_wand")
+            assert not s.state.values["saved"]
+            if at != "wand_check":
+                choose(s, "track_wand")
+                settle(s)
+    stole = at not in ("tease", "ignore")
+    if stole:
+        choose(s, "take_pen")
+        assert s.state.node == "pen_stop"
+        settle(s)
+    assert s.state.values["saved"] and bool(s.state.values["penRescue"]) == stole
+    timeout(s)
+    settle(s)
+    settle(s)
+    assert s.state.node == "empty"
+    assert ("pull_pen" in s.stage()["choices"]) == stole
+    if not stole:
+        choose(s, "intercept_pen")
+        assert s.state.node == "empty" and "intercept_pen" not in s.stage()["choices"]
+    if at == "ignore":
+        timeout(s)
+        assert s.state.node == "back" and not s.state.values["penTable"]
+    else:
+        choose(s, "pull_pen")
+        assert s.state.node == "clear" and s.state.values["penTable"]
+    assert bool(s.state.values["day0"]) == day0
+    assert replay(script, s.export()).state == s.state

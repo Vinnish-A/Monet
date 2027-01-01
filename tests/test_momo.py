@@ -50,7 +50,7 @@ def test_moli_tracks_act_without_adding_a_kick_or_changing_records(script):
         assert badge["level"] == 1
         assert badge["return_line"] == "我就知道他们不会留你的。"
         rooms = badge["rooms"]
-        hosts = dict(kitchen="游动小厨", game="弯道超车", sing="月眠", study="青禾")
+        hosts = dict(asmr="绒耳", kitchen="游动小厨", game="弯道超车", sing="月眠", study="青禾")
         assert rooms.keys() == hosts.keys()
         for key, host in hosts.items():
             room = rooms[key]

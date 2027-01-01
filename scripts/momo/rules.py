@@ -331,7 +331,7 @@ SHOT_WARNINGS = (("夜航", "谁在截屏，不要再截了"), ("27", "快删掉
 
 
 # 其他主播只认得粉丝牌。台词供各房公屏演出，不能混进寞寞房间的聊天、证据或模型上下文。
-MOLI_TRIGGERS = {"I": "speak", "II": "linger", "III": "enter", "IV": "shutdown"}
+MOLI_TRIGGERS = {"I": "speak", "II": "linger", "III": "enter"}
 MOLI_LINES = {
     "asmr": (
         ("迟灯", "等等，那个寞莉"),
@@ -372,18 +372,20 @@ def moli(session):
     beat = session.script.beats[w.node]
     if "hello" not in w.visited or w.out or beat.ending or beat.act == "V":
         return None
+    if beat.act == "IV":
+        # 第四幕只有玩家看见她。原房的空椅、拍屏分别决定其他房间的接管、退场。
+        # 切房、读档或抢笔跳进第五幕都不另记一条计时，也不让其他房间触发逐客。
+        trigger = {"empty": "stare", "back": "restore"}.get(w.node, "normal")
+        return dict(level=1, trigger=trigger, rooms={})
     trigger = MOLI_TRIGGERS[beat.act]
     rooms = {}
     for name, lines in MOLI_LINES.items():
-        offline = name == "study" or trigger == "shutdown"
+        offline = name == "study"
         rooms[name] = dict(
             lines=[dict(by=by, text=text) for by, text in lines],
             offline=offline,
             removed="主播已下播" if offline else "你已被主播移出直播间",
         )
-    # 滚木只有无人机位，没有人来查牌。第四幕仍会随其他直播间断流。
-    if trigger == "shutdown":
-        rooms["gunmu"] = dict(lines=[], offline=True, removed="主播已下播")
     rooms["study"]["retry"] = dict(by="青禾", text="还在。")
     return dict(level=1, trigger=trigger, rooms=rooms, return_line="我就知道他们不会留你的。")
 

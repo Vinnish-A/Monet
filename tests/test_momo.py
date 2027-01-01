@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 import pytest
@@ -46,25 +47,59 @@ def test_moli_tracks_act_without_adding_a_kick_or_changing_records(script):
         if act == "V":
             assert badge is None
             break
+        if act == "IV":
+            trigger = {"empty": "stare", "back": "restore", "negotiate": "normal"}[s.state.node]
+            assert badge == dict(level=1, trigger=trigger, rooms={})
+            seen[s.state.node] = trigger
+            continue
         seen[act] = badge["trigger"]
         assert badge["level"] == 1
         assert badge["return_line"] == "我就知道他们不会留你的。"
         rooms = badge["rooms"]
         hosts = dict(asmr="绒耳", kitchen="游动小厨", game="弯道超车", sing="月眠", study="青禾")
-        assert rooms.keys() == hosts.keys() | ({"gunmu"} if act == "IV" else set())
-        if act == "IV":
-            assert rooms["gunmu"] == dict(lines=[], offline=True, removed="主播已下播")
+        assert rooms.keys() == hosts.keys()
         for key, host in hosts.items():
             room = rooms[key]
             assert 3 <= len(room["lines"]) <= 4
             assert any(line["by"] == host for line in room["lines"])
             assert any(line["by"] != host for line in room["lines"])
-            offline = key == "study" or act == "IV"
+            offline = key == "study"
             assert room["offline"] is offline
             assert room["removed"] == ("主播已下播" if offline else "你已被主播移出直播间")
         assert rooms["study"]["retry"] == dict(by="青禾", text="还在。")
     assert s.stage()["act"] == "V"
-    assert seen == {"I": "speak", "II": "linger", "III": "enter", "IV": "shutdown"}
+    assert seen == {"I": "speak", "II": "linger", "III": "enter",
+                    "empty": "stare", "back": "restore", "negotiate": "normal"}
+
+
+def test_empty_chair_gaze_follows_room_and_releases_on_exit(script):
+    from scripts.momo.rules import moli
+
+    s = Session(script, 42)
+    for cmd in script.summaries["IV"].proofs["alone"].commands:
+        s.apply(cmd)
+        if s.state.node == "empty":
+            break
+    assert s.stage()["timeout"] == 180
+    assert not s.stage()["critical"]
+    s.apply(dict(op="leave"))
+    assert s.stage()["grace"] == 60 and s.state.away
+    assert moli(s) == dict(level=1, trigger="stare", rooms={})
+    expired = replay(script, s.export())
+    assert moli(expired) == moli(s)
+    expired.apply(dict(op="return", elapsed=61))
+    assert expired.state.node == "dead" and moli(expired) is None
+    s.apply(dict(op="return", elapsed=12))
+    assert s.stage()["grace"] == 30 and moli(s)["trigger"] == "stare"
+    choose(s, "intercept_pen")
+    table = replay(script, s.export())
+    choose(table, "pull_pen")
+    assert table.stage()["act"] == "V" and moli(table) is None
+    timeout(s)
+    assert s.state.active == ("action", "back") and moli(s)["trigger"] == "restore"
+    settle(s)
+    assert moli(s) == dict(level=1, trigger="normal", rooms={})
+    assert not s.state.away and not s.state.out
 
 
 def timeout(s):
@@ -818,12 +853,17 @@ def test_forwarded_subjects_cover_all_sources(script):
 def test_rank_and_durations_share_the_room_seed(script):
     from scripts.momo.rules import world, intimacy_board, replay_catalog
 
+    roster = Path(__file__).parents[1] / "scripts/momo/quiet_viewers.json"
+    quiet = json.loads(roster.read_text(encoding="utf8"))["names"]
+    assert len(quiet) == len(set(quiet)) == 128
+    assert set(quiet).isdisjoint(script.actors)
     for seed in (1, 21, 7821, 987654321):
         s = Session(script, seed)
         assert replay_catalog(s) == {}
         pin, room = world(seed)
         board = intimacy_board(seed)
         assert len(set(board)) == 8
+        assert set(quiet).isdisjoint(board)
         assert (
             "".join(
                 str(board.index(x) + 1) for x in ("在吗", "橘子汽水", "阿柚", "小林")

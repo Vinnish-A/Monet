@@ -28,6 +28,43 @@ def seated(script, seed=42):
     return s
 
 
+def test_moli_tracks_act_without_adding_a_kick_or_changing_records(script):
+    from scripts.momo.rules import moli
+
+    s = Session(script, 42)
+    assert moli(s) is None
+    seen = {}
+    for cmd in script.summaries["IV"].proofs["alone"].commands:
+        s.apply(cmd)
+        act = s.stage()["act"]
+        if act in seen:
+            continue
+        before = s.export()
+        badge = moli(s)
+        assert s.export() == before
+        assert moli(replay(script, before)) == badge
+        if act == "V":
+            assert badge is None
+            break
+        seen[act] = badge["trigger"]
+        assert badge["level"] == 1
+        assert badge["return_line"] == "我就知道他们不会留你的。"
+        rooms = badge["rooms"]
+        hosts = dict(kitchen="游动小厨", game="弯道超车", sing="月眠", study="青禾")
+        assert rooms.keys() == hosts.keys()
+        for key, host in hosts.items():
+            room = rooms[key]
+            assert 3 <= len(room["lines"]) <= 4
+            assert any(line["by"] == host for line in room["lines"])
+            assert any(line["by"] != host for line in room["lines"])
+            offline = key == "study" or act == "IV"
+            assert room["offline"] is offline
+            assert room["removed"] == ("主播已下播" if offline else "你已被主播移出直播间")
+        assert rooms["study"]["retry"] == dict(by="青禾", text="还在。")
+    assert s.stage()["act"] == "V"
+    assert seen == {"I": "speak", "II": "linger", "III": "enter", "IV": "shutdown"}
+
+
 def timeout(s):
     s.apply(dict(op="timeout", elapsed=s.stage()["timeout"]))
 

@@ -330,6 +330,55 @@ def knot(session, actor):
 SHOT_WARNINGS = (("夜航", "谁在截屏，不要再截了"), ("27", "快删掉"))
 
 
+# 其他主播只认得粉丝牌。台词供各房公屏演出，不能混进寞寞房间的聊天、证据或模型上下文。
+MOLI_TRIGGERS = {"I": "speak", "II": "linger", "III": "enter", "IV": "shutdown"}
+MOLI_LINES = {
+    "kitchen": (
+        ("阿夏", "等等 那个寞莉"),
+        ("半勺盐", "别念名字"),
+        ("游动小厨", "不好意思啊，能先出去一下吗？"),
+        ("阿夏", "房管快点"),
+    ),
+    "game": (
+        ("阿北", "靠 寞莉"),
+        ("弯道超车", "房管！把戴寞莉的踢了！"),
+        ("三档起步", "你看路啊"),
+        ("弯道超车", "踢了没？"),
+    ),
+    "sing": (
+        ("果仁", "那个牌子我见过"),
+        ("西河", "月眠别唱了"),
+        ("月眠", "我关麦了"),
+        ("西河", "上回那个号昨天还亮着呢"),
+    ),
+    "study": (
+        ("薄荷", "青禾别理"),
+        ("青禾", "你那个牌子能摘吗？"),
+        ("青禾", "摘了再发个句号试试"),
+        ("星河", "青禾？你那边怎么黑了"),
+    ),
+}
+
+
+def moli(session):
+    """普通房赶人只改变玩家正在看的直播，不触发主线踢出，也不重算认门宽限。"""
+    w = session.state
+    beat = session.script.beats[w.node]
+    if "hello" not in w.visited or w.out or beat.ending or beat.act == "V":
+        return None
+    trigger = MOLI_TRIGGERS[beat.act]
+    rooms = {}
+    for name, lines in MOLI_LINES.items():
+        offline = name == "study" or trigger == "shutdown"
+        rooms[name] = dict(
+            lines=[dict(by=by, text=text) for by, text in lines],
+            offline=offline,
+            removed="主播已下播" if offline else "你已被主播移出直播间",
+        )
+    rooms["study"]["retry"] = dict(by="青禾", text="还在。")
+    return dict(level=1, trigger=trigger, rooms=rooms, return_line="我就知道他们不会留你的。")
+
+
 NIGHT_WARNINGS = {
     "urge_leave": "你看见他在公屏催那个游客关网页，怕他再催，才私下找他。挑你担心的那件事说一句。",
     "visitor_alarm": "你看见他在公屏追问刚才那个游客的事，怕他再当众问下去，想私下拦他一句。你也不知道门外是谁。",

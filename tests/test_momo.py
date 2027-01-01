@@ -51,7 +51,9 @@ def test_moli_tracks_act_without_adding_a_kick_or_changing_records(script):
         assert badge["return_line"] == "我就知道他们不会留你的。"
         rooms = badge["rooms"]
         hosts = dict(asmr="绒耳", kitchen="游动小厨", game="弯道超车", sing="月眠", study="青禾")
-        assert rooms.keys() == hosts.keys()
+        assert rooms.keys() == hosts.keys() | ({"gunmu"} if act == "IV" else set())
+        if act == "IV":
+            assert rooms["gunmu"] == dict(lines=[], offline=True, removed="主播已下播")
         for key, host in hosts.items():
             room = rooms[key]
             assert 3 <= len(room["lines"]) <= 4

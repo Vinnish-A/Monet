@@ -381,6 +381,9 @@ def moli(session):
             offline=offline,
             removed="主播已下播" if offline else "你已被主播移出直播间",
         )
+    # 滚木只有无人机位，没有人来查牌。第四幕仍会随其他直播间断流。
+    if trigger == "shutdown":
+        rooms["gunmu"] = dict(lines=[], offline=True, removed="主播已下播")
     rooms["study"]["retry"] = dict(by="青禾", text="还在。")
     return dict(level=1, trigger=trigger, rooms=rooms, return_line="我就知道他们不会留你的。")
 

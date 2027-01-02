@@ -6,8 +6,13 @@ from pathlib import Path
 
 
 @cache
+def broadcast_data():
+    return json.loads((Path(__file__).parents[2] / "assets/vods.json").read_text())
+
+
+@cache
 def recordings():
-    data = json.loads((Path(__file__).parents[2] / "assets/vods.json").read_text())
+    data = broadcast_data()
     # Day zero has a per-run duration. Its public evidence comes from the script,
     # never from the static placeholder or the duration (which encodes a door).
     return {str(v["day"]): v for v in data["vods"] if v["day"] in (412, 655, 868)}
@@ -161,6 +166,20 @@ def plan(
 
     w = session.state
     result = {}
+    if (actor, channel) in (("提问箱", "qbox"), ("寞寞", "public")) and session.stage()["act"] in ("II", "III", "IV"):
+        if channel == "qbox" and (access or "回放" in text or "录像" in text):
+            result["公开录像"] = (
+                "只藏过会露馅的录像，很多人最后说话的那场还在。"
+                "若被问为什么只缺几天，可以说自己那天趴着歇了一会儿。"
+                "别点破去了哪里，也别说每次休息都有人出事。"
+            )
+        for name, history in broadcast_data()["archive"]["viewers"].items():
+            if name in text:
+                last_day, line = history["visits"][-1]
+                result[name] = (
+                    f"第{last_day}天的公开回放里，{name}最后说的是「{line}」。"
+                    "此后号还亮着。问哪天、说了什么就照实答，别替人说出下落。"
+                )
     if pen and actor in ("提问箱", "寞寞") and "empty" in w.visited:
         result["旧笔"] = (
             "只可承认笔不是自己的。隐去原主身份，不可确认或排除玩家猜的人选。"

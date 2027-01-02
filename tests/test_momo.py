@@ -1191,3 +1191,16 @@ def test_old_pen_at_the_frame(script, at, day0):
         assert s.state.node == "clear" and s.state.values["penTable"]
     assert bool(s.state.values["day0"]) == day0
     assert replay(script, s.export()).state == s.state
+
+
+def test_old_viewer_question_is_limited_to_the_named_viewer(script):
+    from scripts.momo.knowledge import plan
+    s = second_act(script)
+    who = '今天也要早睡'
+    question = who + '最后说了什么'
+    facts = plan(s, '提问箱', 'qbox', text=question)
+    assert list(facts) == [who]
+    assert '758' in facts[who] and '大理那张票买到了' in facts[who]
+    assert '公开录像' in plan(s, '提问箱', 'qbox', text='为什么只少了几天回放')
+    assert not plan(s, '提问箱', 'qbox', text='还有其他人吗')
+    assert not plan(Session(script, 1), '寞寞', 'public', text=question)

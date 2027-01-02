@@ -17,7 +17,8 @@ PRE_WAND = "7b807b637d418559c62a00b17211d967189354cd6f654a4db20f8752230259b0"
 
 
 PRE_DEPARTURE = "841fd1810804ca967d2ddfa3f1839d6c46f809290714b7c8728ea04fa5484170"
-MAINLINE = "820a61cd18a611e906cf23eb0032d0fe8d03d0bc654aa25931d14de5bca8e882"
+PRE_DIALOGUE = "820a61cd18a611e906cf23eb0032d0fe8d03d0bc654aa25931d14de5bca8e882"
+MAINLINE = "a2c5f0f0746aec65b392d6d119e3525e1089421a180437edd91154d714f9ef09"
 _WAND_COMMANDS = [
     {"op": "timeout", "elapsed": 10},
     {"op": "choice", "name": "use_wand"},
@@ -25,9 +26,45 @@ _WAND_COMMANDS = [
 ]
 
 
+def _pre_dialogue(script):
+    """关窗与五幕台词修订前的剧本。旧私聊按当时的正文验证，不替玩家改聊天记录。"""
+    old = script.model_copy(deep=True)
+    for node in ("arrival", "poke", "nudge", "flood", "tips", "stare", "welcome"):
+        lines = old.beats[node].examples
+        lines[0].text = "对方问起开麦时解释平时用打字交流。"
+        lines[1].text = "被问到怎么提问时介绍提问箱。"
+        lines[-2].text = "跟玩家道别。如果他提到原因，只顺着他的原因接一句。你只看得见公屏消息，不知道他在哪儿、做了什么。"
+    old.beats["screenshot"].examples[0].text = "她还端着呢。你那边呢？"
+    old.beats["screenshot"].examples[1].text = "你说的是你那边吗？"
+    for node in ("returned", "knock"):
+        lines = old.beats[node].examples
+        lines[-3].text = "...先救我，别说了"
+        lines[-2].text = "主播不是坐着呢吗"
+    lines = old.beats["negotiate"].examples
+    lines[8].text = "我不敢退...她要是找上我家怎么办?"
+    lines[10].text = "不行，小林那晚的事我放不下"
+    lines[14].text = "看到救我就断"
+    old.beats["kick"].examples[0].text = "听清他的拒绝，结合他说的具体内容作出冷淡的回应。"
+    old.tables["stung"].update({
+        "plan:27": "你疯了\n这种话来这儿说",
+        "asked_27": "要问我的事 来问我",
+        "name_夜航": "你把我叫出来了\n她刚才念我名字了\n三年 头一回",
+    })
+    old.tables["offer"] = {
+        "27": "待会你在公屏发救我，我第一个断网",
+        "小满": "好，看到你在公屏发救我我就立刻关网页",
+        "芝士焗饭": "千万别在公屏提我名，你发救我我就退",
+        "夜航": "行，待会在公屏看到你发救我，我直接拔网线",
+    }
+    old.tables["void"]["小满"] = "刚才说好的 我不敢了\n你别等我关"
+    if digest(old.model_dump()) != PRE_DIALOGUE:
+        raise ValueError("pre-dialogue script mismatch")
+    return old
+
+
 def _pre_departure(script):
     """只供核对旧档。新剧本里 early_bell 没有公屏台词。"""
-    old = script.model_copy(deep=True)
+    old = _pre_dialogue(script)
     bell = old.beats["early_bell"]
     bell.examples = [Example(actor="寞寞", channel="public", mode="literal", text="休息一下吧")]
     bell.required = {"寞寞": ["public"]}
@@ -103,9 +140,11 @@ def upgrade(data):
     try:
         decisions = data["decisions"]
         version = decisions.get("script")
-        if version not in (IMAGE_CHAT, TEXT_CHAT, CONTROLS, DESK_SLAM, XIAOMAN, NIGHT, MIDPOINT, PRE_WAND, PRE_DEPARTURE):
+        if version not in (IMAGE_CHAT, TEXT_CHAT, CONTROLS, DESK_SLAM, XIAOMAN, NIGHT, MIDPOINT, PRE_WAND, PRE_DEPARTURE, PRE_DIALOGUE):
             return data
         current = load(Path(__file__).parent)
+        if version == PRE_DIALOGUE:
+            return _upgrade_records(current, _pre_dialogue(current), data)
         if version == PRE_DEPARTURE:
             return _upgrade_records(current, _pre_departure(current), data)
         # 对话、切屏等早期迁移的重放必须使用当时的变量集合。

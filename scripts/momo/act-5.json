@@ -119,7 +119,7 @@
     "wait": "action_settled",
     "routes": [{"to": "spill"}],
     "critical": true,
-    "examples": [{"actor": "寞寞", "channel": "tablemate", "mode": "meaning", "text": "听清他的拒绝，结合他说的具体内容作出冷淡的回应。"}],
+    "examples": [{"actor": "寞寞", "channel": "tablemate", "mode": "meaning", "text": "他已经拒绝了。你听他怎么说的，就挑那句最刺耳的回一句。冷冷地说，别再留他。"}],
     "required": {"寞寞": ["tablemate"]}
   },
   "spill": {"act": "V", "title": "她碰倒笔筒", "method": "spill", "wait": "action_settled", "routes": [{"to": "pen"}]},

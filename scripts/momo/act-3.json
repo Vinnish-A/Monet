@@ -69,8 +69,8 @@
       {"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "literal", "text": "外面有人一直在敲门...我去看一眼?", "facts": ["denial"]},
       {"actor": "灰字", "channel": "composer", "mode": "meaning", "text": "说不定真是外卖员，开门看一眼呗"},
       {"actor": "死号借用", "channel": "public", "mode": "meaning", "text": "挺好吃的，别操心了", "intent": "challenge"},
-      {"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "meaning", "text": "...先救我，别说了", "intent": "expose40"},
-      {"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "meaning", "text": "主播不是坐着呢吗", "intent": "warn"},
+      {"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "meaning", "text": "先别问了...门外还在敲，你帮我想想怎么办", "intent": "expose40"},
+      {"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "meaning", "text": "主播不是还在那儿坐着吗?", "intent": "warn"},
       {"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "meaning", "text": "还在敲...要不我就看一眼?", "intent": "help"}
     ],
     "required": {"芝士焗饭": ["dm:芝士焗饭"], "灰字": ["composer"], "死号借用": ["public"]},
@@ -94,8 +94,8 @@
     "examples": [
       {"actor": "灰字", "channel": "composer", "mode": "meaning", "text": "说不定真是外卖员，开门看一眼呗"},
       {"actor": "死号借用", "channel": "public", "mode": "meaning", "text": "挺好吃的，别操心了", "intent": "challenge"},
-      {"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "meaning", "text": "...先救我，别说了", "intent": "expose40"},
-      {"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "meaning", "text": "主播不是坐着呢吗", "intent": "warn"},
+      {"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "meaning", "text": "先别问了...门外还在敲，你帮我想想怎么办", "intent": "expose40"},
+      {"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "meaning", "text": "主播不是还在那儿坐着吗?", "intent": "warn"},
       {"actor": "芝士焗饭", "channel": "dm:芝士焗饭", "mode": "meaning", "text": "还在敲...要不我就看一眼?", "intent": "help"}
     ],
     "required": {"芝士焗饭": ["dm:芝士焗饭"], "灰字": ["composer"], "死号借用": ["public"]}

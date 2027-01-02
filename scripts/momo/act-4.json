@@ -225,7 +225,7 @@
         "actor": "芝士焗饭",
         "channel": "dm:芝士焗饭",
         "mode": "meaning",
-        "text": "我不敢退...她要是找上我家怎么办?",
+        "text": "我不敢退...她要是又来敲我家的门怎么办?",
         "intent": "no_proof",
         "when": {
           "state芝士焗饭": ["open"],
@@ -251,7 +251,7 @@
         "actor": "27",
         "channel": "dm:27",
         "mode": "meaning",
-        "text": "不行，小林那晚的事我放不下",
+        "text": "我不退。万一小林回来找我呢？",
         "intent": "no_proof",
         "when": {
           "state27": ["open"],
@@ -288,7 +288,7 @@
         "actor": "夜航",
         "channel": "dm:夜航",
         "mode": "meaning",
-        "text": "看到救我就断",
+        "text": "我在公屏看到你发“救我”就断网",
         "intent": "bind",
         "when": {"state夜航": ["open"], "pact:夜航": [1], "count:false_夜航": [0, 1]}
       },

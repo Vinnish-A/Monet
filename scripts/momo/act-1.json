@@ -1,50 +1,50 @@
 {
   "arrival": {"act": "I", "title": "刚进屋，随便聊聊", "method": "arrival", "choices": {"zaima": {"to": "hello"}}, "timeout": {"seconds": 60, "to": "poke"}, "examples": [
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "对方问起开麦时解释平时用打字交流。"},
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "被问到怎么提问时介绍提问箱。"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "我嗓子不好，平时都打字。"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "不想在公屏问的话，旁边有个提问箱，匿名的。"},
       {"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "你怎么知道的", "intent": "spoiler", "when": {"alert27": [1]}},
       {"actor": "提问箱", "channel": "qbox", "mode": "meaning", "text": "我平时都不怎么下楼，哪记得那个", "intent": "password"},
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "跟玩家道别。如果他提到原因，只顺着他的原因接一句。你只看得见公屏消息，不知道他在哪儿、做了什么。", "intent": "farewell"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "他要走，你有点舍不得。要是他说了为什么，就顺着那件事留他一会儿。不跟他道别，也不猜他没在公屏说过的事。", "intent": "farewell"},
       {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "问这个干嘛呀，我又不点外卖", "intent": "password"}
     ]},
   "poke": {"act": "I", "title": "芝士催你发「在吗」", "method": "poke", "choices": {"zaima": {"to": "hello"}}, "timeout": {"seconds": 40, "to": "nudge"}, "examples": [
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "对方问起开麦时解释平时用打字交流。"},
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "被问到怎么提问时介绍提问箱。"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "我嗓子不好，平时都打字。"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "不想在公屏问的话，旁边有个提问箱，匿名的。"},
       {"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "你怎么知道的", "intent": "spoiler", "when": {"alert27": [1]}},
       {"actor": "提问箱", "channel": "qbox", "mode": "meaning", "text": "我平时都不怎么下楼，哪记得那个", "intent": "password"},
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "跟玩家道别。如果他提到原因，只顺着他的原因接一句。你只看得见公屏消息，不知道他在哪儿、做了什么。", "intent": "farewell"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "他要走，你有点舍不得。要是他说了为什么，就顺着那件事留他一会儿。不跟他道别，也不猜他没在公屏说过的事。", "intent": "farewell"},
       {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "问这个干嘛呀，我又不点外卖", "intent": "password"}
     ]},
   "nudge": {"act": "I", "title": "芝士又催了一遍", "method": "nudge", "choices": {"zaima": {"to": "hello"}}, "timeout": {"seconds": 50, "to": "flood"}, "examples": [
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "对方问起开麦时解释平时用打字交流。"},
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "被问到怎么提问时介绍提问箱。"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "我嗓子不好，平时都打字。"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "不想在公屏问的话，旁边有个提问箱，匿名的。"},
       {"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "你怎么知道的", "intent": "spoiler", "when": {"alert27": [1]}},
       {"actor": "提问箱", "channel": "qbox", "mode": "meaning", "text": "我平时都不怎么下楼，哪记得那个", "intent": "password"},
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "跟玩家道别。如果他提到原因，只顺着他的原因接一句。你只看得见公屏消息，不知道他在哪儿、做了什么。", "intent": "farewell"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "他要走，你有点舍不得。要是他说了为什么，就顺着那件事留他一会儿。不跟他道别，也不猜他没在公屏说过的事。", "intent": "farewell"},
       {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "问这个干嘛呀，我又不点外卖", "intent": "password"}
     ]},
   "flood": {"act": "I", "title": "公屏刷满「在吗」", "method": "flood", "choices": {"zaima": {"to": "hello"}}, "timeout": {"seconds": 30, "to": "tips"}, "examples": [
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "对方问起开麦时解释平时用打字交流。"},
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "被问到怎么提问时介绍提问箱。"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "我嗓子不好，平时都打字。"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "不想在公屏问的话，旁边有个提问箱，匿名的。"},
       {"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "你怎么知道的", "intent": "spoiler", "when": {"alert27": [1]}},
       {"actor": "提问箱", "channel": "qbox", "mode": "meaning", "text": "我平时都不怎么下楼，哪记得那个", "intent": "password"},
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "跟玩家道别。如果他提到原因，只顺着他的原因接一句。你只看得见公屏消息，不知道他在哪儿、做了什么。", "intent": "farewell"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "他要走，你有点舍不得。要是他说了为什么，就顺着那件事留他一会儿。不跟他道别，也不猜他没在公屏说过的事。", "intent": "farewell"},
       {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "问这个干嘛呀，我又不点外卖", "intent": "password"}
     ]},
   "tips": {"act": "I", "title": "系统消息一张张叠上来", "method": "tips", "choices": {"zaima": {"to": "hello"}}, "timeout": {"seconds": 25, "to": "stare"}, "examples": [
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "对方问起开麦时解释平时用打字交流。"},
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "被问到怎么提问时介绍提问箱。"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "我嗓子不好，平时都打字。"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "不想在公屏问的话，旁边有个提问箱，匿名的。"},
       {"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "你怎么知道的", "intent": "spoiler", "when": {"alert27": [1]}},
       {"actor": "提问箱", "channel": "qbox", "mode": "meaning", "text": "我平时都不怎么下楼，哪记得那个", "intent": "password"},
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "跟玩家道别。如果他提到原因，只顺着他的原因接一句。你只看得见公屏消息，不知道他在哪儿、做了什么。", "intent": "farewell"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "他要走，你有点舍不得。要是他说了为什么，就顺着那件事留他一会儿。不跟他道别，也不猜他没在公屏说过的事。", "intent": "farewell"},
       {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "问这个干嘛呀，我又不点外卖", "intent": "password"}
     ]},
   "stare": {"act": "I", "title": "她停下笔，盯着你问「在吗」", "method": "stare", "choices": {"zaima": {"to": "hello"}}, "timeout": {"seconds": 25, "to": "removed"}, "examples": [
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "对方问起开麦时解释平时用打字交流。"},
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "被问到怎么提问时介绍提问箱。"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "我嗓子不好，平时都打字。"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "不想在公屏问的话，旁边有个提问箱，匿名的。"},
       {"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "你怎么知道的", "intent": "spoiler", "when": {"alert27": [1]}},
       {"actor": "提问箱", "channel": "qbox", "mode": "meaning", "text": "我平时都不怎么下楼，哪记得那个", "intent": "password"},
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "跟玩家道别。如果他提到原因，只顺着他的原因接一句。你只看得见公屏消息，不知道他在哪儿、做了什么。", "intent": "farewell"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "他要走，你有点舍不得。要是他说了为什么，就顺着那件事留他一会儿。不跟他道别，也不猜他没在公屏说过的事。", "intent": "farewell"},
       {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "问这个干嘛呀，我又不点外卖", "intent": "password"}
     ]},
   "removed": {
@@ -62,8 +62,8 @@
     "choices": {"exam": {"to": "exam"}, "finals": {"to": "finals"}, "visiting": {"to": "visiting"}},
     "method": "welcome",
     "examples": [
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "对方问起开麦时解释平时用打字交流。"},
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "被问到怎么提问时介绍提问箱。"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "我嗓子不好，平时都打字。"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "不想在公屏问的话，旁边有个提问箱，匿名的。"},
       {"actor": "芝士焗饭", "channel": "public", "mode": "literal", "text": "新来的？也是考研的吗"},
       {
         "actor": "27",
@@ -74,7 +74,7 @@
         "when": {"alert27": [1]}
       },
       {"actor": "提问箱", "channel": "qbox", "mode": "meaning", "text": "我平时都不怎么下楼，哪记得那个", "intent": "password"},
-      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "跟玩家道别。如果他提到原因，只顺着他的原因接一句。你只看得见公屏消息，不知道他在哪儿、做了什么。", "intent": "farewell"},
+      {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "他要走，你有点舍不得。要是他说了为什么，就顺着那件事留他一会儿。不跟他道别，也不猜他没在公屏说过的事。", "intent": "farewell"},
       {"actor": "寞寞", "channel": "public", "mode": "meaning", "text": "问这个干嘛呀，我又不点外卖", "intent": "password"}
     ],
     "required": {"寞寞": ["public"], "芝士焗饭": ["public"], "提问箱": ["qbox"]},

@@ -54,6 +54,27 @@ def test_only_replay_evidence_changes(versions):
     assert migrate.upgrade(deepcopy(upgraded)) == upgraded
 
 
+def test_dialogue_revision_keeps_old_dm_and_rejects_tampering(versions):
+    current = versions[2].script
+    old = Session(migrate._pre_dialogue(current), seed=201)
+    for cmd in old.script.summaries["IV"].proofs["alone"].commands:
+        old.apply(cmd)
+        if old.state.node == "screenshot":
+            break
+    assert old.state.node == "screenshot"
+    original = old.script.beats["screenshot"].examples[0].text
+    assert original != current.beats["screenshot"].examples[0].text
+    old.apply(None, dict(channel="dm:27", actor="27", example=0, text=original))
+    restored = replay(current, migrate.upgrade(old.export()))
+    assert restored.dialogue == old.dialogue
+    assert restored.records == old.records
+    assert restored.stage() == old.stage()
+    damaged = old.export()
+    damaged["dialogue"][-1]["line"]["text"] = "后来补的一句话"
+    with pytest.raises(ValueError, match="diverged"):
+        migrate.upgrade(damaged)
+
+
 @pytest.mark.parametrize("content", ["编造的证据", CURRENT])
 def test_old_save_must_have_the_old_evidence(versions, content):
     before, _, _ = versions

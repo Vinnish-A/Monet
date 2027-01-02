@@ -72,8 +72,8 @@
     "method": "compare_reply",
     "events": ["leak27"],
     "examples": [
-      {"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "她还端着呢。你那边呢？", "intent": "compare"},
-      {"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "你说的是你那边吗？", "intent": "clarify"},
+      {"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "我这边她还端着杯子，你那边放下了？", "intent": "compare"},
+      {"actor": "27", "channel": "dm:27", "mode": "meaning", "text": "你是说你那边的画面？", "intent": "clarify"},
       {"actor": "灰字", "channel": "composer", "mode": "literal", "text": "是你那边卡了吧"}
     ],
     "required": {"灰字": ["composer"]},
